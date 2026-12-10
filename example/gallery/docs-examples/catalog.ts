@@ -846,6 +846,26 @@ export const docsExamples = {
         title: 'Usage',
       },
       {
+        id: 'slider-with-steps',
+        title: 'Steps',
+      },
+      {
+        id: 'slider-with-marks',
+        title: 'Marks',
+      },
+      {
+        id: 'slider-with-steps-and-marks',
+        title: 'Steps and Marks',
+      },
+      {
+        id: 'slider-range-with-steps-and-marks',
+        title: 'Range with Steps and Marks',
+      },
+      {
+        id: 'slider-vertical-with-steps-and-marks',
+        title: 'Vertical Steps and Marks',
+      },
+      {
         id: 'slider-disabled',
         title: 'Disabled',
       },
@@ -856,6 +876,18 @@ export const docsExamples = {
       {
         id: 'slider-range',
         title: 'Range',
+      },
+      {
+        id: 'slider-controlled',
+        title: 'Controlled Value',
+      },
+      {
+        id: 'slider-custom-value-formatting',
+        title: 'Custom Value Formatting',
+      },
+      {
+        id: 'slider-custom-output',
+        title: 'Custom Output',
       },
       {
         id: 'slider-render-function',

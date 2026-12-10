@@ -42,6 +42,16 @@ export const limitations: Readonly<Record<string, string>> = {
   'skeleton-single-shimmer':
     'The upstream Skeleton compound grouping API is not exported; independent placeholders do not reproduce one shared shimmer.',
   'slider-render-function': 'The adapter omits the upstream render callback.',
+  'slider-with-steps':
+    'The adapter supports step increments but does not export Slider.Steps for visible step indicators.',
+  'slider-with-marks':
+    'The adapter does not export Slider.Marks or Slider.Mark for value-positioned labels.',
+  'slider-with-steps-and-marks':
+    'The adapter does not export Slider.Steps, Slider.Marks, or Slider.Mark for step indicators and value-positioned labels.',
+  'slider-range-with-steps-and-marks':
+    'The adapter supports range values but does not export Slider.Steps, Slider.Marks, or Slider.Mark for indicators and labels within the selected interval.',
+  'slider-vertical-with-steps-and-marks':
+    'The adapter supports vertical orientation but does not export Slider.Steps, Slider.Marks, or Slider.Mark for vertical indicators and labels.',
   'switch-sizes':
     'The upstream React size prop has no native equivalent in the current Switch contract.',
   'switch-render-props':

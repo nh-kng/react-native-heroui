@@ -426,8 +426,23 @@ export function RadioGroupDemo({ id, variant }: DemoProps & { variant?: 'primary
 }
 
 export function SliderDemo({ id }: DemoProps) {
-  const isRange = id === 'slider-range';
-  const [value, setValue] = useState<number | number[]>(isRange ? [25, 75] : 30);
+  const isCustomOutput = id === 'slider-custom-output';
+  const isFormatted = id === 'slider-custom-value-formatting';
+  const isControlled = id === 'slider-controlled';
+  const isRange = id === 'slider-range' || isCustomOutput;
+  const [value, setValue] = useState<number | number[]>(
+    isRange ? [25, 75] : isFormatted ? 60 : isControlled ? 25 : 30
+  );
+  const label = isCustomOutput
+    ? 'Range'
+    : isRange
+      ? 'Price range'
+      : isFormatted
+        ? 'Price'
+        : 'Volume';
+  const formatOptions: Intl.NumberFormatOptions | undefined = isFormatted
+    ? { currency: 'USD', style: 'currency' }
+    : undefined;
   return (
     <>
       <Slider
@@ -440,22 +455,39 @@ export function SliderDemo({ id }: DemoProps) {
             ? 'h-48'
             : id === 'slider-custom-styles'
               ? 'w-full max-w-72'
-              : undefined
+              : isControlled || isFormatted || isCustomOutput
+                ? 'w-full max-w-xs'
+                : undefined
         }
-        webProps={{ 'aria-label': isRange ? 'Price range' : 'Volume' }}>
-        <Label>{isRange ? 'Price range' : 'Volume'}</Label>
-        <Slider.Output>{String(value)}</Slider.Output>
+        webProps={{ 'aria-label': label, formatOptions }}
+        nativeProps={{ formatOptions }}>
+        <Label>{label}</Label>
+        {isFormatted || isControlled ? (
+          <Slider.Output />
+        ) : isCustomOutput ? (
+          <Slider.Output>
+            <Typography>{Array.isArray(value) ? value.join(' – ') : String(value)}</Typography>
+          </Slider.Output>
+        ) : (
+          <Slider.Output>{String(value)}</Slider.Output>
+        )}
         <Slider.Track>
           <Slider.Fill className={id === 'slider-custom-styles' ? 'bg-purple-500' : undefined} />
           <Slider.Thumb
             index={0}
-            nativeProps={{ accessibilityLabel: isRange ? 'Minimum price' : 'Volume' }}
+            nativeProps={{
+              accessibilityLabel: isCustomOutput ? 'Minimum value' : isRange ? 'Minimum price' : label,
+            }}
           />
           {isRange && (
-            <Slider.Thumb index={1} nativeProps={{ accessibilityLabel: 'Maximum price' }} />
+            <Slider.Thumb
+              index={1}
+              nativeProps={{ accessibilityLabel: isCustomOutput ? 'Maximum value' : 'Maximum price' }}
+            />
           )}
         </Slider.Track>
       </Slider>
+      {isControlled && <Description>Current value: {String(value)}</Description>}
     </>
   );
 }

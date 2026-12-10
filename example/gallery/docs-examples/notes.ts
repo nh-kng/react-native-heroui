@@ -1,4 +1,6 @@
 export const exampleNotes: Readonly<Record<string, string>> = {
+  'slider-custom-output':
+    'Controlled app state supplies the range output and two indexed thumbs. The adapter accepts ReactNode children rather than the upstream output and track render callbacks.',
   'select-required':
     'Required-field semantics are available through webProps. Native Select has no required-field option.',
   'input-types':
