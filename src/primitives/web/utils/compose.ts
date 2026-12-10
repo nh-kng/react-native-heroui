@@ -1,10 +1,11 @@
 /*
- * Derived from heroui-react/packages/react/src/utils/compose.ts at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/react/src/utils/compose.ts at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
 "use client";
 
+import {useMemo} from "react";
 import {composeRenderProps} from "react-aria-components/composeRenderProps";
 import {cx} from "tailwind-variants";
 
@@ -19,7 +20,7 @@ function composeTwRenderProps<T>(
     const tw = typeof tailwind === "function" ? (tailwind(renderProps) ?? "") : (tailwind ?? "");
     const cls = className ?? "";
 
-    return cx(tw, cls) ?? "";
+    return cx(tw, cls);
   });
 }
 
@@ -31,4 +32,21 @@ export const composeSlotClassName = (
   return typeof slotFn === "function" ? slotFn({...(variants ?? {}), className}) : className;
 };
 
-export {composeTwRenderProps};
+function useResolvedClassName<T>(
+  className: string | ((v: T) => string) | undefined,
+  styles?: string,
+): string | ((v: T) => string) {
+  return useMemo(() => {
+    if (typeof className === "function") {
+      return composeTwRenderProps(className, styles);
+    }
+
+    if (!styles) {
+      return className ?? "";
+    }
+
+    return className ? cx(styles, className) : styles;
+  }, [className, styles]);
+}
+
+export {composeTwRenderProps, useResolvedClassName};

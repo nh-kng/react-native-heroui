@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import ts from 'typescript';
-import { readMap, root, walk } from './upstream-baselines.mjs';
+import { readMap, readRetained, root, walk } from './upstream-baselines.mjs';
 import path from 'node:path';
 
 export function verifyOwned() {
@@ -11,6 +11,7 @@ export function verifyOwned() {
     readFileSync(path.join(root, 'docs/upstream/owned-source-map.json'), 'utf8')
   );
   const baseline = readMap();
+  const retained = readRetained().groups.flatMap(({ files }) => files);
   assert.equal(map.stage, 2);
   for (const repo of map.repositories) {
     const original = baseline.repositories.find(({ id }) => id === repo.id);
@@ -25,7 +26,8 @@ export function verifyOwned() {
     mapped.add(file.local);
     assert.ok(existsSync(path.join(root, file.local)), `Missing owned file: ${file.local}`);
     assert.ok(
-      baseline.repositories.some((repo) => repo.files.some(({ local }) => local === file.baseline)),
+      baseline.repositories.some((repo) => repo.files.some(({ local }) => local === file.baseline)) ||
+        retained.some(({ local }) => local === file.baseline),
       `Untraceable origin: ${file.baseline}`
     );
   }

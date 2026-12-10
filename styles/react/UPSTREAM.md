@@ -1,6 +1,6 @@
 # HeroUI React browser styles
 
-Copied from HeroUI React 3.2.6 at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e. The complete CSS tree under `packages/styles/{base,components,themes,utilities,variants}` is retained byte-for-byte and tracked in the [owned implementation map](../../docs/upstream/owned-source-map.json). License: [MIT](../../docs/upstream/licenses/heroui-react.txt).
+Copied from HeroUI React 3.2.9 at a546e9e348361a2236dfaa54db6df7d6be714d76. The complete CSS tree under `packages/styles/{base,components,themes,utilities,variants}` is retained byte-for-byte and tracked in the [owned implementation map](../../docs/upstream/owned-source-map.json). License: [MIT](../../docs/upstream/licenses/heroui-react.txt).
 
 The local `index.css` imports the upstream browser rules. The public stylesheet entries load Tailwind definitions, animation utilities, and theme mappings at the top level because Tailwind prohibits nested `@utility` declarations. The shared Expo entry gates browser rules with Uniwind's web supports condition and Native component CSS with the native media condition. Shared color mappings prefer React theme variables when present and retain the original Native expressions as fallbacks, so browser utilities use the React palette while Native utility values are preserved.
 

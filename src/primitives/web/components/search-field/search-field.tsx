@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-react/packages/react/src/components/search-field/search-field.tsx at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/react/src/components/search-field/search-field.tsx at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
@@ -13,7 +13,7 @@ import {SearchField as SearchFieldPrimitive} from "react-aria-components/SearchF
 
 import {searchFieldVariants} from "../../../../styles/web/index.js";
 import type {SearchFieldVariants} from "../../../../styles/web/index.js";
-import {composeSlotClassName, composeTwRenderProps} from "../../utils/compose.js";
+import {composeSlotClassName, useResolvedClassName} from "../../utils/compose.js";
 import type {DOMRenderProps} from "../../utils/dom.js";
 import {CloseButton} from "../close-button/index.js";
 import {IconSearch} from "../icons.js";
@@ -51,13 +51,15 @@ const SearchFieldRoot = ({
       <SearchFieldPrimitive
         data-slot="search-field"
         {...props}
-        className={composeTwRenderProps(className, slots?.base())}
+        className={useResolvedClassName(className, slots?.base())}
       >
-        {(values) => <>{typeof children === "function" ? children(values) : children}</>}
+        {children}
       </SearchFieldPrimitive>
     </SearchFieldContext>
   );
 };
+
+SearchFieldRoot.displayName = "HeroUI.SearchField";
 
 /* -------------------------------------------------------------------------------------------------
  * SearchField Group
@@ -69,14 +71,16 @@ const SearchFieldGroup = ({children, className, ...props}: SearchFieldGroupProps
 
   return (
     <GroupPrimitive
-      className={composeTwRenderProps(className, slots?.group())}
+      className={useResolvedClassName(className, slots?.group())}
       data-slot="search-field-group"
       {...props}
     >
-      {(values) => <>{typeof children === "function" ? children(values) : children}</>}
+      {children}
     </GroupPrimitive>
   );
 };
+
+SearchFieldGroup.displayName = "HeroUI.SearchField.Group";
 
 /* -------------------------------------------------------------------------------------------------
  * SearchField Input
@@ -88,12 +92,14 @@ const SearchFieldInput = ({className, ...props}: SearchFieldInputProps) => {
 
   return (
     <InputPrimitive
-      className={composeTwRenderProps(className, slots?.input())}
+      className={useResolvedClassName(className, slots?.input())}
       data-slot="search-field-input"
       {...props}
     />
   );
 };
+
+SearchFieldInput.displayName = "HeroUI.SearchField.Input";
 
 /* -------------------------------------------------------------------------------------------------
  * SearchField Search Icon
@@ -136,6 +142,8 @@ const SearchFieldSearchIcon = <E extends keyof React.JSX.IntrinsicElements = "sv
   );
 };
 
+SearchFieldSearchIcon.displayName = "HeroUI.SearchField.SearchIcon";
+
 /* -------------------------------------------------------------------------------------------------
  * SearchField Clear Button
  * -----------------------------------------------------------------------------------------------*/
@@ -146,13 +154,15 @@ const SearchFieldClearButton = ({className, ...props}: SearchFieldClearButtonPro
 
   return (
     <CloseButton
-      className={composeTwRenderProps(className, slots?.clearButton())}
+      className={useResolvedClassName(className, slots?.clearButton())}
       data-slot="search-field-clear-button"
       slot="clear"
       {...props}
     />
   );
 };
+
+SearchFieldClearButton.displayName = "HeroUI.SearchField.ClearButton";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

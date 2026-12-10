@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-react/packages/react/src/components/tag/tag.tsx at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/react/src/components/tag/tag.tsx at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
@@ -13,7 +13,7 @@ import {Tag as TagPrimitive} from "react-aria-components/TagGroup";
 import {tagVariants} from "../../../../styles/web/index.js";
 import type {TagVariants} from "../../../../styles/web/index.js";
 import {pickChildren} from "../../utils/children.js";
-import {composeTwRenderProps} from "../../utils/compose.js";
+import {useResolvedClassName} from "../../utils/compose.js";
 import {CloseButton} from "../close-button/index.js";
 import {TagGroupContext} from "../tag-group/index.js";
 
@@ -63,7 +63,7 @@ const TagRoot = ({children, className, ...restProps}: TagRootProps) => {
 
   return (
     <TagPrimitive
-      className={composeTwRenderProps(className, slots.base())}
+      className={useResolvedClassName(className, slots.base())}
       data-slot="tag"
       textValue={textValue}
       {...restProps}
@@ -89,6 +89,8 @@ const TagRoot = ({children, className, ...restProps}: TagRootProps) => {
   );
 };
 
+TagRoot.displayName = "HeroUI.Tag";
+
 /* -------------------------------------------------------------------------------------------------
  * Tag Remove Button
  * -----------------------------------------------------------------------------------------------*/
@@ -102,7 +104,7 @@ const TagRemoveButton = ({children, className, ...restProps}: TagRemoveButtonPro
   return (
     <CloseButton
       aria-label="Remove tag"
-      className={composeTwRenderProps(className, slots?.removeButton())}
+      className={useResolvedClassName(className, slots?.removeButton())}
       data-slot="tag-remove-button"
       slot="remove"
       {...restProps}
@@ -111,6 +113,8 @@ const TagRemoveButton = ({children, className, ...restProps}: TagRemoveButtonPro
     </CloseButton>
   );
 };
+
+TagRemoveButton.displayName = "HeroUI.Tag.RemoveButton";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

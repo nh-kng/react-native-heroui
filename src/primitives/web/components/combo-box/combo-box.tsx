@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-react/packages/react/src/components/combo-box/combo-box.tsx at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/react/src/components/combo-box/combo-box.tsx at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
@@ -23,10 +23,11 @@ import {comboBoxVariants} from '../../../../styles/web/components/combo-box/comb
 import type {ComboBoxVariants} from '../../../../styles/web/components/combo-box/combo-box.styles.js';
 import {dataAttr} from "../../utils/assertion.js";
 import {createCollectionSlot} from "../../utils/collection-prop-injection.js";
-import {composeTwRenderProps} from "../../utils/compose.js";
+import {useResolvedClassName} from "../../utils/compose.js";
 import type {DOMRenderProps} from "../../utils/dom.js";
 import {dom} from "../../utils/dom.js";
 import {FieldSlotsGate} from "../../utils/field-slots-gate.js";
+import {usePopoverExitHold} from "../../utils/use-popover-exit-hold.js";
 import {IconChevronDown} from "../icons.js";
 import type {SurfaceVariants} from "../surface/index.js";
 import {SurfaceContext} from "../surface/index.js";
@@ -85,14 +86,16 @@ const ComboBoxRoot = <T extends object = object, M extends "single" | "multiple"
           data-slot="combo-box"
           menuTrigger={menuTrigger}
           {...props}
-          className={composeTwRenderProps(className, slots?.base())}
+          className={useResolvedClassName(className, slots?.base())}
         >
-          {(values) => <>{typeof children === "function" ? children(values) : children}</>}
+          {children}
         </ComboBoxPrimitive>
       </ComboBoxContext>
     </FieldSlotsGate>
   );
 };
+
+ComboBoxRoot.displayName = "HeroUI.ComboBox";
 
 /* -------------------------------------------------------------------------------------------------
  * ComboBox InputGroup
@@ -134,6 +137,8 @@ const ComboBoxInputGroup = <E extends keyof React.JSX.IntrinsicElements = "div">
   );
 };
 
+ComboBoxInputGroup.displayName = "HeroUI.ComboBox.InputGroup";
+
 /* -------------------------------------------------------------------------------------------------
  * ComboBox Value
  * -----------------------------------------------------------------------------------------------*/
@@ -150,7 +155,7 @@ const ComboBoxValue = <T extends object = object>({
 
   return (
     <ComboBoxValuePrimitive
-      className={composeTwRenderProps(className, slots?.value())}
+      className={useResolvedClassName(className, slots?.value())}
       data-slot="combo-box-value"
       {...props}
     >
@@ -158,6 +163,8 @@ const ComboBoxValue = <T extends object = object>({
     </ComboBoxValuePrimitive>
   );
 };
+
+ComboBoxValue.displayName = "HeroUI.ComboBox.Value";
 
 /* -------------------------------------------------------------------------------------------------
  * ComboBox Trigger
@@ -172,11 +179,13 @@ const ComboBoxTrigger = ({children, className, ...props}: ComboBoxTriggerProps) 
   const state = use(ComboBoxStateContext);
   const isHidden = useIsHidden();
   const [inputGroupProps, restProps] = inputGroupSlot.useSlot(props);
+  const triggerClassName = useResolvedClassName(className, slots?.trigger());
+  const inputGroupClassName = useResolvedClassName(inputGroupProps?.className, slots?.inputGroup());
 
   if (!inputGroupProps) {
     return (
       <Button
-        className={composeTwRenderProps(className, slots?.trigger())}
+        className={triggerClassName}
         data-open={dataAttr(state?.isOpen)}
         data-slot="combo-box-trigger"
         {...restProps}
@@ -190,17 +199,12 @@ const ComboBoxTrigger = ({children, className, ...props}: ComboBoxTriggerProps) 
     return null;
   }
 
-  const {
-    className: containerClassName,
-    render: containerRender,
-    siblings = EMPTY_SIBLINGS,
-    ...containerRest
-  } = inputGroupProps;
+  const {render: containerRender, siblings = EMPTY_SIBLINGS, ...containerRest} = inputGroupProps;
 
   return (
     <GroupPrimitive
       {...(containerRest as ComponentPropsWithRef<typeof GroupPrimitive>)}
-      className={composeTwRenderProps(containerClassName, slots?.inputGroup())}
+      className={inputGroupClassName}
       data-slot="combo-box-input-group"
       render={(renderProps) => {
         const {
@@ -220,7 +224,7 @@ const ComboBoxTrigger = ({children, className, ...props}: ComboBoxTriggerProps) 
           >
             {siblings}
             <Button
-              className={composeTwRenderProps(className, slots?.trigger())}
+              className={triggerClassName}
               data-open={dataAttr(state?.isOpen)}
               data-slot="combo-box-trigger"
               {...restProps}
@@ -233,6 +237,8 @@ const ComboBoxTrigger = ({children, className, ...props}: ComboBoxTriggerProps) 
     />
   );
 };
+
+ComboBoxTrigger.displayName = "HeroUI.ComboBox.Trigger";
 
 /* -------------------------------------------------------------------------------------------------
  * ComboBox Popover
@@ -247,10 +253,15 @@ interface ComboBoxPopoverProps extends Omit<
 const ComboBoxPopover = ({
   children,
   className,
+  defaultOpen,
+  isExiting: isExitingProp,
+  isOpen,
   placement = "bottom",
+  ref,
   ...props
 }: ComboBoxPopoverProps) => {
   const {slots} = use(ComboBoxContext);
+  const {isExiting, ref: overlayRef} = usePopoverExitHold({...props, defaultOpen, isOpen}, {ref});
 
   return (
     <SurfaceContext
@@ -260,8 +271,12 @@ const ComboBoxPopover = ({
     >
       <PopoverPrimitive
         {...props}
-        className={composeTwRenderProps(className, slots?.popover())}
+        ref={overlayRef}
+        className={useResolvedClassName(className, slots?.popover())}
         data-slot="combo-box-popover"
+        defaultOpen={defaultOpen}
+        isExiting={isExiting || isExitingProp}
+        isOpen={isOpen}
         placement={placement}
       >
         {children}
@@ -269,6 +284,8 @@ const ComboBoxPopover = ({
     </SurfaceContext>
   );
 };
+
+ComboBoxPopover.displayName = "HeroUI.ComboBox.Popover";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

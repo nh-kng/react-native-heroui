@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-native/src/styles/components/tabs.css at 1980fbbbd6e8112cf9363614abec683379e89da3.
+ * Derived from heroui-native/src/styles/components/tabs.css at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
@@ -16,10 +16,11 @@
     gap: calc(var(--spacing) * 1);
   }
 
+  /* Translucent fill keeps the same step on the page and inside surfaces */
   .tabs__list--variant-primary {
     padding: 3px;
     border-radius: var(--radius-3xl);
-    background-color: var(--color-default);
+    background-color: var(--color-fill);
   }
 
   .tabs__list--variant-secondary {

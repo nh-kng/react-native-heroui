@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-native/src/styles/theme.css at 1980fbbbd6e8112cf9363614abec683379e89da3.
+ * Derived from heroui-native/src/styles/theme.css at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
@@ -91,6 +91,10 @@
   --color-default-soft: var(--default-soft, color-mix(in oklab, var(--default) 50%, transparent));
   --color-default-soft-foreground: var(--default-soft-foreground, var(--default-foreground));
   --color-default-soft-hover: var(--default-soft-hover, color-mix(in oklab, var(--default) 60%, transparent));
+
+  /* Fill Colors */
+  --color-fill: var(--fill);
+  --color-fill-hover: var(--fill-hover);
 
   --color-accent-soft: var(--accent-soft, color-mix(in oklab, var(--accent) 15%, transparent));
   --color-accent-soft-foreground: var(--accent-soft-foreground, color-mix(in oklab, var(--accent) 80%, var(--foreground) 20%));

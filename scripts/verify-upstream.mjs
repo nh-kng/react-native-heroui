@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import ts from 'typescript';
-import { git, hashes, provenance, readMap, repositories, root, selected, upstreamTree, walk } from './upstream-baselines.mjs';
+import { git, hashes, provenance, readMap, readRetained, repositories, root, selected, upstreamTree, walk } from './upstream-baselines.mjs';
 
 export function verifyFile(record, contents, upstreamBlob) {
   const digest = hashes(contents);
@@ -42,6 +42,24 @@ export function verifyResolution() {
     }
   }
   return imports;
+}
+
+export function verifyRetained(retained = readRetained()) {
+  assert.equal(retained.schemaVersion, 1);
+  const locals = [];
+  for (const group of retained.groups) {
+    const repo = repositories.find(({ id }) => id === group.repository);
+    assert.ok(repo, `Unknown retained repository: ${group.repository}`);
+    assert.notEqual(group.commit, repo.commit, `Retained group duplicates the current baseline: ${group.repository}`);
+    assert.ok(group.reason, `Retained group needs a reason: ${group.repository}@${group.version}`);
+    assert.equal(git(`upstream/${repo.id}`, 'rev-parse', `${group.commit}^{commit}`), group.commit, `Unknown retained revision: ${group.commit}`);
+    for (const file of group.files) {
+      assert.equal(file.local, `baselines/retained/${group.repository}-${group.version}/${file.origin}`);
+      verifyFile(file, readFileSync(path.join(root, file.local)), git(`upstream/${repo.id}`, 'rev-parse', `${group.commit}:${file.origin}`));
+      locals.push(file.local);
+    }
+  }
+  return locals;
 }
 
 export function verifyUpstream(map = readMap()) {
@@ -85,11 +103,13 @@ export function verifyUpstream(map = readMap()) {
       assert.ok(exclusion.reason);
     }
   }
+  const retained = verifyRetained();
+  expectedLocalFiles.push(...retained);
   const markdownFiles = verifyMarkdown();
   expectedLocalFiles.push(...markdownFiles);
   assert.deepEqual(walk('baselines'), expectedLocalFiles.sort(), 'Unmapped baseline files');
   const imports = verifyResolution();
-  return { files: map.repositories.reduce((sum, repo) => sum + repo.files.length, 0) + markdownFiles.length, components: map.repositories.reduce((sum, repo) => sum + repo.components.length, 0), imports };
+  return { files: map.repositories.reduce((sum, repo) => sum + repo.files.length, 0) + markdownFiles.length, retained: retained.length, components: map.repositories.reduce((sum, repo) => sum + repo.components.length, 0), imports };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

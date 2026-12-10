@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-react/packages/react/src/utils/collection-prop-injection.tsx at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/react/src/utils/collection-prop-injection.tsx at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
@@ -100,7 +100,7 @@ export const createCollectionSlot = <T extends object>(name: string) => {
         }
 
         if (defaultRender) {
-           
+          // Forward ref into chrome factory; `.current` is not read here.
           return defaultRender({...(restProps as P), children}, injected, forwardedRef);
         }
 

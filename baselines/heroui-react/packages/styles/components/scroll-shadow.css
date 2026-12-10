@@ -52,7 +52,11 @@
 .scroll-shadow--fade.scroll-shadow--vertical {
   /* `[data-scroll-shadow-mode="auto"]` lets the scroll-driven variant below reuse this
      plumbing. It only paints once `--scroll-linear-gradient` is set, since an undefined
-     variable makes `mask-image` invalid at computed-value time, which resolves to `none`. */
+     variable makes `mask-image` invalid at computed-value time, which resolves to `none`.
+
+     The gradient layer covers the whole box and the opaque scrollbar-lane layer sits on top
+     of it. Splitting the box between the two layers instead leaves the device pixel on the
+     boundary partly covered by each at fractional pixel ratios, which paints a faint line. */
   &:where(
     [data-top-scroll="true"],
     [data-bottom-scroll="true"],
@@ -65,7 +69,7 @@
       right top;
     mask-repeat: no-repeat;
     mask-size:
-      calc(100% - var(--scroll-shadow-scrollbar-size)) 100%,
+      100% 100%,
       var(--scroll-shadow-scrollbar-size) 100%;
     -webkit-mask-image: linear-gradient(var(--scroll-linear-gradient)), linear-gradient(#000, #000);
     -webkit-mask-position:
@@ -73,7 +77,7 @@
       right top;
     -webkit-mask-repeat: no-repeat;
     -webkit-mask-size:
-      calc(100% - var(--scroll-shadow-scrollbar-size)) 100%,
+      100% 100%,
       var(--scroll-shadow-scrollbar-size) 100%;
   }
 
@@ -106,7 +110,7 @@
       left bottom;
     mask-repeat: no-repeat;
     mask-size:
-      100% calc(100% - var(--scroll-shadow-scrollbar-size)),
+      100% 100%,
       100% var(--scroll-shadow-scrollbar-size);
     -webkit-mask-image: linear-gradient(var(--scroll-linear-gradient)), linear-gradient(#000, #000);
     -webkit-mask-position:
@@ -114,7 +118,7 @@
       left bottom;
     -webkit-mask-repeat: no-repeat;
     -webkit-mask-size:
-      100% calc(100% - var(--scroll-shadow-scrollbar-size)),
+      100% 100%,
       100% var(--scroll-shadow-scrollbar-size);
   }
 
@@ -152,7 +156,8 @@
    Where scroll timelines are available the fade is derived from the real scroll state,
    so it is already correct on the first paint and needs no measurement or hydration.
    A container without overflow has an inactive timeline, which leaves both fades at 0px
-   and collapses the mask to a no-op. The attribute-driven rules above remain the
+   and collapses the mask to a no-op (see the no-overflow rule at the end of this block for
+   timelines that become inactive later). The attribute-driven rules above remain the
    fallback for engines without scroll timelines, and keep serving controlled mode.
 
    Two consequences of deriving the mask from CSS alone:
@@ -195,5 +200,15 @@
         270deg, transparent 0, #000 var(--scroll-shadow-start-fade),
         #000 calc(100% - var(--scroll-shadow-end-fade)), transparent 100%;
     }
+  }
+
+  /* A timeline that goes inactive after it was active (content that overflowed, was
+     scrolled, then shrank to fit) keeps its last fade values in Chromium and WebKit instead
+     of falling back to 0px. Once the hook has measured no overflow, drop the animation so
+     both fades return to their 0px initial value. First paint carries no state attributes,
+     so it stays measurement-free. */
+  .scroll-shadow.scroll-shadow--fade.scroll-shadow--vertical[data-scroll-shadow-mode="auto"][data-top-scroll="false"][data-bottom-scroll="false"],
+  .scroll-shadow.scroll-shadow--fade.scroll-shadow--horizontal[data-scroll-shadow-mode="auto"][data-left-scroll="false"][data-right-scroll="false"] {
+    animation: none;
   }
 }

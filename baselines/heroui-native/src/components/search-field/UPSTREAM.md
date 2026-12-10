@@ -2,7 +2,7 @@
 
 Repository: https://github.com/heroui-inc/heroui-native.git
 
-Version: 1.0.11; baseline, last reviewed, and last incorporated commit: 1980fbbbd6e8112cf9363614abec683379e89da3.
+Version: 1.1.2; baseline, last reviewed, and last incorporated commit: 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
 
 Original directory: `src/components/search-field/`; owned directory: `baselines/heroui-native/src/components/search-field/`.
 

@@ -1,12 +1,12 @@
 /*
- * Derived from heroui-react/packages/react/src/components/spinner/spinner.tsx at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/react/src/components/spinner/spinner.tsx at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
 "use client";
 
 import type {ComponentPropsWithRef} from "react";
-import React, {useId} from "react";
+import React, {useId, useMemo} from "react";
 
 import type {SpinnerVariants} from "../../../../styles/web/index.js";
 import {spinnerVariants} from "../../../../styles/web/index.js";
@@ -83,22 +83,30 @@ const SpinnerRoot = <E extends keyof React.JSX.IntrinsicElements = "span">({
   size,
   ...props
 }: SpinnerRootProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof SpinnerRootProps<E>>) => {
+  const resolvedClassName = useMemo(
+    () =>
+      spinnerVariants({
+        className,
+        color,
+        size,
+      }),
+    [className, color, size],
+  );
+
   return (
     <dom.span
       aria-label="Loading"
       data-slot="spinner"
       role="status"
       {...(props as any)}
-      className={spinnerVariants({
-        className,
-        color,
-        size,
-      })}
+      className={resolvedClassName}
     >
       <SpinnerPrimitive aria-hidden />
     </dom.span>
   );
 };
+
+SpinnerRoot.displayName = "HeroUI.Spinner";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

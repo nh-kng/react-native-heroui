@@ -8,15 +8,15 @@ export const root = fileURLToPath(new URL('../', import.meta.url));
 export const mapPath = 'docs/upstream/source-map.json';
 export const repositories = [
   {
-    id: 'heroui-react', repository: 'https://github.com/heroui-inc/heroui.git', version: '3.2.6',
-    commit: 'e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e', license: 'MIT',
+    id: 'heroui-react', repository: 'https://github.com/heroui-inc/heroui.git', version: '3.2.9',
+    commit: 'a546e9e348361a2236dfaa54db6df7d6be714d76', license: 'Apache-2.0',
     roots: ['packages/react/', 'packages/styles/', 'packages/testing/', 'packages/standard/'],
     files: ['LICENSE', 'package.json', 'pnpm-workspace.yaml'],
     componentRoots: ['packages/react/src/components', 'packages/styles/src/components'],
   },
   {
-    id: 'heroui-native', repository: 'https://github.com/heroui-inc/heroui-native.git', version: '1.0.11',
-    commit: '1980fbbbd6e8112cf9363614abec683379e89da3', license: 'Apache-2.0',
+    id: 'heroui-native', repository: 'https://github.com/heroui-inc/heroui-native.git', version: '1.1.2',
+    commit: '3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7', license: 'Apache-2.0',
     roots: ['src/', 'scripts/'],
     files: ['LICENSE', 'package.json', 'babel.config.js', 'tsconfig.json', 'tsconfig.build.json', 'tsconfig.typecheck.json', 'uniwind-env.d.ts'],
     componentRoots: ['src/components'],
@@ -59,4 +59,10 @@ export function provenance(repo, origin) {
 
 export function readMap() {
   return JSON.parse(readFileSync(path.join(root, mapPath), 'utf8'));
+}
+
+export const retainedPath = 'docs/upstream/retained-source-map.json';
+
+export function readRetained() {
+  return JSON.parse(readFileSync(path.join(root, retainedPath), 'utf8'));
 }

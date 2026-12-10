@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-react/packages/react/src/components/radio-group/radio-group.tsx at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/react/src/components/radio-group/radio-group.tsx at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
@@ -11,7 +11,7 @@ import {RadioGroup as RadioGroupPrimitive} from "react-aria-components/RadioGrou
 
 import {radioGroupVariants} from "../../../../styles/web/index.js";
 import type {RadioGroupVariants} from "../../../../styles/web/index.js";
-import {composeTwRenderProps} from "../../utils/compose.js";
+import {useResolvedClassName} from "../../utils/compose.js";
 
 /* -------------------------------------------------------------------------------------------------
  * Radio Group Root
@@ -26,12 +26,14 @@ const RadioGroupRoot = ({children, className, variant, ...props}: RadioGroupRoot
     <RadioGroupPrimitive
       data-slot="radio-group"
       {...props}
-      className={composeTwRenderProps(className, styles)}
+      className={useResolvedClassName(className, styles)}
     >
-      {(values) => <>{typeof children === "function" ? children(values) : children}</>}
+      {children}
     </RadioGroupPrimitive>
   );
 };
+
+RadioGroupRoot.displayName = "HeroUI.RadioGroup";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

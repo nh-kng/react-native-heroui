@@ -1,6 +1,6 @@
 # Source inventory
 
-The [machine-readable source map](source-map.json) is authoritative for every unchanged Stage 1 baseline file. The [owned implementation map](owned-source-map.json) separately tracks Stage 2 destinations and transformations. Its repository records provide the baseline commit, version, license, last reviewed and incorporated revisions, selection rules, explicit exclusions, component records, and local deviations. Each file records its original and owned paths, upstream Git blob identity, and SHA-256 checksum. Component records additionally list provenance paths, API transformations, behavior and styling deviations, and known unapplied changes; these change lists are empty in Stage 1.
+The [machine-readable source map](source-map.json) is authoritative for every unchanged baseline file at the pinned HeroUI React 3.2.9 and Native 1.1.2 revisions; the [retained source map](retained-source-map.json) covers older-revision files kept for deliberately unapplied upstream changes. The [owned implementation map](owned-source-map.json) separately tracks Stage 2 destinations and transformations. Its repository records provide the baseline commit, version, license, last reviewed and incorporated revisions, selection rules, explicit exclusions, component records, and local deviations. Each file records its original and owned paths, upstream Git blob identity, and SHA-256 checksum. Component records additionally list provenance paths, API transformations, behavior and styling deviations, and known unapplied changes; these change lists are empty in Stage 1.
 
 ## Component coverage
 
@@ -82,6 +82,7 @@ Names remain platform-specific. A row is an inventory entry, not a claim of equi
 | search-field | Copied | Copied | Copied |
 | select | Copied | Copied | Copied |
 | separator | Copied | Copied | Copied |
+| sheet | Copied | Copied | — |
 | skeleton | Copied | Copied | Copied |
 | skeleton-group | — | — | Copied |
 | slider | Copied | Copied | Copied |
@@ -114,7 +115,7 @@ React hooks, utilities, entry points, all style layers and variants, original bu
 
 ### heroui-react
 
-Copied 737 upstream files with 170 component provenance records. All support files inherit repository revision and license metadata from their source-map record.
+Copied 792 upstream files with 172 component provenance records. All support files inherit repository revision and license metadata from their source-map record.
 
 Excluded upstream roots are listed below; the file map records the number of excluded tracked files under each root. These exclusions cover upstream apps, documentation, release infrastructure, and repository configuration rather than runtime implementations.
 
@@ -123,7 +124,6 @@ Excluded upstream roots are listed below; the file map records the number of exc
 - `.github` — 9 tracked files.
 - `.gitignore` — 1 tracked files.
 - `.husky` — 5 tracked files.
-- `.npmrc` — 1 tracked files.
 - `.nvmrc` — 1 tracked files.
 - `.prettierignore` — 1 tracked files.
 - `.vscode` — 2 tracked files.
@@ -132,21 +132,22 @@ Excluded upstream roots are listed below; the file map records the number of exc
 - `CODE_OF_CONDUCT.md` — 1 tracked files.
 - `CONTRIBUTING.md` — 1 tracked files.
 - `README.md` — 1 tracked files.
-- `apps` — 2387 tracked files.
+- `apps` — 2459 tracked files.
 - `commitlint.config.mjs` — 1 tracked files.
 - `eslint.config.mjs` — 1 tracked files.
 - `lint-staged.config.mjs` — 1 tracked files.
-- `packages` — 73 tracked files.
+- `packages` — 88 tracked files.
+- `patches` — 1 tracked files.
 - `pnpm-lock.yaml` — 1 tracked files.
 - `prettier.config.mjs` — 1 tracked files.
 - `prompts` — 4 tracked files.
-- `skills` — 18 tracked files.
+- `skills` — 27 tracked files.
 - `turbo.json` — 1 tracked files.
 - `vercel.json` — 1 tracked files.
 
 ### heroui-native
 
-Copied 526 upstream files with 43 component provenance records. All support files inherit repository revision and license metadata from their source-map record.
+Copied 524 upstream files with 43 component provenance records. All support files inherit repository revision and license metadata from their source-map record.
 
 Excluded upstream roots are listed below; the file map records the number of excluded tracked files under each root. These exclusions cover upstream apps, documentation, release infrastructure, and repository configuration rather than runtime implementations.
 
@@ -164,7 +165,7 @@ Excluded upstream roots are listed below; the file map records the number of exc
 - `README.md` — 1 tracked files.
 - `docs` — 6 tracked files.
 - `eslint.config.mjs` — 1 tracked files.
-- `example` — 231 tracked files.
+- `example` — 237 tracked files.
 - `lefthook.yml` — 1 tracked files.
 - `yarn.lock` — 1 tracked files.
 

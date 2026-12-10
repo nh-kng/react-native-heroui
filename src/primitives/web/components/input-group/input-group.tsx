@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-react/packages/react/src/components/input-group/input-group.tsx at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/react/src/components/input-group/input-group.tsx at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
@@ -15,7 +15,7 @@ import {TextArea as TextAreaPrimitive} from "react-aria-components/TextArea";
 
 import {inputGroupVariants} from "../../../../styles/web/index.js";
 import type {InputGroupVariants} from "../../../../styles/web/index.js";
-import {composeSlotClassName, composeTwRenderProps} from "../../utils/compose.js";
+import {composeSlotClassName, useResolvedClassName} from "../../utils/compose.js";
 import {TextFieldContext} from "../textfield/index.js";
 
 /* -------------------------------------------------------------------------------------------------
@@ -69,15 +69,17 @@ const InputGroupRoot = ({
       <GroupPrimitive
         {...props}
         ref={mergeRefs(groupRef, ref)}
-        className={composeTwRenderProps(className, slots?.base())}
+        className={useResolvedClassName(className, slots?.base())}
         data-slot="input-group"
         onClick={handleClick}
       >
-        {(renderProps) => (typeof children === "function" ? children(renderProps) : children)}
+        {children}
       </GroupPrimitive>
     </InputGroupContext>
   );
 };
+
+InputGroupRoot.displayName = "HeroUI.InputGroup";
 
 /* -------------------------------------------------------------------------------------------------
  * InputGroup Input
@@ -89,12 +91,14 @@ const InputGroupInput = ({className, ...props}: InputGroupInputProps) => {
 
   return (
     <InputPrimitive
-      className={composeTwRenderProps(className, slots?.input())}
+      className={useResolvedClassName(className, slots?.input())}
       data-slot="input-group-input"
       {...props}
     />
   );
 };
+
+InputGroupInput.displayName = "HeroUI.InputGroup.Input";
 
 /* -------------------------------------------------------------------------------------------------
  * InputGroup Prefix
@@ -115,6 +119,8 @@ const InputGroupPrefix = ({children, className, ...props}: InputGroupPrefixProps
   );
 };
 
+InputGroupPrefix.displayName = "HeroUI.InputGroup.Prefix";
+
 /* -------------------------------------------------------------------------------------------------
  * InputGroup TextArea
  * -----------------------------------------------------------------------------------------------*/
@@ -125,12 +131,14 @@ const InputGroupTextArea = ({className, ...props}: InputGroupTextAreaProps) => {
 
   return (
     <TextAreaPrimitive
-      className={composeTwRenderProps(className, slots?.input())}
+      className={useResolvedClassName(className, slots?.input())}
       data-slot="input-group-textarea"
       {...props}
     />
   );
 };
+
+InputGroupTextArea.displayName = "HeroUI.InputGroup.TextArea";
 
 /* -------------------------------------------------------------------------------------------------
  * InputGroup Suffix
@@ -150,6 +158,8 @@ const InputGroupSuffix = ({children, className, ...props}: InputGroupSuffixProps
     </div>
   );
 };
+
+InputGroupSuffix.displayName = "HeroUI.InputGroup.Suffix";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

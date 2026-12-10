@@ -1,12 +1,12 @@
 /*
- * Derived from heroui-react/packages/react/src/components/surface/surface.tsx at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/react/src/components/surface/surface.tsx at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
 "use client";
 
 import type {ReactNode} from "react";
-import React, {createContext} from "react";
+import React, {createContext, useMemo} from "react";
 
 import type {SurfaceVariants} from '../../../../styles/web/components/surface/surface.styles.js';
 import {surfaceVariants} from '../../../../styles/web/components/surface/surface.styles.js';
@@ -41,19 +41,21 @@ const SurfaceRoot = <E extends keyof React.JSX.IntrinsicElements = "div">({
   ...rest
 }: SurfaceRootProps<E> & Omit<React.JSX.IntrinsicElements[E], keyof SurfaceRootProps<E>>) => {
   const contextValue = React.useMemo(() => ({variant}), [variant]);
+  const resolvedClassName = useMemo(
+    () => surfaceVariants({className, variant}),
+    [className, variant],
+  );
 
   return (
     <SurfaceContext value={contextValue}>
-      <dom.div
-        className={surfaceVariants({variant, className})}
-        data-slot="surface"
-        {...(rest as any)}
-      >
+      <dom.div className={resolvedClassName} data-slot="surface" {...(rest as any)}>
         {children}
       </dom.div>
     </SurfaceContext>
   );
 };
+
+SurfaceRoot.displayName = "HeroUI.Surface";
 
 /* ------------------------------------------------------------------------------------------------
  * Exports

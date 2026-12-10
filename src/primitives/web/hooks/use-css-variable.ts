@@ -1,12 +1,12 @@
 /*
- * Derived from heroui-react/packages/react/src/hooks/use-css-variable.ts at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/react/src/hooks/use-css-variable.ts at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
 "use client";
 
-import {useIsSSR} from "@react-aria/ssr";
 import * as React from "react";
+import {useIsSSR} from "react-aria/SSRProvider";
 
 // Cache for CSS variable values to avoid repeated DOM queries
 const cssVariableCache = new Map<string, string | undefined>();

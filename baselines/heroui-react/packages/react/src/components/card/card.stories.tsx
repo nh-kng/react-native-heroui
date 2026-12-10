@@ -50,6 +50,7 @@ export const Default: Story = {
       <Card.Footer>
         <Link
           aria-label="Go to Acme Creator Hub (opens in new tab)"
+          className="text-sm"
           href="https://heroui.com"
           rel="noopener noreferrer"
           target="_blank"
@@ -127,15 +128,8 @@ export const Horizontal: Story = {
         </Card.Header>
         <Card.Footer className="mt-auto flex w-full flex-row items-center justify-between">
           <div className="flex flex-col">
-            <span
-              aria-label="Price: 36,799 US dollars"
-              className="text-sm font-medium text-foreground"
-            >
-              $36,799
-            </span>
-            <span aria-label="Available stock: 11 units" className="text-xs text-muted">
-              11 available
-            </span>
+            <span className="text-sm font-medium text-foreground">$36,799</span>
+            <span className="text-xs text-muted">11 available</span>
           </div>
           <Button>Buy Now</Button>
         </Card.Footer>
@@ -159,7 +153,7 @@ export const WithAvatar: Story = {
           <Card.Description>148 members</Card.Description>
         </Card.Header>
         <Card.Footer className="flex gap-2">
-          <Avatar aria-label="Martha's profile picture" className="size-5">
+          <Avatar className="size-5">
             <Avatar.Image
               alt="Martha's avatar"
               src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/red.jpg"
@@ -182,7 +176,7 @@ export const WithAvatar: Story = {
           <Card.Description>362 members</Card.Description>
         </Card.Header>
         <Card.Footer className="flex gap-2">
-          <Avatar aria-label="John's profile picture" className="size-5">
+          <Avatar className="size-5">
             <Avatar.Image
               alt="John's avatar - blue themed"
               src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg"
@@ -259,7 +253,12 @@ export const WithImages: Story = {
                 </div>
               </Card.Header>
               <Card.Footer>
-                <Link aria-label="Go to settings" href="#" rel="noopener noreferrer">
+                <Link
+                  aria-label="Go to settings"
+                  className="text-sm"
+                  href="#"
+                  rel="noopener noreferrer"
+                >
                   Go to settings
                   <Link.Icon aria-hidden="true" />
                 </Link>
@@ -322,7 +321,10 @@ export const WithImages: Story = {
             </div>
           </div>
           {/* Right Column */}
-          <Card className="col-span-12 min-h-[200px] rounded-3xl lg:col-span-6" {...args}>
+          <Card
+            className="col-span-12 min-h-[200px] overflow-hidden rounded-3xl lg:col-span-6"
+            {...args}
+          >
             {/* Background image */}
             <img
               alt="NEO Home Robot"
@@ -373,7 +375,7 @@ export const WithImages: Story = {
         <div className="col-span-12 grid grid-cols-12 gap-4">
           {/* Left Column: Card */}
           <Card
-            className="relative col-span-12 h-[250px] sm:h-[300px] md:col-span-8 md:h-[350px]"
+            className="relative col-span-12 h-[250px] overflow-hidden sm:h-[300px] md:col-span-8 md:h-[350px]"
             {...args}
           >
             <img
@@ -459,7 +461,7 @@ export const WithImages: Story = {
 
 export const WithForm: Story = {
   render: (args) => {
-    const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const onSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
       e.preventDefault();
       const formData = new FormData(e.currentTarget);
       const data: Record<string, string> = {};

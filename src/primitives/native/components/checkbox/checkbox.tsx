@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-native/src/components/checkbox/checkbox.tsx at 1980fbbbd6e8112cf9363614abec683379e89da3.
+ * Derived from heroui-native/src/components/checkbox/checkbox.tsx at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
@@ -20,7 +20,7 @@ import type {
   CheckboxProps,
   CheckboxRenderProps,
 } from './checkbox.types.js';
-import { useIsOnSurface, useThemeColor } from '../../helpers/external/hooks/index.js';
+import { useThemeColor } from '../../helpers/external/hooks/index.js';
 import {
   AnimatedCheckIcon,
   CheckIcon,
@@ -90,13 +90,7 @@ const CheckboxRoot = forwardRef<CheckboxPrimitivesTypes.RootRef, CheckboxProps>(
     } = props;
 
     const hasDefaultThemeBackground = useHasDefaultThemeBackground();
-    const isOnSurfaceAutoDetected = useIsOnSurface();
-    const finalVariant =
-      variant !== undefined
-        ? variant
-        : isOnSurfaceAutoDetected
-          ? 'secondary'
-          : 'primary';
+    const finalVariant = variant ?? 'primary';
 
     const rootClassName = checkboxClassNames.root({
       variant: finalVariant,

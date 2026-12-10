@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-native/src/components/toast/toast.hooks.ts at 1980fbbbd6e8112cf9363614abec683379e89da3.
+ * Derived from heroui-native/src/components/toast/toast.hooks.ts at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
@@ -8,71 +8,28 @@ import type { StyleProp, ViewStyle } from 'react-native';
 import { StyleSheet } from 'react-native';
 import { useResolveClassNames } from 'uniwind';
 
-interface UseVerticalPlaceholderStylesParams {
+interface UseCoverBackgroundStyleParams {
   rootClassName?: string;
   style?: StyleProp<ViewStyle>;
 }
 
-export function useVerticalPlaceholderStyles({
+/**
+ * Background color for the covers that hide the content of stacked toasts.
+ * Follows a background color set on the toast root through `style` or
+ * `className`, so the covers match custom toast surfaces; `undefined` keeps
+ * the default color of the `toast__cover` / `toast__cover-edge` classes.
+ */
+export function useCoverBackgroundStyle({
   rootClassName,
   style,
-}: UseVerticalPlaceholderStylesParams) {
+}: UseCoverBackgroundStyleParams): ViewStyle | undefined {
   const resolvedRootClassName = useResolveClassNames(rootClassName ?? '');
 
   return useMemo(() => {
     const resolvedStyle = style ? StyleSheet.flatten(style) : undefined;
-
-    const stylePaddingTop =
-      resolvedStyle?.paddingTop ??
-      resolvedStyle?.paddingVertical ??
-      resolvedStyle?.padding;
-    const stylePaddingBottom =
-      resolvedStyle?.paddingBottom ??
-      resolvedStyle?.paddingVertical ??
-      resolvedStyle?.padding;
-
-    const classNamePaddingTop =
-      resolvedRootClassName?.paddingTop ??
-      resolvedRootClassName?.paddingVertical ??
-      resolvedRootClassName?.padding;
-    const classNamePaddingBottom =
-      resolvedRootClassName?.paddingBottom ??
-      resolvedRootClassName?.paddingVertical ??
-      resolvedRootClassName?.padding;
-
-    const paddingTopValue = stylePaddingTop ?? classNamePaddingTop;
-    const paddingBottomValue = stylePaddingBottom ?? classNamePaddingBottom;
-
-    const topHeight =
-      typeof paddingTopValue === 'number' && paddingTopValue >= 0
-        ? paddingTopValue
-        : 0;
-    const bottomHeight =
-      typeof paddingBottomValue === 'number' && paddingBottomValue >= 0
-        ? paddingBottomValue
-        : 0;
-
-    const styleBackgroundColor = resolvedStyle?.backgroundColor;
-    const classNameBackgroundColor = resolvedRootClassName?.backgroundColor;
     const backgroundColor =
-      styleBackgroundColor ?? classNameBackgroundColor ?? undefined;
+      resolvedStyle?.backgroundColor ?? resolvedRootClassName?.backgroundColor;
 
-    const backgroundStyle: ViewStyle | undefined =
-      backgroundColor !== undefined ? { backgroundColor } : undefined;
-
-    const topStyle: ViewStyle = {
-      height: topHeight,
-      ...backgroundStyle,
-    };
-
-    const bottomStyle: ViewStyle = {
-      height: bottomHeight,
-      ...backgroundStyle,
-    };
-
-    return {
-      topStyle,
-      bottomStyle,
-    };
+    return backgroundColor !== undefined ? { backgroundColor } : undefined;
   }, [resolvedRootClassName, style]);
 }

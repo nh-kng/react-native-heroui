@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-react/packages/react/src/utils/dom.tsx at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/react/src/utils/dom.tsx at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
@@ -11,9 +11,11 @@
  * Remove it and import directly from react-aria-components when they export it.
  */
 
-import {mergeRefs, useLayoutEffect} from "@react-aria/utils";
 import type {AllHTMLAttributes, ReactElement} from "react";
 import React, {useMemo, useRef} from "react";
+import {mergeRefs} from "react-aria/mergeRefs";
+
+import {useIsomorphicLayoutEffect} from "../hooks/use-isomorphic-layout-effect.js";
 
 export type DOMRenderFunction<E extends keyof React.JSX.IntrinsicElements, T> = (
   props: React.JSX.IntrinsicElements[E],
@@ -42,7 +44,7 @@ function DOMElement(
   const elementRef = useRef<HTMLElement | null>(null);
   const ref = useMemo(() => mergeRefs(forwardedRef, elementRef), [forwardedRef, elementRef]);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (typeof process !== "undefined" && process.env?.["NODE_ENV"] !== "production" && render) {
       if (!elementRef.current) {
         console.warn(

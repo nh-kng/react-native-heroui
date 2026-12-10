@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-react/packages/react/src/components/tag-group/tag-group.tsx at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/react/src/components/tag-group/tag-group.tsx at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
@@ -13,7 +13,7 @@ import {
 } from "react-aria-components/TagGroup";
 
 import {tagGroupVariants} from "../../../../styles/web/index.js";
-import {composeTwRenderProps} from "../../utils/compose.js";
+import {useResolvedClassName} from "../../utils/compose.js";
 import {FieldSlotsGate} from "../../utils/field-slots-gate.js";
 import type {TagVariants} from "../tag/index.js";
 
@@ -51,6 +51,8 @@ const TagGroupRoot = ({children, className, size, variant, ...restProps}: TagGro
   );
 };
 
+TagGroupRoot.displayName = "HeroUI.TagGroup";
+
 /* -------------------------------------------------------------------------------------------------
  * TagGroup List
  * -----------------------------------------------------------------------------------------------*/
@@ -65,7 +67,7 @@ const TagGroupList = <T extends object>({
 
   return (
     <TagListPrimitive
-      className={composeTwRenderProps(className, slots?.list())}
+      className={useResolvedClassName(className, slots?.list())}
       data-slot="tag-group-list"
       {...restProps}
     >
@@ -73,6 +75,8 @@ const TagGroupList = <T extends object>({
     </TagListPrimitive>
   );
 };
+
+TagGroupList.displayName = "HeroUI.TagGroup.List";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

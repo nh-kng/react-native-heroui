@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-react/packages/react/src/components/button-group/button-group.tsx at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/react/src/components/button-group/button-group.tsx at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
@@ -13,7 +13,7 @@ import {useSlottedContext} from "react-aria-components/slots";
 
 import {buttonGroupVariants} from '../../../../styles/web/components/button-group/button-group.styles.js';
 import type {ButtonGroupVariants} from '../../../../styles/web/components/button-group/button-group.styles.js';
-import { composeSlotClassName , composeTwRenderProps } from '../../utils/compose.js';
+import { composeSlotClassName , useResolvedClassName } from '../../utils/compose.js';
 import type {DOMRenderProps} from "../../utils/dom.js";
 import {dom} from "../../utils/dom.js";
 import type {ButtonProps} from "../button/index.js";
@@ -88,7 +88,7 @@ const ButtonGroupRoot = ({
   return (
     <ButtonGroupContext value={context}>
       <Group
-        className={composeTwRenderProps(className, slots.base())}
+        className={useResolvedClassName(className, slots.base())}
         data-slot="button-group"
         isDisabled={isDisabled}
         {...rest}
@@ -98,6 +98,8 @@ const ButtonGroupRoot = ({
     </ButtonGroupContext>
   );
 };
+
+ButtonGroupRoot.displayName = "HeroUI.ButtonGroup";
 
 /* -------------------------------------------------------------------------------------------------
  * ButtonGroup Separator
@@ -125,6 +127,8 @@ const ButtonGroupSeparator = <E extends keyof React.JSX.IntrinsicElements = "spa
     />
   );
 };
+
+ButtonGroupSeparator.displayName = "HeroUI.ButtonGroup.Separator";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

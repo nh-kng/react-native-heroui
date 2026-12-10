@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-react/packages/react/src/components/radio/radio.tsx at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/react/src/components/radio/radio.tsx at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
@@ -15,7 +15,7 @@ import {
 } from "react-aria-components/RadioGroup";
 
 import {radioVariants} from "../../../../styles/web/index.js";
-import {composeSlotClassName, composeTwRenderProps} from "../../utils/compose.js";
+import {composeSlotClassName, useResolvedClassName} from "../../utils/compose.js";
 import type {DOMRenderProps} from "../../utils/dom.js";
 import {dom} from "../../utils/dom.js";
 
@@ -43,7 +43,7 @@ const RadioRoot = ({children, className, ...props}: RadioRootProps) => {
     <RadioFieldPrimitive
       data-slot="radio"
       {...props}
-      className={composeTwRenderProps(className, slots.base())}
+      className={useResolvedClassName(className, slots.base())}
     >
       {(state) => (
         <RadioContext value={{slots, state}}>
@@ -69,7 +69,7 @@ const RadioContent = ({children, className, ...props}: RadioContentProps) => {
     <RadioButtonPrimitive
       data-slot="radio-content"
       {...props}
-      className={composeTwRenderProps(className, slots?.content())}
+      className={useResolvedClassName(className, slots?.content())}
     >
       {(state) => (
         <LabelContext value={LABEL_SPAN_CONTEXT}>

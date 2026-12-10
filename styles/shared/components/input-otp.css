@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-native/src/styles/components/input-otp.css at 1980fbbbd6e8112cf9363614abec683379e89da3.
+ * Derived from heroui-native/src/styles/components/input-otp.css at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
@@ -41,8 +41,9 @@
     box-shadow: var(--shadow-field);
   }
 
+  /* Translucent fill keeps the same step on the page and inside surfaces */
   .input-otp__slot--variant-secondary {
-    background-color: var(--color-default);
+    background-color: var(--color-fill);
   }
 
   /* Slot - booleans (invalid declared after active so it wins the cascade) */

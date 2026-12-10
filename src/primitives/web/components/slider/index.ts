@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-react/packages/react/src/components/slider/index.ts at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/react/src/components/slider/index.ts at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
@@ -7,9 +7,11 @@ import type {ComponentProps} from "react";
 
 import {
   SliderFill,
+  SliderMark,
   SliderMarks,
   SliderOutput,
   SliderRoot,
+  SliderSteps,
   SliderThumb,
   SliderTrack,
 } from "./slider.js";
@@ -18,12 +20,14 @@ import {
  * Compound Component
  * -----------------------------------------------------------------------------------------------*/
 export const Slider = Object.assign(SliderRoot, {
-  Root: SliderRoot,
-  Output: SliderOutput,
-  Track: SliderTrack,
   Fill: SliderFill,
-  Thumb: SliderThumb,
+  Mark: SliderMark,
   Marks: SliderMarks,
+  Output: SliderOutput,
+  Root: SliderRoot,
+  Steps: SliderSteps,
+  Thumb: SliderThumb,
+  Track: SliderTrack,
 });
 
 export type Slider = {
@@ -33,13 +37,24 @@ export type Slider = {
   TrackProps: ComponentProps<typeof SliderTrack>;
   FillProps: ComponentProps<typeof SliderFill>;
   ThumbProps: ComponentProps<typeof SliderThumb>;
+  StepsProps: ComponentProps<typeof SliderSteps>;
   MarksProps: ComponentProps<typeof SliderMarks>;
+  MarkProps: ComponentProps<typeof SliderMark>;
 };
 
 /* -------------------------------------------------------------------------------------------------
  * Named Component
  * -----------------------------------------------------------------------------------------------*/
-export {SliderRoot, SliderOutput, SliderTrack, SliderFill, SliderThumb, SliderMarks};
+export {
+  SliderRoot,
+  SliderOutput,
+  SliderTrack,
+  SliderFill,
+  SliderThumb,
+  SliderSteps,
+  SliderMarks,
+  SliderMark,
+};
 
 export type {
   SliderRootProps,
@@ -48,7 +63,9 @@ export type {
   SliderTrackProps,
   SliderFillProps,
   SliderThumbProps,
+  SliderStepsProps,
   SliderMarksProps,
+  SliderMarkProps,
 } from "./slider.js";
 
 /* -------------------------------------------------------------------------------------------------

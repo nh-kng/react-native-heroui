@@ -39,6 +39,18 @@ describe("ToggleButton", () => {
     expect(button).toHaveAttribute("aria-pressed", "false");
   });
 
+  it("supports fullWidth modifier", () => {
+    render(<ToggleButton fullWidth>Bold</ToggleButton>);
+
+    expect(screen.getByRole("button", {name: "Bold"})).toHaveClass("toggle-button--full-width");
+  });
+
+  it("renders without fullWidth modifier by default", () => {
+    render(<ToggleButton>Bold</ToggleButton>);
+
+    expect(screen.getByRole("button", {name: "Bold"})).not.toHaveClass("toggle-button--full-width");
+  });
+
   it("supports data attribute passthrough", () => {
     render(<ToggleButton data-testid="toggle">Bold</ToggleButton>);
 
@@ -163,5 +175,15 @@ describe("ToggleButton", () => {
 
     await user.hover(button);
     expect(button).not.toHaveAttribute("data-hovered");
+  });
+
+  it("supports children as a render function receiving selection state", async () => {
+    render(<ToggleButton>{({isSelected}) => (isSelected ? "Bold on" : "Bold off")}</ToggleButton>);
+
+    const button = screen.getByRole("button", {name: "Bold off"});
+
+    await user.click(button);
+
+    expect(screen.getByRole("button", {name: "Bold on"})).toBeInTheDocument();
   });
 });

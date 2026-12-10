@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-native/src/components/close-button/close-button.tsx at 1980fbbbd6e8112cf9363614abec683379e89da3.
+ * Derived from heroui-native/src/components/close-button/close-button.tsx at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
@@ -30,6 +30,7 @@ const CloseButtonRoot = forwardRef<PressableRef, CloseButtonProps>(
         variant="tertiary"
         size="sm"
         isIconOnly
+        aria-label="Close"
         className={rootClassName}
         hitSlop={12}
         {...restProps}
@@ -54,6 +55,7 @@ CloseButtonRoot.displayName = DISPLAY_NAME.CLOSE_BUTTON_ROOT;
  *
  * @component CloseButton - A specialized button component that renders a close icon by default.
  * It is a Button with default variant='tertiary', size='sm', and isIconOnly=true.
+ * Screen readers announce it as "Close"; pass `aria-label` to change that.
  * The close icon can be customized via the iconProps prop, or you can provide custom children.
  *
  * @see Full documentation: https://heroui.com/docs/native/components/close-button

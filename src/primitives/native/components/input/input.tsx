@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-native/src/components/input/input.tsx at 1980fbbbd6e8112cf9363614abec683379e89da3.
+ * Derived from heroui-native/src/components/input/input.tsx at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
@@ -9,7 +9,6 @@ import { View } from 'react-native';
 import { DISPLAY_NAME } from './input.constants.js';
 import { inputClassNames, inputStyleSheet } from './input.styles.js';
 import type { InputBackgroundProps, InputProps, InputRef } from './input.types.js';
-import { useIsOnSurface } from '../../helpers/external/hooks/use-is-on-surface.js';
 import { cn } from '../../helpers/external/utils/cn.js';
 import {
   HeroTextInput,
@@ -74,13 +73,7 @@ const InputRoot: TextInputComponent<InputProps> = forwardRef<
       ? localIsDisabled
       : (formField?.isDisabled ?? false);
 
-  const isOnSurfaceAutoDetected = useIsOnSurface();
-  const finalVariant =
-    variant !== undefined
-      ? variant
-      : isOnSurfaceAutoDetected
-        ? 'secondary'
-        : 'primary';
+  const finalVariant = variant ?? 'primary';
 
   /**
    * Background layer rendered behind the text input.

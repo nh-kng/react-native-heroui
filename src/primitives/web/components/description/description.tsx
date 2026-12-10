@@ -1,11 +1,12 @@
 /*
- * Derived from heroui-react/packages/react/src/components/description/description.tsx at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/react/src/components/description/description.tsx at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
 "use client";
 
 import type {ComponentPropsWithRef} from "react";
+import {useMemo} from "react";
 import type {TextProps} from "react-aria-components/Text";
 import {Text} from "react-aria-components/Text";
 
@@ -20,21 +21,21 @@ interface DescriptionRootProps
   extends ComponentPropsWithRef<typeof Text>, TextProps, DescriptionVariants {}
 
 const DescriptionRoot = ({children, className, ...rest}: DescriptionRootProps) => {
-  if (!useHasTextSlot("description")) {
+  const resolvedClassName = useMemo(() => descriptionVariants({className}), [className]);
+  const hasDescription = useHasTextSlot("description");
+
+  if (!hasDescription) {
     return null;
   }
 
   return (
-    <Text
-      className={descriptionVariants({className})}
-      data-slot="description"
-      slot="description"
-      {...rest}
-    >
+    <Text className={resolvedClassName} data-slot="description" slot="description" {...rest}>
       {children}
     </Text>
   );
 };
+
+DescriptionRoot.displayName = "HeroUI.Description";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

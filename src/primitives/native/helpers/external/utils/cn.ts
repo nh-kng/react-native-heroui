@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-native/src/helpers/external/utils/cn.ts at 1980fbbbd6e8112cf9363614abec683379e89da3.
+ * Derived from heroui-native/src/helpers/external/utils/cn.ts at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
@@ -24,6 +24,15 @@ export const twMergeConfig: TWMergeConfig = {
   },
 };
 
+/**
+ * `tailwind-merge` instance extended with {@link twMergeConfig}.
+ *
+ * Injected into every `tv` recipe as a merge function instead of being
+ * registered on the global `defaultConfig` of `tailwind-variants`:
+ * - `tailwind-variants` v4 rejects a non-empty `twMergeConfig` on its default
+ *   entry, but accepts a merge function through `twMerge`.
+ * - It no longer leaks HeroUI's class groups into the app's own `tv` calls.
+ */
 const twMerge = extendTailwindMerge({
   extend: {
     classGroups: twMergeConfig.classGroups,
@@ -32,10 +41,6 @@ const twMerge = extendTailwindMerge({
 
 /**
  * Merges class names with `tailwind-merge`, honoring {@link twMergeConfig}.
- *
- * Uses `cx` + `extendTailwindMerge` because `cnMerge(...)(config)` does not
- * apply `twMergeConfig` from the config argument (tailwind-variants reads
- * merge config from module-global state only).
  *
  * @param args - Class values to merge.
  * @returns The merged, de-conflicted class string.
@@ -50,20 +55,48 @@ export function cn(...args: CnOptions) {
   return twMerge(merged);
 }
 
+type RecipeConfig = NonNullable<Parameters<TV>[1]>;
+
 /**
- * HeroUI Native `tv` with {@link twMergeConfig} merged on every call.
+ * Recipe config with the v3-only `twMergeConfig` field. v4 dropped it from
+ * its types, so it is declared here to compile against both majors.
+ */
+type LegacyRecipeConfig = RecipeConfig & { twMergeConfig?: TWMergeConfig };
+
+/**
+ * Builds the per-recipe config that works with `tailwind-variants` v3 and v4.
+ *
+ * - v4 calls the `twMerge` function and never reads `twMergeConfig`.
+ * - v3 treats any truthy `twMerge` as "merge" and reads `twMergeConfig`.
+ */
+const getRecipeConfig = (config: Parameters<TV>[1]): RecipeConfig => {
+  if (config?.twMerge === false) {
+    return config;
+  }
+
+  const legacyConfig = config as LegacyRecipeConfig | undefined;
+  const recipeConfig: LegacyRecipeConfig = {
+    ...config,
+    // v3 types `twMerge` as boolean; v4 also accepts a merge function.
+    twMerge: twMerge as unknown as boolean,
+    twMergeConfig: {
+      ...legacyConfig?.twMergeConfig,
+      classGroups: {
+        ...legacyConfig?.twMergeConfig?.classGroups,
+        ...twMergeConfig.classGroups,
+      },
+    },
+  };
+
+  return recipeConfig;
+};
+
+/**
+ * HeroUI Native `tv` with {@link twMergeConfig} applied to every recipe.
+ *
+ * Compatible with `tailwind-variants` v3 and v4.
  *
  * @see https://www.tailwind-variants.org/docs/config#advanced-custom-tv-wrapper
  */
 export const tv: TV = (options, config) =>
-  tvBase(options, {
-    ...config,
-    twMerge: config?.twMerge ?? true,
-    twMergeConfig: {
-      ...config?.twMergeConfig,
-      classGroups: {
-        ...config?.twMergeConfig?.classGroups,
-        ...twMergeConfig.classGroups,
-      },
-    },
-  });
+  tvBase(options, getRecipeConfig(config));

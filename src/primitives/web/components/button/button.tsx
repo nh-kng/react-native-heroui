@@ -1,17 +1,17 @@
 /*
- * Derived from heroui-react/packages/react/src/components/button/button.tsx at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/react/src/components/button/button.tsx at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
 "use client";
 
 import type {ComponentPropsWithRef} from "react";
-import {use} from "react";
+import {use, useMemo} from "react";
 import {Button as ButtonPrimitive} from "react-aria-components/Button";
 
 import {buttonVariants} from '../../../../styles/web/components/button/button.styles.js';
 import type {ButtonVariants} from '../../../../styles/web/components/button/button.styles.js';
-import { composeTwRenderProps } from '../../utils/compose.js';
+import { useResolvedClassName } from '../../utils/compose.js';
 import {BUTTON_GROUP_CHILD, ButtonGroupContext} from "../button-group/index.js";
 
 /* -------------------------------------------------------------------------------------------------
@@ -47,26 +47,33 @@ const ButtonRoot = ({
   const finalFullWidth =
     fullWidth ?? (shouldUseContext ? buttonGroupContext?.fullWidth : undefined);
 
-  const styles = buttonVariants({
-    fullWidth: finalFullWidth,
-    isIconOnly,
-    size: finalSize,
-    variant: finalVariant,
-  });
+  const styles = useMemo(
+    () =>
+      buttonVariants({
+        fullWidth: finalFullWidth,
+        isIconOnly,
+        size: finalSize,
+        variant: finalVariant,
+      }),
+    [finalFullWidth, finalSize, finalVariant, isIconOnly],
+  );
+  const resolvedClassName = useResolvedClassName(className, styles);
 
   return (
     <ButtonPrimitive
-      className={composeTwRenderProps(className, styles)}
+      className={resolvedClassName}
       data-slot="button"
       isDisabled={finalIsDisabled}
       slot={slot}
       style={style}
       {...rest}
     >
-      {(renderProps) => (typeof children === "function" ? children(renderProps) : children)}
+      {children}
     </ButtonPrimitive>
   );
 };
+
+ButtonRoot.displayName = "HeroUI.Button";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

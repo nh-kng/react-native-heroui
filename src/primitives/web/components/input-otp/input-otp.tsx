@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-react/packages/react/src/components/input-otp/input-otp.tsx at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/react/src/components/input-otp/input-otp.tsx at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
@@ -91,6 +91,8 @@ const InputOTPRoot = ({
   );
 };
 
+InputOTPRoot.displayName = "HeroUI.InputOTP";
+
 /* -------------------------------------------------------------------------------------------------
  * Input OTP Group
  * -----------------------------------------------------------------------------------------------*/
@@ -108,6 +110,8 @@ const InputOTPGroup = ({className, ...props}: InputOTPGroupProps) => {
     />
   );
 };
+
+InputOTPGroup.displayName = "HeroUI.InputOTP.Group";
 
 /* -------------------------------------------------------------------------------------------------
  * Input OTP Slot
@@ -144,6 +148,8 @@ const InputOTPSlot = ({className, index, ...props}: InputOTPSlotProps) => {
   );
 };
 
+InputOTPSlot.displayName = "HeroUI.InputOTP.Slot";
+
 /* -------------------------------------------------------------------------------------------------
  * Input OTP Separator
  * -----------------------------------------------------------------------------------------------*/
@@ -162,6 +168,8 @@ const InputOTPSeparator = ({className, ...props}: InputOTPSeparatorProps) => {
     />
   );
 };
+
+InputOTPSeparator.displayName = "HeroUI.InputOTP.Separator";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

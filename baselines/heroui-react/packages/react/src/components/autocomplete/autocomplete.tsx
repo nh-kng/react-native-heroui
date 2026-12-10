@@ -7,8 +7,8 @@ import type {AutocompleteVariants} from "@heroui/styles";
 import type {ComponentPropsWithRef, ReactNode, RefObject} from "react";
 
 import {autocompleteVariants} from "@heroui/styles";
-import {mergeRefs, useResizeObserver} from "@react-aria/utils";
 import React, {createContext, use, useCallback, useRef, useState} from "react";
+import {mergeRefs} from "react-aria/mergeRefs";
 import {useIsHidden} from "react-aria/private/collections/Hidden";
 import {Autocomplete as AutocompletePrimitive} from "react-aria-components/Autocomplete";
 import {Button as ButtonPrimitive} from "react-aria-components/Button";
@@ -21,9 +21,12 @@ import {
 } from "react-aria-components/Select";
 
 import {dataAttr} from "../../utils/assertion";
-import {composeSlotClassName, composeTwRenderProps} from "../../utils/compose";
+import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
 import {dom} from "../../utils/dom";
 import {FieldSlotsGate} from "../../utils/field-slots-gate";
+import {useFrameDeferred} from "../../utils/use-frame-deferred";
+import {usePopoverExitHold} from "../../utils/use-popover-exit-hold";
+import {useResizeObserver} from "../../utils/use-resize-observer";
 import {CloseIcon, IconChevronDown} from "../icons";
 import {SurfaceContext} from "../surface";
 
@@ -81,15 +84,17 @@ const AutocompleteRoot = <T extends object = object, M extends "single" | "multi
         <SelectPrimitive
           data-slot="autocomplete"
           {...props}
-          className={composeTwRenderProps(className, slots?.base())}
+          className={useResolvedClassName(className, slots?.base())}
           isDisabled={isDisabled}
         >
-          {(values) => <>{typeof children === "function" ? children(values) : children}</>}
+          {children}
         </SelectPrimitive>
       </AutocompleteContext>
     </FieldSlotsGate>
   );
 };
+
+AutocompleteRoot.displayName = "HeroUI.Autocomplete";
 
 /* -------------------------------------------------------------------------------------------------
  * Autocomplete Trigger
@@ -122,6 +127,7 @@ const AutocompleteTrigger = ({
     () => mergeRefs(contextRefCallback, ref),
     [contextRefCallback, ref],
   );
+  const resolvedClassName = useResolvedClassName(className, slots?.trigger());
 
   const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
     // Don't toggle if clicking the clear button
@@ -139,18 +145,18 @@ const AutocompleteTrigger = ({
   return (
     <GroupPrimitive
       ref={mergedRef}
-      className={composeTwRenderProps(className, slots?.trigger())}
+      className={resolvedClassName}
       data-slot="autocomplete-trigger"
       isDisabled={isDisabled}
       onClick={handleClick}
       {...props}
     >
-      {(values) => <>{typeof children === "function" ? children(values) : children}</>}
+      {children}
     </GroupPrimitive>
   );
 };
 
-AutocompleteTrigger.displayName = "AutocompleteTrigger";
+AutocompleteTrigger.displayName = "HeroUI.Autocomplete.Trigger";
 
 /* -------------------------------------------------------------------------------------------------
  * Autocomplete Value
@@ -162,7 +168,7 @@ const AutocompleteValue = ({children, className, ...props}: AutocompleteValuePro
 
   return (
     <SelectValuePrimitive
-      className={composeTwRenderProps(className, slots?.value())}
+      className={useResolvedClassName(className, slots?.value())}
       data-slot="autocomplete-value"
       {...props}
     >
@@ -170,6 +176,8 @@ const AutocompleteValue = ({children, className, ...props}: AutocompleteValuePro
     </SelectValuePrimitive>
   );
 };
+
+AutocompleteValue.displayName = "HeroUI.Autocomplete.Value";
 
 /* -------------------------------------------------------------------------------------------------
  * Autocomplete Indicator
@@ -189,6 +197,7 @@ const AutocompleteIndicator = <E extends keyof React.JSX.IntrinsicElements = "sv
   Omit<React.JSX.IntrinsicElements[E], keyof AutocompleteIndicatorProps<E>>) => {
   const {slots} = use(AutocompleteContext);
   const state = use(SelectStateContext);
+  const isOpen = useFrameDeferred(state?.isOpen ?? false);
 
   const indicator =
     children && React.isValidElement(children) ? (
@@ -202,20 +211,28 @@ const AutocompleteIndicator = <E extends keyof React.JSX.IntrinsicElements = "sv
           ...(props as any),
           className: composeSlotClassName(slots?.indicator, className),
           "data-slot": "autocomplete-indicator",
-          "data-open": dataAttr(state?.isOpen),
+          "data-open": dataAttr(isOpen),
         },
       )
     ) : (
       <IconChevronDown
         className={composeSlotClassName(slots?.indicator, className)}
-        data-open={dataAttr(state?.isOpen)}
+        data-open={dataAttr(isOpen)}
         data-slot="autocomplete-default-indicator"
         {...(props as any)}
       />
     );
 
-  return <ButtonPrimitive>{indicator}</ButtonPrimitive>;
+  // This is the Select's trigger button: it consumes the Select's ButtonContext, which supplies its
+  // accessible name (value + label), `aria-haspopup`, `aria-expanded` and keyboard handling.
+  return (
+    <ButtonPrimitive className={slots?.indicatorButton()} data-slot="autocomplete-indicator-button">
+      {indicator}
+    </ButtonPrimitive>
+  );
 };
+
+AutocompleteIndicator.displayName = "HeroUI.Autocomplete.Indicator";
 
 /* -------------------------------------------------------------------------------------------------
  * Autocomplete Popover
@@ -230,11 +247,16 @@ interface AutocompletePopoverProps extends Omit<
 const AutocompletePopover = ({
   children,
   className,
+  defaultOpen,
+  isExiting: isExitingProp,
+  isOpen,
   placement = "bottom",
+  ref,
   style,
   ...props
 }: AutocompletePopoverProps) => {
   const {slots, triggerRef} = use(AutocompleteContext);
+  const {isExiting, ref: overlayRef} = usePopoverExitHold({...props, defaultOpen, isOpen}, {ref});
   const [triggerWidth, setTriggerWidth] = useState<string | null>(null);
 
   const onResize = useCallback(() => {
@@ -253,8 +275,12 @@ const AutocompletePopover = ({
     >
       <PopoverPrimitive
         {...props}
-        className={composeTwRenderProps(className, slots?.popover())}
+        ref={overlayRef}
+        className={useResolvedClassName(className, slots?.popover())}
         data-slot="autocomplete-popover"
+        defaultOpen={defaultOpen}
+        isExiting={isExiting || isExitingProp}
+        isOpen={isOpen}
         placement={placement}
         triggerRef={triggerRef}
         style={
@@ -270,6 +296,8 @@ const AutocompletePopover = ({
   );
 };
 
+AutocompletePopover.displayName = "HeroUI.Autocomplete.Popover";
+
 /* -------------------------------------------------------------------------------------------------
  * Autocomplete Filter
  * -----------------------------------------------------------------------------------------------*/
@@ -282,6 +310,8 @@ const AutocompleteFilter = ({children, ...props}: AutocompleteFilterProps) => {
     </AutocompletePrimitive>
   );
 };
+
+AutocompleteFilter.displayName = "HeroUI.Autocomplete.Filter";
 
 /* -------------------------------------------------------------------------------------------------
  * Autocomplete Clear Button
@@ -342,6 +372,8 @@ const AutocompleteClearButton = <E extends keyof React.JSX.IntrinsicElements = "
     </dom.button>
   );
 };
+
+AutocompleteClearButton.displayName = "HeroUI.Autocomplete.ClearButton";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-react/packages/styles/src/components/slider/slider.styles.ts at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/styles/src/components/slider/slider.styles.ts at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
@@ -10,8 +10,11 @@ export const sliderVariants = tv({
   slots: {
     base: "slider",
     fill: "slider__fill",
+    mark: "slider__mark",
     marks: "slider__marks",
     output: "slider__output",
+    step: "slider__step",
+    steps: "slider__steps",
     thumb: "slider__thumb",
     track: "slider__track",
   },

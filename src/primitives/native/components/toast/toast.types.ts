@@ -1,16 +1,19 @@
 /*
- * Derived from heroui-native/src/components/toast/toast.types.ts at 1980fbbbd6e8112cf9363614abec683379e89da3.
+ * Derived from heroui-native/src/components/toast/toast.types.ts at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
 import type { ViewProps } from 'react-native';
+import type { SharedValue } from 'react-native-reanimated';
 
 import type { ToastBaseConfig, ToastVariant } from './toast.base-types.js';
 import type { ViewRef } from '../../helpers/internal/types/primitives.js';
 import type * as ToastPrimitive from '../../primitives/toast/index.js';
+import type { ToastStackState } from '../../providers/toast/toast-store.js';
 import type {
   ToastComponentProps,
   ToastShowOptions,
+  ToastTimerControls,
 } from '../../providers/toast/types.js';
 import type {
   ButtonRootProps,
@@ -44,7 +47,11 @@ export interface ToastRootProps
    * - `opacity` - Animated for visibility transitions when toasts are pushed beyond visible stack limits
    * - `transform` (translateY) - Animated for vertical position transitions when toasts are stacked, and for swipe-to-dismiss gestures
    * - `transform` (scale) - Animated for size scaling transitions when toasts are stacked (toasts behind active one are scaled down)
-   * - `height` - Animated for height transitions when toast content changes
+   * - `height` - Animated to the front toast's height while the toast is stacked behind it
+   *
+   * `opacity` and `transform` are animated on a wrapper view around the root,
+   * so an `opacity` or `transform` set here combines with the animation
+   * instead of replacing it. `height` is animated on the root itself.
    *
    * To customize these properties, use the `animation` prop:
    * ```tsx
@@ -174,7 +181,29 @@ export type UseToastRootAnimationOptions = Pick<
   | 'isSwipeable'
   | 'maxVisibleToasts'
 > &
-  Pick<ToastComponentProps, 'id'>;
+  Pick<ToastComponentProps, 'id'> & {
+    /**
+     * Stack layout from the provider. When set, the live position, count
+     * and front toast come from it on the UI thread instead of the `index`
+     * and `total` props, so the toast does not re-render when it moves.
+     */
+    stack?: SharedValue<ToastStackState>;
+    /**
+     * Reads the stack layout on the JS thread. Used for the first run of the
+     * animated style at mount, where reading `stack` would block on a
+     * synchronous call to the UI thread.
+     */
+    getStack?: () => ToastStackState;
+    /**
+     * `1` while the front toast is dragged; set by the front toast's pan
+     * gesture and read by the covers of the toasts behind it
+     */
+    frontDrag?: SharedValue<number>;
+    /**
+     * Pauses / resumes the auto-dismiss timer while the toast is dragged
+     */
+    timers?: ToastTimerControls;
+  };
 
 /**
  * Props for the DefaultToast component

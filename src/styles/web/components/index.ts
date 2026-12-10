@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-react/packages/styles/src/components/index.ts at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/styles/src/components/index.ts at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
@@ -69,6 +69,7 @@ export * from "./scroll-shadow/index.js";
 export * from "./search-field/index.js";
 export * from "./select/index.js";
 export * from "./separator/index.js";
+export * from "./sheet/index.js";
 export * from "./skeleton/index.js";
 export * from "./slider/index.js";
 export * from "./spinner/index.js";

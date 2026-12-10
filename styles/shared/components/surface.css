@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-native/src/styles/components/surface.css at 1980fbbbd6e8112cf9363614abec683379e89da3.
+ * Derived from heroui-native/src/styles/components/surface.css at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
@@ -17,12 +17,15 @@
     background-color: var(--color-surface);
   }
 
+  /* Secondary and tertiary are filled insets, so they skip the surface shadow */
   .surface__root--variant-secondary {
     background-color: var(--color-surface-secondary);
+    box-shadow: 0 0 #0000;
   }
 
   .surface__root--variant-tertiary {
     background-color: var(--color-surface-tertiary);
+    box-shadow: 0 0 #0000;
   }
 
   .surface__root--variant-transparent {

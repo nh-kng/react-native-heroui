@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-react/packages/react/src/components/textfield/textfield.tsx at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/react/src/components/textfield/textfield.tsx at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
@@ -11,7 +11,7 @@ import {TextField as TextFieldPrimitive} from "react-aria-components/TextField";
 
 import {textFieldVariants} from '../../../../styles/web/components/textfield/textfield.styles.js';
 import type {TextFieldVariants} from '../../../../styles/web/components/textfield/textfield.styles.js';
-import {composeTwRenderProps} from "../../utils/compose.js";
+import {useResolvedClassName} from "../../utils/compose.js";
 
 /* ------------------------------------------------------------------------------------------------
  * TextField Context
@@ -38,20 +38,18 @@ const TextFieldRoot = ({children, className, fullWidth, variant, ...props}: Text
   const styles = React.useMemo(() => textFieldVariants({fullWidth}), [fullWidth]);
   const contextValue = React.useMemo(() => ({variant}), [variant]);
 
+  const resolvedClassName = useResolvedClassName(className, styles);
+
   return (
-    <TextFieldPrimitive
-      data-slot="textfield"
-      {...props}
-      className={composeTwRenderProps(className, styles)}
-    >
-      {(values) => (
-        <TextFieldContext value={contextValue}>
-          <>{typeof children === "function" ? children(values) : children}</>
-        </TextFieldContext>
-      )}
-    </TextFieldPrimitive>
+    <TextFieldContext value={contextValue}>
+      <TextFieldPrimitive data-slot="textfield" {...props} className={resolvedClassName}>
+        {children}
+      </TextFieldPrimitive>
+    </TextFieldContext>
   );
 };
+
+TextFieldRoot.displayName = "HeroUI.TextField";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

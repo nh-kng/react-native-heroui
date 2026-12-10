@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-native/src/primitives/popover/popover.tsx at 1980fbbbd6e8112cf9363614abec683379e89da3.
+ * Derived from heroui-native/src/primitives/popover/popover.tsx at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
@@ -39,6 +39,7 @@ import {
   useAugmentedRef,
   useControllableState,
   useRelativePosition,
+  useWebContentLayoutSync,
   type LayoutPosition,
 } from '../../helpers/internal/hooks/index.js';
 import { Portal as PrimitivePortal } from '../portal/index.js';
@@ -328,6 +329,13 @@ const Content = forwardRef<ContentRef, ContentProps>(
       disablePositioningStyle,
     });
 
+    const contentRef = useWebContentLayoutSync({
+      ref,
+      positionStyle,
+      contentLayout,
+      setContentLayout,
+    });
+
     // Calculate content width based on width prop
     const widthStyle: { width?: number | `${number}%` } = {};
     if (width === 'trigger' && triggerPosition) {
@@ -354,7 +362,7 @@ const Content = forwardRef<ContentRef, ContentProps>(
 
     return (
       <Component
-        ref={ref}
+        ref={contentRef}
         role="dialog"
         nativeID={nativeID}
         aria-modal

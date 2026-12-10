@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-react/packages/styles/src/components/toggle-button/toggle-button.styles.ts at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/styles/src/components/toggle-button/toggle-button.styles.ts at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
@@ -9,11 +9,15 @@ import {tv} from "tailwind-variants";
 export const toggleButtonVariants = tv({
   base: "toggle-button",
   defaultVariants: {
+    fullWidth: false,
     isIconOnly: false,
     size: "md",
     variant: "default",
   },
   variants: {
+    fullWidth: {
+      true: "toggle-button--full-width",
+    },
     isIconOnly: {
       true: "toggle-button--icon-only",
     },

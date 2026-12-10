@@ -1,11 +1,12 @@
 /*
- * Derived from heroui-react/packages/react/src/components/label/label.tsx at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/react/src/components/label/label.tsx at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
 "use client";
 
 import type {ComponentPropsWithRef} from "react";
+import {useMemo} from "react";
 import {Label as LabelPrimitive} from "react-aria-components/Label";
 
 import type {LabelVariants} from '../../../../styles/web/components/label/label.styles.js';
@@ -25,16 +26,19 @@ const LabelRoot = ({
   isRequired,
   ...rest
 }: LabelRootProps) => {
+  const resolvedClassName = useMemo(
+    () => labelVariants({className, isDisabled, isInvalid, isRequired}),
+    [className, isDisabled, isInvalid, isRequired],
+  );
+
   return (
-    <LabelPrimitive
-      className={labelVariants({isRequired, isDisabled, isInvalid, className})}
-      data-slot="label"
-      {...rest}
-    >
+    <LabelPrimitive className={resolvedClassName} data-slot="label" {...rest}>
       {children}
     </LabelPrimitive>
   );
 };
+
+LabelRoot.displayName = "HeroUI.Label";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

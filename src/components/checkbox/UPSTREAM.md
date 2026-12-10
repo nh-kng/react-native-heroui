@@ -1,6 +1,6 @@
 # checkbox
 
-Derived from HeroUI React 3.2.6 at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e and HeroUI Native 1.0.11 at 1980fbbbd6e8112cf9363614abec683379e89da3. Sources and license notices are tracked in the [owned implementation map](../../../docs/upstream/owned-source-map.json).
+Derived from HeroUI React 3.2.9 at a546e9e348361a2236dfaa54db6df7d6be714d76 and HeroUI Native 1.1.2 at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7. Sources and license notices are tracked in the [owned implementation map](../../../docs/upstream/owned-source-map.json).
 
 Shared direct props and compound parts normalize the pinned public APIs; typed platform extensions exclude adapter-owned props and refs.
 

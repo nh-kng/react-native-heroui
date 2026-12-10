@@ -1,4 +1,4 @@
-import type {Key} from "@react-types/shared";
+import type {Key} from "react-aria-components";
 
 import {useState} from "react";
 
@@ -13,6 +13,43 @@ export type DropdownFixtureProps = {
   defaultOpen?: boolean;
   onAction?: (key: Key) => void;
 };
+
+/** Row wider than 48svw on a 390px screen, so a squeezed popover collapses the icon. */
+export const NarrowViewportDropdownFixture = () => (
+  <Dropdown>
+    <Dropdown.Trigger aria-label="Menu">Actions</Dropdown.Trigger>
+    <Dropdown.Popover>
+      <Dropdown.Menu>
+        <Dropdown.Item id="theme" textValue="System theme">
+          <svg
+            aria-hidden="true"
+            className="size-4 text-muted"
+            data-testid="theme-icon"
+            fill="currentColor"
+            viewBox="0 0 16 16"
+          >
+            <circle cx="8" cy="8" r="6" />
+          </svg>
+          <Label style={{minWidth: "16rem"}}>System theme</Label>
+        </Dropdown.Item>
+      </Dropdown.Menu>
+    </Dropdown.Popover>
+  </Dropdown>
+);
+
+/** A HeroUI `Button` used directly as the trigger, so `button.css` styles it instead of `.dropdown__trigger`. */
+export const ButtonTriggerDropdownFixture = () => (
+  <Dropdown>
+    <Button aria-label="Menu">Actions</Button>
+    <Dropdown.Popover>
+      <Dropdown.Menu>
+        <Dropdown.Item id="new-file" textValue="New file">
+          <Label>New file</Label>
+        </Dropdown.Item>
+      </Dropdown.Menu>
+    </Dropdown.Popover>
+  </Dropdown>
+);
 
 export const DropdownFixture = (props: DropdownFixtureProps = {}) => (
   <Dropdown defaultOpen={props.defaultOpen}>

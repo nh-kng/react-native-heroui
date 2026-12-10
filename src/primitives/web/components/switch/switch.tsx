@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-react/packages/react/src/components/switch/switch.tsx at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/react/src/components/switch/switch.tsx at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
@@ -16,7 +16,7 @@ import {
 
 import {switchVariants} from "../../../../styles/web/index.js";
 import type {SwitchVariants} from "../../../../styles/web/index.js";
-import {composeSlotClassName, composeTwRenderProps} from "../../utils/compose.js";
+import {composeSlotClassName, useResolvedClassName} from "../../utils/compose.js";
 import type {DOMRenderProps} from "../../utils/dom.js";
 import {dom} from "../../utils/dom.js";
 
@@ -42,7 +42,7 @@ const SwitchRoot = ({children, className, size, ...props}: SwitchRootProps) => {
     <SwitchFieldPrimitive
       data-slot="switch"
       {...props}
-      className={composeTwRenderProps(className, slots.base())}
+      className={useResolvedClassName(className, slots.base())}
     >
       {(state) => (
         <SwitchContext value={{slots, state}}>
@@ -68,7 +68,7 @@ const SwitchContent = ({children, className, ...props}: SwitchContentProps) => {
     <SwitchButtonPrimitive
       data-slot="switch-content"
       {...props}
-      className={composeTwRenderProps(className, slots?.content())}
+      className={useResolvedClassName(className, slots?.content())}
     >
       {(state) => (
         <LabelContext value={LABEL_SPAN_CONTEXT}>

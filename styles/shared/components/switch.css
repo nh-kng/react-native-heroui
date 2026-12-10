@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-native/src/styles/components/switch.css at 1980fbbbd6e8112cf9363614abec683379e89da3.
+ * Derived from heroui-native/src/styles/components/switch.css at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
@@ -23,9 +23,14 @@
     overflow: hidden;
   }
 
+  /*
+   * No static inline offset here: the thumb's `start`/`end` are owned by
+   * `useSwitchThumbAnimation`. A static `inset-inline-start` would compile to
+   * `insetInlineStart` on Uniwind < 1.10, which React Native gives precedence
+   * over the animated `start`, pinning the thumb to the leading edge.
+   */
   .switch__thumb {
     position: absolute;
-    inset-inline-start: 2px;
     align-items: center;
     justify-content: center;
     width: 28px;

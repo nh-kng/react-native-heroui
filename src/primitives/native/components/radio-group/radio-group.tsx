@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-native/src/components/radio-group/radio-group.tsx at 1980fbbbd6e8112cf9363614abec683379e89da3.
+ * Derived from heroui-native/src/components/radio-group/radio-group.tsx at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
@@ -14,7 +14,6 @@ import type {
   RadioGroupItemRenderProps,
   RadioGroupProps,
 } from './radio-group.types.js';
-import { useIsOnSurface } from '../../helpers/external/hooks/index.js';
 import {
   AnimationSettingsProvider,
   FormFieldProvider,
@@ -118,16 +117,7 @@ const RadioGroupItem = forwardRef<
     groupOnValueChange(value);
   }, [groupOnValueChange, value]);
 
-  const isOnSurfaceAutoDetected = useIsOnSurface();
-
-  const finalVariant =
-    variant !== undefined
-      ? variant
-      : groupVariant !== undefined
-        ? groupVariant
-        : isOnSurfaceAutoDetected
-          ? 'secondary'
-          : 'primary';
+  const finalVariant = variant ?? groupVariant ?? 'primary';
 
   const itemClassName = radioGroupClassNames.item({
     className,

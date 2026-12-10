@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-native/src/components/radio/radio.tsx at 1980fbbbd6e8112cf9363614abec683379e89da3.
+ * Derived from heroui-native/src/components/radio/radio.tsx at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
@@ -19,7 +19,6 @@ import type {
   RadioProps,
   RadioRenderProps,
 } from './radio.types.js';
-import { useIsOnSurface } from '../../helpers/external/hooks/index.js';
 import {
   ThemeBackground,
   useHasDefaultThemeBackground,
@@ -69,15 +68,8 @@ const RadioRoot = forwardRef<RadioPrimitives.RootRef, RadioProps>(
     const onSelectedChange =
       onSelectedChangeProp ?? radioGroupItemContext?.onSelectedChange;
 
-    const isOnSurfaceAutoDetected = useIsOnSurface();
     const finalVariant =
-      variantProp !== undefined
-        ? variantProp
-        : radioGroupItemContext?.variant !== undefined
-          ? radioGroupItemContext.variant
-          : isOnSurfaceAutoDetected
-            ? 'secondary'
-            : 'primary';
+      variantProp ?? radioGroupItemContext?.variant ?? 'primary';
 
     const rootClassName = radioClassNames.root({
       className,

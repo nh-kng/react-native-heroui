@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-react/packages/react/src/components/card/card.tsx at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/react/src/components/card/card.tsx at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
@@ -69,6 +69,8 @@ const CardRoot = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
+CardRoot.displayName = "HeroUI.Card";
+
 /* -------------------------------------------------------------------------------------------------
  * Card Header
  * -----------------------------------------------------------------------------------------------*/
@@ -93,6 +95,8 @@ const CardHeader = <E extends keyof React.JSX.IntrinsicElements = "div">({
     />
   );
 };
+
+CardHeader.displayName = "HeroUI.Card.Header";
 
 /* -------------------------------------------------------------------------------------------------
  * Card Title
@@ -123,6 +127,8 @@ const CardTitle = <E extends keyof React.JSX.IntrinsicElements = "h3">({
   );
 };
 
+CardTitle.displayName = "HeroUI.Card.Title";
+
 /* -------------------------------------------------------------------------------------------------
  * Card Description
  * -----------------------------------------------------------------------------------------------*/
@@ -152,6 +158,8 @@ const CardDescription = <E extends keyof React.JSX.IntrinsicElements = "p">({
   );
 };
 
+CardDescription.displayName = "HeroUI.Card.Description";
+
 /* -------------------------------------------------------------------------------------------------
  * Card Content
  * -----------------------------------------------------------------------------------------------*/
@@ -177,6 +185,8 @@ const CardContent = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
+CardContent.displayName = "HeroUI.Card.Content";
+
 /* -------------------------------------------------------------------------------------------------
  * Card Footer
  * -----------------------------------------------------------------------------------------------*/
@@ -201,6 +211,8 @@ const CardFooter = <E extends keyof React.JSX.IntrinsicElements = "div">({
     />
   );
 };
+
+CardFooter.displayName = "HeroUI.Card.Footer";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

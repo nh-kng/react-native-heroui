@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-native/src/helpers/internal/types/animation.ts at 1980fbbbd6e8112cf9363614abec683379e89da3.
+ * Derived from heroui-native/src/helpers/internal/types/animation.ts at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
@@ -73,7 +73,7 @@ export interface TimingAnimationConfig {
 }
 
 /**
- * Animation configuration for popup overlay components (Dialog, Select, BottomSheet, Popover, etc.)
+ * Animation configuration for popup overlay components (Dialog, Select, Popover, Menu)
  * Supports both progress-based opacity animation and entering/exiting animations
  */
 export type PopupOverlayAnimation = Animation<{

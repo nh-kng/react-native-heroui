@@ -1,11 +1,12 @@
 /*
- * Derived from heroui-react/packages/react/src/components/typography/typography.tsx at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/react/src/components/typography/typography.tsx at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
 "use client";
 
 import type {ComponentPropsWithRef, ReactNode} from "react";
+import {useMemo} from "react";
 import {Text as TextPrimitive, TextContext} from "react-aria-components/Text";
 
 import type {TypographyVariants} from '../../../../styles/web/components/typography/typography.styles.js';
@@ -53,11 +54,18 @@ const TypographyRoot = ({
   weight,
   ...props
 }: TypographyRootProps) => {
-  const slots = typographyVariants({align, color, truncate, type, weight});
+  const slots = useMemo(
+    () => typographyVariants({align, color, truncate, type, weight}),
+    [align, color, truncate, type, weight],
+  );
+  const resolvedClassName = useMemo(
+    () => composeSlotClassName(slots.base, className),
+    [className, slots],
+  );
 
   const content = (
     <TextPrimitive
-      className={composeSlotClassName(slots.base, className)}
+      className={resolvedClassName}
       data-slot="typography"
       data-type={type}
       elementType={defaultElementByType[type]}
@@ -70,6 +78,8 @@ const TypographyRoot = ({
   return props.slot === undefined ? <TextContext value={null}>{content}</TextContext> : content;
 };
 
+TypographyRoot.displayName = "HeroUI.Typography";
+
 interface HeadingProps extends Omit<TypographyRootProps, "type"> {
   level?: 1 | 2 | 3 | 4 | 5 | 6;
 }
@@ -77,6 +87,8 @@ interface HeadingProps extends Omit<TypographyRootProps, "type"> {
 const Heading = ({level = 1, ...props}: HeadingProps) => {
   return <TypographyRoot type={`h${level}` as TypographyType} {...props} />;
 };
+
+Heading.displayName = "HeroUI.Typography.Heading";
 
 interface ParagraphProps extends Omit<TypographyRootProps, "type"> {
   size?: "base" | "sm" | "xs";
@@ -88,25 +100,35 @@ const Paragraph = ({size = "base", ...props}: ParagraphProps) => {
   return <TypographyRoot type={type} {...props} />;
 };
 
+Paragraph.displayName = "HeroUI.Typography.Paragraph";
+
 interface CodeProps extends Omit<TypographyRootProps, "type"> {}
 
 const Code = (props: CodeProps) => {
   return <TypographyRoot type="code" {...props} />;
 };
 
+Code.displayName = "HeroUI.Typography.Code";
+
 interface ProseProps extends Omit<ComponentPropsWithRef<"div">, "color"> {
   children: ReactNode;
 }
 
 const Prose = ({children, className, ...props}: ProseProps) => {
-  const slots = typographyVariants();
+  const slots = useMemo(() => typographyVariants(), []);
+  const resolvedClassName = useMemo(
+    () => composeSlotClassName(slots.prose, className),
+    [className, slots],
+  );
 
   return (
-    <div className={composeSlotClassName(slots.prose, className)} data-slot="prose" {...props}>
+    <div className={resolvedClassName} data-slot="prose" {...props}>
       {children}
     </div>
   );
 };
+
+Prose.displayName = "HeroUI.Typography.Prose";
 
 export {Code, Heading, Paragraph, Prose, TypographyRoot};
 

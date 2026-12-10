@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-native/src/helpers/internal/hooks/use-popup-dialog-content-animation.ts at 1980fbbbd6e8112cf9363614abec683379e89da3.
+ * Derived from heroui-native/src/helpers/internal/hooks/use-popup-dialog-content-animation.ts at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
@@ -57,6 +57,12 @@ export interface UsePopupDialogContentAnimationProps {
    */
   isSwipeable?: boolean;
 }
+
+/**
+ * Drag `progress` past which releasing the content dismisses it. At or below
+ * it, the content springs back to rest.
+ */
+const DISMISS_PROGRESS_THRESHOLD = 1.1;
 
 /**
  * Default entering animation for dialog content
@@ -185,7 +191,7 @@ export const usePopupDialogContentAnimation = ({
           contentTranslateYAnchor.set(contentTranslateY.get());
           contentScaleAnchor.set(contentScale.get());
 
-          if (progress.get() > 1.1) {
+          if (progress.get() > DISMISS_PROGRESS_THRESHOLD) {
             isGestureReleaseAnimationRunning.set(true);
             scheduleOnRN(dismissKeyboard);
             progress.set(
@@ -240,6 +246,34 @@ export const usePopupDialogContentAnimation = ({
   );
 
   const rDragContainerStyle = useAnimatedStyle(() => {
+    const releaseProgress = progressAnchor.get();
+
+    /**
+     * Released without dismissing (an upward drag, or a short downward one):
+     * `progress` springs from the release point back to 1, and the content
+     * eases from where it was let go back to rest. The fraction is computed
+     * directly because the release point can sit on either side of 1, which
+     * a single ascending `interpolate` input range cannot express.
+     */
+    if (
+      isGestureReleaseAnimationRunning.get() &&
+      releaseProgress <= DISMISS_PROGRESS_THRESHOLD
+    ) {
+      const releaseDistance = releaseProgress - 1;
+      const remaining =
+        releaseDistance === 0
+          ? 0
+          : Math.min(Math.max((progress.get() - 1) / releaseDistance, 0), 1);
+
+      return {
+        opacity: 1,
+        transform: [
+          { translateY: contentTranslateYAnchor.get() * remaining },
+          { scale: 1 + (contentScaleAnchor.get() - 1) * remaining },
+        ],
+      };
+    }
+
     if (isGestureReleaseAnimationRunning.get()) {
       return {
         opacity: interpolate(

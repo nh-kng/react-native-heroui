@@ -4,8 +4,8 @@ import type {Booleanish} from "../../utils/assertion";
 import type {DOMRenderProps} from "../../utils/dom";
 import type {SurfaceVariants} from "../surface";
 import type {SelectVariants} from "@heroui/styles";
-import type {KeyboardEvent as AriaKeyboardEvent} from "@react-types/shared";
 import type {ComponentPropsWithRef, ReactNode} from "react";
+import type {KeyboardEvent as AriaKeyboardEvent} from "react-aria-components";
 
 import {selectVariants} from "@heroui/styles";
 import React, {createContext, use} from "react";
@@ -18,9 +18,11 @@ import {
 } from "react-aria-components/Select";
 
 import {dataAttr} from "../../utils/assertion";
-import {composeSlotClassName, composeTwRenderProps} from "../../utils/compose";
+import {composeSlotClassName, useResolvedClassName} from "../../utils/compose";
 import {dom} from "../../utils/dom";
 import {FieldSlotsGate} from "../../utils/field-slots-gate";
+import {useFrameDeferred} from "../../utils/use-frame-deferred";
+import {usePopoverExitHold} from "../../utils/use-popover-exit-hold";
 import {CloseIcon, IconChevronDown} from "../icons";
 import {SurfaceContext} from "../surface";
 
@@ -103,15 +105,17 @@ const SelectRoot = <T extends object = object, M extends "single" | "multiple" =
         <SelectPrimitive
           data-slot="select"
           {...props}
-          className={composeTwRenderProps(className, slots?.base())}
+          className={useResolvedClassName(className, slots?.base())}
           isDisabled={isDisabled}
         >
-          {(values) => <>{typeof children === "function" ? children(values) : children}</>}
+          {children}
         </SelectPrimitive>
       </SelectContext>
     </FieldSlotsGate>
   );
 };
+
+SelectRoot.displayName = "HeroUI.Select";
 
 /* -------------------------------------------------------------------------------------------------
  * Select Trigger
@@ -145,7 +149,7 @@ const SelectTrigger = ({children, className, onKeyDown, ...props}: SelectTrigger
 
   return (
     <ButtonPrimitive
-      className={composeTwRenderProps(className, slots?.trigger())}
+      className={useResolvedClassName(className, slots?.trigger())}
       data-slot="select-trigger"
       {...props}
       onKeyDown={handleKeyDown}
@@ -159,6 +163,8 @@ const SelectTrigger = ({children, className, onKeyDown, ...props}: SelectTrigger
   );
 };
 
+SelectTrigger.displayName = "HeroUI.Select.Trigger";
+
 /* -------------------------------------------------------------------------------------------------
  * Select Value
  * -----------------------------------------------------------------------------------------------*/
@@ -169,7 +175,7 @@ const SelectValue = ({children, className, ...props}: SelectValueProps) => {
 
   return (
     <SelectValuePrimitive
-      className={composeTwRenderProps(className, slots?.value())}
+      className={useResolvedClassName(className, slots?.value())}
       data-slot="select-value"
       {...props}
     >
@@ -177,6 +183,8 @@ const SelectValue = ({children, className, ...props}: SelectValueProps) => {
     </SelectValuePrimitive>
   );
 };
+
+SelectValue.displayName = "HeroUI.Select.Value";
 
 /* -------------------------------------------------------------------------------------------------
  * Select Indicator
@@ -196,6 +204,7 @@ const SelectIndicator = <E extends keyof React.JSX.IntrinsicElements = "svg">({
   Omit<React.JSX.IntrinsicElements[E], keyof SelectIndicatorProps<E>>) => {
   const {slots} = use(SelectContext);
   const state = use(SelectStateContext);
+  const isOpen = useFrameDeferred(state?.isOpen ?? false);
 
   if (children && React.isValidElement(children)) {
     return React.cloneElement(
@@ -208,7 +217,7 @@ const SelectIndicator = <E extends keyof React.JSX.IntrinsicElements = "svg">({
         ...(props as any),
         className: composeSlotClassName(slots?.indicator, className),
         "data-slot": "select-indicator",
-        "data-open": dataAttr(state?.isOpen),
+        "data-open": dataAttr(isOpen),
       },
     );
   }
@@ -216,12 +225,14 @@ const SelectIndicator = <E extends keyof React.JSX.IntrinsicElements = "svg">({
   return (
     <IconChevronDown
       className={composeSlotClassName(slots?.indicator, className)}
-      data-open={dataAttr(state?.isOpen)}
+      data-open={dataAttr(isOpen)}
       data-slot="select-default-indicator"
       {...(props as any)}
     />
   );
 };
+
+SelectIndicator.displayName = "HeroUI.Select.Indicator";
 
 /* -------------------------------------------------------------------------------------------------
  * Select Clear Button
@@ -289,6 +300,8 @@ const SelectClearButton = <E extends keyof React.JSX.IntrinsicElements = "span">
   );
 };
 
+SelectClearButton.displayName = "HeroUI.Select.ClearButton";
+
 /* -------------------------------------------------------------------------------------------------
  * Select Popover
  * -----------------------------------------------------------------------------------------------*/
@@ -302,10 +315,15 @@ interface SelectPopoverProps extends Omit<
 const SelectPopover = ({
   children,
   className,
+  defaultOpen,
+  isExiting: isExitingProp,
+  isOpen,
   placement = "bottom",
+  ref,
   ...props
 }: SelectPopoverProps) => {
   const {slots} = use(SelectContext);
+  const {isExiting, ref: overlayRef} = usePopoverExitHold({...props, defaultOpen, isOpen}, {ref});
 
   return (
     <SurfaceContext
@@ -315,8 +333,12 @@ const SelectPopover = ({
     >
       <PopoverPrimitive
         {...props}
-        className={composeTwRenderProps(className, slots?.popover())}
+        ref={overlayRef}
+        className={useResolvedClassName(className, slots?.popover())}
         data-slot="select-popover"
+        defaultOpen={defaultOpen}
+        isExiting={isExiting || isExitingProp}
+        isOpen={isOpen}
         placement={placement}
       >
         {children}
@@ -324,6 +346,8 @@ const SelectPopover = ({
     </SurfaceContext>
   );
 };
+
+SelectPopover.displayName = "HeroUI.Select.Popover";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

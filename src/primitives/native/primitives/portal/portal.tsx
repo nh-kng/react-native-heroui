@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-native/src/primitives/portal/portal.tsx at 1980fbbbd6e8112cf9363614abec683379e89da3.
+ * Derived from heroui-native/src/primitives/portal/portal.tsx at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
@@ -74,10 +74,10 @@ export function PortalHost({ name = DEFAULT_PORTAL_HOST }: { name?: string }) {
   if (portalMap.size === 0) return null;
   // Key each portal subtree by its unique portal name. Rendering the values
   // as an unkeyed array makes React reconcile portals by array index, so when
-  // a portal unregisters (e.g. a screen with an open bottom sheet unmounts)
+  // a portal unregisters (e.g. a screen with an open popup unmounts)
   // sibling portals shift index and inherit each other's component state,
-  // including gorhom bottom-sheet open positions. This causes unrelated
-  // sheets to appear open ("ghost sheets") or open sheets to stay invisible.
+  // such as presented sheets. This causes unrelated popups to appear open
+  // or open ones to stay invisible.
   return (
     <>
       {Array.from(portalMap.entries()).map(([portalName, portalChildren]) => (

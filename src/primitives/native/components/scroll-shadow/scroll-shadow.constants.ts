@@ -1,8 +1,10 @@
 /*
- * Derived from heroui-native/src/components/scroll-shadow/scroll-shadow.constants.ts at 1980fbbbd6e8112cf9363614abec683379e89da3.
+ * Derived from heroui-native/src/components/scroll-shadow/scroll-shadow.constants.ts at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
+import { Platform } from 'react-native';
+
 /**
  * Display name constants for ScrollShadow components
  */
@@ -24,3 +26,23 @@ export const SHADOW_EXIT_ANIMATION_DURATION = 200;
  * Default scroll event throttle for performance
  */
 export const DEFAULT_SCROLL_EVENT_THROTTLE = 16;
+
+/**
+ * Style key used to draw the gradient shadows.
+ *
+ * React Native 0.87 made `backgroundImage` stable. Older supported versions
+ * (0.81 - 0.86) only accept the `experimental_backgroundImage` key, so the
+ * key is resolved once from the running React Native version.
+ *
+ * `Platform.constants` is undefined on react-native-web, so the lookup is
+ * guarded to keep the package importable there.
+ *
+ * @see https://reactnative.dev/docs/view-style-props#backgroundimage
+ */
+const { major: RN_MAJOR = 0, minor: RN_MINOR = 0 } =
+  Platform.constants?.reactNativeVersion ?? {};
+
+export const BACKGROUND_IMAGE_STYLE_KEY =
+  RN_MAJOR > 0 || RN_MINOR >= 87
+    ? 'backgroundImage'
+    : 'experimental_backgroundImage';

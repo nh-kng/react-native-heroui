@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "description": "Older-revision upstream files retained in owned implementations because their current upstream changes are deliberately unapplied. Each group is verified against its upstream commit.",
+  "groups": [
+    {
+      "repository": "heroui-native",
+      "version": "1.0.11",
+      "commit": "1980fbbbd6e8112cf9363614abec683379e89da3",
+      "reason": "HeroUI Native 1.1.x moves BottomSheet and the Popover/Select bottom-sheet presentation from @gorhom/bottom-sheet to TrueSheet. The TrueSheet migration is deferred; these owned files keep the 1.0.11 gorhom implementation.",
+      "files": [
+        {
+          "origin": "src/components/bottom-sheet/bottom-sheet.animation.ts",
+          "local": "baselines/retained/heroui-native-1.0.11/src/components/bottom-sheet/bottom-sheet.animation.ts",
+          "upstreamBlob": "f1f99f6377d1abbd4da24381fa866d766f4023d1",
+          "sha256": "9123924a1286311b974bb8238ae8038ba28c99d5a81bd3107fe0634befbeb8e2"
+        },
+        {
+          "origin": "src/components/bottom-sheet/bottom-sheet.constants.ts",
+          "local": "baselines/retained/heroui-native-1.0.11/src/components/bottom-sheet/bottom-sheet.constants.ts",
+          "upstreamBlob": "e777bd93916d65ab92f9ecf105653b2be687fa41",
+          "sha256": "677b29165d4dc4564d3441b96034ca6c3c08b5727f00896d2a93f93f099a6e45"
+        },
+        {
+          "origin": "src/components/bottom-sheet/bottom-sheet.styles.ts",
+          "local": "baselines/retained/heroui-native-1.0.11/src/components/bottom-sheet/bottom-sheet.styles.ts",
+          "upstreamBlob": "16f3be2b4795609cb5a125c6773bbd70bdc38440",
+          "sha256": "fb5d5b9da9a85cab15a5b4f020c7a1cb93cea7850847be9e2e48194d5ded71cc"
+        },
+        {
+          "origin": "src/components/bottom-sheet/bottom-sheet.types.ts",
+          "local": "baselines/retained/heroui-native-1.0.11/src/components/bottom-sheet/bottom-sheet.types.ts",
+          "upstreamBlob": "ee27ae5aa496169e222dd5690e5923922c42df0d",
+          "sha256": "c36e5f0a2fc3d41a308eaea95f564116cb9d183ffae04bc90deebf09893fe93b"
+        },
+        {
+          "origin": "src/styles/components/bottom-sheet.css",
+          "local": "baselines/retained/heroui-native-1.0.11/src/styles/components/bottom-sheet.css",
+          "upstreamBlob": "1426073e499b7f25c038a0c8a3d1e414ed1b7ec4",
+          "sha256": "3703916222857de2c449854d9ef55a1c72778e4ac79112eb7bb01a55309cdb12"
+        },
+        {
+          "origin": "src/components/popover/popover.tsx",
+          "local": "baselines/retained/heroui-native-1.0.11/src/components/popover/popover.tsx",
+          "upstreamBlob": "04c9035b8345a8e2a18360060a85042c7514d785",
+          "sha256": "2db9078fba4689dc419401f40a7f7c65e434ae434b24e0d2ec2dd35b119a1750"
+        },
+        {
+          "origin": "src/components/popover/popover.types.ts",
+          "local": "baselines/retained/heroui-native-1.0.11/src/components/popover/popover.types.ts",
+          "upstreamBlob": "d53003cc2fee417d7c929082df20b5338e0336d9",
+          "sha256": "9e71a9de05723c654049e813e360064d915f814abc1c0c051dfb2ebf3e37b8aa"
+        },
+        {
+          "origin": "src/components/select/select.tsx",
+          "local": "baselines/retained/heroui-native-1.0.11/src/components/select/select.tsx",
+          "upstreamBlob": "8282c8419d96d6116e0b863031363daefbba4165",
+          "sha256": "f0d1e1e9f88c524c1453c6881bab0773feb33b9916a6c2657d2673c409b00d67"
+        },
+        {
+          "origin": "src/components/select/select.types.ts",
+          "local": "baselines/retained/heroui-native-1.0.11/src/components/select/select.types.ts",
+          "upstreamBlob": "25cae3329f8a891e350edfdcb5e347c462c31d21",
+          "sha256": "6817d09ecdeca6a63db320a43a802eb65289a307970ae684ea13847be18000bb"
+        },
+        {
+          "origin": "src/helpers/internal/components/full-window-overlay.tsx",
+          "local": "baselines/retained/heroui-native-1.0.11/src/helpers/internal/components/full-window-overlay.tsx",
+          "upstreamBlob": "c412c3d4c4c140bc2dcb37d44cfc4adddbb0bcce",
+          "sha256": "91982a7707effa10e2635a3a41f23fd416ff3944853285414f1f3e8227188a66"
+        },
+        {
+          "origin": "src/helpers/internal/components/index.ts",
+          "local": "baselines/retained/heroui-native-1.0.11/src/helpers/internal/components/index.ts",
+          "upstreamBlob": "089b4df828d277447168520f39c32836175bb290",
+          "sha256": "135d64e7b3cdfaf1ac9034b62de15d140cf42424a5e5a83ae69aa051ab7d2051"
+        },
+        {
+          "origin": "src/helpers/internal/contexts/index.ts",
+          "local": "baselines/retained/heroui-native-1.0.11/src/helpers/internal/contexts/index.ts",
+          "upstreamBlob": "0dd6faa60c17449d915abc93cab39cd04d5eefdb",
+          "sha256": "5614d7c3061ac5d9ab2a5ad9abdef63e9bd2a8dc70eaf367e6e4e9c5b6e7339b"
+        },
+        {
+          "origin": "src/helpers/external/hooks/index.ts",
+          "local": "baselines/retained/heroui-native-1.0.11/src/helpers/external/hooks/index.ts",
+          "upstreamBlob": "47586589fc58b8e7b5ec2fcb2ab5f239582c5ec9",
+          "sha256": "e0da3b9e86fe14c1a5d966a5e95836e919c534106542591f1a0f23e8cfc40f8f"
+        },
+        {
+          "origin": "src/helpers/internal/types/bottom-sheet.ts",
+          "local": "baselines/retained/heroui-native-1.0.11/src/helpers/internal/types/bottom-sheet.ts",
+          "upstreamBlob": "e763b4164ff924f23fb59fbc1813043a4fbde147",
+          "sha256": "162e6a8ce15255efd7bdca870202784c93cd492974cd87b968f6ba2b98583b47"
+        },
+        {
+          "origin": "src/helpers/internal/components/popup-overlay-blur-view.tsx",
+          "local": "baselines/retained/heroui-native-1.0.11/src/helpers/internal/components/popup-overlay-blur-view.tsx",
+          "upstreamBlob": "073673b5487bf3a51538d7cbeac68b9f1f5966fc",
+          "sha256": "b28226320601471256cd3db4701326f9788b0267b6bd8171ab3ff53234910c4e"
+        },
+        {
+          "origin": "src/helpers/internal/hooks/use-popup-overlay-variant.ts",
+          "local": "baselines/retained/heroui-native-1.0.11/src/helpers/internal/hooks/use-popup-overlay-variant.ts",
+          "upstreamBlob": "989673caac89d97b2493e236c353b4be72a55e1a",
+          "sha256": "bcd74e415c6198b353d53e105c11c3a0255acbc22cee057f29040e91f06f7389"
+        },
+        {
+          "origin": "src/providers/hero-ui-native/provider.tsx",
+          "local": "baselines/retained/heroui-native-1.0.11/src/providers/hero-ui-native/provider.tsx",
+          "upstreamBlob": "d5f29e13194cfa7cc9f3c35b7de1b8b165901acc",
+          "sha256": "a2d66b836364a6cb5b6f3f37ea8be58c717b57b76a3e8a1e08183af8d700d311"
+        },
+        {
+          "origin": "src/providers/toast/insets-container.tsx",
+          "local": "baselines/retained/heroui-native-1.0.11/src/providers/toast/insets-container.tsx",
+          "upstreamBlob": "25360d9895cf8b6cca33aa73468ba743b2a6d395",
+          "sha256": "f223887b451cf97572c97bd23d879404f45343aaa23e7f9f9c4de277261bf6fe"
+        },
+        {
+          "origin": "src/helpers/external/hooks/use-bottom-sheet-aware-handlers.ts",
+          "local": "baselines/retained/heroui-native-1.0.11/src/helpers/external/hooks/use-bottom-sheet-aware-handlers.ts",
+          "upstreamBlob": "634e83312d0953a97a6729d9c25503f9d2213d0c",
+          "sha256": "9d212b872897cb96df20cc651af58ec59d6e8f868c4a211cc9fc4f5768e8d545"
+        },
+        {
+          "origin": "src/helpers/internal/components/bottom-sheet-content-container.tsx",
+          "local": "baselines/retained/heroui-native-1.0.11/src/helpers/internal/components/bottom-sheet-content-container.tsx",
+          "upstreamBlob": "767ba4222be5025e21ae1076ffdacd219d3482a1",
+          "sha256": "92529811aafc2feb344a11008865b429c48a7192904bad2085a1e73464def840"
+        },
+        {
+          "origin": "src/helpers/internal/components/bottom-sheet-content.tsx",
+          "local": "baselines/retained/heroui-native-1.0.11/src/helpers/internal/components/bottom-sheet-content.tsx",
+          "upstreamBlob": "d60d43d4d1836fe123be4f263de607bd73d8c4e0",
+          "sha256": "775ef3ebc703d5502997232d4f463a87cea1a70450f46bef59165d93fae552a0"
+        },
+        {
+          "origin": "src/helpers/internal/contexts/bottom-sheet-is-dragging-context.ts",
+          "local": "baselines/retained/heroui-native-1.0.11/src/helpers/internal/contexts/bottom-sheet-is-dragging-context.ts",
+          "upstreamBlob": "04e2eaf1851fef7698795bbbad0ad1689df6e4db",
+          "sha256": "2b374dd13f8243f88003e5bc4ec8a81af87fca0e750bb45efdbc0fd55d32e496"
+        },
+        {
+          "origin": "src/helpers/internal/hooks/use-bottom-sheet-gesture-handlers.ts",
+          "local": "baselines/retained/heroui-native-1.0.11/src/helpers/internal/hooks/use-bottom-sheet-gesture-handlers.ts",
+          "upstreamBlob": "6bb9b8299f77444daa09758a5b1bd16fdef74cac",
+          "sha256": "771e7c3efe284e13da77c0ae148b5b381265db74e4ebbf940efafe73e28059d7"
+        },
+        {
+          "origin": "src/helpers/internal/hooks/use-popup-bottom-sheet-content-animation.ts",
+          "local": "baselines/retained/heroui-native-1.0.11/src/helpers/internal/hooks/use-popup-bottom-sheet-content-animation.ts",
+          "upstreamBlob": "f975322c7840b94027a776c546a937d07db5e5c8",
+          "sha256": "5b10b06e1ff19c8b64c7c4b69e7f5536d8764d8127c5feac60c5d774f8627591"
+        },
+        {
+          "origin": "src/optional/gorhom-bottom-sheet.ts",
+          "local": "baselines/retained/heroui-native-1.0.11/src/optional/gorhom-bottom-sheet.ts",
+          "upstreamBlob": "36445127c02487aa72c4c6bb0a87ae02bbc4b09b",
+          "sha256": "6184f2225d3afe14534503ae9ef992f49ff9c6856b50f955927ffc80761ef683"
+        },
+        {
+          "origin": "src/primitives/bottom-sheet/bottom-sheet.types.ts",
+          "local": "baselines/retained/heroui-native-1.0.11/src/primitives/bottom-sheet/bottom-sheet.types.ts",
+          "upstreamBlob": "8bc3178c371770e2210ecd610eea94d5456bb160",
+          "sha256": "23a28982c49862a7ec7e5ddfa38555e5a13667b0b22e0694b0e03241fcc9d366"
+        }
+      ]
+    }
+  ]
+}

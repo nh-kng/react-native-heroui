@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-native/src/styles/components/menu.css at 1980fbbbd6e8112cf9363614abec683379e89da3.
+ * Derived from heroui-native/src/styles/components/menu.css at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
@@ -66,7 +66,13 @@
   }
 
   .menu__item-title {
-    flex: 1;
+    /*
+     * Grows to fill the item row next to the indicator. Not `flex: 1`: its
+     * zero flex-basis collapses the title to no height when it sits in a
+     * column (title above description), e.g. inside a bottom sheet.
+     */
+    flex-grow: 1;
+    flex-shrink: 1;
     font-size: var(--text-base);
     line-height: var(--text-base--line-height);
     @apply font-medium;

@@ -146,6 +146,22 @@ describe("ScrollShadow (browser)", () => {
       expect(fadesOf(scrollerOf())).toEqual({start: "0px", end: "0px"});
     });
 
+    // An inactive timeline that was active before keeps its last fade values, so content that
+    // overflowed, was scrolled to the end and then shrank would keep a top fade (#7014).
+    it("clears the fades when scrolled content shrinks to fit", async () => {
+      await render(<Overflowing />);
+
+      const scroller = scrollerOf();
+
+      scroller.scrollTop = maxScrollTopOf(scroller);
+
+      await expect.poll(() => fadesOf(scroller)).toEqual({start: `${SHADOW_SIZE}px`, end: "0px"});
+
+      (scroller.firstElementChild as HTMLElement).style.height = "20px";
+
+      await expect.poll(() => fadesOf(scroller)).toEqual({start: "0px", end: "0px"});
+    });
+
     // Deriving the mask from CSS alone means auto mode resolves a `mask-image` even with
     // nothing to scroll, so the root is always a stacking context. That is the deliberate
     // cost of not measuring overflow; the fade itself still collapses to a no-op.
@@ -240,6 +256,46 @@ describe("ScrollShadow (browser)", () => {
   });
 
   describe("disabled detection", () => {
+    it.each(["vertical", "horizontal"] as const)(
+      "supports disabling and re-enabling an overflowing %s container",
+      async (orientation) => {
+        const fixture = (isEnabled: boolean, visibility: "auto" | "both" = "auto") => (
+          <ScrollShadow
+            data-testid="scroller"
+            isEnabled={isEnabled}
+            orientation={orientation}
+            style={{height: VIEWPORT, width: VIEWPORT}}
+            visibility={visibility}
+          >
+            <div style={{height: 1200, width: 1200}}>Overflowing content</div>
+          </ScrollShadow>
+        );
+        const screen = await render(fixture(true));
+        const scroller = scrollerOf();
+        const endAttribute =
+          orientation === "vertical" ? "data-bottom-scroll" : "data-right-scroll";
+
+        await expect.poll(() => scroller.getAttribute(endAttribute)).toBe("true");
+        await screen.rerender(fixture(false));
+        await nextFrames();
+        expect(scroller).not.toHaveAttribute(endAttribute);
+        expect(getComputedStyle(scroller).maskImage).toBe("none");
+
+        await screen.rerender(fixture(true));
+        await expect.poll(() => scroller.getAttribute(endAttribute)).toBe("true");
+        await expect.poll(() => getComputedStyle(scroller).maskImage).not.toBe("none");
+
+        // Disabling automatic detection must preserve explicitly controlled shadows.
+        await screen.rerender(fixture(false, "both"));
+        await nextFrames();
+        expect(scroller).toHaveAttribute(
+          orientation === "vertical" ? "data-top-bottom-scroll" : "data-left-right-scroll",
+          "true",
+        );
+        expect(getComputedStyle(scroller).maskImage).not.toBe("none");
+      },
+    );
+
     it("renders no fade when detection is turned off", async () => {
       await render(
         <ScrollShadow

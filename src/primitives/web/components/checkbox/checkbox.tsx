@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-react/packages/react/src/components/checkbox/checkbox.tsx at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/react/src/components/checkbox/checkbox.tsx at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
@@ -19,7 +19,7 @@ import {LabelContext} from "react-aria-components/Label";
 
 import {checkboxVariants} from "../../../../styles/web/index.js";
 import type {CheckboxVariants} from "../../../../styles/web/index.js";
-import {composeSlotClassName, composeTwRenderProps} from "../../utils/compose.js";
+import {composeSlotClassName, useResolvedClassName} from "../../utils/compose.js";
 import type {DOMRenderProps} from "../../utils/dom.js";
 import {dom} from "../../utils/dom.js";
 import {CheckboxGroupContext} from "../checkbox-group/checkbox-group.js";
@@ -54,7 +54,7 @@ const CheckboxRoot = ({children, className, variant, ...props}: CheckboxRootProp
     <CheckboxFieldPrimitive
       data-slot="checkbox"
       {...props}
-      className={composeTwRenderProps(className, slots.base())}
+      className={useResolvedClassName(className, slots.base())}
     >
       {(state) => (
         <CheckboxContext value={{slots, state}}>
@@ -80,7 +80,7 @@ const CheckboxContent = ({children, className, ...props}: CheckboxContentProps) 
     <CheckboxButtonPrimitive
       data-slot="checkbox-content"
       {...props}
-      className={composeTwRenderProps(className, slots?.content())}
+      className={useResolvedClassName(className, slots?.content())}
     >
       {(state) => (
         <LabelContext value={LABEL_SPAN_CONTEXT}>
@@ -141,42 +141,42 @@ const CheckboxIndicator = <E extends keyof React.JSX.IntrinsicElements = "span">
   const {slots, state} = use(CheckboxContext);
 
   const isSelected = state?.isSelected;
-  const isIndeterminate = state?.isIndeterminate;
 
   const content =
     typeof children === "function" ? (
       children(state ?? ({} as CheckboxFieldRenderProps))
     ) : children ? (
       children
-    ) : isIndeterminate ? (
-      <svg
-        aria-hidden="true"
-        data-slot="checkbox-default-indicator--indeterminate"
-        fill="none"
-        role="presentation"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeWidth={3}
-        viewBox="0 0 24 24"
-      >
-        <line x1="21" x2="3" y1="12" y2="12" />
-      </svg>
     ) : (
-      <svg
-        aria-hidden="true"
-        data-slot="checkbox-default-indicator--checkmark"
-        fill="none"
-        role="presentation"
-        stroke="currentColor"
-        strokeDasharray={22}
-        strokeDashoffset={isSelected ? 44 : 66}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={2}
-        viewBox="0 0 17 18"
-      >
-        <polyline points="1 9 7 14 15 4" />
-      </svg>
+      <>
+        <svg
+          aria-hidden="true"
+          data-slot="checkbox-default-indicator--checkmark"
+          fill="none"
+          role="presentation"
+          stroke="currentColor"
+          strokeDasharray={22}
+          strokeDashoffset={isSelected ? 44 : 66}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={2}
+          viewBox="0 0 17 18"
+        >
+          <polyline points="1 9 7 14 15 4" />
+        </svg>
+        <svg
+          aria-hidden="true"
+          data-slot="checkbox-default-indicator--indeterminate"
+          fill="none"
+          role="presentation"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeWidth={3}
+          viewBox="0 0 24 24"
+        >
+          <line x1="21" x2="3" y1="12" y2="12" />
+        </svg>
+      </>
     );
 
   return (

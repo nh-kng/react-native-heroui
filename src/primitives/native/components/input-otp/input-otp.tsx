@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-native/src/components/input-otp/input-otp.tsx at 1980fbbbd6e8112cf9363614abec683379e89da3.
+ * Derived from heroui-native/src/components/input-otp/input-otp.tsx at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
@@ -32,7 +32,6 @@ import type {
   InputOTPSlotValueProps,
   InputOTPSlotValueRef,
 } from './input-otp.types.js';
-import { useIsOnSurface } from '../../helpers/external/hooks/index.js';
 import { HeroText, ThemeBackground } from '../../helpers/internal/components/index.js';
 import { AnimationSettingsProvider } from '../../helpers/internal/contexts/index.js';
 import type { ViewRef } from '../../helpers/internal/types/index.js';
@@ -170,15 +169,7 @@ const InputOTPSlot = forwardRef<InputOTPSlotRef, InputOTPSlotProps>(
     const isActive = slot?.isActive ?? false;
     const isCaretVisible = slot?.isCaretVisible ?? false;
 
-    const isOnSurfaceAutoDetected = useIsOnSurface();
-    const finalVariant =
-      variant !== undefined
-        ? variant
-        : groupVariant !== undefined
-          ? groupVariant
-          : isOnSurfaceAutoDetected
-            ? 'secondary'
-            : 'primary';
+    const finalVariant = variant ?? groupVariant ?? 'primary';
 
     const slotClassName = inputOTPClassNames.slot({
       variant: finalVariant,

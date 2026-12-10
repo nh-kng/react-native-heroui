@@ -1,17 +1,18 @@
 /*
- * Derived from heroui-react/packages/react/src/components/scroll-shadow/scroll-shadow.tsx at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/react/src/components/scroll-shadow/scroll-shadow.tsx at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
 "use client";
 
-import {mergeRefs} from "@react-aria/utils";
 import type {RefObject} from "react";
 import {useMemo, useRef} from "react";
+import {mergeRefs} from "react-aria/mergeRefs";
+
 
 import {useScrollShadow} from "./use-scroll-shadow.js";
-import type {ScrollShadowVariants} from "../../../../styles/web/index.js";
 import {scrollShadowVariants} from "../../../../styles/web/index.js";
+import type {ScrollShadowVariants} from "../../../../styles/web/index.js";
 import {useSafeLayoutEffect} from "../../hooks/use-safe-layout-effect.js";
 
 export type ScrollShadowVisibility = "auto" | "both" | "top" | "bottom" | "left" | "right" | "none";
@@ -74,11 +75,11 @@ export const ScrollShadowRoot = ({
     visibility,
   });
 
-  // Handle controlled visibility mode
+  // Apply controlled visibility, or clear stale automatic shadows when disabled.
   useSafeLayoutEffect(() => {
     const el = internalRef.current;
 
-    if (!el || visibility === "auto") return;
+    if (!el || (visibility === "auto" && isEnabled)) return;
 
     // Clear all data attributes
     delete el.dataset["topScroll"];
@@ -88,13 +89,15 @@ export const ScrollShadowRoot = ({
     delete el.dataset["rightScroll"];
     delete el.dataset["leftRightScroll"];
 
+    if (visibility === "auto") return;
+
     // Set controlled visibility
     if (visibility === "both") {
       el.dataset[orientation === "vertical" ? "topBottomScroll" : "leftRightScroll"] = "true";
     } else if (visibility !== "none") {
       el.dataset[`${visibility}Scroll`] = "true";
     }
-  }, [visibility, orientation]);
+  }, [visibility, orientation, isEnabled]);
 
   const slots = useMemo(
     () =>
@@ -105,6 +108,7 @@ export const ScrollShadowRoot = ({
       }),
     [orientation, hideScrollBar, variant],
   );
+  const resolvedClassName = useMemo(() => slots.base({className}), [className, slots]);
 
   const style = {
     "--scroll-shadow-size": `${size}px`,
@@ -117,7 +121,7 @@ export const ScrollShadowRoot = ({
   return (
     <div
       ref={mergedRef}
-      className={slots.base({className})}
+      className={resolvedClassName}
       data-orientation={orientation}
       // Selects the scroll-driven fade where supported. Controlled and disabled modes stay
       // attribute-driven, matching what the hook does for the same combination of props.

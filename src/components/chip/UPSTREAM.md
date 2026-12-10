@@ -2,8 +2,8 @@
 
 Stage 2 public implementation; source baseline checkpoint: `31dfac3`.
 
-- heroui-react: `packages/react/src/components/chip/` at `e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e`; last reviewed and incorporated revision is the same.
-- heroui-native: `src/components/chip/` at `1980fbbbd6e8112cf9363614abec683379e89da3`; last reviewed and incorporated revision is the same.
+- heroui-react: `packages/react/src/components/chip/` at `a546e9e348361a2236dfaa54db6df7d6be714d76`; last reviewed and incorporated revision is the same.
+- heroui-native: `src/components/chip/` at `3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7`; last reviewed and incorporated revision is the same.
 
 ## Local changes
 
@@ -12,4 +12,4 @@ Stage 2 public implementation; source baseline checkpoint: `31dfac3`.
 
 ## Upgrade notes
 
-Use the [owned source map](../../../docs/upstream/owned-source-map.json) for every copied file and transformed destination, including support modules under `src/primitives/`. Compare upstream changes from the last incorporated revision; reconcile local contracts and shared styles before applying them. No later revisions have been reviewed. Stage 1 sources remain unchanged.
+Use the [owned source map](../../../docs/upstream/owned-source-map.json) for every copied file and transformed destination, including support modules under `src/primitives/`. Compare upstream changes from the last incorporated revision; reconcile local contracts and shared styles before applying them. Upstream changes through React 3.2.9 and Native 1.1.2 have been reviewed and incorporated, except those listed in the owned source map as known unapplied changes.

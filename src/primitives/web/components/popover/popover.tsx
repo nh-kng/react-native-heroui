@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-react/packages/react/src/components/popover/popover.tsx at e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e.
+ * Derived from heroui-react/packages/react/src/components/popover/popover.tsx at a546e9e348361a2236dfaa54db6df7d6be714d76.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-react.txt.
  */
@@ -16,13 +16,16 @@ import {
   OverlayArrow,
   Popover as PopoverPrimitive,
   Pressable as PressablePrimitive,
+  PopoverContext as RACPopoverContext,
 } from "react-aria-components/Popover";
+import {useSlottedContext} from "react-aria-components/slots";
 
 import {popoverVariants} from "../../../../styles/web/index.js";
 import type {PopoverVariants} from "../../../../styles/web/index.js";
-import {composeSlotClassName, composeTwRenderProps} from "../../utils/compose.js";
+import {composeSlotClassName, useResolvedClassName} from "../../utils/compose.js";
 import type {DOMRenderProps} from "../../utils/dom.js";
 import {dom} from "../../utils/dom.js";
+import {usePopoverExitHold} from "../../utils/use-popover-exit-hold.js";
 import type {SurfaceVariants} from "../surface/index.js";
 import {SurfaceContext} from "../surface/index.js";
 
@@ -58,6 +61,8 @@ const PopoverRoot = ({
   );
 };
 
+PopoverRoot.displayName = "HeroUI.Popover";
+
 /* -------------------------------------------------------------------------------------------------
  * Popover Content
  * -----------------------------------------------------------------------------------------------*/
@@ -66,20 +71,54 @@ interface PopoverContentProps
   children: React.ReactNode;
 }
 
-const PopoverContent = ({children, className, ...props}: PopoverContentProps) => {
+const PopoverContent = ({
+  children,
+  className,
+  defaultOpen,
+  isExiting: isExitingProp,
+  isOpen,
+  ref,
+  render,
+  ...props
+}: PopoverContentProps) => {
   const {slots} = use(PopoverContext);
+  const racContext = useSlottedContext(RACPopoverContext, props.slot);
+  const resolvedRender = render ?? racContext?.render;
   const contextValue = React.useMemo(() => ({slots}), [slots]);
+  const {isExiting, ref: overlayRef} = usePopoverExitHold({...props, defaultOpen, isOpen}, {ref});
 
   return (
     <PopoverContext value={contextValue}>
       <SurfaceContext value={DEFAULT_SURFACE_CONTEXT}>
-        <PopoverPrimitive {...props} className={composeTwRenderProps(className, slots?.base())}>
+        <PopoverPrimitive
+          {...props}
+          ref={overlayRef}
+          className={useResolvedClassName(className, slots?.base())}
+          defaultOpen={defaultOpen}
+          isExiting={isExiting || isExitingProp}
+          isOpen={isOpen}
+          render={(domProps, values) => {
+            // Custom renderers may supply their own semantic role.
+            if (resolvedRender) return resolvedRender(domProps, values);
+
+            // When a child Dialog owns the semantics, RAC leaves this container generic.
+            const popoverProps = {
+              ...domProps,
+              "aria-label": domProps.role ? domProps["aria-label"] : undefined,
+              "aria-labelledby": domProps.role ? domProps["aria-labelledby"] : undefined,
+            };
+
+            return <div {...popoverProps} />;
+          }}
+        >
           {children}
         </PopoverPrimitive>
       </SurfaceContext>
     </PopoverContext>
   );
 };
+
+PopoverContent.displayName = "HeroUI.Popover.Content";
 
 /* -------------------------------------------------------------------------------------------------
  * Popover Arrow
@@ -121,6 +160,8 @@ const PopoverArrow = ({children, className, ...props}: PopoverArrowProps) => {
   );
 };
 
+PopoverArrow.displayName = "HeroUI.Popover.Arrow";
+
 /* -------------------------------------------------------------------------------------------------
  * Popover Dialog
  * -----------------------------------------------------------------------------------------------*/
@@ -141,6 +182,8 @@ const PopoverDialog = ({children, className, ...props}: PopoverDialogProps) => {
     </DialogPrimitive>
   );
 };
+
+PopoverDialog.displayName = "HeroUI.Popover.Dialog";
 
 /* -------------------------------------------------------------------------------------------------
  * Popover Trigger
@@ -173,6 +216,8 @@ const PopoverTrigger = <E extends keyof React.JSX.IntrinsicElements = "div">({
   );
 };
 
+PopoverTrigger.displayName = "HeroUI.Popover.Trigger";
+
 /* -------------------------------------------------------------------------------------------------
  * Popover Heading
  * -----------------------------------------------------------------------------------------------*/
@@ -191,6 +236,8 @@ const PopoverHeading = ({children, className, ...props}: PopoverHeadingProps) =>
     </HeadingPrimitive>
   );
 };
+
+PopoverHeading.displayName = "HeroUI.Popover.Heading";
 
 /* -------------------------------------------------------------------------------------------------
  * Exports

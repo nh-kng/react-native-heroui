@@ -24,6 +24,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Synced the owned HeroUI sources to React 3.2.9 and Native 1.1.2, refreshing the pinned submodules, baselines, and provenance. Web picks up the 3.2.7–3.2.9 behavior and style fixes, including the shared overlay motion and Sheet styles, Avatar loading without Radix, Slider marks support in the primitives, and ring-shadow edges and the translucent fill token. Native picks up the rebuilt Toast with `maxToasts`, ScrollShadow's native gradient, theme ring and fill tokens, field variants that no longer switch inside surfaces, and Switch, CloseButton, Dialog, Spinner, and web popup fixes. The Native TrueSheet bottom-sheet migration is deferred: Popover and Select bottom-sheet presentation keep `@gorhom/bottom-sheet`, recorded as a known unapplied change with retained 1.0.11 sources.
+- Raised the web peers to `react-aria-components` `^1.23.0`, `react-aria` `^3.54.0`, and `tailwind-variants` `^4.1.0`, and removed the unused `@radix-ui/react-avatar` and `@react-aria/ssr` peers. The example now pins the same versions.
 - Aligned Markdown blockquote and table corners with the large radius used by code blocks on web and native.
 - Enlarged Markdown list bullets and refined read-only task markers with HeroUI field surfaces, rounded corners, and accent checkmarks on web and native.
 - Refined web TagGroup remove buttons with a compact circular shape, matching vertical and trailing spacing, and subtle hover feedback that follows the selected tag's foreground color.

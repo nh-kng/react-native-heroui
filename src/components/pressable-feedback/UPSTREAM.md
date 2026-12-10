@@ -1,6 +1,6 @@
 # pressable-feedback provenance
 
-The native adapter wraps the owned HeroUI Native `src/components/pressable-feedback/` implementation at `1980fbbbd6e8112cf9363614abec683379e89da3`. No later revision has been reviewed or incorporated.
+The native adapter wraps the owned HeroUI Native `src/components/pressable-feedback/` implementation at `3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7`. Revisions through Native 1.1.2 have been reviewed and incorporated.
 
 The web adapter is local code using the public React Aria Button API. HeroUI React has no corresponding PressableFeedback component. Browser feedback uses shared native-origin classes with additional browser selectors in `styles/web-only.css`.
 

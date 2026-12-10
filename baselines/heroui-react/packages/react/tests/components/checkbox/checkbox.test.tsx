@@ -12,17 +12,18 @@ describe("Checkbox", () => {
     user = setupUser();
   });
 
-  const renderCheckbox = (props: ComponentProps<typeof Checkbox> = {}) =>
-    render(
-      <Checkbox {...props}>
-        <Checkbox.Content>
-          <Checkbox.Control>
-            <Checkbox.Indicator />
-          </Checkbox.Control>
-          <Label>Accept terms</Label>
-        </Checkbox.Content>
-      </Checkbox>,
-    );
+  const checkbox = (props: ComponentProps<typeof Checkbox> = {}) => (
+    <Checkbox {...props}>
+      <Checkbox.Content>
+        <Checkbox.Control>
+          <Checkbox.Indicator />
+        </Checkbox.Control>
+        <Label>Accept terms</Label>
+      </Checkbox.Content>
+    </Checkbox>
+  );
+
+  const renderCheckbox = (props: ComponentProps<typeof Checkbox> = {}) => render(checkbox(props));
 
   it("renders with role and accessible name", () => {
     renderCheckbox();
@@ -131,6 +132,58 @@ describe("Checkbox", () => {
 
     expect(checkbox).toHaveProperty("indeterminate", true);
     expect(field).toHaveAttribute("data-indeterminate", "true");
+  });
+
+  it("preserves the checkmark and dash across indeterminate transitions", () => {
+    const {rerender} = renderCheckbox({isIndeterminate: true});
+    const field = document.querySelector('[data-slot="checkbox"]');
+    const checkmark = document.querySelector('[data-slot="checkbox-default-indicator--checkmark"]');
+    const dash = document.querySelector('[data-slot="checkbox-default-indicator--indeterminate"]');
+
+    expect(field).toHaveAttribute("data-indeterminate", "true");
+    expect(checkmark).toHaveAttribute("stroke-dashoffset", "66");
+    expect(dash).toHaveAttribute("aria-hidden", "true");
+
+    rerender(checkbox());
+    expect(field).not.toHaveAttribute("data-indeterminate");
+    expect(document.querySelector('[data-slot="checkbox-default-indicator--checkmark"]')).toBe(
+      checkmark,
+    );
+    expect(checkmark).toHaveAttribute("stroke-dashoffset", "66");
+    expect(document.querySelector('[data-slot="checkbox-default-indicator--indeterminate"]')).toBe(
+      dash,
+    );
+
+    rerender(checkbox({isIndeterminate: true}));
+    rerender(checkbox({isSelected: true}));
+    expect(field).not.toHaveAttribute("data-indeterminate");
+    expect(document.querySelector('[data-slot="checkbox-default-indicator--checkmark"]')).toBe(
+      checkmark,
+    );
+    expect(checkmark).toHaveAttribute("stroke-dashoffset", "44");
+    expect(document.querySelector('[data-slot="checkbox-default-indicator--indeterminate"]')).toBe(
+      dash,
+    );
+  });
+
+  it("renders only custom indicator children", () => {
+    render(
+      <Checkbox isIndeterminate>
+        <Checkbox.Content>
+          <Checkbox.Control>
+            <Checkbox.Indicator>
+              {({isIndeterminate}) => (isIndeterminate ? <span>partial</span> : null)}
+            </Checkbox.Indicator>
+          </Checkbox.Control>
+          <Label>Accept terms</Label>
+        </Checkbox.Content>
+      </Checkbox>,
+    );
+
+    expect(screen.getByText("partial")).toBeInTheDocument();
+    expect(
+      document.querySelector('[data-slot="checkbox-default-indicator--indeterminate"]'),
+    ).toBeNull();
   });
 
   it("supports Space key toggle", async () => {
