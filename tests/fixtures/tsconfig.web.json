@@ -18,6 +18,8 @@
     "./added.web.tsx",
     "./markdown.web.tsx",
     "./loading-text.web.tsx",
-    "./segmented-control.web.tsx"
+    "./segmented-control.web.tsx",
+    "./skeleton-group.web.tsx",
+    "./link.web.tsx"
   ]
 }

@@ -18,6 +18,8 @@
     "./added.native.tsx",
     "./markdown.native.tsx",
     "./loading-text.native.tsx",
-    "./segmented-control.native.tsx"
+    "./segmented-control.native.tsx",
+    "./skeleton-group.native.tsx",
+    "./link.native.tsx"
   ]
 }

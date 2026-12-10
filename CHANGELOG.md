@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Added Link for destination navigation with a required `href`, shared disabled state, accessible name, `onNavigate` router integration, and `onNavigationError`, plus root/subpath exports, typed platform props, and refs. Web uses the pinned React Link and scopes `onNavigate` to a React Aria router; native uses the pinned LinkButton with link semantics and React Native `Linking`.
+- Added SkeletonGroup with a shared `isLoading` and `isSkeletonOnly` root, Items that inherit the nearest group's loading state, root/subpath exports, typed platform props, and web refs. Native promotes the pinned HeroUI Native SkeletonGroup; web is a package-authored provider over Skeleton.
 - Added overflow-only Markdown table controls on web and native, with paging arrows, a persistent draggable scrollbar, touch scrolling, web Shift+wheel and keyboard support, RTL offset handling, and reduced-motion support.
 - Added GitHub-style Markdown callouts on web and native, with shared marker detection, custom titles, nested content, Lucide icons, theme-aware Alert presentation, and reusable Callout exports.
 - Added LoadingText with shared text, variant, and size props, directional glyph shimmer, pulse and static modes, reduced-motion support, root/subpath exports, typed platform props and refs, documentation, and package-authored gallery examples. Native requires the new `@react-native-masked-view/masked-view` peer (`^0.3.2`); the example pins `0.3.2`.

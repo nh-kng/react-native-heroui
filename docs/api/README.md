@@ -23,6 +23,7 @@ The package supports both a root import and component-specific subpaths. Each pa
 | `CloseButton` | `@nh-kng/react-native-heroui` | `@nh-kng/react-native-heroui/close-button` |
 | `InputGroup` | `@nh-kng/react-native-heroui` | `@nh-kng/react-native-heroui/input-group` |
 | `InputOTP` | `@nh-kng/react-native-heroui` | `@nh-kng/react-native-heroui/input-otp` |
+| `Link` | `@nh-kng/react-native-heroui` | `@nh-kng/react-native-heroui/link` |
 | `Popover` | `@nh-kng/react-native-heroui` | `@nh-kng/react-native-heroui/popover` |
 | `RadioGroup` | `@nh-kng/react-native-heroui` | `@nh-kng/react-native-heroui/radio-group` |
 | `ScrollShadow` | `@nh-kng/react-native-heroui` | `@nh-kng/react-native-heroui/scroll-shadow` |
@@ -31,6 +32,7 @@ The package supports both a root import and component-specific subpaths. Each pa
 | `Separator` | `@nh-kng/react-native-heroui` | `@nh-kng/react-native-heroui/separator` |
 | `LoadingText` | `@nh-kng/react-native-heroui` | `@nh-kng/react-native-heroui/loading-text` |
 | `Skeleton` | `@nh-kng/react-native-heroui` | `@nh-kng/react-native-heroui/skeleton` |
+| `SkeletonGroup` | `@nh-kng/react-native-heroui` | `@nh-kng/react-native-heroui/skeleton-group` |
 | `Slider` | `@nh-kng/react-native-heroui` | `@nh-kng/react-native-heroui/slider` |
 | `Spinner` | `@nh-kng/react-native-heroui` | `@nh-kng/react-native-heroui/spinner` |
 | `Surface` | `@nh-kng/react-native-heroui` | `@nh-kng/react-native-heroui/surface` |

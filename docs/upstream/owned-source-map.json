@@ -2424,6 +2424,54 @@
       "local": "src/primitives/native/components/skeleton/index.ts"
     },
     {
+      "baseline": "baselines/heroui-native/src/components/skeleton-group/skeleton-group.constants.ts",
+      "local": "src/primitives/native/components/skeleton-group/skeleton-group.constants.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/skeleton-group/skeleton-group.styles.ts",
+      "local": "src/primitives/native/components/skeleton-group/skeleton-group.styles.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/skeleton-group/skeleton-group.types.ts",
+      "local": "src/primitives/native/components/skeleton-group/skeleton-group.types.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/skeleton-group/skeleton-group.tsx",
+      "local": "src/primitives/native/components/skeleton-group/skeleton-group.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/skeleton-group/index.ts",
+      "local": "src/primitives/native/components/skeleton-group/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/link-button/link-button.constants.ts",
+      "local": "src/primitives/native/components/link-button/link-button.constants.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/link-button/link-button.styles.ts",
+      "local": "src/primitives/native/components/link-button/link-button.styles.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/link-button/link-button.types.ts",
+      "local": "src/primitives/native/components/link-button/link-button.types.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/link-button/link-button.tsx",
+      "local": "src/primitives/native/components/link-button/link-button.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/link-button/index.ts",
+      "local": "src/primitives/native/components/link-button/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/link/link.tsx",
+      "local": "src/primitives/web/components/link/link.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/link/index.ts",
+      "local": "src/primitives/web/components/link/index.ts"
+    },
+    {
       "baseline": "baselines/heroui-react/packages/react/src/hooks/use-css-variable.ts",
       "local": "src/primitives/web/hooks/use-css-variable.ts"
     },
@@ -3692,6 +3740,38 @@
       "knownUnappliedChanges": []
     },
     {
+      "name": "link",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/link/index.native.ts",
+        "src/components/link/index.web.ts",
+        "src/components/link/link.native.tsx",
+        "src/components/link/link.web.tsx",
+        "src/components/link/link.types.ts",
+        "src/components/link/link-navigation.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/link"
+        },
+        {
+          "repository": "heroui-native",
+          "origin": "src/components/link-button"
+        }
+      ],
+      "apiTransformations": [
+        "Required href with shared isDisabled, accessibilityLabel, onNavigate, and onNavigationError props; href and press callbacks cannot be replaced through platform props. Web Link.Icon is not exposed."
+      ],
+      "behaviorDeviations": [
+        "Native LinkButton gains link accessibility semantics and opens href with React Native Linking unless onNavigate replaces it; failed opens reach onNavigationError or a development warning. Web onNavigate uses a scoped React Aria RouterProvider, so modified, new-context, download, and cross-origin activations keep browser navigation."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React link CSS and slot classes; native uses the pinned LinkButton ghost styling."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
       "name": "popover",
       "status": "unified",
       "publicPaths": [
@@ -3906,6 +3986,34 @@
       ],
       "stylingDeviations": [
         "Web uses the complete pinned React component CSS and original slot classes; native uses the pinned Native semantic CSS. Platform animation geometry remains distinct."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "skeleton-group",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/skeleton-group/index.native.ts",
+        "src/components/skeleton-group/index.web.ts",
+        "src/components/skeleton-group/skeleton-group.native.tsx",
+        "src/components/skeleton-group/skeleton-group.web.tsx",
+        "src/components/skeleton-group/skeleton-group.types.ts",
+        "src/components/skeleton-group/skeleton-group-state.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-native",
+          "origin": "src/components/skeleton-group"
+        }
+      ],
+      "apiTransformations": [
+        "Shared isLoading and isSkeletonOnly root props; SkeletonGroup.Item consumes the nearest group loading state and cannot override it. Native variant and animation stay in typed nativeProps."
+      ],
+      "behaviorDeviations": [
+        "Web has no upstream SkeletonGroup; an authored provider over the public web Skeleton supplies loading state, and placeholder-only roots render nothing once loaded."
+      ],
+      "stylingDeviations": [
+        "Web adds no group styles; items use the pinned React Skeleton CSS. Native retains the pinned group and Skeleton styles."
       ],
       "knownUnappliedChanges": []
     },

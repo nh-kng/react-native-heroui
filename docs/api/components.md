@@ -61,6 +61,14 @@ import { PressableFeedback, Typography } from '@nh-kng/react-native-heroui';
 </PressableFeedback>;
 ```
 
+## `Link`
+
+`Link` navigates to a required string `href`; `Link.Root` aliases it. Shared props are `children`, `className`, `isDisabled` (default false), `accessibilityLabel`, `onNavigate(href)`, and `onNavigationError(error)`. Use Button for actions that have no destination.
+
+Without `onNavigate`, web keeps ordinary anchor navigation and native opens `href` with React Native `Linking.openURL` when pressed. A failed native open is passed to `onNavigationError`, or logged as a development warning when that callback is absent; URLs are never probed during rendering. With `onNavigate`, native calls it instead of opening the URL. Web supplies it to a React Aria `RouterProvider` scoped to the link, so only an unmodified same-origin activation with no other `target` and no `download` is intercepted; modified clicks, new tabs, downloads, and other origins keep browser navigation. Without `onNavigate`, an app-level React Aria `RouterProvider` handles web links as usual. Use `onNavigate` to integrate an app router such as Expo Router; the package has no router dependency.
+
+`isDisabled` suppresses navigation and both callbacks. Web keeps the anchor and marks it `aria-disabled`; native sets the disabled accessibility state. Native always uses the link accessibility role. Web renders the pinned React link styles; native renders the pinned ghost LinkButton, whose string children become its label. Keep `target`, `rel`, `download`, and router options in `webProps`, and native size and feedback options in `nativeProps`; `href`, press callbacks, disabled state, and the accessible name cannot be replaced there. `LinkRef` is the web anchor or the native pressable. The web-only `Link.Icon` part is not exposed, native has no browser context menu or tab model, and `rel` is not normalized for `target="_blank"`.
+
 ## `Card`
 
 `Card` exposes `Root`, `Header`, `Body`, `Footer`, `Title`, and `Description` parts. `Card.Body` maps to HeroUI React's `Card.Content` on web and `Card.Body` on native. Other parts preserve the corresponding upstream compound structure and refs.
@@ -98,11 +106,14 @@ All the families below are exported from the root and their kebab-case subpaths.
 | `Spinner` | `size`: sm, md, lg; `color`: accent, success, warning, danger; `isLoading` | Root |
 | `LoadingText` | `text`; `variant`: shimmer, pulse, none; `size`: sm, md, lg | Root |
 | `Skeleton` | `isLoading`, default true; children appear when false | Root |
+| `SkeletonGroup` | `isLoading`, default true; `isSkeletonOnly`, default false | Root, Item |
 | `Avatar` | `size`: sm, md, lg; `color`: default, accent, success, warning, danger | Root, Image, Fallback |
 | `Alert` | `status`: default, accent, success, warning, danger | Root, Indicator, Content, Title, Description |
 | `CloseButton` | `isDisabled`, `onPress` | Root |
 
 Avatar defaults to medium/accent; Image requires a `src` URI and `alt` text, mapped to native `source` and `accessibilityLabel`. Use Fallback for initials or an image failure. Spinner's accent maps to the native upstream default color. Spinner defaults to medium/accent and returns no content when `isLoading={false}`. Skeleton has no native ref because the pinned native implementation does not forward one. Platform animation and additional upstream visual options remain in the typed platform props.
+
+SkeletonGroup shares one loading state across its items. `SkeletonGroup.Item` takes children and a className, inherits `isLoading` from the nearest group, and cannot override it; an Item outside a group throws. With `isSkeletonOnly`, a loaded group renders nothing, for placeholders that have no real content; otherwise a loaded group keeps its container and shows each item's children. Native uses the pinned HeroUI Native SkeletonGroup, so its `nativeProps` (such as `variant`, `animation` and `style`) flow to every item, and an item's own `nativeProps` override them. HeroUI React has no SkeletonGroup: web is a package-authored provider over the public web Skeleton, with a `div` root and Skeleton items, and exposes `SkeletonGroupRef` and `SkeletonGroupItemRef`. Native exposes no refs because the pinned group and Skeleton do not forward one. Shared loading state does not synchronize animation timing between items or platforms. The group does not announce loading; the app owns any busy region, for example with `webProps={{ 'aria-busy': isLoading }}` on web.
 
 ## `SegmentedControl`
 

@@ -399,6 +399,21 @@
       "import": "./build/web/components/input-otp/index.web.js",
       "default": "./build/web/components/input-otp/index.web.js"
     },
+    "./link": {
+      "react-native": {
+        "types": "./build/native/components/link/index.native.d.ts",
+        "import": "./build/native/components/link/index.native.js",
+        "default": "./build/native/components/link/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/link/index.web.d.ts",
+        "import": "./build/web/components/link/index.web.js",
+        "default": "./build/web/components/link/index.web.js"
+      },
+      "types": "./build/web/components/link/index.web.d.ts",
+      "import": "./build/web/components/link/index.web.js",
+      "default": "./build/web/components/link/index.web.js"
+    },
     "./popover": {
       "react-native": {
         "types": "./build/native/components/popover/index.native.d.ts",
@@ -503,6 +518,21 @@
       "types": "./build/web/components/skeleton/index.web.d.ts",
       "import": "./build/web/components/skeleton/index.web.js",
       "default": "./build/web/components/skeleton/index.web.js"
+    },
+    "./skeleton-group": {
+      "react-native": {
+        "types": "./build/native/components/skeleton-group/index.native.d.ts",
+        "import": "./build/native/components/skeleton-group/index.native.js",
+        "default": "./build/native/components/skeleton-group/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/skeleton-group/index.web.d.ts",
+        "import": "./build/web/components/skeleton-group/index.web.js",
+        "default": "./build/web/components/skeleton-group/index.web.js"
+      },
+      "types": "./build/web/components/skeleton-group/index.web.d.ts",
+      "import": "./build/web/components/skeleton-group/index.web.js",
+      "default": "./build/web/components/skeleton-group/index.web.js"
     },
     "./slider": {
       "react-native": {
