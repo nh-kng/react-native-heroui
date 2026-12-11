@@ -29,3 +29,7 @@ This index covers package setup, the owned public components, styling, platform 
 - [Web styling audit](development/web-styling-audit.md) — component-by-component gaps against the pinned HeroUI React styles and priorities for restoring them.
 - [Compatibility](development/compatibility.md) — declared peers and the example's pinned versions.
 - [Release](development/release.md) — package-content review and release preparation.
+
+## Research and proposals
+
+- [Remaining components](references/remaining-components-api-implementation.md) — sibling atom comparison and proposed APIs, implementation boundaries, and validation for the remaining catalog mappings; not a released API reference.
