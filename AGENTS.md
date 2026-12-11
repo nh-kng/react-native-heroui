@@ -22,6 +22,15 @@ These instructions apply across the repository; follow any more specific `AGENTS
 - Do not add native module code, autolinking, podspecs, or native build helpers; this package is a JavaScript adapter library.
 - Do not hand-edit generated build output. Explain non-obvious decisions in documentation rather than adding unnecessary source comments.
 
+## Git commit messages
+
+- Follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) for every commit created by an agent: `<type>[optional scope][!]: <description>`.
+- Use `feat` for new features and `fix` for bug fixes. Use `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `style`, or `revert` when appropriate; choose the type that describes the actual changes.
+- Use lowercase types and optional scopes that name the affected component or area, such as `button`, `styles`, or `example`. Write a concise, imperative description, for example `fix(button): preserve disabled state on native`.
+- Mark breaking changes with `!` immediately before the colon or an uppercase `BREAKING CHANGE: <description>` footer. Explain the compatibility impact and migration in the body or footer when needed.
+- Separate the optional body and footers from preceding sections with a blank line. Use the body to explain why the change is needed, and keep each prose paragraph on one source line.
+- Keep each commit focused on one logical change. When committing an existing staged selection, preserve its scope and choose a message that accurately describes it.
+
 ## Verification
 
 - Prefer static checks: `pnpm run build`, `pnpm run typecheck`, `pnpm run typecheck:fixtures`, `pnpm run lint`, `pnpm test`, example TypeScript checks, Expo config checks, package inspection, and noninteractive JavaScript exports.
