@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Platform, ScrollView, Text, View } from 'react-native';
 
 export function Row({ children }: { children: ReactNode }) {
-  return <View className="flex-row flex-wrap items-center gap-3">{children}</View>;
+  return <View className="flex-row flex-wrap items-center justify-center gap-3">{children}</View>;
 }
 
 export function Glyph({ children }: { children: ReactNode }) {

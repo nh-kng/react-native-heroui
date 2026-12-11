@@ -1,12 +1,16 @@
-import { Typography } from '@nh-kng/react-native-heroui';
 import type { ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
-export function PreviewSection({ title, children }: { title: string; children: ReactNode }) {
+import { DocsHeading } from './docs-page';
+
+/** Mirrors the HeroUI docs demo frame: a tinted 20px frame around a 14px stage on the page background. */
+export function PreviewFrame({ children }: { children: ReactNode }) {
+  const { width } = useWindowDimensions();
   return (
-    <View className="gap-4">
-      <Typography.Heading type="h2">{title}</Typography.Heading>
-      <View className="rounded-2xl border border-border px-4 py-10" style={styles.preview}>
+    <View className="rounded-[20px] bg-background-secondary p-2">
+      <View
+        className="rounded-[14px] bg-background"
+        style={[styles.stage, { padding: width >= 640 ? 32 : 16 }]}>
         <View className="w-full gap-6" style={styles.examples}>
           {children}
         </View>
@@ -15,7 +19,24 @@ export function PreviewSection({ title, children }: { title: string; children: R
   );
 }
 
+export function PreviewSection({
+  title,
+  level = 2,
+  children,
+}: {
+  title: string;
+  level?: 2 | 3;
+  children: ReactNode;
+}) {
+  return (
+    <View className="gap-4">
+      <DocsHeading level={level}>{title}</DocsHeading>
+      <PreviewFrame>{children}</PreviewFrame>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
-  preview: { minHeight: 280, alignItems: 'center', justifyContent: 'center' },
+  stage: { minHeight: 220, alignItems: 'center', justifyContent: 'center' },
   examples: { maxWidth: 480 },
 });
