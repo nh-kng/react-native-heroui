@@ -997,7 +997,7 @@ const callouts = `
 > This remains a regular blockquote.
 
 > [!UNKNOWN]
-> Unsupported markers remain ordinary blockquotes.
+> Unrecognized markers render as a gray default callout titled after the marker.
 `;
 const streamed = '```ts\nconst message = "Still arriving";\n```';
 

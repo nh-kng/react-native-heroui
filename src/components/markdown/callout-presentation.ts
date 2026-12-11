@@ -6,4 +6,5 @@ export const calloutColorClasses: Record<CalloutType, string> = {
   important: 'text-callout-important-foreground',
   warning: 'text-warning-soft-foreground',
   caution: 'text-danger-soft-foreground',
+  default: 'text-muted',
 };

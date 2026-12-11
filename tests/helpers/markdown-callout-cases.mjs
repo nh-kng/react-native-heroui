@@ -12,9 +12,14 @@ export const richCallout = `> [!NOTE] Authentication
 > \`\`\`
 >
 > Last *paragraph* with \`inline code\`.`;
+export const unknownMarkers = [
+  ['> [!UNKNOWN]\n> body', { type: 'default', title: 'Unknown' }],
+  ['> [!MY_NOTE]\n> body', { type: 'default', title: 'My note' }],
+  ['> [!SEE-ALSO]\n> body', { type: 'default', title: 'See also' }],
+  ['> [!UNKNOWN] Custom **plain** title\n> body', { type: 'default', title: 'Custom **plain** title' }],
+];
 export const ordinaryQuotes = [
   '> regular quote',
-  '> [!UNKNOWN]\n> body',
   '> [!note]\n> body',
   '> [!NOTE]suffix\n> body',
   '> before\n> [!NOTE]\n> body',

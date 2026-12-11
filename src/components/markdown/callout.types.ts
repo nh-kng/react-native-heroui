@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-export type CalloutType = 'note' | 'tip' | 'important' | 'warning' | 'caution';
+export type CalloutType = 'note' | 'tip' | 'important' | 'warning' | 'caution' | 'default';
 
 export interface CalloutProps {
   type: CalloutType;
@@ -19,4 +19,5 @@ export const calloutLabels: Record<CalloutType, string> = {
   important: 'Important',
   warning: 'Warning',
   caution: 'Caution',
+  default: 'Info',
 };

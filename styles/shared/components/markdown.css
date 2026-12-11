@@ -59,10 +59,12 @@
   }
   .markdown__callout {
     margin-block: calc(var(--spacing) * 3);
-    padding: calc(var(--spacing) * 3);
-    border-width: 1px;
+    padding-inline: calc(var(--spacing) * 3);
+    padding-block: calc(var(--spacing) * 2);
+    border-width: 0;
+    border-inline-start-width: 3px;
     border-style: solid;
-    border-radius: var(--radius-3xl);
+    border-radius: var(--radius-lg);
     box-shadow: none;
     min-width: 0;
   }
@@ -110,6 +112,10 @@
   .markdown__callout--caution {
     background-color: var(--color-danger-soft);
     border-color: var(--color-danger);
+  }
+  .markdown__callout--default {
+    background-color: var(--color-default-soft);
+    border-color: var(--color-muted);
   }
   .markdown__list {
     margin-block: calc(var(--spacing) * 2);

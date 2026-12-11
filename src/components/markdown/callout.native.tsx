@@ -18,6 +18,7 @@ const colorVariables = {
   important: '--color-callout-important-foreground',
   warning: '--color-warning-soft-foreground',
   caution: '--color-danger-soft-foreground',
+  default: '--color-muted',
 };
 
 export function MarkdownCallout({

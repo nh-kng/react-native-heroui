@@ -33,10 +33,16 @@ export function transformCalloutParagraph(
   if (!firstInlineIsText) return undefined;
   const newline = source.indexOf('\n');
   const line = (newline === -1 ? source : source.slice(0, newline)).replace(/\r$/, '');
-  const match = /^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\](?:[ \t]+(.+))?$/.exec(line);
-  const type = match && calloutTypes[match[1]];
-  if (!match || !type) return undefined;
-  return {
-    callout: { type, ...(match[2] === undefined ? {} : { title: match[2] }) },
-  };
+  const match = /^\[!([A-Z][A-Z0-9_-]*)\](?:[ \t]+(.+))?$/.exec(line);
+  if (!match) return undefined;
+  const [, marker, customTitle] = match;
+  const type = calloutTypes[marker] ?? 'default';
+  const title = customTitle ?? (type === 'default' ? markerLabel(marker) : undefined);
+  return { callout: { type, ...(title === undefined ? {} : { title }) } };
+}
+
+/** Labels an unrecognized marker such as `MY_NOTE` as "My note". */
+function markerLabel(marker: string) {
+  const words = marker.toLowerCase().replace(/[_-]+/g, ' ').trim();
+  return words.charAt(0).toUpperCase() + words.slice(1);
 }

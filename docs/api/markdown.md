@@ -38,7 +38,7 @@ Platform props are ignored on the inactive platform. Children, root class names,
 
 Package slot classes precede explicit slot classes, merged with the package's Tailwind class convention. Root `className` follows `classNames.root`; platform root styles override root styling. Root overrides do not recursively restyle all child slots. Custom renderer output owns its internal presentation; use the supplied presentation class intentionally. Table header and cell slots style cell containers; native text weight is supplied by Typography. Inline slots must preserve text flow.
 
-Blockquotes and tables use the same large radius token (`--radius-lg`) as code blocks on web and native. Override `classNames.quote` or `classNames.table` to customize their corners.
+Blockquotes, callouts, and tables use the same large radius token (`--radius-lg`) as code blocks on web and native. Override `classNames.quote`, `classNames.callout`, or `classNames.table` to customize their corners.
 
 ```tsx
 <Markdown
@@ -138,7 +138,7 @@ For source pins and upgrade procedures, see [Markdown provenance](../upstream/ma
 
 ## Callouts
 
-Markdown automatically recognizes `NOTE`, `TIP`, `IMPORTANT`, `WARNING`, and `CAUTION` on the first line of a blockquote. Markers are case-sensitive and must occupy the line, optionally followed by spaces or tabs and a custom title. Unknown markers, escaped markers, markers inside code, and markers after introductory quote content remain ordinary Markdown. Separate callouts follow CommonMark blockquote boundaries: use an unquoted blank line between them.
+Markdown automatically recognizes `NOTE`, `TIP`, `IMPORTANT`, `WARNING`, and `CAUTION` on the first line of a blockquote. Markers are case-sensitive and must occupy the line, optionally followed by spaces or tabs and a custom title. Any other uppercase marker made of letters, digits, `_`, or `-`, such as `[!UNKNOWN]` or `[!SEE_ALSO]`, renders a gray `default` callout with an info icon, titled after the marker (`Unknown`, `See also`) unless a custom title follows. Lowercase or malformed markers, escaped markers, markers inside code, and markers after introductory quote content remain ordinary Markdown. Separate callouts follow CommonMark blockquote boundaries: use an unquoted blank line between them.
 
 ```markdown
 > [!NOTE] Authentication
@@ -150,9 +150,9 @@ Markdown automatically recognizes `NOTE`, `TIP`, `IMPORTANT`, `WARNING`, and `CA
 > - Never expose credentials.
 ```
 
-Callouts retain nested paragraphs, lists, links, inline formatting, and fenced code, including existing code-rendering and copy callbacks. They have a static icon/title header and an expanded body. Titles are plain text; default labels are Note, Tip, Important, Warning, and Caution. Supply a custom title for localized content. Empty callouts display their header only.
+Callouts retain nested paragraphs, lists, links, inline formatting, and fenced code, including existing code-rendering and copy callbacks. They have a static icon/title header and an expanded body. Titles are plain text; default labels are Note, Tip, Important, Warning, and Caution; a directly composed `default` callout without a title reads Info. Supply a custom title for localized content. Empty callouts display their header only.
 
-`Callout`, `CalloutType`, and `CalloutProps` are exported from the package root and `@nh-kng/react-native-heroui/markdown`. `Callout` accepts `type: 'note' | 'tip' | 'important' | 'warning' | 'caution'`, optional `title: string`, and required `children: React.ReactNode` for direct composition.
+`Callout`, `CalloutType`, and `CalloutProps` are exported from the package root and `@nh-kng/react-native-heroui/markdown`. `Callout` accepts `type: 'note' | 'tip' | 'important' | 'warning' | 'caution' | 'default'`, optional `title: string`, and required `children: React.ReactNode` for direct composition.
 
 ```tsx
 import { Callout, Typography } from '@nh-kng/react-native-heroui';
@@ -162,7 +162,7 @@ import { Callout, Typography } from '@nh-kng/react-native-heroui';
 </Callout>;
 ```
 
-Callouts follow Alert typography, spacing, and radius tokens, with subtle backgrounds and semantic borders. Note and Important keep blue and purple identities independently of the app accent through `--callout-note` and `--callout-important`; both have light/dark defaults. Override these variables, or their optional `-soft` and `-foreground` variants, in your theme. Tip, Warning, and Caution use the existing success, warning, and danger tokens. Body text uses the regular Markdown foreground. The `callout`, `calloutHeader`, `calloutIcon`, `calloutTitle`, and `calloutBody` class-name slots customize Markdown callout presentation.
+Callouts share the blockquote shape by default: a 3px inline-start border, the large radius token (`--radius-lg`), and the same padding and vertical margin, tinted with a subtle semantic background and a semantic start border. They keep Alert typography for the icon and title. Note and Important keep blue and purple identities independently of the app accent through `--callout-note` and `--callout-important`; both have light/dark defaults. Override these variables, or their optional `-soft` and `-foreground` variants, in your theme. Tip, Warning, and Caution use the existing success, warning, and danger tokens; Default uses `--default-soft` with a muted border, icon, and title. Body text uses the regular Markdown foreground. The `callout`, `calloutHeader`, `calloutIcon`, `calloutTitle`, and `calloutBody` class-name slots customize Markdown callout presentation.
 
 Parser parity, component composition, public types, and theme-token wiring are checked statically. Browser/device appearance, assistive-technology behavior, and native compilation have not been runtime-verified.
 

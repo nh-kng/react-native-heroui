@@ -13,7 +13,12 @@ import {
 } from '../build/web/primitives/web/components/markdown/parser.js';
 import { parseMarkdownNative } from '../build/native/primitives/native/components/markdown/lib/parser.js';
 import { nativeMarkdownRule } from '../build/native/primitives/native/components/markdown/lib/render-rules.js';
-import { calloutTypes, richCallout, ordinaryQuotes } from './helpers/markdown-callout-cases.mjs';
+import {
+  calloutTypes,
+  richCallout,
+  ordinaryQuotes,
+  unknownMarkers,
+} from './helpers/markdown-callout-cases.mjs';
 
 const flatten = (nodes) => nodes.flatMap((node) => [node, ...flatten(node.children ?? [])]);
 const webCallouts = (document) =>
@@ -50,6 +55,18 @@ for (const type of calloutTypes) {
       assert.ok(!nativeText(native).includes('[!'));
     });
   }
+}
+
+for (const [source, expected] of unknownMarkers) {
+  test(`unrecognized marker renders a default callout: ${JSON.stringify(source)}`, () => {
+    const web = parseMarkdownWeb(source);
+    const webNode = webCallouts(web)[0];
+    const native = nativeCallouts(source)[0];
+    assert.deepEqual(web.callouts.get(webNode), expected);
+    assert.deepEqual(native.callout, expected);
+    assert.ok(!webText(webNode).includes('[!'));
+    assert.ok(!nativeText(native).includes('[!'));
+  });
 }
 
 test('rich bodies preserve blocks, inline formatting, links, and code metadata', () => {
@@ -189,7 +206,7 @@ for (const [platform, Present] of [
   ['web', WebCallout],
 ]) {
   test(`${platform} presentation composes Alert, decorative Lucide icons, title, and a block body`, () => {
-    for (const type of calloutTypes) {
+    for (const type of [...calloutTypes, 'default']) {
       const output = Present({
         type,
         children: 'Body',
