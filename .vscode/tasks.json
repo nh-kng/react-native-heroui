@@ -1,0 +1,77 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Package: watch web",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["exec", "tsc", "-p", "tsconfig.web.json", "--watch"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": "$tsc-watch",
+      "presentation": { "panel": "dedicated", "group": "heroui-example" },
+      "runOptions": { "instanceLimit": 1 }
+    },
+    {
+      "label": "Package: watch native",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["exec", "tsc", "-p", "tsconfig.native.json", "--watch"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": "$tsc-watch",
+      "presentation": { "panel": "dedicated", "group": "heroui-example" },
+      "runOptions": { "instanceLimit": 1 }
+    },
+    {
+      "label": "Package: watch",
+      "dependsOn": ["Package: watch web", "Package: watch native"],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    },
+    {
+      "label": "Example: start + watch",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["--filter", "heroui-example", "start"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "Package: watch",
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "heroui-example", "focus": true },
+      "runOptions": { "instanceLimit": 1 }
+    },
+    {
+      "label": "Example: web + watch",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["--filter", "heroui-example", "web"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "Package: watch",
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "heroui-example", "focus": true },
+      "runOptions": { "instanceLimit": 1 }
+    },
+    {
+      "label": "Example: ios + watch",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["--filter", "heroui-example", "ios"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "Package: watch",
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "heroui-example", "focus": true },
+      "runOptions": { "instanceLimit": 1 }
+    },
+    {
+      "label": "Example: android + watch",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["--filter", "heroui-example", "android"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "Package: watch",
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "heroui-example", "focus": true },
+      "runOptions": { "instanceLimit": 1 }
+    }
+  ]
+}
