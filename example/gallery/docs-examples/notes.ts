@@ -21,6 +21,10 @@ export const exampleNotes: Readonly<Record<string, string>> = {
   'button-custom-variants':
     'The custom treatment uses className while retaining the public Button variant contract.',
   'checkbox-form': 'Submission uses local React state in place of HTML FormData.',
+  'input-group-with-copy-suffix':
+    'Copies the current field value. Web uses the browser clipboard and native uses expo-clipboard; the icon and accessible name report the result for two seconds.',
+  'input-group-with-icon-prefix-and-copy-suffix':
+    'Copies the current field value. Web uses the browser clipboard and native uses expo-clipboard; the icon and accessible name report the result for two seconds.',
   'input-group-password-with-toggle':
     'Input type is set through webProps; native uses secureTextEntry.',
   'radio-group-horizontal': 'Web sets semantic orientation; native uses a horizontal layout.',

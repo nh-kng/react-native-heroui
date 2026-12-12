@@ -14,6 +14,7 @@ import {
   SwitchDemo,
 } from './actions';
 import { docsExamples, type DocsComponentName } from './catalog';
+import { exampleCode } from './code';
 import {
   AccordionDemo,
   PopoverDemo,
@@ -119,7 +120,11 @@ export function DocsExamples({ name }: { name: DocsExamplesName }) {
     (example) => !usage.includes(example) && !customization.includes(example)
   );
   const renderPreview = (example: (typeof available)[number], level: 2 | 3) => (
-    <PreviewSection key={example.id} title={example.title} level={level}>
+    <PreviewSection
+      key={example.id}
+      title={example.title}
+      level={level}
+      code={exampleCode[example.id]}>
       <View
         className={
           fieldComponents.has(name) && !example.id.includes('full-width')

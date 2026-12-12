@@ -16,6 +16,11 @@ async function loadTypeScript(path) {
 
 const { docsExamples } = await loadTypeScript('example/gallery/docs-examples/catalog.ts');
 const { limitations } = await loadTypeScript('example/gallery/docs-examples/limitations.ts');
+const codeDir = 'example/gallery/docs-examples/code/';
+const exampleCode = {};
+for (const file of (await readdir(new URL(codeDir, root))).filter((file) => file !== 'index.ts')) {
+  for (const map of Object.values(await loadTypeScript(codeDir + file))) Object.assign(exampleCode, map);
+}
 const docsRoot = new URL('upstream/heroui-react/apps/docs/content/docs/en/react/components/', root);
 const files = await readdir(docsRoot, { recursive: true });
 
@@ -51,6 +56,11 @@ test('every implemented React component accounts for all official previews in pa
       assert.ok(!ids.has(id), `${id} is unique`);
       ids.add(id);
     }
+  }
+  for (const [id, code] of Object.entries(exampleCode)) {
+    assert.ok(ids.has(id), `${id} code belongs to a current upstream preview`);
+    assert.ok(!limitations[id], `${id} code is not shown for an unavailable preview`);
+    assert.match(code, /from '@nh-kng\/react-native-heroui'/, `${id} code uses this package`);
   }
   for (const [id, reason] of Object.entries(limitations)) {
     assert.ok(ids.has(id), `${id} is a current upstream preview`);

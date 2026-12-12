@@ -14,9 +14,11 @@ import {
   TextField,
   Typography,
 } from '@nh-kng/react-native-heroui';
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 
 import { Glyph, type DemoProps } from './shared';
+import { copyCode } from '../copy-code';
+import { Icon } from '../icons';
 
 export function TextDemo({ id, variant }: DemoProps & { variant?: 'primary' | 'secondary' }) {
   const [value, setValue] = useState(
@@ -159,6 +161,50 @@ export function TextDemo({ id, variant }: DemoProps & { variant?: 'primary' | 's
   );
 }
 
+const copyLabels = { idle: 'Copy', copied: 'Copied', failed: 'Copy failed' } as const;
+const copyIcons = { idle: 'copy', copied: 'check', failed: 'close' } as const;
+
+function CopySuffixDemo({ id }: DemoProps) {
+  const [value, setValue] = useState('heroui.com');
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
+
+  useEffect(() => {
+    if (copyState === 'idle') return;
+    const timer = setTimeout(() => setCopyState('idle'), 2000);
+    return () => clearTimeout(timer);
+  }, [copyState]);
+
+  return (
+    <TextField>
+      <Label>Website</Label>
+      <InputGroup className="w-full">
+        {id === 'input-group-with-icon-prefix-and-copy-suffix' && (
+          <InputGroup.Prefix>
+            <Icon name="globe" tone="muted" />
+          </InputGroup.Prefix>
+        )}
+        <InputGroup.Input value={value} onChangeText={setValue} />
+        <InputGroup.Suffix className="pe-0">
+          <Button
+            isIconOnly
+            size="sm"
+            variant="ghost"
+            webProps={{ 'aria-label': copyLabels[copyState] }}
+            nativeProps={{ accessibilityLabel: copyLabels[copyState] }}
+            onPress={() => {
+              copyCode(value).then(
+                () => setCopyState('copied'),
+                () => setCopyState('failed')
+              );
+            }}>
+            <Icon name={copyIcons[copyState]} />
+          </Button>
+        </InputGroup.Suffix>
+      </InputGroup>
+    </TextField>
+  );
+}
+
 export function InputGroupDemo({ id, variant }: DemoProps & { variant?: 'primary' | 'secondary' }) {
   const [value, setValue] = useState('');
   const [visible, setVisible] = useState(false);
@@ -171,6 +217,7 @@ export function InputGroupDemo({ id, variant }: DemoProps & { variant?: 'primary
         ))}
       </>
     );
+  if (id.endsWith('copy-suffix')) return <CopySuffixDemo id={id} />;
   const disabled = id === 'input-group-disabled';
   const invalid = id === 'input-group-invalid' && !value;
   const password = id === 'input-group-password-with-toggle';

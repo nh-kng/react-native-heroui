@@ -4,6 +4,7 @@ import { View } from 'react-native';
 
 import { AppearanceControl } from './appearance-control';
 import { DocsHeading } from './docs-page';
+import { renderHighlightedCodeBlock } from './highlighted-code';
 import type { ThemeControlsProps } from './navigation';
 import { PreviewFrame } from './preview-section';
 import type { GuideId } from './sidebar';
@@ -27,7 +28,7 @@ function Sections({ sections, ...theme }: { sections: Section[] } & ThemeControl
       {sections.map(({ title, body, level = 2, Extra }) => (
         <View key={title} className="gap-4">
           <DocsHeading level={level}>{title}</DocsHeading>
-          {body ? <Markdown>{body.trim()}</Markdown> : null}
+          {body ? <Markdown renderCodeBlock={renderHighlightedCodeBlock}>{body.trim()}</Markdown> : null}
           {Extra ? <Extra {...theme} /> : null}
         </View>
       ))}
@@ -378,7 +379,7 @@ export function GuidePage({ id, ...theme }: { id: GuideId } & ThemeControlsProps
   const guide = guides[id];
   return (
     <>
-      {guide.intro ? <Markdown>{guide.intro.trim()}</Markdown> : null}
+      {guide.intro ? <Markdown renderCodeBlock={renderHighlightedCodeBlock}>{guide.intro.trim()}</Markdown> : null}
       <Sections sections={guide.sections} {...theme} />
     </>
   );

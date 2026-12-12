@@ -13,10 +13,6 @@ export const limitations: Readonly<Record<string, string>> = {
   'checkbox-render-function': 'The adapter omits the upstream render callback.',
   'checkbox-indeterminate':
     'Indeterminate state is available through webProps.isIndeterminate; the native adapter has no equivalent state.',
-  'input-group-with-copy-suffix':
-    'The upstream example uses the browser clipboard API. The example app has no cross-platform clipboard dependency.',
-  'input-group-with-icon-prefix-and-copy-suffix':
-    'The upstream example uses the browser clipboard API. The example app has no cross-platform clipboard dependency.',
   'input-group-with-keyboard-shortcut':
     'The upstream keyboard shortcut requires DOM refs and document keyboard events.',
   'input-group-with-textarea':

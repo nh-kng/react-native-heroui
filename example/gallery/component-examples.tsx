@@ -103,11 +103,66 @@ function ButtonExamples() {
   );
 }
 
+const pressableCode = {
+  highlight: `import { PressableFeedback, Typography } from '@nh-kng/react-native-heroui';
+import { useState } from 'react';
+
+export function ScaleAndHighlight() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <PressableFeedback
+      className="rounded-xl bg-surface px-4 py-4"
+      onPress={() => setCount((value) => value + 1)}>
+      <PressableFeedback.Highlight />
+      <Typography.Paragraph>Pressed {count} times</Typography.Paragraph>
+    </PressableFeedback>
+  );
+}`,
+  ripple: `import { PressableFeedback, Typography } from '@nh-kng/react-native-heroui';
+
+export function Ripple() {
+  return (
+    <PressableFeedback className="rounded-xl bg-surface px-4 py-4">
+      <PressableFeedback.Ripple />
+      <Typography.Paragraph>Press for a ripple</Typography.Paragraph>
+    </PressableFeedback>
+  );
+}`,
+  scale: `import { PressableFeedback, Typography } from '@nh-kng/react-native-heroui';
+
+export function ScaleAChild() {
+  return (
+    <PressableFeedback animation={false} className="rounded-xl bg-surface px-4 py-4">
+      <PressableFeedback.Scale>
+        <Typography.Paragraph>Only this content scales</Typography.Paragraph>
+      </PressableFeedback.Scale>
+    </PressableFeedback>
+  );
+}`,
+  disabled: `import { PressableFeedback, Typography } from '@nh-kng/react-native-heroui';
+
+export function DisabledAndAnimationsOff() {
+  return (
+    <>
+      <PressableFeedback isDisabled className="rounded-xl bg-surface px-4 py-4 opacity-50">
+        <PressableFeedback.Highlight />
+        <Typography.Paragraph>Unavailable</Typography.Paragraph>
+      </PressableFeedback>
+      <PressableFeedback animation="disable-all" className="rounded-xl bg-surface px-4 py-4">
+        <PressableFeedback.Highlight />
+        <Typography.Paragraph>Press without animation</Typography.Paragraph>
+      </PressableFeedback>
+    </>
+  );
+}`,
+};
+
 function PressableFeedbackExamples() {
   const [count, setCount] = useState(0);
   return (
     <>
-      <PreviewSection title="Scale and highlight">
+      <PreviewSection title="Scale and highlight" code={pressableCode.highlight}>
         <PressableFeedback
           className="rounded-xl bg-surface px-4 py-4"
           onPress={() => setCount((value) => value + 1)}>
@@ -115,20 +170,20 @@ function PressableFeedbackExamples() {
           <Typography.Paragraph>Pressed {count} times</Typography.Paragraph>
         </PressableFeedback>
       </PreviewSection>
-      <PreviewSection title="Ripple">
+      <PreviewSection title="Ripple" code={pressableCode.ripple}>
         <PressableFeedback className="rounded-xl bg-surface px-4 py-4">
           <PressableFeedback.Ripple />
           <Typography.Paragraph>Press for a ripple</Typography.Paragraph>
         </PressableFeedback>
       </PreviewSection>
-      <PreviewSection title="Scale a child">
+      <PreviewSection title="Scale a child" code={pressableCode.scale}>
         <PressableFeedback animation={false} className="rounded-xl bg-surface px-4 py-4">
           <PressableFeedback.Scale>
             <Typography.Paragraph>Only this content scales</Typography.Paragraph>
           </PressableFeedback.Scale>
         </PressableFeedback>
       </PreviewSection>
-      <PreviewSection title="Disabled and animations off">
+      <PreviewSection title="Disabled and animations off" code={pressableCode.disabled}>
         <PressableFeedback
           isDisabled
           className="rounded-xl bg-surface px-4 py-4 opacity-50"
