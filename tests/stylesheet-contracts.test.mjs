@@ -147,7 +147,7 @@ test('compiled motion retains accordion expansion, tabs movement, overlay entry 
   assert.match(css, /animation: (?:2s linear infinite skeleton|skeleton 2s linear infinite)/);
   assert.ok(css.includes('animation: var(--animate-pulse)'));
   assert.ok(!css.includes('heroui-shared-pulse'));
-  assert.ok(css.includes('margin .3s var(--ease-out-fluid)'));
+  assert.ok(css.includes('inset-inline-start .3s var(--ease-out-fluid)'));
   assert.ok(css.includes('transform var(--toast-translate-duration) var(--toast-ease)'));
 });
 

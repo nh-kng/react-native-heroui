@@ -26,7 +26,7 @@ The expanded surface is checked through package builds, native/web TypeScript co
 
 LoadingText uses CSS text clipping on web and the required MaskedView peer with Reanimated and SVG on native. See its [API reference](../api/components.md#loadingtext) for reduced motion, accessibility, installation, and verification limits.
 
-Web Avatar uses the declared `@radix-ui/react-avatar` peer. Native ScrollShadow uses the existing react-native-svg peer for its default gradient. Bottom-sheet presentation remains a native-only option requiring the existing optional `@gorhom/bottom-sheet` peer; Popover and Select default to popovers. Native optional screens and blur behavior remains upstream-owned.
+Web Avatar is source-owned and needs no extra peer. Native ScrollShadow uses the existing react-native-svg peer for its default gradient. Bottom-sheet presentation remains a native-only option requiring the existing optional `@gorhom/bottom-sheet` peer; Popover and Select default to popovers. Native optional screens and blur behavior remains upstream-owned.
 
 HeroUIProvider now supplies the shared toast manager. Setting `nativeProps.config.toast` to false or `"disabled"` disables the native host; `useToast` requires an enabled provider. Web queues are scoped to their provider and cleaned up when it unmounts.
 

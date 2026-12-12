@@ -5,7 +5,7 @@ Install the declared required peers, even when you ship only one platform. HeroU
 Add the package, shared/web peers:
 
 ```sh
-pnpm add @nh-kng/react-native-heroui@0.1.0 @internationalized/date@3.12.4 @react-aria/ssr@3.10.1 @react-aria/utils@3.34.1 react-aria@3.52.1 react-aria-components@1.21.1 tailwind-merge@3.6.0 tailwind-variants@3.3.1 tailwindcss@4.3.3 uniwind@1.13.0
+pnpm add @nh-kng/react-native-heroui@0.1.0 @internationalized/date@3.12.4 @react-aria/utils@3.34.1 react-aria@3.54.0 react-aria-components@1.23.0 tailwind-merge@3.6.0 tailwind-variants@4.1.0 tailwindcss@4.3.3 uniwind@1.13.0
 ```
 
 In an Expo app, use `expo install` to select SDK-compatible React, React DOM, and native peers:
