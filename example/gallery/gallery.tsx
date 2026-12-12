@@ -36,6 +36,8 @@ const XL = 1280;
 const SIDEBAR_WIDTH = 264;
 const MAIN_WIDTH = 892;
 const TOC_WIDTH = 228;
+/** Below this width the mobile header drops the wordmark badge so it fits beside the menu trigger. */
+const COMPACT_HEADER = 360;
 
 const adapterOnly = new Set<ComponentName>([
   'LoadingText',
@@ -79,25 +81,33 @@ export function Gallery(theme: ThemeControlsProps) {
 
   return (
     <SafeAreaView className="flex-1 bg-background" style={styles.fill}>
-      {!isMd && (
-        <View className="h-14 flex-row items-center gap-2 border-b border-separator px-4">
-          <View style={styles.fill}>
-            <Wordmark />
-          </View>
-          <IconButton
-            icon="menu"
-            label="Open navigation"
-            expanded={drawerOpen}
-            onPress={() => setDrawerOpen(true)}
-          />
+      <View
+        className={`flex-row items-center gap-3 border-b border-separator ${isMd ? 'h-16 pe-6' : 'h-14 px-4'}`}>
+        <View
+          className={`flex-row items-center gap-3 ${isMd ? 'px-5' : ''}`}
+          style={isMd ? { width: SIDEBAR_WIDTH } : styles.fill}>
+          {!isMd && (
+            <IconButton
+              icon="menu"
+              label="Open navigation"
+              expanded={drawerOpen}
+              onPress={() => setDrawerOpen(true)}
+            />
+          )}
+          <Wordmark compact={width < COMPACT_HEADER} />
         </View>
-      )}
+        {isMd && (
+          <>
+            <View style={styles.fill} />
+            <View className="w-56">
+              <AppearanceControl {...theme} className="w-full" />
+            </View>
+          </>
+        )}
+      </View>
       <View style={styles.body}>
         {isMd && (
-          <View style={{ width: SIDEBAR_WIDTH }}>
-            <View className="h-16 justify-center px-5">
-              <Wordmark />
-            </View>
+          <View className="pt-4" style={{ width: SIDEBAR_WIDTH }}>
             <Navigation selected={page} onSelect={select} />
           </View>
         )}
@@ -122,15 +132,13 @@ export function Gallery(theme: ThemeControlsProps) {
             accessibilityViewIsModal
             className="bg-background"
             style={[styles.drawer, { width: Math.min(320, width - 48) }]}>
-            <View className="h-14 flex-row items-center gap-2 px-4">
-              <View style={styles.fill}>
-                <Wordmark />
-              </View>
+            <View className="h-14 flex-row items-center gap-3 border-b border-separator px-4">
               <IconButton icon="close" label="Close navigation" onPress={() => setDrawerOpen(false)} />
+              <Wordmark />
             </View>
             <Navigation selected={page} onSelect={select} />
             <View className="gap-2 border-t border-separator p-4">
-              <Typography.Paragraph type="body-xs" color="muted">
+              <Typography.Paragraph type="body-sm" color="muted">
                 Appearance
               </Typography.Paragraph>
               <AppearanceControl {...theme} className="w-full" />
@@ -166,11 +174,13 @@ function DocsPage({
   const next = index >= 0 && index < pageOrder.length - 1 ? pageOrder[index + 1] : undefined;
 
   const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const y = event.nativeEvent.contentOffset.y + 96;
+    const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
+    const y = contentOffset.y + 96;
+    const atBottom = contentOffset.y + layoutMeasurement.height >= contentSize.height - 4;
     let current: string | undefined;
     for (const entry of sorted) {
       const offset = offsets[entry.id];
-      if (offset !== undefined && offset <= y) current = entry.id;
+      if (offset !== undefined && (atBottom || offset <= y)) current = entry.id;
     }
     if (current !== activeId) setActiveId(current);
   };
@@ -195,14 +205,9 @@ function DocsPage({
           collapsable={false}
           style={[
             styles.main,
-            { paddingHorizontal: isMd ? 40 : 16, paddingTop: isMd ? 16 : 24 },
+            { paddingHorizontal: isMd ? 40 : 16, paddingTop: isMd ? 40 : 24 },
           ]}>
           <TocProvider registry={registry}>
-            {isMd && (
-              <View className="h-14 flex-row items-center justify-end">
-                <AppearanceControl {...theme} className="w-56" />
-              </View>
-            )}
             <View className="gap-3 pb-8">
               {group && (
                 <Typography.Paragraph type="body-sm" color="muted">
@@ -244,11 +249,11 @@ function DocsPage({
         </View>
       </ScrollView>
       {isXl && (
-        <View style={{ width: TOC_WIDTH }} className="pe-5 ps-4 pt-[72px]">
+        <View style={{ width: TOC_WIDTH }} className="pe-5 ps-4 pt-10">
           {sorted.length > 0 && (
             <ScrollView className="heroui-scrollbar" style={styles.fill}>
               <View className="gap-1 pb-8">
-                <Typography.Paragraph type="body-sm" weight="medium">
+                <Typography.Paragraph type="body-sm" color="muted">
                   On this page
                 </Typography.Paragraph>
                 {sorted.map((entry) => (
@@ -259,7 +264,7 @@ function DocsPage({
                     <Typography.Paragraph
                       type="body-sm"
                       color={entry.id === activeId ? 'default' : 'muted'}
-                      weight={entry.id === activeId ? 'medium' : 'normal'}>
+                      weight="normal">
                       {entry.title}
                     </Typography.Paragraph>
                   </PressableFeedback>

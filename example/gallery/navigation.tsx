@@ -49,15 +49,17 @@ export interface ThemeControlsProps {
   onColorSchemeChange: (scheme: ColorScheme) => void;
 }
 
-export function Wordmark() {
+export function Wordmark({ compact = false }: { compact?: boolean }) {
   return (
     <View className="flex-row items-center gap-2">
       <Typography.Paragraph weight="semibold">HeroUI</Typography.Paragraph>
-      <View className="rounded-full bg-background-secondary px-2 py-0.5">
-        <Typography.Paragraph type="body-xs" color="muted">
-          React Native adapter
-        </Typography.Paragraph>
-      </View>
+      {!compact && (
+        <View className="rounded-full bg-background-secondary px-2 py-0.5">
+          <Typography.Paragraph type="body-xs" color="muted">
+            React Native adapter
+          </Typography.Paragraph>
+        </View>
+      )}
     </View>
   );
 }
@@ -76,14 +78,14 @@ export function Navigation({ selected, onSelect }: NavigationProps) {
       {sidebar.map((section) => (
         <View key={section.title} className="gap-0.5 pb-4">
           <View className="h-9 justify-center px-2">
-            <Typography.Paragraph type="body-sm" weight="semibold">
+            <Typography.Paragraph type="body-sm" color="muted" weight="medium">
               {section.title}
             </Typography.Paragraph>
           </View>
           {section.groups.map((group) => (
             <View key={group.title} className="gap-0.5">
               <View className="px-2 pb-1 pt-4">
-                <Typography.Paragraph type="body-xs" color="muted" weight="medium">
+                <Typography.Paragraph type="body-sm" color="muted">
                   {group.title}
                 </Typography.Paragraph>
               </View>
@@ -101,7 +103,6 @@ export function Navigation({ selected, onSelect }: NavigationProps) {
                     <PressableFeedback.Highlight />
                     <Typography.Paragraph
                       type="body-sm"
-                      color={active ? 'default' : 'muted'}
                       weight={active ? 'medium' : 'normal'}>
                       {pageTitle(page)}
                     </Typography.Paragraph>

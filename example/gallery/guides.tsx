@@ -142,7 +142,7 @@ export const guides: Record<GuideId, Guide> = {
         body: `
 Each component page follows its HeroUI React documentation page: the **Usage** preview, every **Examples** preview, and **Customization**. Previews are adapted to this package's public exports. When an upstream preview depends on an API the adapter does not expose, the page lists it under **Upstream API differences** instead of silently omitting it.
 
-Pages in the **React Native Adapter** group cover components authored for this package; they have no HeroUI React counterpart.
+LoadingText, Markdown, PressableFeedback, and SegmentedControl are authored for this package and have no HeroUI React counterpart; they appear in the closest sidebar category and their pages have no upstream documentation link.
 `,
       },
       {

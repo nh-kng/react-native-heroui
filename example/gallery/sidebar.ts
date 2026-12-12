@@ -32,7 +32,7 @@ export const guideTitles: Record<GuideId, string> = {
   'dark-mode': 'Dark Mode',
 };
 
-/** Component groups follow the HeroUI React documentation sidebar order. */
+/** Component groups follow the HeroUI React documentation sidebar order; package-authored components join the closest category alphabetically. */
 const componentGroups = {
   Buttons: ['Button', 'CloseButton'],
   Forms: [
@@ -51,15 +51,14 @@ const componentGroups = {
   Navigation: ['Accordion', 'Tabs'],
   Overlays: ['Popover', 'Toast'],
   Collections: ['TagGroup'],
-  Controls: ['Slider', 'Switch'],
-  Feedback: ['Alert', 'Skeleton', 'Spinner'],
+  Controls: ['SegmentedControl', 'Slider', 'Switch'],
+  Feedback: ['Alert', 'LoadingText', 'Skeleton', 'Spinner'],
   Layout: ['Card', 'Separator', 'Surface'],
   Media: ['Avatar'],
   Pickers: ['Select'],
-  Typography: ['Typography'],
+  Typography: ['Markdown', 'Typography'],
   'Data Display': ['Chip'],
-  Utilities: ['ScrollShadow'],
-  'React Native Adapter': ['LoadingText', 'Markdown', 'PressableFeedback', 'SegmentedControl'],
+  Utilities: ['PressableFeedback', 'ScrollShadow'],
 } as const satisfies Record<string, readonly ComponentName[]>;
 
 type GroupedComponent = (typeof componentGroups)[keyof typeof componentGroups][number];

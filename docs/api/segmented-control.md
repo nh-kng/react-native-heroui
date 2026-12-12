@@ -44,7 +44,7 @@ On web, React Aria supplies TagGroup collection, focus, keyboard, typeahead, and
 
 The indicator uses Tabs' default track, segment, segment-foreground, muted, radius, and shadow tokens. Browser item refs and ResizeObserver refresh its relative bounds; native list/item layout events refresh its position and size. Initial positioning is immediate, later changes animate for 250 ms, and system reduced-motion preferences disable movement. Native also honors the provider's animation-disabled state. Web emits no visible indicator before client measurement. Native rebases the measured left-origin position when app-wide RTL mirrors the indicator anchor; a provider direction setting alone does not trigger that correction.
 
-The Expo example uses the existing theme state for System, Light, and Dark. Appearance sits in a bottom footer outside the component navigation ScrollView on desktop and in the mobile drawer, within the gallery's existing safe-area layout. Theme selection does not navigate or close the drawer.
+The Expo example uses the existing theme state for System, Light, and Dark. Appearance sits at the right of the gallery header from 768px and in a footer at the end of the mobile navigation drawer, outside the navigation ScrollView and within the gallery's safe-area layout. Theme selection does not navigate or close the drawer.
 
 ## Verification boundary
 
