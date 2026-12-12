@@ -1,6 +1,11 @@
 import { twMerge } from 'tailwind-merge';
 
-import type { MarkdownClassNames, MarkdownSlot, MarkdownTheme } from './markdown.types.js';
+import type {
+  MarkdownClassNames,
+  MarkdownProps,
+  MarkdownSlot,
+  MarkdownTheme,
+} from './markdown.types.js';
 
 export function markdownClass(
   slot: MarkdownSlot,
@@ -19,3 +24,36 @@ export const markdownWebTheme: MarkdownTheme = {
   accent: 'var(--color-accent)',
   link: 'var(--color-link)',
 };
+
+export interface MarkdownCodeLayout {
+  showLineNumbers: boolean;
+  wrapCodeLines: boolean;
+  showCopyButton: boolean;
+}
+
+export function markdownCodeLayout(
+  options: Pick<MarkdownProps, 'showLineNumbers' | 'wrapCodeLines' | 'showCopyButton'>
+): MarkdownCodeLayout {
+  return {
+    showLineNumbers: options.showLineNumbers ?? true,
+    wrapCodeLines: options.wrapCodeLines ?? false,
+    showCopyButton: options.showCopyButton ?? true,
+  };
+}
+
+export function markdownCodeLines(source: string): string[] {
+  return source.split('\n');
+}
+
+export function markdownCodeTextClass(
+  layout: Pick<MarkdownCodeLayout, 'showLineNumbers' | 'wrapCodeLines'>,
+  classes?: MarkdownClassNames
+): string {
+  return [
+    markdownClass('codeText', classes),
+    layout.showLineNumbers ? 'markdown__code-text--numbered' : '',
+    layout.wrapCodeLines ? 'markdown__code-text--wrap' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+}

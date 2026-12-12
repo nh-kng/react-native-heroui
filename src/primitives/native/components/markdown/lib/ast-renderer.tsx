@@ -1,21 +1,30 @@
-import { Fragment, useState } from 'react';
+import { Fragment } from 'react';
 import type { ReactNode } from 'react';
 import { Linking, Pressable, ScrollView, Text, View } from 'react-native';
 import type { TextStyle } from 'react-native';
 
+import { MarkdownCopyButton } from './copy-button.js';
 import { MarkdownImage } from './image.js';
 import { nativeMarkdownRule } from './render-rules.js';
-import { markdownMonospace, markdownStructure } from './styles.js';
+import {
+  codeGutterInset,
+  codeStyles,
+  markdownCodeDigitWidth,
+  markdownMonospace,
+  markdownStructure,
+} from './styles.js';
 import { MarkdownTable } from './table.js';
-import { Button } from '../../../../../components/button/button.native.js';
 import { MarkdownCallout } from '../../../../../components/markdown/callout.native.js';
-import { copyMarkdownCode } from '../../../../../components/markdown/markdown-copy.js';
 import {
   isNativeMarkdownUrl,
   markdownContext,
   shouldOpenMarkdownLink,
 } from '../../../../../components/markdown/markdown-policy.js';
-import { markdownClass } from '../../../../../components/markdown/markdown-presentation.js';
+import {
+  markdownClass,
+  markdownCodeLayout,
+  markdownCodeLines,
+} from '../../../../../components/markdown/markdown-presentation.js';
 import { resolveMarkdownReplacement } from '../../../../../components/markdown/markdown-renderers.js';
 import type {
   MarkdownCodeBlockContext,
@@ -36,17 +45,7 @@ function CodeBlock({
   context: MarkdownCodeBlockContext;
   options: MarkdownProps;
 }) {
-  const [state, setState] = useState<{
-    revision: string;
-    status: 'copying' | 'copied' | 'failed';
-  }>();
-  const status = state?.revision === context.revision ? state.status : undefined;
   const slot = (name: MarkdownSlot) => markdownClass(name, options.classNames);
-  const copy = async () => {
-    setState({ revision: context.revision, status: 'copying' });
-    const success = await copyMarkdownCode(context, options);
-    setState({ revision: context.revision, status: success ? 'copied' : 'failed' });
-  };
   return (
     <View
       className={
@@ -54,26 +53,78 @@ function CodeBlock({
           ? `${slot('codeBlock')} ${slot('mermaid')}`
           : slot('codeBlock')
       }>
-      <View className={slot('codeHeader')}>
-        <Typography.Paragraph type="body-xs" color="muted">
-          {context.language ?? 'Code'}
-        </Typography.Paragraph>
-        {options.onCopyCode && (
-          <Button
-            size="sm"
-            variant="ghost"
-            className={slot('copyButton')}
-            isDisabled={!context.isComplete || status === 'copying'}
-            onPress={copy}>
-            <Button.Label>
-              {status === 'copied' ? 'Copied' : status === 'failed' ? 'Retry copy' : 'Copy'}
-            </Button.Label>
-          </Button>
-        )}
-        {status === 'failed' && <Text accessibilityLiveRegion="polite">Copy failed</Text>}
-      </View>
+      <CodeLines context={context} options={options} />
+      {markdownCodeLayout(options).showCopyButton && (
+        <MarkdownCopyButton context={context} options={options} className={slot('copyButton')} />
+      )}
+    </View>
+  );
+}
+
+const hiddenFromAccessibility = {
+  accessibilityElementsHidden: true,
+  importantForAccessibility: 'no-hide-descendants',
+} as const;
+
+function CodeLines({
+  context,
+  options,
+}: {
+  context: MarkdownCodeBlockContext;
+  options: MarkdownProps;
+}) {
+  const layout = markdownCodeLayout(options);
+  const codeText = markdownClass('codeText', options.classNames);
+  const numberClass = markdownClass('codeLineNumber', options.classNames);
+  if (!layout.showLineNumbers) {
+    const text = (
+      <Text selectable className={codeText} style={markdownMonospace}>
+        {context.source}
+      </Text>
+    );
+    return layout.wrapCodeLines ? (
+      text
+    ) : (
       <ScrollView horizontal nestedScrollEnabled>
-        <Text selectable className={slot('codeText')} style={markdownMonospace}>
+        {text}
+      </ScrollView>
+    );
+  }
+  const lines = markdownCodeLines(context.source);
+  const gutterWidth = String(lines.length).length * markdownCodeDigitWidth + codeGutterInset;
+  if (layout.wrapCodeLines) {
+    return (
+      <View style={codeStyles.wrappedLines}>
+        {lines.map((line, index) => (
+          <View key={index} style={markdownStructure.row}>
+            <Text
+              {...hiddenFromAccessibility}
+              className={numberClass}
+              style={[markdownMonospace, codeStyles.wrappedNumber, { minWidth: gutterWidth }]}>
+              {index + 1}
+            </Text>
+            <Text
+              selectable
+              className={codeText}
+              style={[markdownMonospace, codeStyles.wrappedLine]}>
+              {line || ' '}
+            </Text>
+          </View>
+        ))}
+      </View>
+    );
+  }
+  return (
+    <View style={markdownStructure.row}>
+      <View {...hiddenFromAccessibility} style={[codeStyles.gutter, { minWidth: gutterWidth }]}>
+        {lines.map((_, index) => (
+          <Text key={index} className={numberClass} style={markdownMonospace}>
+            {index + 1}
+          </Text>
+        ))}
+      </View>
+      <ScrollView horizontal nestedScrollEnabled style={markdownStructure.content}>
+        <Text selectable className={codeText} style={markdownMonospace}>
           {context.source}
         </Text>
       </ScrollView>

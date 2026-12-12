@@ -79,7 +79,7 @@ function MeasuredRows({
           ))
         )}
       </View>
-      {tableRows.map((row) => (
+      {tableRows.map((row, rowIndex) => (
         <View
           key={row.key}
           className={markdownClass('tableRow', classNames)}
@@ -91,7 +91,10 @@ function MeasuredRows({
                 cell.type === 'th' ? 'tableHeader' : 'tableCell',
                 classNames
               )}
-              style={{ width: widths[column], flexShrink: 0 }}>
+              style={[
+                { width: widths[column], flexShrink: 0 },
+                rowIndex === tableRows.length - 1 && { borderBottomWidth: 0 },
+              ]}>
               {renderCell(cell)}
             </View>
           ))}

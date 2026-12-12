@@ -181,16 +181,20 @@ test('web browser controls and package scrollbars follow the active theme', () =
 });
 
 test('Markdown defaults compile into the web stylesheet with scoped slots and semantic tokens', () => {
-  for (const slot of ['root', 'heading', 'paragraph', 'inline-code', 'code-block', 'code-header', 'code-text', 'link', 'quote', 'list', 'list-item', 'list-marker', 'task-marker', 'table', 'table-header', 'table-cell', 'image', 'separator', 'math']) assert.ok(css.includes(`.markdown__${slot}`), slot);
+  for (const slot of ['root', 'heading', 'paragraph', 'inline-code', 'code-block', 'code-copy', 'code-text', 'link', 'quote', 'list', 'list-item', 'list-marker', 'task-marker', 'table', 'table-header', 'table-cell', 'image', 'separator', 'math']) assert.ok(css.includes(`.markdown__${slot}`), slot);
   assert.match(css, /\.markdown__code-text\s*\{[^}]*overflow-x: auto/);
+  assert.match(css, /\.markdown__code-text--wrap\s*\{[^}]*white-space: pre-wrap/);
+  assert.match(css, /\.markdown__code-text--numbered\.markdown__code-text--wrap > code\s*\{[^}]*display: grid/);
+  assert.match(css, /\.markdown__code-line-number\s*\{[^}]*user-select: none/);
+  assert.match(css, /\.markdown__code-line-number\s*\{[^}]*color: var\(--color-border-tertiary\)/);
   assert.match(css, /\.markdown__quote\s*\{[^}]*border-inline-start-width: 3px/);
   assert.match(css, /\.markdown__table-scroll\s*\{[^}]*overflow-x: auto/);
-  assert.match(css, /\.markdown__table-scroll\s*\{[^}]*scrollbar-width: none/);
-  assert.match(css, /\.markdown__table\s*\{[^}]*width: max-content;[^}]*min-width: 100%/);
-  assert.match(css, /\.markdown__table-controls\[hidden\]\s*\{[^}]*display: none/);
-  assert.match(css, /\.markdown__table-scroll-track\s*\{[^}]*touch-action: none/);
-  assert.match(css, /\.markdown__table-scroll-thumb\s*\{[^}]*background-color: var\(--color-muted\)/);
-  assert.ok(css.includes('.markdown__table-scroll-track:focus-visible'));
+  assert.match(css, /\.markdown__table\s*\{[^}]*border-radius: var\(--radius-lg\);[^}]*overflow: hidden/);
+  assert.match(css, /\.markdown__table-content\s*\{[^}]*width: max-content;[^}]*min-width: 100%/);
+  assert.match(css, /\.markdown__code-text,\s*\.markdown__code-scroll,\s*\.markdown__table-scroll\s*\{[^}]*scrollbar-color: (?:transparent transparent|#0000 #0000)/);
+  const revealed = [...css.matchAll(/([^{}]+)\{[^{}]*scrollbar-color: var\(--color-muted\)/g)].map((match) => match[1]).join();
+  for (const selector of ['.markdown__code-block:hover', '.markdown__table:hover .markdown__table-scroll', '.markdown__table-scroll:focus-visible']) assert.ok(revealed.includes(selector), selector);
+  assert.match(css, /\.markdown__code-copy\s*\{[^}]*position: absolute/);
   assert.match(css, /\.markdown__link\s*\{[^}]*color: var\(--color-link\)/);
   const shared = readFileSync(path.join(root, 'styles/shared/components/index.css'), 'utf8');
   assert.ok(shared.includes("@import './markdown.css'"));

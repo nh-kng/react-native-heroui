@@ -5,20 +5,22 @@ import {
   createElement,
   Fragment,
   useContext,
-  useEffect,
   useMemo,
   useState,
 } from 'react';
 import type { ComponentProps, HTMLAttributes } from 'react';
 import { jsx, jsxs } from 'react/jsx-runtime';
 
+import { MarkdownCopyButton } from './copy-button.js';
 import { createMarkdownProcessor, parseMarkdownWeb } from './parser.js';
-import { MarkdownTableScroll } from './table-scroll.js';
-import { Button } from '../../../../components/button/button.web.js';
 import { MarkdownCallout } from '../../../../components/markdown/callout.web.js';
-import { copyMarkdownCode } from '../../../../components/markdown/markdown-copy.js';
 import { shouldOpenMarkdownLink } from '../../../../components/markdown/markdown-policy.js';
-import { markdownClass } from '../../../../components/markdown/markdown-presentation.js';
+import {
+  markdownClass,
+  markdownCodeLayout,
+  markdownCodeLines,
+  markdownCodeTextClass,
+} from '../../../../components/markdown/markdown-presentation.js';
 import { resolveMarkdownReplacement } from '../../../../components/markdown/markdown-renderers.js';
 import type {
   MarkdownCodeBlockContext,
@@ -42,7 +44,7 @@ function useSlot(slot: MarkdownSlot, className?: string) {
 }
 
 function element(
-  tag: 'blockquote' | 'ul' | 'ol' | 'li' | 'table' | 'tr' | 'th' | 'td',
+  tag: 'blockquote' | 'ul' | 'ol' | 'li' | 'tr' | 'th' | 'td',
   slot: MarkdownSlot
 ) {
   return function MarkdownElement({ node: _node, className, ...props }: ElementProps) {
@@ -183,27 +185,15 @@ function CodeBlock({
   context: MarkdownCodeBlockContext;
   options: MarkdownProps;
 }) {
-  const [clipboardAvailable, setClipboardAvailable] = useState(false);
-  useEffect(() => {
-    setClipboardAvailable(
-      typeof navigator !== 'undefined' && typeof navigator.clipboard?.writeText === 'function'
-    );
-  }, []);
-  const [state, setState] = useState<{
-    revision: string;
-    status: 'copying' | 'copied' | 'failed';
-  }>();
-  const status = state?.revision === context.revision ? state.status : undefined;
-  const writer =
-    typeof navigator !== 'undefined' && navigator.clipboard?.writeText
-      ? (source: string) => navigator.clipboard.writeText(source)
-      : undefined;
-  const copy = async () => {
-    setState({ revision: context.revision, status: 'copying' });
-    const success = await copyMarkdownCode(context, options, writer);
-    setState({ revision: context.revision, status: success ? 'copied' : 'failed' });
-  };
   const slot = (name: MarkdownSlot) => markdownClass(name, options.classNames);
+  const layout = markdownCodeLayout(options);
+  const lines = layout.showLineNumbers ? markdownCodeLines(context.source) : [];
+  const numberedRows = layout.showLineNumbers && layout.wrapCodeLines;
+  const lineNumber = (index: number) => (
+    <span key={index} className={slot('codeLineNumber')} aria-hidden="true">
+      {index + 1}
+    </span>
+  );
   return (
     <div
       className={
@@ -211,27 +201,30 @@ function CodeBlock({
           ? `${slot('codeBlock')} ${slot('mermaid')}`
           : slot('codeBlock')
       }>
-      <div className={slot('codeHeader')}>
-        <span>{context.language ?? 'Code'}</span>
-        {(options.onCopyCode || clipboardAvailable) && (
-          <Button
-            size="sm"
-            variant="ghost"
-            className={slot('copyButton')}
-            isDisabled={!context.isComplete || status === 'copying'}
-            onPress={copy}>
-            <Button.Label>
-              {status === 'copied' ? 'Copied' : status === 'failed' ? 'Retry copy' : 'Copy'}
-            </Button.Label>
-          </Button>
+      <div className="markdown__code-body">
+        {layout.showLineNumbers && !numberedRows && (
+          <div className="markdown__code-gutter" aria-hidden="true">
+            {lines.map((_, index) => lineNumber(index))}
+          </div>
         )}
-        <span className="markdown__copy-status" role="status">
-          {status === 'copied' ? 'Code copied' : status === 'failed' ? 'Copy failed' : ''}
-        </span>
+        <pre className={markdownCodeTextClass(layout, options.classNames)}>
+          <code>
+            {numberedRows
+              ? lines.map((line, index) => (
+                  <Fragment key={index}>
+                    {lineNumber(index)}
+                    <span className="markdown__code-line">
+                      {index < lines.length - 1 ? `${line}\n` : line}
+                    </span>
+                  </Fragment>
+                ))
+              : context.source}
+          </code>
+        </pre>
       </div>
-      <pre className={slot('codeText')}>
-        <code>{context.source}</code>
-      </pre>
+      {layout.showCopyButton && (
+        <MarkdownCopyButton context={context} options={options} className={slot('copyButton')} />
+      )}
     </div>
   );
 }
@@ -309,9 +302,11 @@ export const markdownWebComponents = {
   li: MarkdownListItem,
   table: function MarkdownTable({ node: _node, className, ...props }: ElementProps) {
     return (
-      <MarkdownTableScroll>
-        <table {...props} className={useSlot('table', className)} />
-      </MarkdownTableScroll>
+      <div className={useSlot('table', className)}>
+        <div className="markdown__table-scroll" tabIndex={0} role="region" aria-label="Table">
+          <table {...props} className="markdown__table-content" />
+        </div>
+      </div>
     );
   },
   tr: element('tr', 'tableRow'),

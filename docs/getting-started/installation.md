@@ -16,6 +16,12 @@ pnpm exec expo install react react-dom react-native react-native-gesture-handler
 
 LoadingText uses the required MaskedView peer on native; the SDK 57 example pins `0.3.2`. After adding a native dependency, rebuild an existing native host so its binary includes the package. The adapter itself adds no native module code.
 
+Markdown's native Copy button uses the optional `expo-clipboard` peer. Install it when you render Markdown code blocks on native, unless you pass `onCopyCode` or set `showCopyButton={false}`:
+
+```sh
+pnpm exec expo install expo-clipboard
+```
+
 Uniwind's Metro integration compiles the shared global CSS for native and web. No separate Tailwind PostCSS plugin is required for this setup; see [quick start](quick-start.md).
 
 The package peer list and SDK 57 example versions are summarized in [requirements](requirements.md).

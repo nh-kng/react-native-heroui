@@ -107,7 +107,7 @@
       "transformations": [
         "Strict TypeScript conversion with local .js imports; narrowed synchronous API and package integration.",
         "Phase 2 replaces basic presentation with package typography, explicit token-based slots, and rich-content composition; structural layout remains separate from semantic styling.",
-        "Added overflow-only horizontal table controls with a persistent draggable scrollbar."
+        "Added horizontal table scrolling inside a rounded container."
       ]
     },
     {
@@ -389,7 +389,7 @@
       "sources": [],
       "transformations": [
         "Locally authored Phase 2 integration for typed presentation, safe parser extensions, clipboard services, or measured native layout; no application source is copied.",
-        "Added overflow-only horizontal table controls with a persistent draggable scrollbar."
+        "Added horizontal table scrolling inside a rounded container."
       ]
     },
     {
@@ -414,7 +414,7 @@
       "sources": [],
       "transformations": [
         "Locally authored Phase 2 integration for typed presentation, safe parser extensions, clipboard services, or measured native layout; no application source is copied.",
-        "Added overflow-only horizontal table controls with a persistent draggable scrollbar."
+        "Added horizontal table scrolling inside a rounded container."
       ]
     },
     {
@@ -478,15 +478,7 @@
       "kind": "authored",
       "sources": [],
       "transformations": [
-        "Package-owned horizontal table scrolling, overflow controls, accessible persistent scrollbar, and platform offset handling."
-      ]
-    },
-    {
-      "local": "src/primitives/web/components/markdown/table-scroll.tsx",
-      "kind": "authored",
-      "sources": [],
-      "transformations": [
-        "Package-owned horizontal table scrolling, overflow controls, accessible persistent scrollbar, and platform offset handling."
+        "Package-owned horizontal table scrolling with the platform indicator and right-to-left offset handling."
       ]
     },
     {
@@ -494,7 +486,47 @@
       "kind": "authored",
       "sources": [],
       "transformations": [
-        "Package-owned horizontal table scrolling, overflow controls, accessible persistent scrollbar, and platform offset handling."
+        "Package-owned horizontal table scrolling with the platform indicator and right-to-left offset handling."
+      ]
+    },
+    {
+      "local": "src/components/markdown/markdown-copy-icons.ts",
+      "kind": "authored",
+      "sources": [],
+      "transformations": [
+        "Locally authored copy status icon mapping; Lucide SVG geometry retains its license notice."
+      ]
+    },
+    {
+      "local": "src/components/markdown/use-markdown-copy.ts",
+      "kind": "authored",
+      "sources": [],
+      "transformations": [
+        "Locally authored code-block copy control and status handling."
+      ]
+    },
+    {
+      "local": "src/primitives/web/components/markdown/copy-button.tsx",
+      "kind": "authored",
+      "sources": [],
+      "transformations": [
+        "Locally authored code-block copy control and status handling."
+      ]
+    },
+    {
+      "local": "src/primitives/native/components/markdown/lib/copy-button.tsx",
+      "kind": "authored",
+      "sources": [],
+      "transformations": [
+        "Locally authored code-block copy control and status handling."
+      ]
+    },
+    {
+      "local": "src/primitives/native/components/markdown/lib/clipboard.ts",
+      "kind": "authored",
+      "sources": [],
+      "transformations": [
+        "Locally authored loader for the optional expo-clipboard peer used by native code-block copying."
       ]
     }
   ],

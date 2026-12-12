@@ -10,6 +10,9 @@ import {
 } from '../build/web/components/markdown/markdown-policy.js';
 import {
   markdownClass,
+  markdownCodeLayout,
+  markdownCodeLines,
+  markdownCodeTextClass,
   markdownWebTheme,
 } from '../build/web/components/markdown/markdown-presentation.js';
 import { resolveMarkdownReplacement } from '../build/web/components/markdown/markdown-renderers.js';
@@ -236,10 +239,10 @@ test('table columns follow measured maxima, distribute spare width and cap long 
 // Inspect created elements without mounting React, React Native, or a renderer.
 const boundaryModules = {
   'react-native': `export const Linking = { calls: [], openURL(url) { this.calls.push(url); return Promise.resolve(); } }; export const Text = 'Text', View = 'View', Pressable = 'Pressable', ScrollView = 'ScrollView'; export const Platform = { OS: 'ios' };`,
-  'button.native.js': `export const Button = Object.assign(function Button(){}, { Label: 'Button.Label' });`,
   'typography.native.js': `export const Typography = { Heading: 'Typography.Heading', Paragraph: 'Typography.Paragraph' };`,
   'separator.native.js': `export const Separator = 'Separator';`,
   'callout.native.js': `export const MarkdownCallout = 'MarkdownCallout';`,
+  './copy-button.js': `export const MarkdownCopyButton = 'MarkdownCopyButton';`,
   './image.js': `export const MarkdownImage = 'MarkdownImage';`,
   './table.js': `export const MarkdownTable = 'MarkdownTable';`,
 };
@@ -373,4 +376,48 @@ test('native text split around block images retains body typography and emphasis
           !elements(props.children).some(({ type }) => type === 'MarkdownImage' || type === 'View')
       )
   );
+});
+
+test('code layout defaults to line numbers and copying without wrapping and reaches code-block hooks', () => {
+  assert.deepEqual(markdownCodeLayout({}), {
+    showLineNumbers: true,
+    wrapCodeLines: false,
+    showCopyButton: true,
+  });
+  const changed = { showLineNumbers: false, wrapCodeLines: true, showCopyButton: false };
+  assert.deepEqual(markdownCodeLayout(changed), changed);
+  assert.deepEqual(markdownCodeLines('  a\n\n\tb'), ['  a', '', '\tb']);
+  assert.equal(
+    markdownCodeTextClass({ showLineNumbers: true, wrapCodeLines: true }, { codeText: 'p-2' }),
+    'markdown__code-text p-2 markdown__code-text--numbered markdown__code-text--wrap'
+  );
+  assert.equal(
+    markdownCodeTextClass({ showLineNumbers: false, wrapCodeLines: false }),
+    'markdown__code-text'
+  );
+  const seen = [];
+  const record = (_, { showLineNumbers, wrapCodeLines, showCopyButton }) => {
+    seen.push([showLineNumbers, wrapCodeLines, showCopyButton]);
+    return 'code';
+  };
+  resolveMarkdownReplacement(code, { renderCodeBlock: record });
+  resolveMarkdownReplacement(
+    { ...code, language: 'mermaid' },
+    { renderMermaid: record, ...changed }
+  );
+  assert.deepEqual(seen, [
+    [true, false, true],
+    [false, true, false],
+  ]);
+});
+
+test('native code blocks include the Copy button unless it is turned off', () => {
+  const hasCopy = (options) => {
+    const block = elements(
+      renderMarkdownNative(parseMarkdownNative('```ts\ncode\n```'), options, markdownWebTheme)
+    ).find(({ type }) => type.name === 'CodeBlock');
+    return elements(block.type(block.props)).some(({ type }) => type === 'MarkdownCopyButton');
+  };
+  assert.equal(hasCopy({ children: '' }), true);
+  assert.equal(hasCopy({ children: '', showCopyButton: false }), false);
 });

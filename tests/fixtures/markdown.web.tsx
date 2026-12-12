@@ -50,3 +50,16 @@ export const callouts = <><Callout {...calloutProps} /><MarkdownCallout type="no
 export const invalidCallout = <Callout type="info">Body</Callout>;
 // @ts-expect-error Callouts require children, including null for an empty body.
 export const missingCalloutChildren = <Callout type="note" />;
+
+export const codeLayout = <Markdown showLineNumbers={false} wrapCodeLines classNames={{ codeLineNumber: 'text-accent' }} renderCodeBlock={(context, { showLineNumbers, wrapCodeLines, className }) => `${code(context)}:${showLineNumbers}:${wrapCodeLines}:${className}`}>source</Markdown>;
+// @ts-expect-error Line numbers are toggled with a boolean.
+export const invalidLineNumbers = <Markdown showLineNumbers="yes">source</Markdown>;
+export const hiddenCopy = (
+  <Markdown
+    showCopyButton={false}
+    renderCodeBlock={(context, { showCopyButton }) => `${code(context)}:${showCopyButton}`}>
+    source
+  </Markdown>
+);
+// @ts-expect-error The Copy button is toggled with a boolean.
+export const invalidCopyButton = <Markdown showCopyButton="no">source</Markdown>;

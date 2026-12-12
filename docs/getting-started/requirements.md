@@ -14,7 +14,7 @@ The library is a JavaScript and TypeScript adapter package. A host app must prov
 
 The root `package.json` lists all required peers, including React Aria and native support packages. The example uses the Expo SDK 57 bundled versions for its React Native peers. It has no custom native module, autolinking configuration, or development-client requirement.
 
-The optional `@gorhom/bottom-sheet`, `expo-blur`, and `react-native-screens` peers retain the baseline's optional native integrations. See `package.json` for their ranges.
+The optional `@gorhom/bottom-sheet`, `expo-blur`, and `react-native-screens` peers retain the baseline's optional native integrations. The optional `expo-clipboard` peer enables the built-in native Copy button on [Markdown code blocks](../api/markdown.md#copying). See `package.json` for their ranges.
 
 Use a Node.js and pnpm version compatible with the selected Expo SDK and React Native release. The repository pins pnpm `10.32.1` and keeps a single lockfile.
 

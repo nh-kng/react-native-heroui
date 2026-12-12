@@ -8,9 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Added Markdown code-block layout options on web and native: `showLineNumbers` (default `true`) shows a line-number gutter and `wrapCodeLines` (default `false`) wraps long lines instead of scrolling them. Custom `renderCodeBlock` and `renderMermaid` hooks receive both values through the new `MarkdownCodeBlockPresentation`, and the new `codeLineNumber` class-name slot styles the gutter, which defaults to the `--color-border-tertiary` token.
 - Added Link for destination navigation with a required `href`, shared disabled state, accessible name, `onNavigate` router integration, and `onNavigationError`, plus root/subpath exports, typed platform props, and refs. Web uses the pinned React Link and scopes `onNavigate` to a React Aria router; native uses the pinned LinkButton with link semantics and React Native `Linking`.
 - Added SkeletonGroup with a shared `isLoading` and `isSkeletonOnly` root, Items that inherit the nearest group's loading state, root/subpath exports, typed platform props, and web refs. Native promotes the pinned HeroUI Native SkeletonGroup; web is a package-authored provider over Skeleton.
-- Added overflow-only Markdown table controls on web and native, with paging arrows, a persistent draggable scrollbar, touch scrolling, web Shift+wheel and keyboard support, RTL offset handling, and reduced-motion support.
+- Added horizontally scrolling Markdown tables on web and native, with a rounded container that stays in place, a thin web scrollbar shown on hover or keyboard focus, the platform scroll indicator on native, and right-to-left support.
+- Added `showCopyButton` (default `true`) to show or hide the Copy button on Markdown code blocks, also passed to custom code-block renderers, and built-in native copying through the new optional `expo-clipboard` peer (`>=8.0.0`). Without that peer or `onCopyCode`, native hides the button and logs one development warning; `onCopyCode` still takes precedence.
 - Added GitHub-style Markdown callouts on web and native, with shared marker detection, custom titles, nested content, Lucide icons, theme-aware Alert presentation, and reusable Callout exports.
 - Added LoadingText with shared text, variant, and size props, directional glyph shimmer, pulse and static modes, reduced-motion support, root/subpath exports, typed platform props and refs, documentation, and package-authored gallery examples. Native requires the new `@react-native-masked-view/masked-view` peer (`^0.3.2`); the example pins `0.3.2`.
 - Added source-owned Markdown for web and native with typed renderers, math, streaming, safe links, optional sanitized web HTML, theming, code copying, improved native rendering, gallery examples, and migration guidance. Native footnotes and bare-URL autolinking remain unsupported.
@@ -24,6 +26,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Markdown code blocks no longer have a header or language caption. An always-visible Copy icon stays at the top right instead, and the `codeHeader` class-name slot is removed; style the button with `copyButton`.
+- The Markdown `table` class-name slot now styles the outer container on web, matching native, instead of the `<table>` element.
+- Default Markdown code blocks now show line numbers. Pass `showLineNumbers={false}` to restore the previous gutterless layout; copied code is unchanged.
 - Unrecognized uppercase Markdown callout markers such as `[!UNKNOWN]` now render a gray `default` callout with an info icon, titled after the marker, instead of an ordinary blockquote. `CalloutType` and `Callout` accept the new `default` type. Lowercase and malformed markers remain ordinary blockquotes.
 - Restyled Markdown callouts to match blockquotes by default on web and native: a 3px inline-start semantic border instead of a full outline, the large radius instead of `--radius-3xl`, and blockquote padding, keeping the semantic background, icon, and title colors. Override the `callout` class-name slot to restore a different shape.
 - Restyled the Expo gallery after the HeroUI React documentation layout: a grouped 264px sidebar with Getting Started guides and upstream component categories, a mobile top bar and drawer, an "On this page" column from 1280px, breadcrumbs, descriptions, upstream links, previous/next navigation, framed previews, and Usage, Examples, and Customization sections on component pages.

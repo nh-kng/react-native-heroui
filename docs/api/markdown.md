@@ -12,7 +12,7 @@ export function Article({ source }: { source: string }) {
 }
 ```
 
-The root import also exports `Markdown` and its types. Follow the normal [stylesheet setup](../getting-started/quick-start.md); Markdown rules load through the existing shared, native, and web entries. No message model, role palette, toast service, diagram engine, syntax highlighter, clipboard module, or WebView is installed.
+The root import also exports `Markdown` and its types. Follow the normal [stylesheet setup](../getting-started/quick-start.md); Markdown rules load through the existing shared, native, and web entries. No message model, role palette, toast service, diagram engine, syntax highlighter, clipboard module, or WebView is installed. Native copying uses the optional `expo-clipboard` peer.
 
 ## Contract
 
@@ -23,7 +23,10 @@ The root import also exports `Markdown` and its types. Follow the normal [styles
 | `classNames?: MarkdownClassNames` | Typed classes for owned element slots. |
 | `isStreaming?: boolean` | Defaults to `false`; unfinished fences/display math remain readable without invoking expensive replacement hooks. |
 | `onLinkPress?: (url: string) => boolean \| void` | Runs after URL validation; returning `false` cancels default navigation on either platform. |
-| `onCopyCode?` | Host clipboard service receiving the code-block context; may return `void` or `Promise<void>`. Overrides browser copying. |
+| `showLineNumbers?: boolean` | Defaults to `true`; shows a line-number gutter in default code blocks. |
+| `wrapCodeLines?: boolean` | Defaults to `false`, which scrolls long code lines horizontally; `true` wraps them. |
+| `showCopyButton?: boolean` | Defaults to `true`; shows the Copy button in default code blocks. On native it needs the optional `expo-clipboard` peer or `onCopyCode`. |
+| `onCopyCode?` | Host clipboard service receiving the code-block context; may return `void` or `Promise<void>`. Overrides the built-in web and native copying. |
 | `onCopySuccess?` | Receives the context after the clipboard service completes. |
 | `onCopyError?` | Receives `(error: unknown, context)` when copying fails. |
 | `renderCodeBlock?`, `renderMath?`, `renderMermaid?` | Synchronous replacement hooks receiving `(context, presentation)`. |
@@ -34,7 +37,7 @@ Platform props are ignored on the inactive platform. Children, root class names,
 
 ### Customization and precedence
 
-`MarkdownSlot` contains `root`, `heading`, `paragraph`, `inlineCode`, `codeBlock`, `codeHeader`, `codeText`, `copyButton`, `link`, `quote`, `list`, `listItem`, `listMarker`, `taskMarker`, `table`, `tableRow`, `tableHeader`, `tableCell`, `image`, `separator`, `math`, and `mermaid`. `classNames` is a partial map from these names to strings. Defaults use existing foreground, muted, surface, border, accent, link, radius, and typography tokens. There is no second Markdown palette.
+`MarkdownSlot` contains `root`, `heading`, `paragraph`, `inlineCode`, `codeBlock`, `codeText`, `codeLineNumber`, `copyButton`, `link`, `quote`, `list`, `listItem`, `listMarker`, `taskMarker`, `table`, `tableRow`, `tableHeader`, `tableCell`, `image`, `separator`, `math`, and `mermaid`. `classNames` is a partial map from these names to strings. Defaults use existing foreground, muted, surface, border, accent, link, radius, and typography tokens. There is no second Markdown palette.
 
 Package slot classes precede explicit slot classes, merged with the package's Tailwind class convention. Root `className` follows `classNames.root`; platform root styles override root styling. Root overrides do not recursively restyle all child slots. Custom renderer output owns its internal presentation; use the supplied presentation class intentionally. Table header and cell slots style cell containers; native text weight is supplied by Typography. Inline slots must preserve text flow.
 
@@ -53,9 +56,13 @@ Blockquotes, callouts, and tables use the same large radius token (`--radius-lg`
 
 ### Copying
 
-Default fenced and indented code blocks show a language caption and scroll horizontally. Copy writes `context.source` exactly, including interior whitespace and excluding fence markers and the parser's synthetic final newline. Incomplete streaming blocks cannot be copied.
+Default fenced and indented code blocks show a line-number gutter and scroll long lines horizontally beside it. They have no header or language caption; `context.language` remains available to `renderCodeBlock`. Set `showLineNumbers={false}` to hide the gutter or `wrapCodeLines` to wrap long lines; with both, each number stays aligned with the first row of its line. Line numbers use the softer `--color-border-tertiary` token, are hidden from assistive technology, are excluded from text selection on web, and are never copied. On web, wrapped lines also break long unbroken tokens; on native, the gutter is sized for monospace digits at the default code size, and wrapped lines with numbers are selectable one line at a time. Copy writes `context.source` exactly, including interior whitespace and excluding fence markers and the parser's synthetic final newline. Incomplete streaming blocks cannot be copied.
 
-Web shows Copy when `navigator.clipboard.writeText` or a host callback is available. Native shows Copy only when `onCopyCode` is supplied. Connect your host clipboard service without adding a native module to this package:
+An icon-only Copy button stays at the top right of the block while code scrolls beneath it, and is always visible rather than appearing on hover. Web uses `navigator.clipboard.writeText`, which browsers expose only on secure origins and localhost. Set `showCopyButton={false}` to remove it.
+
+Native uses the optional `expo-clipboard` peer (`>=8.0.0`). Install it with `pnpm exec expo install expo-clipboard`, then rebuild any existing native host so its binary includes the module. Bare React Native apps need Expo modules for this package, or can supply `onCopyCode` with another clipboard library. When neither the platform clipboard nor `onCopyCode` is available, the button is not rendered; native development builds log one warning explaining why.
+
+Supply `onCopyCode` to use your own clipboard service on either platform:
 
 ```tsx
 <Markdown
@@ -67,13 +74,13 @@ Web shows Copy when `navigator.clipboard.writeText` or a host callback is availa
 </Markdown>
 ```
 
-`clipboard` and `setNotice` are consumer-owned services. A rejected clipboard operation triggers the error callback and a retry label; success changes the button label to Copied. Replacing a code block with a custom renderer also replaces its default copy control.
+`clipboard` and `setNotice` are consumer-owned services. A rejected clipboard operation triggers the error callback. The icon changes to a check or a cross for two seconds, and the result is announced to assistive technology. Replacing a code block with a custom renderer also replaces its default copy control; the renderer receives `presentation.showCopyButton` so it can honor the setting.
 
 ### Optional renderer hooks
 
 `MarkdownBlockContext` contains `source`, `id`, `revision`, and `isComplete`. `MarkdownCodeBlockContext` adds `language: string | undefined`; `MarkdownMathContext` adds `mode: 'inline' | 'display'`. Existing callbacks taking only the first argument remain valid. `MarkdownRenderResult` excludes promises.
 
-The second argument, `MarkdownPresentation`, contains `className` and `theme`. `MarkdownTheme` provides `foreground`, `muted`, `surface`, `border`, `accent`, and `link`. Web values are CSS references such as `var(--color-foreground)`; native values are resolved Uniwind colors. Engines requiring concrete browser colors must resolve the CSS references in their own integration. Native theme changes update resolved colors; web CSS references follow the cascade. Engines own browser color resolution and subscriptions. Theme presentation is separate from structural block identity.
+The second argument, `MarkdownPresentation`, contains `className` and `theme`. `renderCodeBlock` and `renderMermaid` receive `MarkdownCodeBlockPresentation`, which adds the resolved `showLineNumbers` and `wrapCodeLines` values so custom code surfaces can follow the same layout options. `MarkdownTheme` provides `foreground`, `muted`, `surface`, `border`, `accent`, and `link`. Web values are CSS references such as `var(--color-foreground)`; native values are resolved Uniwind colors. Engines requiring concrete browser colors must resolve the CSS references in their own integration. Native theme changes update resolved colors; web CSS references follow the cascade. Engines own browser color resolution and subscriptions. Theme presentation is separate from structural block identity.
 
 Return `undefined` for the package fallback or `null` to omit output. Mermaid first tries `renderMermaid`, then `renderCodeBlock`, then the default code surface. Math falls back to readable monospace source. Inline math output must be safe within native `Text` and web inline text. Hooks own engine lifecycle and accessibility; do not trigger services during render.
 
@@ -87,9 +94,9 @@ Return `undefined` for the package fallback or `null` to omit output. Mermaid fi
 | Nested lists, ordered starts, tight/loose spacing | Semantic lists with owned visual markers | Separate markers and content containers |
 | Task lists | Disabled GFM checkboxes | Read-only checked/unchecked markers with accessibility state |
 | Footnotes and bare-URL autolinking | GFM | No footnote semantics; bare URLs remain text; explicit links/autolinks work |
-| Tables | Semantic table with horizontal overflow | Measured columns, distinguished header, horizontal scrolling |
+| Tables | Semantic table in a scrolling, rounded container | Measured columns, distinguished header, horizontal scrolling |
 | Images | HTTP(S)/relative references, intrinsic dimensions, lazy loading and alt fallback | HTTP(S), bounded width, intrinsic aspect ratio, loading label and alt fallback |
-| Inline/fenced/indented code | Owned monospace presentation and optional Copy | Same presentation; copying needs a host callback |
+| Inline/fenced/indented code | Owned monospace presentation and optional Copy | Same presentation; copying uses the optional `expo-clipboard` peer or a host callback |
 | Math | Double-dollar syntax, `\(...\)` inline, standalone `\[...\]` display | Same syntax; display delimiters may occupy their own lines |
 | Mermaid | Fenced source or configured hook | Fenced source or configured hook |
 | Raw HTML | Literal by default; sanitized opt-in | Literal; no HTML interpretation |
@@ -101,11 +108,11 @@ Unordered lists use enlarged foreground bullets at every nesting level. Read-onl
 
 ### Table scrolling
 
-Tables scroll horizontally within the available width on web and native. Overflowing tables show a bottom strip with left/right arrows and a persistent draggable scrollbar. Arrows move 80% of the viewport and disable at their corresponding boundary; pressing the track pages toward that position. The thumb represents the visible proportion of the table, with a 24-unit minimum where space permits. Tables that fit hide the strip.
+Tables scroll horizontally within the available width on web and native. The `table` slot styles the outer container, which owns the border, large radius, and clipping, so the corners stay in place while the content scrolls. The last row has no bottom border of its own.
 
-Use touch swipes, browser horizontal wheel/trackpad input, Shift+wheel, arrow buttons, or thumb dragging. Vertical wheel input continues scrolling the page, and web cell content retains normal text selection and link behavior. Web scrollbar keyboard controls support Left/Right, Page Up/Down, Home, and End; native exposes an adjustable accessibility control. Arrow and track paging respect reduced motion. Controls follow scrolling, resizing, and content changes, preserving the current position where possible and clamping when content shrinks. Each table has independent state.
+On web, tables and code blocks share one thin scrollbar in the muted color. It appears while the pointer is over the block or the scrolling region has keyboard focus, stays visible on devices without hover, and reserves its space so content does not shift. Browsers without `scrollbar-color` support use their own scrollbar. The table region is focusable, and scrolling uses the browser's own wheel, trackpad, touch, and arrow-key behavior, including right-to-left direction. On native, tables and code blocks use the platform's horizontal scroll indicator.
 
-The native scroll viewport uses physical left-to-right coordinates while the inner table preserves the provider's reading direction; RTL tables initially show their right edge. Web normalizes RTL browser offsets. The custom scrollbar replaces the platform indicator so it remains visible during overflow regardless of operating-system scrollbar preferences. These controls are internal and add no public props or slots.
+The native scroll viewport uses physical left-to-right coordinates while the inner table preserves the provider's reading direction; RTL tables initially show their right edge, and the position is kept across layout changes where possible.
 
 Native columns measure text-source previews without mounting duplicate custom engines or images, using a 64-unit minimum and 480-unit natural-width cap; spare container width is distributed across columns. Measurement state resets for content, width, font scale, relevant theme font metrics, and slot changes. Native image loading and measured layout are not established by static checks. Intentionally customized or engine-rendered table content requires runtime layout review. Gesture fidelity, rendered accessibility, and RTL layout still require host runtime review; static checks do not establish them.
 
@@ -128,7 +135,7 @@ Static builds, typing, parser/rule contracts, clipboard service boundaries, URL/
 1. Replace the application Markdown import with the package root or `/markdown` export; continue passing plain Markdown strings from the composer.
 2. Load the normal package stylesheet; remove injected `.md-content` CSS, per-role style maps, and theme wrappers. Use theme tokens or explicit slots for intentional differences.
 3. Return `false` from `onLinkPress` when the host handles or rejects navigation. Cancellation now works on web as well as native.
-4. Wire the native host clipboard through `onCopyCode`; move toast/notice behavior into success/error callbacks.
+4. Install the optional `expo-clipboard` peer for native copying, supply `onCopyCode` to use a host clipboard service, or set `showCopyButton={false}`. Move toast/notice behavior into success/error callbacks.
 5. Supply existing Math/Mermaid engines through typed hooks, adapt presentation colors for each engine, and keep inline output text-safe. Remove engine and app service imports from the core renderer.
 6. Explicitly enable sanitized web raw HTML only where needed. The reference application's raw HTML default and arbitrary styling are not retained.
 7. Review the documented native footnote/autolink limitations and custom math syntax; single-dollar math remains literal.

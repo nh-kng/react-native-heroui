@@ -24,8 +24,8 @@ export type MarkdownSlot =
   | 'paragraph'
   | 'inlineCode'
   | 'codeBlock'
-  | 'codeHeader'
   | 'codeText'
+  | 'codeLineNumber'
   | 'copyButton'
   | 'link'
   | 'quote'
@@ -62,6 +62,12 @@ export interface MarkdownPresentation {
   theme: MarkdownTheme;
 }
 
+export interface MarkdownCodeBlockPresentation extends MarkdownPresentation {
+  showLineNumbers: boolean;
+  wrapCodeLines: boolean;
+  showCopyButton: boolean;
+}
+
 export type MarkdownWebProps = Omit<
   HTMLAttributes<HTMLDivElement>,
   'children' | 'className' | 'dangerouslySetInnerHTML' | 'ref'
@@ -75,12 +81,15 @@ export interface MarkdownProps {
   classNames?: MarkdownClassNames;
   isStreaming?: boolean;
   onLinkPress?: (url: string) => boolean | void;
+  showLineNumbers?: boolean;
+  wrapCodeLines?: boolean;
+  showCopyButton?: boolean;
   onCopyCode?: (context: MarkdownCodeBlockContext) => void | Promise<void>;
   onCopySuccess?: (context: MarkdownCodeBlockContext) => void;
   onCopyError?: (error: unknown, context: MarkdownCodeBlockContext) => void;
   renderCodeBlock?: (
     context: MarkdownCodeBlockContext,
-    presentation: MarkdownPresentation
+    presentation: MarkdownCodeBlockPresentation
   ) => MarkdownRenderResult;
   renderMath?: (
     context: MarkdownMathContext,
@@ -88,7 +97,7 @@ export interface MarkdownProps {
   ) => MarkdownRenderResult;
   renderMermaid?: (
     context: MarkdownCodeBlockContext,
-    presentation: MarkdownPresentation
+    presentation: MarkdownCodeBlockPresentation
   ) => MarkdownRenderResult;
   webProps?: MarkdownWebProps;
   nativeProps?: MarkdownNativeProps;
