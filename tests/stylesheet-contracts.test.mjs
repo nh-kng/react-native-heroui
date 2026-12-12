@@ -30,7 +30,10 @@ test('loading text compiles a glyph gradient, reading-direction reversal, and a 
   assert.match(css, /\.loading-text--lg\s*\{[^}]*font-size: 18px;[^}]*line-height: 28px/);
   assert.match(css, /@supports[^{}]*background-clip: text/);
   assert.match(css, /\.loading-text\[data-variant="shimmer"\]\s*\{[^}]*background-image: linear-gradient\([^;]+var\(--foreground\)[^;]+;[^}]*color: #0000;[^}]*animation: 2s linear infinite loading-text-shimmer/);
-  const shimmer = css.match(/\.loading-text\[data-variant="shimmer"\]\s*\{([^}]+)\}/)?.[1];
+  const shimmerBlocks = [...css.matchAll(/\.loading-text\[data-variant="shimmer"\]\s*\{([^}]+)\}/g)].map((match) => match[1]);
+  const shimmer = shimmerBlocks.find((block) => block.includes('background-image'));
+  assert.ok(shimmerBlocks.some((block) => block.includes('--loading-text-shimmer-base: color-mix(in oklab, var(--muted) 55%, transparent)')));
+  assert.ok(shimmerBlocks.some((block) => block.includes('--loading-text-shimmer-base: var(--muted)')));
   assert.ok(shimmer);
   assert.ok(shimmer.includes('background-size: 300% 100%'));
   assert.ok(shimmer.includes('background-repeat: no-repeat'));

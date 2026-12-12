@@ -16,7 +16,8 @@
 
   @supports (background-clip: text) or (-webkit-background-clip: text) {
     .loading-text[data-variant="shimmer"] {
-      background-image: linear-gradient(100deg, var(--muted) 0%, var(--muted) 40%, var(--foreground) 50%, var(--muted) 60%, var(--muted) 100%);
+      --loading-text-shimmer-base: color-mix(in oklab, var(--muted) 55%, transparent);
+      background-image: linear-gradient(100deg, var(--loading-text-shimmer-base) 0%, var(--loading-text-shimmer-base) 35%, var(--foreground) 50%, var(--loading-text-shimmer-base) 65%, var(--loading-text-shimmer-base) 100%);
       background-size: 300% 100%;
       background-repeat: no-repeat;
       background-position: 100% center;

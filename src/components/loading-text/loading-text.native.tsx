@@ -26,6 +26,8 @@ import {
 export type * from './loading-text.types.js';
 export type LoadingTextRef = ComponentRef<typeof View>;
 
+const shimmerBaseOpacity = 0.55;
+
 const sizeClasses = {
   sm: 'text-sm leading-5',
   md: 'text-base leading-6',
@@ -93,7 +95,10 @@ const Root = forwardRef<LoadingTextRef, LoadingTextProps>(function LoadingText(
             accessible={false}
             numberOfLines={1}
             className={textClassName}
-            style={{ color: activeVariant === 'pulse' ? foreground : muted }}
+            style={{
+              color: activeVariant === 'pulse' ? foreground : muted,
+              opacity: activeVariant === 'shimmer' ? shimmerBaseOpacity : 1,
+            }}
             onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
             {state.text}
           </HeroText>
