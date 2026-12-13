@@ -3,6 +3,7 @@ import {
   Button,
   Card,
   Description,
+  ErrorMessage,
   Input,
   Label,
   Popover,
@@ -299,11 +300,40 @@ export function TabsDemo({ id }: DemoProps) {
   );
 }
 
+export function TagGroupErrorMessageDemo() {
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const isInvalid = selected.size === 0;
+  const amenities = [
+    ['laundry', 'Laundry'],
+    ['fitness', 'Fitness center'],
+    ['parking', 'Parking'],
+    ['pool', 'Swimming pool'],
+    ['breakfast', 'Breakfast'],
+  ] as const;
+  return (
+    <TagGroup selectedKeys={selected} selectionMode="multiple" onSelectionChange={setSelected}>
+      <Label>Amenities</Label>
+      <TagGroup.List>
+        {amenities.map(([value, label]) => (
+          <TagGroup.Item key={value} id={value} textValue={label}>
+            <TagGroup.Label>{label}</TagGroup.Label>
+          </TagGroup.Item>
+        ))}
+      </TagGroup.List>
+      <Description>
+        {isInvalid ? 'Select at least one category' : 'Selected: ' + [...selected].join(', ')}
+      </Description>
+      <ErrorMessage>{isInvalid && 'Please select at least one category'}</ErrorMessage>
+    </TagGroup>
+  );
+}
+
 export function TagGroupDemo({ id }: DemoProps) {
   const [tags, setTags] = useState(['Design', 'Engineering', 'Marketing']);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [mode, setMode] = useState<'none' | 'single' | 'multiple'>('multiple');
   const removable = id === 'tag-group-with-remove-button' || id === 'tag-group-with-list-data';
+  if (id === 'tag-group-with-error-message') return <TagGroupErrorMessageDemo />;
   return (
     <>
       {id === 'tag-group-selection-modes' && (

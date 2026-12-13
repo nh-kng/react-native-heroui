@@ -1,4 +1,12 @@
 export const exampleNotes: Readonly<Record<string, string>> = {
+  'tag-group-with-error-message':
+    'TagGroup.Item and TagGroup.Label replace the upstream Tag while preserving controlled Amenities selection, its description, and the standalone ErrorMessage.',
+  'button-group-orientation':
+    'Text alignment glyphs replace the Gravity UI vector icons in both orientations.',
+  'button-group-with-icons':
+    'Text glyphs and emoji replace the Gravity UI vector icons in the labeled and icon-only groups.',
+  'button-group-full-width':
+    'Text alignment glyphs replace the Gravity UI vector icons in the full-width icon group.',
   'slider-custom-output':
     'Controlled app state supplies the range output and two indexed thumbs. The adapter accepts ReactNode children rather than the upstream output and track render callbacks.',
   'select-required':

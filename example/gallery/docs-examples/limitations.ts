@@ -28,7 +28,8 @@ export const limitations: Readonly<Record<string, string>> = {
     'The public Select contract supports one string value and single selection only.',
   'select-controlled-multiple':
     'The public Select contract supports one string value and single selection only.',
-  'select-with-sections': 'The adapter does not export ListBox section and heading compound parts.',
+  'select-with-sections':
+    'Select has no shared section/group compound API. ListBox.Section and SectionLabel are exported, but native ListBox.Section collects ListBox.Item children and cannot group the distinct Select.Item collection.',
   'select-custom-indicator':
     'Select.Trigger owns the upstream indicator; the adapter does not export an indicator override.',
   'select-custom-value':
@@ -59,8 +60,6 @@ export const limitations: Readonly<Record<string, string>> = {
     'The native tag group has no size prop corresponding to the upstream React sizes.',
   'tag-group-variants':
     'The native tag group has no variant prop corresponding to the upstream React variants.',
-  'tag-group-with-error-message':
-    'The upstream ErrorMessage component is not exported by this package. FieldError is a field-context component.',
   'tag-group-render-function': 'The adapter omits the upstream render callback.',
   'textfield-render-function':
     'The DOM render override is web-specific; there is no shared custom-element rendering contract.',

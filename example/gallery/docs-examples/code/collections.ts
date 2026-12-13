@@ -1624,6 +1624,36 @@ export function SelectionModes() {
     </>
   );
 }`,
+  'tag-group-with-error-message': `import { Description, ErrorMessage, Label, TagGroup } from '@nh-kng/react-native-heroui';
+import { useState } from 'react';
+
+export function TagGroupErrorMessageDemo() {
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const isInvalid = selected.size === 0;
+  const amenities = [
+    ['laundry', 'Laundry'],
+    ['fitness', 'Fitness center'],
+    ['parking', 'Parking'],
+    ['pool', 'Swimming pool'],
+    ['breakfast', 'Breakfast'],
+  ] as const;
+  return (
+    <TagGroup selectedKeys={selected} selectionMode="multiple" onSelectionChange={setSelected}>
+      <Label>Amenities</Label>
+      <TagGroup.List>
+        {amenities.map(([value, label]) => (
+          <TagGroup.Item key={value} id={value} textValue={label}>
+            <TagGroup.Label>{label}</TagGroup.Label>
+          </TagGroup.Item>
+        ))}
+      </TagGroup.List>
+      <Description>
+        {isInvalid ? 'Select at least one category' : 'Selected: ' + [...selected].join(', ')}
+      </Description>
+      <ErrorMessage>{isInvalid && 'Please select at least one category'}</ErrorMessage>
+    </TagGroup>
+  );
+}`,
   'tag-group-controlled': `import { Description, TagGroup } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
 
