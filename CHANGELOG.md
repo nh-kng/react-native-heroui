@@ -63,6 +63,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- Fixed the native Table gallery's Empty State example expanding to fill the screen. The preview keeps the empty message visible beneath the header on phones.
 - Improved native ButtonGroup and ToggleButtonGroup divider contrast in light and dark themes. Dividers use the foreground color of the containing button's variant or selection state and stay centered along the full edge of padded buttons.
 - Aligned the edges of attached vertical ToggleButtonGroups on native when button labels have different widths.
 - Removed extra Markdown list-item and nested-list gaps on web and native while retaining spacing between separate paragraphs within an item. Native inline code now uses a rounded inline container instead of relying on nested text backgrounds to draw its corners.

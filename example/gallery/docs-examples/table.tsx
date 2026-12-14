@@ -301,7 +301,7 @@ export function TableEmptyState() {
   return (
     <Table className="min-h-[200px]">
       <Table.ScrollContainer>
-        <Table.Content accessibilityLabel="Empty table" className="h-full min-w-[600px]">
+        <Table.Content accessibilityLabel="Empty table" className="web:h-full web:min-w-[600px]">
           <Table.Header>
             <Table.Column id="name" isRowHeader>
               Name
@@ -312,7 +312,7 @@ export function TableEmptyState() {
           </Table.Header>
           <Table.Body
             emptyState={
-              <EmptyState className="h-full w-full items-center justify-center gap-4">
+              <EmptyState className="w-full items-center justify-center gap-4 native:min-h-36 web:h-full">
                 <Text className="text-2xl text-muted">📥</Text>
                 <Text className="text-sm text-muted">No results found</Text>
               </EmptyState>
