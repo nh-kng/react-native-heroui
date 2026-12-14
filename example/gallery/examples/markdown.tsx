@@ -1,5 +1,5 @@
-import { Button, Markdown, Typography } from '@nh-kng/react-native-heroui';
-import { useState } from 'react';
+import { Button, Markdown, Typography, type MarkdownProps } from '@nh-kng/react-native-heroui';
+import { useState, type ComponentType } from 'react';
 import { Platform, Text, View } from 'react-native';
 
 import { DocsHeading } from '../docs-page';
@@ -7,7 +7,17 @@ import { renderHighlightedCodeBlock } from '../highlighted-code';
 import { renderTypesetMath } from '../markdown-math';
 import { renderMermaidDiagram } from '../markdown-mermaid';
 import { PreviewSection } from '../preview-section';
-import { markdownShowcaseIntro, markdownShowcaseSections } from './markdown-showcase';
+import type { MarkdownPageId } from '../sidebar';
+import {
+  markdownBasics,
+  markdownCodeBlocks,
+  markdownCustomization,
+  markdownLatex,
+  markdownMermaid,
+  markdownShowcaseIntro,
+  markdownStreaming,
+  type MarkdownShowcaseSection,
+} from './markdown-showcase';
 
 const callouts = `
 > [!NOTE] Authentication
@@ -112,8 +122,8 @@ export function SlotCustomization() {
   );
 }`;
 
-const streamingCode = `import { Button, Markdown, Typography } from '@nh-kng/react-native-heroui';
-import { useState } from 'react';
+const streamingCode = `import { Button, Markdown, Typography, type MarkdownProps } from '@nh-kng/react-native-heroui';
+import { useState, type ComponentType } from 'react';
 import { Platform } from 'react-native';
 
 const streamed = '\`\`\`ts\\nconst message = "Still arriving";\\n\`\`\`';
@@ -167,65 +177,76 @@ export function RendererHooks() {
   );
 }`;
 
-function ShowcaseMarkdown({ children }: { children: string }) {
+type ShowcaseRenderers = Pick<MarkdownProps, 'renderMath' | 'renderMermaid'>;
+
+function ShowcaseMarkdown({ children, ...renderers }: ShowcaseRenderers & { children: string }) {
   return (
-    <Markdown
-      renderCodeBlock={renderHighlightedCodeBlock}
-      renderMath={renderTypesetMath}
-      renderMermaid={renderMermaidDiagram}>
+    <Markdown {...renderers} renderCodeBlock={renderHighlightedCodeBlock}>
       {children}
     </Markdown>
   );
 }
 
+function MarkdownShowcase({
+  sections,
+  ...renderers
+}: ShowcaseRenderers & { sections: readonly MarkdownShowcaseSection[] }) {
+  return sections.map((section) =>
+    section.subsections ? (
+      <View key={section.title} className="gap-6">
+        <DocsHeading level={2}>{section.title}</DocsHeading>
+        {section.description ? (
+          <Typography.Paragraph type="body-sm" color="muted">
+            {section.description}
+          </Typography.Paragraph>
+        ) : null}
+        {section.subsections.map((subsection) => (
+          <PreviewSection
+            key={subsection.title}
+            title={subsection.title}
+            level={3}
+            code={markdownCode(subsection.body)}>
+            <ShowcaseMarkdown {...renderers}>{subsection.body}</ShowcaseMarkdown>
+          </PreviewSection>
+        ))}
+      </View>
+    ) : (
+      <PreviewSection
+        key={section.title}
+        title={section.title}
+        code={markdownCode(section.body ?? '')}>
+        <ShowcaseMarkdown {...renderers}>{section.body ?? ''}</ShowcaseMarkdown>
+      </PreviewSection>
+    ),
+  );
+}
+
 export function MarkdownExamples() {
-  const [end, setEnd] = useState(18);
-  const [copied, setCopied] = useState('');
   return (
     <>
       <PreviewSection title="Themed defaults" code={markdownCode(markdownShowcaseIntro)}>
-        <Typography.Paragraph type="body-sm" color="muted">
-          Use Appearance to compare light and dark tokens. The package ships no syntax highlighter,
-          math typesetter, or diagram engine: this page passes Shiki to renderCodeBlock, KaTeX (web)
-          and MathJax (native) to renderMath, and Mermaid (web) to renderMermaid, which the snippets
-          omit. Diagrams show readable source on native.
-        </Typography.Paragraph>
         <ShowcaseMarkdown>{markdownShowcaseIntro}</ShowcaseMarkdown>
       </PreviewSection>
-      {markdownShowcaseSections.map((section) =>
-        section.subsections ? (
-          <View key={section.title} className="gap-6">
-            <DocsHeading level={2}>{section.title}</DocsHeading>
-            {section.description ? (
-              <Typography.Paragraph type="body-sm" color="muted">
-                {section.description}
-              </Typography.Paragraph>
-            ) : null}
-            {section.subsections.map((subsection) => (
-              <PreviewSection
-                key={subsection.title}
-                title={subsection.title}
-                level={3}
-                code={markdownCode(subsection.body)}>
-                <ShowcaseMarkdown>{subsection.body}</ShowcaseMarkdown>
-              </PreviewSection>
-            ))}
-          </View>
-        ) : (
-          <PreviewSection
-            key={section.title}
-            title={section.title}
-            code={markdownCode(section.body ?? '')}>
-            <ShowcaseMarkdown>{section.body ?? ''}</ShowcaseMarkdown>
-          </PreviewSection>
-        ),
-      )}
+      <MarkdownShowcase sections={markdownBasics} />
       <PreviewSection title="Markdown callouts" code={markdownCode(callouts)}>
         <Typography.Paragraph type="body-sm" color="muted">
-          GitHub-style alerts use HeroUI surfaces and semantic colors. Use Appearance to compare light and dark modes.
+          GitHub-style alerts use HeroUI surfaces and semantic colors. The gallery uses Shiki to
+          highlight fenced code via renderCodeBlock. The snippet shows the default renderer.
         </Typography.Paragraph>
         <ShowcaseMarkdown>{callouts}</ShowcaseMarkdown>
       </PreviewSection>
+    </>
+  );
+}
+
+function MarkdownCodeBlockExamples() {
+  return (
+    <>
+      <Typography.Paragraph type="body-sm" color="muted">
+        The gallery passes Shiki to renderCodeBlock for syntax highlighting. The snippets use the
+        package’s default renderer.
+      </Typography.Paragraph>
+      <MarkdownShowcase sections={markdownCodeBlocks} />
       <PreviewSection title="Code block options" code={codeOptionsCode}>
         <Typography.Paragraph type="body-sm" color="muted">
           Line numbers are shown by default and long lines scroll horizontally; wrapping keeps each
@@ -242,16 +263,23 @@ export function MarkdownExamples() {
           ))}
         </View>
       </PreviewSection>
-      <PreviewSection title="Intentional slot customization" code={slotsCode}>
-        <View className="w-full gap-4">
-          {slotOptions.map(({ label, classNames }) => (
-            <View key={label} className="gap-2">
-              <Typography.Paragraph weight="semibold">{label}</Typography.Paragraph>
-              <Markdown classNames={classNames}>{slotSource}</Markdown>
-            </View>
-          ))}
-        </View>
-      </PreviewSection>
+    </>
+  );
+}
+
+function MarkdownLatexExamples() {
+  return <MarkdownShowcase sections={markdownLatex} renderMath={renderTypesetMath} />;
+}
+
+function MarkdownMermaidExamples() {
+  return <MarkdownShowcase sections={markdownMermaid} renderMermaid={renderMermaidDiagram} />;
+}
+
+function MarkdownStreamingExamples() {
+  const [end, setEnd] = useState(18);
+  const [copied, setCopied] = useState('');
+  return (
+    <>
       <PreviewSection title="Streaming and copy service" code={streamingCode}>
         <Button
           variant="secondary"
@@ -274,6 +302,24 @@ export function MarkdownExamples() {
         </Typography.Paragraph>
         {!!copied && <Typography.Paragraph>{copied}</Typography.Paragraph>}
       </PreviewSection>
+      <MarkdownShowcase sections={markdownStreaming} />
+    </>
+  );
+}
+
+function MarkdownCustomizationExamples() {
+  return (
+    <>
+      <PreviewSection title="Intentional slot customization" code={slotsCode}>
+        <View className="w-full gap-4">
+          {slotOptions.map(({ label, classNames }) => (
+            <View key={label} className="gap-2">
+              <Typography.Paragraph weight="semibold">{label}</Typography.Paragraph>
+              <Markdown classNames={classNames}>{slotSource}</Markdown>
+            </View>
+          ))}
+        </View>
+      </PreviewSection>
       <PreviewSection title="Optional renderer hooks" code={hooksCode}>
         <Typography.Paragraph type="body-sm" color="muted">
           These local text previews demonstrate hook inputs; they are not a typesetter or diagram
@@ -295,6 +341,24 @@ export function MarkdownExamples() {
           {'Inline \\(x^2\\)\n\n```mermaid\ngraph LR; A-->B\n```'}
         </Markdown>
       </PreviewSection>
+      <Typography.Paragraph type="body-sm" color="muted">
+        The nested example combines formatting with Shiki highlighting and typeset math from KaTeX
+        on web and MathJax on native. The snippet uses the default renderers.
+      </Typography.Paragraph>
+      <MarkdownShowcase sections={markdownCustomization} renderMath={renderTypesetMath} />
     </>
   );
+}
+
+const markdownTopicExamples = {
+  'code-blocks': MarkdownCodeBlockExamples,
+  latex: MarkdownLatexExamples,
+  mermaid: MarkdownMermaidExamples,
+  streaming: MarkdownStreamingExamples,
+  customization: MarkdownCustomizationExamples,
+} satisfies Record<MarkdownPageId, ComponentType>;
+
+export function MarkdownTopicExamples({ id }: { id: MarkdownPageId }) {
+  const Examples = markdownTopicExamples[id];
+  return <Examples />;
 }

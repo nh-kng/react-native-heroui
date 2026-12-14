@@ -1,5 +1,7 @@
-import { PressableFeedback, Typography } from '@nh-kng/react-native-heroui';
+import { Button, PressableFeedback, Spinner, Typography } from '@nh-kng/react-native-heroui';
 import {
+  lazy,
+  Suspense,
   useRef,
   useState,
   type ComponentRef,
@@ -26,8 +28,11 @@ import { Icon } from './icons';
 import { SIDEBAR_BREAKPOINT } from './navigation';
 import { useGalleryTheme } from './theme';
 import { FooterNavigation } from './footer-navigation';
-import { componentDescription, pageGroup, pageTitle, type PageId } from './sidebar';
+import { componentDescription, markdownPages, pageGroup, pageTitle, type PageId } from './sidebar';
 
+const MarkdownTopicExamples = lazy(async () => ({
+  default: (await import('./examples/markdown')).MarkdownTopicExamples,
+}));
 const XL = 1280;
 const MAIN_WIDTH = 892;
 const TOC_WIDTH = 228;
@@ -38,6 +43,7 @@ function upstreamUrl(page: PageId) {
       ? 'https://heroui.com/en/docs/react/getting-started'
       : undefined;
   }
+  if (page.kind === 'markdown') return undefined;
   const slug = isExpandedName(page.id)
     ? expandedPages[page.id].slug
     : isDocsComponentName(page.id) && docsExamples[page.id].slug;
@@ -68,9 +74,11 @@ export default function DocsPage({
   const group = pageGroup(page);
   const link = upstreamUrl(page);
   const description =
-    page.kind === 'component'
-      ? componentDescription(page.id)
-      : page.id !== 'all-components' && guides[page.id].description;
+    page.kind === 'markdown'
+      ? markdownPages[page.id].description
+      : page.kind === 'component'
+        ? componentDescription(page.id)
+        : page.id !== 'all-components' && guides[page.id].description;
   const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
     const y = contentOffset.y + 96;
@@ -139,6 +147,11 @@ export default function DocsPage({
       <View className="gap-10">
         {page.kind === 'guide' && page.id !== 'all-components' && (
           <GuidePage id={page.id} {...theme} />
+        )}
+        {page.kind === 'markdown' && (
+          <Suspense fallback={<Spinner />}>
+            <MarkdownTopicExamples id={page.id} />
+          </Suspense>
         )}
         {children}
       </View>

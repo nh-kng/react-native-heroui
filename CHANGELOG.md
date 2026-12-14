@@ -31,6 +31,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - Moved the Expo gallery to an Expo Router stack and responsive Drawer. Added component-name filters to the sidebar and All Components page, history-based Back on compact detail pages, and secondary previous and next buttons. Native catalog previews render in a windowed list, and syntax highlighting runs during JavaScript idle time.
+- Split the Expo gallery’s Markdown showcase into separate pages for basic syntax, code blocks, LaTeX, Mermaid, streaming, and customization.
 - Branded the Expo gallery with the HeroUI mark, including iOS light, dark, and tinted icons, Android adaptive and themed icons, and a light/dark web favicon with a content-hashed URL.
 - Native BottomSheet, bottom Sheet, and Popover and Select sheet presentation now use the optional TrueSheet peer. Rebuild existing native apps with TrueSheet. Popover and Select sheet options now use TrueSheet’s `detents` and `dismissible` props. The shared Sheet API still uses `snapPoints` and maps up to two partial positions plus full height on native.
 - Updated Tailwind, Uniwind, the Markdown parser and utilities, and gallery dependencies. The example remains on Expo SDK 57.

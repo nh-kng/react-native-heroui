@@ -10,7 +10,42 @@ export type GuideId =
   | 'theming'
   | 'dark-mode';
 
-export type PageId = { kind: 'guide'; id: GuideId } | { kind: 'component'; id: ComponentName };
+export const markdownPages = {
+  'code-blocks': {
+    title: 'Markdown Code Blocks',
+    description: 'Explore fenced code, syntax highlighting, line numbering, wrapping, and copying.',
+  },
+  latex: {
+    title: 'Markdown LaTeX',
+    description: 'Typeset inline and display math, from simple equations to matrices.',
+  },
+  mermaid: {
+    title: 'Markdown Mermaid',
+    description: 'Render diagrams on web and view their fenced source on native.',
+  },
+  streaming: {
+    title: 'Markdown Streaming',
+    description: 'Preview partially received Markdown and try copying code from a stream.',
+  },
+  customization: {
+    title: 'Markdown Customization',
+    description: 'Style Markdown slots and supply custom math and diagram renderers.',
+  },
+};
+
+export type MarkdownPageId = keyof typeof markdownPages;
+const markdownPageOrder: readonly MarkdownPageId[] = [
+  'code-blocks',
+  'latex',
+  'mermaid',
+  'streaming',
+  'customization',
+];
+
+export type PageId =
+  | { kind: 'guide'; id: GuideId }
+  | { kind: 'component'; id: ComponentName }
+  | { kind: 'markdown'; id: MarkdownPageId };
 
 export interface SidebarGroup {
   title: string;
@@ -124,7 +159,12 @@ export const sidebar: readonly SidebarSection[] = [
     title: 'Components',
     groups: Object.entries(componentGroups).map(([title, names]) => ({
       title,
-      pages: names.map(component),
+      pages: names.flatMap((name): PageId[] => [
+        component(name),
+        ...(name === 'Markdown'
+          ? markdownPageOrder.map((id): PageId => ({ kind: 'markdown', id }))
+          : []),
+      ]),
     })),
   },
 ];
@@ -138,6 +178,7 @@ export const pageKey = (page: PageId) => `${page.kind}:${page.id}`;
 export const isSamePage = (a: PageId, b: PageId) => a.kind === b.kind && a.id === b.id;
 
 export function pageTitle(page: PageId) {
+  if (page.kind === 'markdown') return markdownPages[page.id].title;
   return page.kind === 'guide' ? guideTitles[page.id] : page.id;
 }
 
@@ -211,7 +252,7 @@ const catalogDescriptions: Record<Exclude<ComponentName, ExpandedName>, string> 
   LoadingText:
     'Animated text for pending states with directional glyph shimmer, pulse, and static modes. Authored in this package.',
   Markdown:
-    'Source-owned Markdown renderer with HeroUI typography, code blocks, tables, math, and streaming support. Authored in this package.',
+    'Preview basic Markdown syntax and GitHub-style extensions with HeroUI typography.',
   Meter: 'A meter represents a quantity within a known range, or a fractional value.',
   Modal: 'Dialog overlay for focused user interactions and important content.',
   NumberField:

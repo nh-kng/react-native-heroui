@@ -7,12 +7,12 @@ export interface MarkdownShowcaseSection {
 }
 
 export const markdownShowcaseIntro = `
-# Markdown Rendering Showcase
+# Markdown
 
-A comprehensive Markdown document designed to test typography, layout, syntax highlighting, mathematical expressions, diagrams, interactive elements, and responsive rendering.
+Write **rich text** with headings, lists, quotes, and [links](https://heroui.com). Use Appearance to see how the same source follows the gallery theme.
 `;
 
-export const markdownShowcaseSections: MarkdownShowcaseSection[] = [
+export const markdownBasics: MarkdownShowcaseSection[] = [
   {
     title: 'Typography and Text Formatting',
     subsections: [
@@ -324,6 +324,241 @@ This small table fits without scroll controls when space permits:
     ],
   },
   {
+    title: 'Images',
+    subsections: [
+      {
+        title: 'Basic Image',
+        body: `
+![Mountain landscape](https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80)
+`,
+      },
+      {
+        title: 'Wide Landscape Image',
+        body: `
+![Mountain valley](https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1200&q=80)
+`,
+      },
+      {
+        title: 'Portrait Image',
+        body: `
+![Portrait photography](https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&q=80)
+`,
+      },
+      {
+        title: 'Image With a Link',
+        body: `
+[![Nature photography](https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=80)](https://unsplash.com)
+`,
+      },
+      {
+        title: 'Missing Image Fallback',
+        body: `
+![This image should display alternative text](https://example.invalid/missing-image.png)
+`,
+      },
+    ],
+  },
+  {
+    title: 'Links and References',
+    subsections: [
+      {
+        title: 'Inline Links',
+        body: `
+Visit [HeroUI](https://heroui.com) for UI components.
+
+Read the [React documentation](https://react.dev).
+
+Explore [TypeScript](https://www.typescriptlang.org).
+`,
+      },
+      {
+        title: 'Reference Links',
+        body: `
+You can visit [GitHub][github] or read the [MDN documentation][mdn].
+
+[github]: https://github.com
+[mdn]: https://developer.mozilla.org
+`,
+      },
+      {
+        title: 'Automatic Links',
+        body: `
+<https://github.com>
+
+<https://react.dev>
+
+<hello@example.com>
+`,
+      },
+    ],
+  },
+  {
+    title: 'Horizontal Rules',
+    body: `
+The following examples represent horizontal separators.
+
+---
+
+***
+
+___
+
+Content after a horizontal rule should have consistent vertical spacing.
+`,
+  },
+  {
+    title: 'Footnotes',
+    body: `
+Here is a sentence with a footnote.[^1]
+
+Another sentence contains a longer explanation.[^note]
+
+[^1]: This is a simple footnote.
+
+[^note]: This is a longer footnote containing additional information about the Markdown rendering system.
+
+    A footnote can also contain multiple paragraphs.
+`,
+  },
+  {
+    title: 'Definition Lists',
+    body: `
+Some Markdown extensions support definition lists.
+
+Markdown
+: A lightweight markup language for structured text.
+
+Renderer
+: A component responsible for transforming Markdown syntax into visual elements.
+
+Theme
+: A set of design tokens controlling typography, colors, spacing, and surfaces.
+`,
+  },
+  {
+    title: 'HTML Compatibility',
+    body: `
+Some Markdown processors support inline HTML.
+
+<details>
+<summary>Click to expand</summary>
+
+This content is inside a collapsible section.
+
+- Item one
+- Item two
+- Item three
+
+</details>
+
+<kbd>Ctrl</kbd> + <kbd>C</kbd>
+
+H<sub>2</sub>O
+
+E = mc<sup>2</sup>
+
+<mark>Highlighted text</mark>
+`,
+  },
+  {
+    title: 'Unicode and Internationalization',
+    subsections: [
+      {
+        title: 'Vietnamese',
+        body: `
+Xin chào! Đây là một đoạn văn bản tiếng Việt có dấu nhằm kiểm tra khả năng hiển thị phông chữ và khoảng cách dòng.
+
+**Tiếng Việt in đậm**, *tiếng Việt in nghiêng*, và ~~văn bản bị gạch ngang~~.
+
+Các ký tự: ă â ê ô ơ ư đ Ă Â Ê Ô Ơ Ư Đ.
+`,
+      },
+      {
+        title: 'Japanese',
+        body: `
+こんにちは、世界！
+
+これは日本語のテキスト表示テストです。
+`,
+      },
+      {
+        title: 'Korean',
+        body: `
+안녕하세요, 세계!
+
+마크다운 렌더링 테스트입니다.
+`,
+      },
+      {
+        title: 'Chinese',
+        body: `
+你好，世界！
+
+这是一个 Markdown 渲染测试。
+`,
+      },
+      {
+        title: 'Arabic',
+        body: `
+مرحبًا بالعالم!
+
+هذا اختبار لعرض النص العربي من اليمين إلى اليسار.
+`,
+      },
+      {
+        title: 'Emoji',
+        body: `
+😀 😎 🚀 🎉 ❤️ 💙 💚 ⭐ 🔥
+
+👨‍💻 👩‍🚀 🧑‍🎨
+
+🇻🇳 🇺🇸 🇯🇵
+`,
+      },
+    ],
+  },
+  {
+    title: 'Accessibility Test',
+    body: `
+Markdown content should remain accessible to screen readers and keyboard navigation.
+
+1. Headings should preserve their semantic hierarchy.
+2. Links should have meaningful accessible names.
+3. Images should expose alternative text.
+4. Code blocks should support text selection.
+5. Tables should preserve their row and column relationships.
+6. Interactive elements should support keyboard navigation.
+7. Contrast should remain sufficient in light and dark appearance modes.
+`,
+  },
+  {
+    title: 'Long Task List',
+    body: `
+- [ ] Headings have consistent typography.
+- [ ] Paragraph spacing is correct.
+- [ ] Inline formatting renders correctly.
+- [ ] Nested lists preserve indentation.
+- [ ] Task lists display their checkbox states.
+- [ ] Tables support horizontal scrolling.
+- [ ] Code blocks preserve whitespace.
+- [ ] Syntax highlighting follows the active theme.
+- [ ] Inline code has appropriate contrast.
+- [ ] Mathematical expressions render correctly.
+- [ ] Mermaid diagrams render without overflow.
+- [ ] Images preserve aspect ratio.
+- [ ] Links are interactive.
+- [ ] Blockquotes have clear visual hierarchy.
+- [ ] Long text wraps correctly.
+- [ ] Unicode characters render properly.
+- [ ] Dark mode follows theme tokens.
+- [ ] Mobile layouts remain responsive.
+- [ ] Streaming content does not cause excessive layout shifts.
+`,
+  },
+];
+
+export const markdownCodeBlocks: MarkdownShowcaseSection[] = [
+  {
     title: 'Code Blocks',
     subsections: [
       {
@@ -580,6 +815,9 @@ Special symbols: < > & { } [ ] ( )
       },
     ],
   },
+];
+
+export const markdownLatex: MarkdownShowcaseSection[] = [
   {
     title: 'Mathematical Expressions',
     description: 'Typeset by passing KaTeX on web and MathJax on native to the renderMath hook, which the snippets omit. Without a hook, Markdown shows the TeX source.',
@@ -700,6 +938,9 @@ This sentence contains $20 and $30 without intending mathematical rendering.
       },
     ],
   },
+];
+
+export const markdownMermaid: MarkdownShowcaseSection[] = [
   {
     title: 'Mermaid Diagrams',
     description: 'Drawn on web by passing Mermaid to the renderMermaid hook, which the snippets omit. Without a hook, and on native here, Markdown shows the diagram source.',
@@ -795,234 +1036,9 @@ pie title Markdown Feature Coverage
       },
     ],
   },
-  {
-    title: 'Images',
-    subsections: [
-      {
-        title: 'Basic Image',
-        body: `
-![Mountain landscape](https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80)
-`,
-      },
-      {
-        title: 'Wide Landscape Image',
-        body: `
-![Mountain valley](https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1200&q=80)
-`,
-      },
-      {
-        title: 'Portrait Image',
-        body: `
-![Portrait photography](https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&q=80)
-`,
-      },
-      {
-        title: 'Image With a Link',
-        body: `
-[![Nature photography](https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=80)](https://unsplash.com)
-`,
-      },
-      {
-        title: 'Missing Image Fallback',
-        body: `
-![This image should display alternative text](https://example.invalid/missing-image.png)
-`,
-      },
-    ],
-  },
-  {
-    title: 'Links and References',
-    subsections: [
-      {
-        title: 'Inline Links',
-        body: `
-Visit [HeroUI](https://heroui.com) for UI components.
+];
 
-Read the [React documentation](https://react.dev).
-
-Explore [TypeScript](https://www.typescriptlang.org).
-`,
-      },
-      {
-        title: 'Reference Links',
-        body: `
-You can visit [GitHub][github] or read the [MDN documentation][mdn].
-
-[github]: https://github.com
-[mdn]: https://developer.mozilla.org
-`,
-      },
-      {
-        title: 'Automatic Links',
-        body: `
-<https://github.com>
-
-<https://react.dev>
-
-<hello@example.com>
-`,
-      },
-    ],
-  },
-  {
-    title: 'Horizontal Rules',
-    body: `
-The following examples represent horizontal separators.
-
----
-
-***
-
-___
-
-Content after a horizontal rule should have consistent vertical spacing.
-`,
-  },
-  {
-    title: 'Footnotes',
-    body: `
-Here is a sentence with a footnote.[^1]
-
-Another sentence contains a longer explanation.[^note]
-
-[^1]: This is a simple footnote.
-
-[^note]: This is a longer footnote containing additional information about the Markdown rendering system.
-
-    A footnote can also contain multiple paragraphs.
-`,
-  },
-  {
-    title: 'Definition Lists',
-    body: `
-Some Markdown extensions support definition lists.
-
-Markdown
-: A lightweight markup language for structured text.
-
-Renderer
-: A component responsible for transforming Markdown syntax into visual elements.
-
-Theme
-: A set of design tokens controlling typography, colors, spacing, and surfaces.
-`,
-  },
-  {
-    title: 'HTML Compatibility',
-    body: `
-Some Markdown processors support inline HTML.
-
-<details>
-<summary>Click to expand</summary>
-
-This content is inside a collapsible section.
-
-- Item one
-- Item two
-- Item three
-
-</details>
-
-<kbd>Ctrl</kbd> + <kbd>C</kbd>
-
-H<sub>2</sub>O
-
-E = mc<sup>2</sup>
-
-<mark>Highlighted text</mark>
-`,
-  },
-  {
-    title: 'Unicode and Internationalization',
-    subsections: [
-      {
-        title: 'Vietnamese',
-        body: `
-Xin chào! Đây là một đoạn văn bản tiếng Việt có dấu nhằm kiểm tra khả năng hiển thị phông chữ và khoảng cách dòng.
-
-**Tiếng Việt in đậm**, *tiếng Việt in nghiêng*, và ~~văn bản bị gạch ngang~~.
-
-Các ký tự: ă â ê ô ơ ư đ Ă Â Ê Ô Ơ Ư Đ.
-`,
-      },
-      {
-        title: 'Japanese',
-        body: `
-こんにちは、世界！
-
-これは日本語のテキスト表示テストです。
-`,
-      },
-      {
-        title: 'Korean',
-        body: `
-안녕하세요, 세계!
-
-마크다운 렌더링 테스트입니다.
-`,
-      },
-      {
-        title: 'Chinese',
-        body: `
-你好，世界！
-
-这是一个 Markdown 渲染测试。
-`,
-      },
-      {
-        title: 'Arabic',
-        body: `
-مرحبًا بالعالم!
-
-هذا اختبار لعرض النص العربي من اليمين إلى اليسار.
-`,
-      },
-      {
-        title: 'Emoji',
-        body: `
-😀 😎 🚀 🎉 ❤️ 💙 💚 ⭐ 🔥
-
-👨‍💻 👩‍🚀 🧑‍🎨
-
-🇻🇳 🇺🇸 🇯🇵
-`,
-      },
-    ],
-  },
-  {
-    title: 'Nested Formatting Stress Test',
-    body: `
-> ## Complex Content
->
-> This blockquote contains several Markdown structures.
->
-> ### Checklist
->
-> - [x] Parse text
-> - [x] Render components
-> - [ ] Validate responsive layout
->
-> ### Code
->
-> \`\`\`typescript
-> function greet(name: string) {
->   return \`Hello, \${name}!\`;
-> }
-> \`\`\`
->
-> ### Mathematics
->
-> \\[
-> E = mc^2
-> \\]
->
-> ### Nested Quote
->
-> > This is another level of quotation.
->
-> End of complex content.
-`,
-  },
+export const markdownStreaming: MarkdownShowcaseSection[] = [
   {
     title: 'Streaming Markdown Edge Cases',
     description: 'Streaming Markdown renderers may receive incomplete syntax while content is being generated.',
@@ -1087,52 +1103,41 @@ A streaming renderer should avoid unstable layout while the message is incomplet
       },
     ],
   },
-  {
-    title: 'Accessibility Test',
-    body: `
-Markdown content should remain accessible to screen readers and keyboard navigation.
+];
 
-1. Headings should preserve their semantic hierarchy.
-2. Links should have meaningful accessible names.
-3. Images should expose alternative text.
-4. Code blocks should support text selection.
-5. Tables should preserve their row and column relationships.
-6. Interactive elements should support keyboard navigation.
-7. Contrast should remain sufficient in light and dark appearance modes.
-`,
-  },
+export const markdownCustomization: MarkdownShowcaseSection[] = [
   {
-    title: 'Final Rendering Checklist',
+    title: 'Nested Formatting Stress Test',
     body: `
-- [ ] Headings have consistent typography.
-- [ ] Paragraph spacing is correct.
-- [ ] Inline formatting renders correctly.
-- [ ] Nested lists preserve indentation.
-- [ ] Task lists display their checkbox states.
-- [ ] Tables support horizontal scrolling.
-- [ ] Code blocks preserve whitespace.
-- [ ] Syntax highlighting follows the active theme.
-- [ ] Inline code has appropriate contrast.
-- [ ] Mathematical expressions render correctly.
-- [ ] Mermaid diagrams render without overflow.
-- [ ] Images preserve aspect ratio.
-- [ ] Links are interactive.
-- [ ] Blockquotes have clear visual hierarchy.
-- [ ] Long text wraps correctly.
-- [ ] Unicode characters render properly.
-- [ ] Dark mode follows theme tokens.
-- [ ] Mobile layouts remain responsive.
-- [ ] Streaming content does not cause excessive layout shifts.
-`,
-  },
-  {
-    title: 'Conclusion',
-    body: `
-A robust Markdown renderer should correctly support **typography**, *emphasis*, \`code\`, [links](https://heroui.com), mathematical expressions, structured tables, images, and diagrams.
-
-The implementation should preserve the original Markdown semantics while adapting visual presentation to the application's active appearance settings.
-
-**End of Markdown Showcase.**
+> ## Complex Content
+>
+> This blockquote contains several Markdown structures.
+>
+> ### Checklist
+>
+> - [x] Parse text
+> - [x] Render components
+> - [ ] Validate responsive layout
+>
+> ### Code
+>
+> \`\`\`typescript
+> function greet(name: string) {
+>   return \`Hello, \${name}!\`;
+> }
+> \`\`\`
+>
+> ### Mathematics
+>
+> \\[
+> E = mc^2
+> \\]
+>
+> ### Nested Quote
+>
+> > This is another level of quotation.
+>
+> End of complex content.
 `,
   },
 ];
