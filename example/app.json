@@ -6,12 +6,23 @@
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "scheme": "heroui-example",
+    "icon": "./assets/icons/app-icon.png",
     "ios": {
       "bundleIdentifier": "com.nhkng.reactnativeheroui.example",
-      "supportsTablet": true
+      "supportsTablet": true,
+      "icon": {
+        "light": "./assets/icons/app-icon.png",
+        "dark": "./assets/icons/ios-dark.png",
+        "tinted": "./assets/icons/ios-tinted.png"
+      }
     },
     "android": {
-      "package": "com.nhkng.reactnativeheroui.example"
+      "package": "com.nhkng.reactnativeheroui.example",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icons/android-foreground.png",
+        "monochromeImage": "./assets/icons/android-foreground.png",
+        "backgroundColor": "#ffffff"
+      }
     },
     "web": {
       "bundler": "metro"

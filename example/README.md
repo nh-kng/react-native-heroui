@@ -23,6 +23,10 @@ For JavaScript and TypeScript changes, use `pnpm --filter heroui-example start` 
 
 For the web gallery, run `pnpm --filter heroui-example web` or use VS Code's `Example: web + watch` task.
 
+The launcher icons and favicon use the standalone mark from the [HeroUI documentation icons](https://heroui.com/icons/favicon-dark.svg). The transparent SVG favicon follows the browser's light or dark preference. A PNG serves as a favicon fallback, and an Apple touch icon is available for iOS home-screen bookmarks. When changing a web icon, name the new file with the first 12 characters of its SHA-256 hash and update the matching link in [the Metro HTML template](public/index.html). [Expo Metro web assets](https://docs.expo.dev/guides/customizing-metro/#static-files) · [MDN favicon examples](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata#adding_custom_icons_to_your_site)
+
+Expo uses a transparent white mark for the iOS dark appearance and a grayscale image for tinting. Android shares a transparent foreground between its regular adaptive and themed icons. The default native icon and Apple touch icon use a solid white canvas for their platform formats. [Expo app icon guide](https://docs.expo.dev/develop/user-interface/splash-screen-and-app-icon/#app-icon)
+
 The app wraps its tree in the gesture-handler and safe-area roots required by HeroUI Native's provider. The app imports one `global.css`, which loads the package's unified stylesheet and includes the gallery's utility classes. Metro's Uniwind integration compiles that same file on native and web. The System/Light/Dark buttons select the shared provider theme; semantic and brand tokens come from one source. See [quick start](../docs/getting-started/quick-start.md#shared-token-customization) to override tokens in the global stylesheet.
 
 Check the consumer and Expo configuration without launching a runtime:

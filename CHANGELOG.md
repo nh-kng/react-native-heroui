@@ -30,6 +30,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Branded the Expo gallery with the HeroUI mark, including iOS light, dark, and tinted icons, Android adaptive and themed icons, and a light/dark web favicon with a content-hashed URL.
 - Native BottomSheet, bottom Sheet, and Popover and Select sheet presentation now use the optional TrueSheet peer. Rebuild existing native apps with TrueSheet. Popover and Select sheet options now use TrueSheet’s `detents` and `dismissible` props. The shared Sheet API still uses `snapPoints` and maps up to two partial positions plus full height on native.
 - Updated Tailwind, Uniwind, the Markdown parser and utilities, and gallery dependencies. The example remains on Expo SDK 57.
 - The example's iOS and Android tasks now build and launch the native React Native app. The shared start task targets an installed native build by default.
