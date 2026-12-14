@@ -2,7 +2,7 @@
 
 This private Expo SDK 57 app consumes the workspace package and presents its guides and demos in a layout inspired by the [HeroUI React documentation](https://heroui.com/en/docs/react/components). Expo Router owns the routes and the navigation stack. The Drawer is a permanent 264px sidebar from 768px wide and an overlay below that breakpoint. The Introduction and All Components pages have a menu button in compact layouts. Compact document pages have a Back button that follows router history, with All Components as the fallback when history is unavailable. Appearance is available in the compact drawer and in the wide header.
 
-The All Components directory and sidebar both filter by component name. From 1280px wide, document pages have an “On this page” column that links to section headings. Document content is capped at 892px, and previous and next pages appear as secondary buttons below the content.
+The All Components directory and sidebar both filter by component name. The header’s search icon opens a separate page that searches guide text, Markdown topics, component descriptions, preview titles and notes, and API reference terms. From 1280px wide, document pages have an “On this page” column that links to section headings. Document content is capped at 892px, and previous and next pages appear as secondary buttons below the content.
 
 Catalog-backed component previews use a windowed list in native layouts under 1280px, so offscreen previews mount as you scroll. Preview-local state can reset when a preview scrolls outside the render window. The navigation stack retains earlier pages for Back and freezes inactive native screens.
 

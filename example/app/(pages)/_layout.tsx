@@ -18,6 +18,7 @@ export default function PagesLayout() {
       }}>
       <Stack.Screen name="index" options={{ title: 'Introduction' }} />
       <Stack.Screen name="components" options={{ title: 'All Components' }} />
+      <Stack.Screen name="search" options={{ title: 'Search documentation' }} />
     </Stack>
   );
 }

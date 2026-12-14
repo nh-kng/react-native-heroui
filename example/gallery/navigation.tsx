@@ -41,7 +41,7 @@ export function IconButton({
   label,
   onPress,
 }: {
-  icon: 'menu' | 'close' | 'arrow-left';
+  icon: 'menu' | 'close' | 'arrow-left' | 'search';
   label: string;
   onPress: () => void;
 }) {
@@ -64,7 +64,8 @@ export function GalleryHeader({ navigation }: DrawerHeaderProps) {
   const pathname = usePathname();
   const theme = useGalleryTheme();
   const compact = width < SIDEBAR_BREAKPOINT;
-  const showBack = compact && pathname !== '/' && pathname !== '/components';
+  const searching = pathname === '/search';
+  const showBack = searching || (compact && pathname !== '/' && pathname !== '/components');
   const goBack = () => {
     if (router.canGoBack()) router.back();
     else router.navigate('/components');
@@ -86,6 +87,13 @@ export function GalleryHeader({ navigation }: DrawerHeaderProps) {
           )
         )}
         <Wordmark compact={width < 400} />
+        {!searching && (
+          <IconButton
+            icon="search"
+            label="Search documentation"
+            onPress={() => router.push({ pathname: '/search', params: { from: pathname } })}
+          />
+        )}
         {!compact && <AppearanceControl {...theme} className="w-56" />}
       </View>
     </StyledSafeAreaView>
