@@ -1,4 +1,4 @@
-import type MarkdownIt from 'markdown-it';
+import type { MarkdownIt } from 'markdown-it';
 
 function closingBracket(source: string, start: number): number {
   for (let index = start; index < source.length; index++) {

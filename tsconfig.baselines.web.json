@@ -1,6 +1,7 @@
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
+    "types": ["node"],
     "rootDir": "./baselines/heroui-react/packages",
     "outDir": "./build/baselines/heroui-react/packages",
     "noEmitOnError": true,

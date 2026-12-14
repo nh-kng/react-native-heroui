@@ -1,4 +1,4 @@
-import type MarkdownIt from 'markdown-it';
+import type { MarkdownIt } from 'markdown-it';
 
 import type { CalloutMetadata } from '../../../../components/markdown/callout.types.js';
 
@@ -12,7 +12,7 @@ export interface MarkdownToken {
   content: string;
   info: string;
   markup: string;
-  attrs: [string, string][] | null;
+  attrs: ParserToken['attrs'];
   children: MarkdownToken[] | null;
   map: [number, number] | null;
   meta: unknown;

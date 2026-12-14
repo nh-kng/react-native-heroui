@@ -1,4 +1,4 @@
-import type MarkdownIt from 'markdown-it';
+import type { MarkdownIt } from 'markdown-it';
 
 export function taskPlugin(parser: MarkdownIt) {
   parser.core.ruler.after('inline', 'markdown_tasks', (state) => {
