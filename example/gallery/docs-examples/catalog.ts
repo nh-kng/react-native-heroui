@@ -3154,3 +3154,7 @@ export const docsExamples = {
 >;
 
 export type DocsComponentName = keyof typeof docsExamples;
+
+export function isDocsComponentName(name: ComponentName): name is DocsComponentName {
+  return Object.prototype.hasOwnProperty.call(docsExamples, name);
+}

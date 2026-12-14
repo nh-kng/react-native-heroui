@@ -1,5 +1,5 @@
 import { Description, Typography } from '@nh-kng/react-native-heroui';
-import type { ComponentType } from 'react';
+import type { ComponentType, ReactElement } from 'react';
 import { View } from 'react-native';
 
 import { DocsHeading } from '../docs-page';
@@ -230,11 +230,7 @@ export type DocsExamplesName = Exclude<
   'PressableFeedback' | 'Markdown' | 'LoadingText' | 'SegmentedControl' | ExpandedName
 >;
 
-export function docsPageSlug(name: DocsExamplesName) {
-  return docsExamples[name].slug;
-}
-
-export function DocsExamples({ name }: { name: DocsExamplesName }) {
+function getDocsExampleGroups(name: DocsExamplesName) {
   const page = docsExamples[name];
   const Demo = renderers[name];
   const available = page.examples.filter((example) => !limitations[example.id]);
@@ -263,28 +259,31 @@ export function DocsExamples({ name }: { name: DocsExamplesName }) {
       {exampleNotes[example.id] && <Description>{exampleNotes[example.id]}</Description>}
     </PreviewSection>
   );
-  return (
-    <>
-      <View className="gap-6">
-        {usage.length ? usage.map((example) => renderPreview(example, 2)) : <DocsHeading level={2}>Usage</DocsHeading>}
-        <AnatomyReference name={name} />
-      </View>
-      {examples.length > 0 && (
-        <View className="gap-8">
-          <DocsHeading level={2}>Examples</DocsHeading>
-          {examples.map((example) => renderPreview(example, 3))}
-        </View>
-      )}
-      <View className="gap-8">
-        <DocsHeading level={2}>Customization</DocsHeading>
-        {!customization.some((example) => example.title === 'Tailwind CSS') && <DocsHeading level={3}>Tailwind CSS</DocsHeading>}
-        <Description>Apply Tailwind utilities through className on the public root or child part. Use typed webProps and nativeProps for platform-specific options.</Description>
-        {customization.map((example) => renderPreview(example, 3))}
-        <GlobalStylingReference name={name} />
-      </View>
-      <StylingReferenceSection name={name} />
-      <ApiReferenceSection name={name} />
-      <View className="gap-4">
+  const usageRows = usage.length
+    ? usage.map((example) => renderPreview(example, 2))
+    : [<DocsHeading key="usage" level={2}>Usage</DocsHeading>];
+  const exampleRows = examples.length ? [
+    <DocsHeading key="examples" level={2}>Examples</DocsHeading>,
+    ...examples.map((example) => renderPreview(example, 3)),
+  ] : [];
+  const customizationRows = [
+    <DocsHeading key="customization" level={2}>Customization</DocsHeading>,
+    ...(!customization.some((example) => example.title === 'Tailwind CSS')
+      ? [<DocsHeading key="tailwind" level={3}>Tailwind CSS</DocsHeading>]
+      : []),
+    <Description key="customization-description">Apply Tailwind utilities through className on the public root or child part. Use typed webProps and nativeProps for platform-specific options.</Description>,
+    ...customization.map((example) => renderPreview(example, 3)),
+    <GlobalStylingReference key="global-styling" name={name} />,
+  ];
+
+  return {
+    usage: [...usageRows, <AnatomyReference key="anatomy" name={name} />],
+    examples: exampleRows,
+    customization: customizationRows,
+    references: [
+      <StylingReferenceSection key="styling-reference" name={name} />,
+      <ApiReferenceSection key="api-reference" name={name} />,
+      <View key="upstream-differences" className="gap-4">
         <DocsHeading level={2}>Upstream API differences</DocsHeading>
         <Description>
           This page uses the adapter’s public names, props, and nesting shown above. Upstream React and Native APIs can differ; platform options belong in webProps or nativeProps.
@@ -296,7 +295,24 @@ export function DocsExamples({ name }: { name: DocsExamplesName }) {
             <Description>{limitations[example.id]}</Description>
           </View>
         ))}
-      </View>
+      </View>,
+    ],
+  };
+}
+
+export function docsExampleSections(name: DocsExamplesName): ReactElement[] {
+  const groups = getDocsExampleGroups(name);
+  return [...groups.usage, ...groups.examples, ...groups.customization, ...groups.references];
+}
+
+export function DocsExamples({ name }: { name: DocsExamplesName }) {
+  const groups = getDocsExampleGroups(name);
+  return (
+    <>
+      <View className="gap-6">{groups.usage}</View>
+      {groups.examples.length > 0 && <View className="gap-8">{groups.examples}</View>}
+      <View className="gap-8">{groups.customization}</View>
+      {groups.references}
     </>
   );
 }

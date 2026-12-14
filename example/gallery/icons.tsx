@@ -1,10 +1,12 @@
 import Svg, { Path } from 'react-native-svg';
 import { useCSSVariable } from 'uniwind';
 
-type IconName = 'menu' | 'close' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'chevron-down' | 'copy' | 'check' | 'globe' | 'arrow-up-right' | 'code' | 'diagram';
+type IconName = 'menu' | 'close' | 'arrow-left' | 'arrow-right' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'chevron-down' | 'copy' | 'check' | 'globe' | 'arrow-up-right' | 'code' | 'diagram';
 
 const paths: Record<IconName, string> = {
   menu: 'M4 7h16M4 12h16M4 17h16',
+  'arrow-left': 'M20 12H4m7 7-7-7 7-7',
+  'arrow-right': 'M4 12h16m-7-7 7 7-7 7',
   close: 'M6 6l12 12M18 6L6 18',
   'chevron-left': 'M15 5l-7 7 7 7',
   'chevron-right': 'M9 5l7 7-7 7',

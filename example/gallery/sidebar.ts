@@ -1,9 +1,10 @@
 import { expandedPages, isExpandedName, type ExpandedName } from './expanded/pages';
-import type { ComponentName } from './navigation';
+import type { ComponentName } from './component-names';
 
 export type GuideId =
   | 'introduction'
   | 'quick-start'
+  | 'all-components'
   | 'platform-support'
   | 'colors'
   | 'theming'
@@ -27,6 +28,7 @@ const component = (id: ComponentName): PageId => ({ kind: 'component', id });
 export const guideTitles: Record<GuideId, string> = {
   introduction: 'Introduction',
   'quick-start': 'Quick Start',
+  'all-components': 'All Components',
   'platform-support': 'Platform Support',
   colors: 'Colors',
   theming: 'Theming',
@@ -107,11 +109,14 @@ type GroupedComponent = (typeof componentGroups)[keyof typeof componentGroups][n
 const everyComponentIsGrouped: Record<Exclude<ComponentName, GroupedComponent>, never> = {};
 void everyComponentIsGrouped;
 
+export const introduction: PageId = guide('introduction');
+export const allComponents: PageId = guide('all-components');
+
 export const sidebar: readonly SidebarSection[] = [
   {
     title: 'Getting Started',
     groups: [
-      { title: 'Overview', pages: (['introduction', 'quick-start', 'platform-support'] as const).map(guide) },
+      { title: 'Overview', pages: (['introduction', 'quick-start', 'all-components', 'platform-support'] as const).map(guide) },
       { title: 'Handbook', pages: (['colors', 'theming', 'dark-mode'] as const).map(guide) },
     ],
   },

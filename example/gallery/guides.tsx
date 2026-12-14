@@ -105,7 +105,7 @@ function AppearanceDemo(props: ThemeControlsProps) {
   );
 }
 
-export const guides: Record<GuideId, Guide> = {
+export const guides: Record<Exclude<GuideId, 'all-components'>, Guide> = {
   introduction: {
     description:
       'Cross-platform HeroUI components for React Native and the web, from one shared API.',
@@ -377,7 +377,7 @@ Each token has a light and a dark value. When you override tokens, define both \
   },
 };
 
-export function GuidePage({ id, ...theme }: { id: GuideId } & ThemeControlsProps) {
+export function GuidePage({ id, ...theme }: { id: Exclude<GuideId, 'all-components'> } & ThemeControlsProps) {
   const guide = guides[id];
   return (
     <>
