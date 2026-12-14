@@ -54,64 +54,61 @@ export function MarkdownExample() {
 }`;
 }
 
-const codeOptionsCode = `import { Button, Markdown } from '@nh-kng/react-native-heroui';
-import { useState } from 'react';
+const codeOptions = [
+  { label: 'Default', props: {} },
+  { label: 'Without line numbers', props: { showLineNumbers: false } },
+  { label: 'Wrapped lines', props: { wrapCodeLines: true } },
+  { label: 'Without a copy button', props: { showCopyButton: false } },
+];
+
+const slotSource = '# Make it yours\n\n> A local quote treatment.\n\nUse `theme tokens`.';
+const slotOptions = [
+  { label: 'Default', classNames: undefined },
+  {
+    label: 'Custom slots',
+    classNames: {
+      heading: 'text-accent',
+      quote: 'bg-accent-soft border-accent',
+      inlineCode: 'bg-accent-soft',
+    },
+  },
+];
+
+const codeOptionsCode = `import { Markdown, Typography } from '@nh-kng/react-native-heroui';
 import { View } from 'react-native';
 
 const source = ${JSON.stringify(codeOptionsSource)};
+const options = ${JSON.stringify(codeOptions, null, 2)};
 
 export function CodeBlockOptions() {
-  const [showLineNumbers, setShowLineNumbers] = useState(true);
-  const [wrapCodeLines, setWrapCodeLines] = useState(false);
-  const [showCopyButton, setShowCopyButton] = useState(true);
-
   return (
-    <>
-      <View className="flex-row flex-wrap gap-2">
-        <Button variant="secondary" onPress={() => setShowLineNumbers(!showLineNumbers)}>
-          <Button.Label>{showLineNumbers ? 'Hide line numbers' : 'Show line numbers'}</Button.Label>
-        </Button>
-        <Button variant="secondary" onPress={() => setWrapCodeLines(!wrapCodeLines)}>
-          <Button.Label>{wrapCodeLines ? 'No wrap' : 'Wrap lines'}</Button.Label>
-        </Button>
-        <Button variant="secondary" onPress={() => setShowCopyButton(!showCopyButton)}>
-          <Button.Label>{showCopyButton ? 'Hide copy button' : 'Show copy button'}</Button.Label>
-        </Button>
-      </View>
-      <Markdown
-        showLineNumbers={showLineNumbers}
-        wrapCodeLines={wrapCodeLines}
-        showCopyButton={showCopyButton}>
-        {source}
-      </Markdown>
-    </>
+    <View className="w-full gap-4">
+      {options.map(({ label, props }) => (
+        <View key={label} className="gap-2">
+          <Typography.Paragraph weight="semibold">{label}</Typography.Paragraph>
+          <Markdown {...props}>{source}</Markdown>
+        </View>
+      ))}
+    </View>
   );
 }`;
 
-const slotsCode = `import { Button, Markdown } from '@nh-kng/react-native-heroui';
-import { useState } from 'react';
+const slotsCode = `import { Markdown, Typography } from '@nh-kng/react-native-heroui';
+import { View } from 'react-native';
+
+const source = ${JSON.stringify(slotSource)};
+const options = ${JSON.stringify(slotOptions, null, 2)};
 
 export function SlotCustomization() {
-  const [custom, setCustom] = useState(false);
-
   return (
-    <>
-      <Button variant="secondary" onPress={() => setCustom(!custom)}>
-        <Button.Label>Toggle slots</Button.Label>
-      </Button>
-      <Markdown
-        classNames={
-          custom
-            ? {
-                heading: 'text-accent',
-                quote: 'bg-accent-soft border-accent',
-                inlineCode: 'bg-accent-soft',
-              }
-            : undefined
-        }>
-        {'# Make it yours\\n\\n> A local quote treatment.\\n\\nUse \`theme tokens\`.'}
-      </Markdown>
-    </>
+    <View className="w-full gap-4">
+      {options.map(({ label, classNames }) => (
+        <View key={label} className="gap-2">
+          <Typography.Paragraph weight="semibold">{label}</Typography.Paragraph>
+          <Markdown classNames={classNames}>{source}</Markdown>
+        </View>
+      ))}
+    </View>
   );
 }`;
 
@@ -184,10 +181,6 @@ function ShowcaseMarkdown({ children }: { children: string }) {
 export function MarkdownExamples() {
   const [end, setEnd] = useState(18);
   const [copied, setCopied] = useState('');
-  const [custom, setCustom] = useState(false);
-  const [showLineNumbers, setShowLineNumbers] = useState(true);
-  const [wrapCodeLines, setWrapCodeLines] = useState(false);
-  const [showCopyButton, setShowCopyButton] = useState(true);
   return (
     <>
       <PreviewSection title="Themed defaults" code={markdownCode(markdownShowcaseIntro)}>
@@ -238,41 +231,26 @@ export function MarkdownExamples() {
           Line numbers are shown by default and long lines scroll horizontally; wrapping keeps each
           number aligned with the first row of its line.
         </Typography.Paragraph>
-        <View className="flex-row flex-wrap gap-2">
-          <Button variant="secondary" onPress={() => setShowLineNumbers(!showLineNumbers)}>
-            <Button.Label>{showLineNumbers ? 'Hide line numbers' : 'Show line numbers'}</Button.Label>
-          </Button>
-          <Button variant="secondary" onPress={() => setWrapCodeLines(!wrapCodeLines)}>
-            <Button.Label>{wrapCodeLines ? 'No wrap' : 'Wrap lines'}</Button.Label>
-          </Button>
-          <Button variant="secondary" onPress={() => setShowCopyButton(!showCopyButton)}>
-            <Button.Label>{showCopyButton ? 'Hide copy button' : 'Show copy button'}</Button.Label>
-          </Button>
+        <View className="w-full gap-4">
+          {codeOptions.map(({ label, props }) => (
+            <View key={label} className="gap-2">
+              <Typography.Paragraph weight="semibold">{label}</Typography.Paragraph>
+              <Markdown {...props} renderCodeBlock={renderHighlightedCodeBlock}>
+                {codeOptionsSource}
+              </Markdown>
+            </View>
+          ))}
         </View>
-        <Markdown
-          showLineNumbers={showLineNumbers}
-          wrapCodeLines={wrapCodeLines}
-          showCopyButton={showCopyButton}
-          renderCodeBlock={renderHighlightedCodeBlock}>
-          {codeOptionsSource}
-        </Markdown>
       </PreviewSection>
       <PreviewSection title="Intentional slot customization" code={slotsCode}>
-        <Button variant="secondary" onPress={() => setCustom(!custom)}>
-          <Button.Label>Toggle slots</Button.Label>
-        </Button>
-        <Markdown
-          classNames={
-            custom
-              ? {
-                  heading: 'text-accent',
-                  quote: 'bg-accent-soft border-accent',
-                  inlineCode: 'bg-accent-soft',
-                }
-              : undefined
-          }>
-          {'# Make it yours\n\n> A local quote treatment.\n\nUse `theme tokens`.'}
-        </Markdown>
+        <View className="w-full gap-4">
+          {slotOptions.map(({ label, classNames }) => (
+            <View key={label} className="gap-2">
+              <Typography.Paragraph weight="semibold">{label}</Typography.Paragraph>
+              <Markdown classNames={classNames}>{slotSource}</Markdown>
+            </View>
+          ))}
+        </View>
       </PreviewSection>
       <PreviewSection title="Streaming and copy service" code={streamingCode}>
         <Button
