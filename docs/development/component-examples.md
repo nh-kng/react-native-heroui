@@ -2,6 +2,16 @@
 
 The Expo gallery follows the Usage, Examples, and Customization previews linked from [HeroUI React components](https://heroui.com/en/docs/react/components). The catalog accounts for 697 previews across 72 public component pages: 606 adapted previews and 91 explicit public API gaps. These are adaptations to the current adapter, not a claim of complete upstream API or visual parity. Markdown has separate package-owned examples for default rich content, Appearance changes, code block options, slots, streaming/copy services, and optional renderer simulations; it does not contribute upstream preview IDs. LoadingText has separate package-authored examples for loading labels, animation variants, sizes, and editable text; it does not contribute upstream preview IDs. SegmentedControl has separate package-authored examples for controlled and uncontrolled selection, icons, disabled items, and disabled controls; it does not contribute upstream preview IDs. The gallery layout follows the HeroUI documentation shell; see the [example app](../../example/README.md) for its breakpoints, sidebar groups, and Appearance control placement. Component pages place the first preview under Usage, Tailwind CSS, Global CSS, and Custom Image Component previews under Customization, and the rest under Examples, matching the upstream page sections. The 41 [expanded components](../api/expanded-components.md) with a HeroUI React page are cataloged like the rest, contributing 417 previews: 372 adapted and 45 gaps. The six without one, BottomSheet, ControlField, EmptyState, Header, ListGroup, and SwitchGroup, keep package-authored previews under `example/gallery/expanded/` instead of catalog entries. Link and SkeletonGroup have no gallery examples yet: Link's HeroUI React previews are not yet in the catalog, and SkeletonGroup, which has no React page, has no package-authored examples. PressableFeedback has its own adapter examples because it has no React documentation page; HeroUIProvider configures the app rather than appearing as a standalone component demo.
 
+## Reference sections
+
+Catalog-backed component pages render Usage with a public-part Anatomy outline, Examples in upstream preview order, Customization, Styling reference, API reference, and Upstream API differences. Anatomy outlines describe composition rather than runnable examples; use the preview source for required values, content, and state. Namespace-part and styling-group headings stay outside the on-page navigation. Reference tables stack into labeled fields when their container is narrower than 640 pixels.
+
+`scripts/generate-gallery-reference.mjs` reads the package's web and native public types and generates `example/gallery/docs-examples/reference/api.ts` and `styling.ts`. API rows include each callable namespace part, prop type, required status, platform availability, default, and description; root aliases refer to the corresponding table. Descriptions use JSDoc, curated adapter wording, and matching upstream part/prop rows. A dash means no verified default is documented. Typed platform-option bags are summarized as `WebProps` and `NativeProps`; refs remain platform-specific and are not presented as shared props.
+
+Styling discovery resolves runtime imports through TypeScript symbols, including re-exported components and shared helpers, and intersects their class tokens with the shipped stylesheets. Tables include classes from composed implementations as well as the component itself. Native implementations built from utilities, such as Calendar, have no dedicated native component classes. Customization preserves catalog previews and shows compatible upstream Global CSS on web or a starter override for a shipped component class on native. Native guidance uses Uniwind declarations and public `className` utilities rather than browser selectors.
+
+Regenerate references with `node scripts/generate-gallery-reference.mjs`; verify freshness without writing files with `node scripts/generate-gallery-reference.mjs --check`. `tests/gallery-reference.test.mjs` adds non-rendering assertions for catalog/reference coverage, public anatomy parts, prop descriptions, alias targets, transitive styling, and generated freshness. Run unit tests only when explicitly requested, in accordance with the repository's test execution policy.
+
 ## Coverage
 
 | Component | Adapted previews | API gaps |
@@ -97,11 +107,14 @@ Package-authored previews for the six expanded components without a HeroUI React
 
 The non-rendering coverage test checks that the catalog includes every implemented React component and every pinned MDX preview in page order, rejects stale limitation IDs and code map entries, and checks that examples import public adapters rather than upstream/private implementations. Both example TypeScript export conditions validate the composed public API.
 
+The reference sections also passed the package TypeScript checks, both example export conditions, focused reference-file lint, and the generator's read-only freshness check on December 13, 2026. The new reference unit tests were written but not executed; responsive layout and runtime accessibility were not verified.
 
 On December 13, 2026, the package build and both example TypeScript checks passed with all 372 adapted expanded-component snippets and the newly supported TagGroup error-message snippet temporarily materialized as standalone `.tsx` files. The temporary files were removed afterward. The TagGroup preview was checked against its live example and pinned source, and now preserves the Amenities options, controlled multiple selection, changing description, and recoverable error message. No unit tests or runtime checks were executed in that verification pass.
 
 ```sh
+node scripts/generate-gallery-reference.mjs --check
 node --test tests/gallery-examples.test.mjs
+node --test tests/gallery-reference.test.mjs
 pnpm --filter heroui-example exec tsc --noEmit --customConditions browser
 pnpm --filter heroui-example exec tsc --noEmit --customConditions react-native
 ```

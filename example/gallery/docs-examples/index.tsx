@@ -80,6 +80,12 @@ import {
 import { InputGroupDemo, OTPDemo, SearchDemo, TextDemo } from './fields';
 import { limitations } from './limitations';
 import { exampleNotes } from './notes';
+import {
+  AnatomyReference,
+  ApiReferenceSection,
+  GlobalStylingReference,
+  StylingReferenceSection,
+} from './reference/sections';
 import { byId, type DemoProps } from './shared';
 
 const renderers = {
@@ -259,33 +265,38 @@ export function DocsExamples({ name }: { name: DocsExamplesName }) {
   );
   return (
     <>
-      {usage.map((example) => renderPreview(example, 2))}
+      <View className="gap-6">
+        {usage.length ? usage.map((example) => renderPreview(example, 2)) : <DocsHeading level={2}>Usage</DocsHeading>}
+        <AnatomyReference name={name} />
+      </View>
       {examples.length > 0 && (
         <View className="gap-8">
           <DocsHeading level={2}>Examples</DocsHeading>
           {examples.map((example) => renderPreview(example, 3))}
         </View>
       )}
-      {customization.length > 0 && (
-        <View className="gap-8">
-          <DocsHeading level={2}>Customization</DocsHeading>
-          {customization.map((example) => renderPreview(example, 3))}
-        </View>
-      )}
-      {unavailable.length > 0 && (
-        <View className="gap-4">
-          <DocsHeading level={2}>Upstream API differences</DocsHeading>
-          <Description>
-            These HeroUI React previews rely on APIs this adapter does not expose on both platforms.
-          </Description>
-          {unavailable.map((example) => (
-            <View key={example.id} className="gap-1 rounded-2xl bg-background-secondary p-4">
-              <Typography.Paragraph weight="medium">{example.title}</Typography.Paragraph>
-              <Description>{limitations[example.id]}</Description>
-            </View>
-          ))}
-        </View>
-      )}
+      <View className="gap-8">
+        <DocsHeading level={2}>Customization</DocsHeading>
+        {!customization.some((example) => example.title === 'Tailwind CSS') && <DocsHeading level={3}>Tailwind CSS</DocsHeading>}
+        <Description>Apply Tailwind utilities through className on the public root or child part. Use typed webProps and nativeProps for platform-specific options.</Description>
+        {customization.map((example) => renderPreview(example, 3))}
+        <GlobalStylingReference name={name} />
+      </View>
+      <StylingReferenceSection name={name} />
+      <ApiReferenceSection name={name} />
+      <View className="gap-4">
+        <DocsHeading level={2}>Upstream API differences</DocsHeading>
+        <Description>
+          This page uses the adapter’s public names, props, and nesting shown above. Upstream React and Native APIs can differ; platform options belong in webProps or nativeProps.
+        </Description>
+        {!unavailable.length && <Description>No upstream previews on this page are currently excluded for a public API limitation. Platform adaptations are noted under the individual previews.</Description>}
+        {unavailable.map((example) => (
+          <View key={example.id} className="gap-1 rounded-2xl bg-background-secondary p-4">
+            <Typography.Paragraph weight="medium">{example.title}</Typography.Paragraph>
+            <Description>{limitations[example.id]}</Description>
+          </View>
+        ))}
+      </View>
     </>
   );
 }
