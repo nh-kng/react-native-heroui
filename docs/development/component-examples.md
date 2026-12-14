@@ -1,6 +1,6 @@
 # Component examples
 
-The Expo gallery follows the Usage, Examples, and Customization previews linked from [HeroUI React components](https://heroui.com/en/docs/react/components). The catalog accounts for 280 previews across 31 public component pages: 234 adapted previews and 46 explicit public API gaps. These are adaptations to the current adapter, not a claim of complete upstream API or visual parity. Markdown has separate package-owned examples for default rich content, Appearance changes, code block options, slots, streaming/copy services, and optional renderer simulations; it does not contribute upstream preview IDs. LoadingText has separate package-authored examples for loading labels, animation variants, sizes, and editable text; it does not contribute upstream preview IDs. SegmentedControl has separate package-authored examples for controlled and uncontrolled selection, icons, disabled items, and disabled controls; it does not contribute upstream preview IDs. The gallery layout follows the HeroUI documentation shell; see the [example app](../../example/README.md) for its breakpoints, sidebar groups, and Appearance control placement. Component pages place the first preview under Usage, Tailwind CSS, Global CSS, and Custom Image Component previews under Customization, and the rest under Examples, matching the upstream page sections. Link and SkeletonGroup have no gallery examples yet: Link's HeroUI React previews are not yet in the catalog, and SkeletonGroup, which has no React page, has no package-authored examples. PressableFeedback has its own adapter examples because it has no React documentation page; HeroUIProvider configures the app rather than appearing as a standalone component demo.
+The Expo gallery follows the Usage, Examples, and Customization previews linked from [HeroUI React components](https://heroui.com/en/docs/react/components). The catalog accounts for 697 previews across 72 public component pages: 606 adapted previews and 91 explicit public API gaps. These are adaptations to the current adapter, not a claim of complete upstream API or visual parity. Markdown has separate package-owned examples for default rich content, Appearance changes, code block options, slots, streaming/copy services, and optional renderer simulations; it does not contribute upstream preview IDs. LoadingText has separate package-authored examples for loading labels, animation variants, sizes, and editable text; it does not contribute upstream preview IDs. SegmentedControl has separate package-authored examples for controlled and uncontrolled selection, icons, disabled items, and disabled controls; it does not contribute upstream preview IDs. The gallery layout follows the HeroUI documentation shell; see the [example app](../../example/README.md) for its breakpoints, sidebar groups, and Appearance control placement. Component pages place the first preview under Usage, Tailwind CSS, Global CSS, and Custom Image Component previews under Customization, and the rest under Examples, matching the upstream page sections. The 41 [expanded components](../api/expanded-components.md) with a HeroUI React page are cataloged like the rest, contributing 417 previews: 372 adapted and 45 gaps. The six without one, BottomSheet, ControlField, EmptyState, Header, ListGroup, and SwitchGroup, keep package-authored previews under `example/gallery/expanded/` instead of catalog entries. Link and SkeletonGroup have no gallery examples yet: Link's HeroUI React previews are not yet in the catalog, and SkeletonGroup, which has no React page, has no package-authored examples. PressableFeedback has its own adapter examples because it has no React documentation page; HeroUIProvider configures the app rather than appearing as a standalone component demo.
 
 ## Coverage
 
@@ -8,34 +8,75 @@ The Expo gallery follows the Usage, Examples, and Customization previews linked 
 | --- | ---: | ---: |
 | [Accordion](https://heroui.com/en/docs/react/components/accordion) | 9 | 1 |
 | [Alert](https://heroui.com/en/docs/react/components/alert) | 2 | 0 |
+| [AlertDialog](https://heroui.com/en/docs/react/components/alert-dialog) | 12 | 2 |
+| [Autocomplete](https://heroui.com/en/docs/react/components/autocomplete) | 21 | 3 |
 | [Avatar](https://heroui.com/en/docs/react/components/avatar) | 6 | 1 |
+| [AvatarGroup](https://heroui.com/en/docs/react/components/avatar-group) | 7 | 0 |
+| [Badge](https://heroui.com/en/docs/react/components/badge) | 8 | 0 |
+| [Breadcrumbs](https://heroui.com/en/docs/react/components/breadcrumbs) | 6 | 1 |
 | [Button](https://heroui.com/en/docs/react/components/button) | 12 | 2 |
+| [ButtonGroup](https://heroui.com/en/docs/react/components/button-group) | 9 | 0 |
+| [Calendar](https://heroui.com/en/docs/react/components/calendar) | 15 | 4 |
 | [Card](https://heroui.com/en/docs/react/components/card) | 7 | 0 |
 | [Checkbox](https://heroui.com/en/docs/react/components/checkbox) | 12 | 3 |
+| [CheckboxGroup](https://heroui.com/en/docs/react/components/checkbox-group) | 7 | 3 |
 | [Chip](https://heroui.com/en/docs/react/components/chip) | 5 | 0 |
 | [CloseButton](https://heroui.com/en/docs/react/components/close-button) | 4 | 0 |
+| [ColorArea](https://heroui.com/en/docs/react/components/color-area) | 6 | 1 |
+| [ColorField](https://heroui.com/en/docs/react/components/color-field) | 12 | 1 |
+| [ColorPicker](https://heroui.com/en/docs/react/components/color-picker) | 6 | 0 |
+| [ColorSlider](https://heroui.com/en/docs/react/components/color-slider) | 8 | 1 |
+| [ColorSwatch](https://heroui.com/en/docs/react/components/color-swatch) | 6 | 1 |
+| [ColorSwatchPicker](https://heroui.com/en/docs/react/components/color-swatch-picker) | 9 | 1 |
+| [ComboBox](https://heroui.com/en/docs/react/components/combo-box) | 22 | 2 |
+| [DateField](https://heroui.com/en/docs/react/components/date-field) | 16 | 1 |
+| [DatePicker](https://heroui.com/en/docs/react/components/date-picker) | 8 | 2 |
+| [DateRangePicker](https://heroui.com/en/docs/react/components/date-range-picker) | 8 | 2 |
 | [Description](https://heroui.com/en/docs/react/components/description) | 2 | 0 |
+| [Disclosure](https://heroui.com/en/docs/react/components/disclosure) | 2 | 1 |
+| [DisclosureGroup](https://heroui.com/en/docs/react/components/disclosure-group) | 3 | 0 |
+| [Drawer](https://heroui.com/en/docs/react/components/drawer) | 9 | 0 |
+| [Dropdown](https://heroui.com/en/docs/react/components/dropdown) | 15 | 2 |
+| [ErrorMessage](https://heroui.com/en/docs/react/components/error-message) | 2 | 0 |
 | [FieldError](https://heroui.com/en/docs/react/components/field-error) | 2 | 0 |
+| [Fieldset](https://heroui.com/en/docs/react/components/fieldset) | 3 | 0 |
+| [Form](https://heroui.com/en/docs/react/components/form) | 2 | 1 |
 | [Input](https://heroui.com/en/docs/react/components/input) | 7 | 0 |
 | [InputGroup](https://heroui.com/en/docs/react/components/input-group) | 19 | 2 |
 | [InputOTP](https://heroui.com/en/docs/react/components/input-otp) | 11 | 0 |
+| [Kbd](https://heroui.com/en/docs/react/components/kbd) | 7 | 0 |
 | [Label](https://heroui.com/en/docs/react/components/label) | 2 | 0 |
+| [ListBox](https://heroui.com/en/docs/react/components/list-box) | 7 | 2 |
+| [Meter](https://heroui.com/en/docs/react/components/meter) | 6 | 0 |
+| [Modal](https://heroui.com/en/docs/react/components/modal) | 12 | 2 |
+| [NumberField](https://heroui.com/en/docs/react/components/number-field) | 16 | 1 |
+| [Pagination](https://heroui.com/en/docs/react/components/pagination) | 9 | 0 |
 | [Popover](https://heroui.com/en/docs/react/components/popover) | 5 | 1 |
+| [ProgressBar](https://heroui.com/en/docs/react/components/progress-bar) | 7 | 0 |
+| [ProgressCircle](https://heroui.com/en/docs/react/components/progress-circle) | 7 | 0 |
 | [RadioGroup](https://heroui.com/en/docs/react/components/radio-group) | 10 | 2 |
+| [RangeCalendar](https://heroui.com/en/docs/react/components/range-calendar) | 17 | 3 |
 | [ScrollShadow](https://heroui.com/en/docs/react/components/scroll-shadow) | 7 | 0 |
 | [SearchField](https://heroui.com/en/docs/react/components/search-field) | 13 | 2 |
 | [Select](https://heroui.com/en/docs/react/components/select) | 13 | 6 |
 | [Separator](https://heroui.com/en/docs/react/components/separator) | 6 | 1 |
+| [Sheet](https://heroui.com/en/docs/react/components/sheet) | 13 | 1 |
 | [Skeleton](https://heroui.com/en/docs/react/components/skeleton) | 7 | 1 |
 | [Slider](https://heroui.com/en/docs/react/components/slider) | 8 | 6 |
 | [Spinner](https://heroui.com/en/docs/react/components/spinner) | 5 | 0 |
 | [Surface](https://heroui.com/en/docs/react/components/surface) | 4 | 0 |
 | [Switch](https://heroui.com/en/docs/react/components/switch) | 12 | 3 |
+| [Table](https://heroui.com/en/docs/react/components/table) | 8 | 5 |
 | [Tabs](https://heroui.com/en/docs/react/components/tabs) | 8 | 2 |
 | [TagGroup](https://heroui.com/en/docs/react/components/tag-group) | 9 | 3 |
 | [TextArea](https://heroui.com/en/docs/react/components/text-area) | 7 | 0 |
 | [TextField](https://heroui.com/en/docs/react/components/text-field) | 12 | 1 |
+| [TimeField](https://heroui.com/en/docs/react/components/time-field) | 14 | 1 |
 | [Toast](https://heroui.com/en/docs/react/components/toast) | 3 | 8 |
+| [ToggleButton](https://heroui.com/en/docs/react/components/toggle-button) | 7 | 0 |
+| [ToggleButtonGroup](https://heroui.com/en/docs/react/components/toggle-button-group) | 10 | 0 |
+| [Toolbar](https://heroui.com/en/docs/react/components/toolbar) | 5 | 0 |
+| [Tooltip](https://heroui.com/en/docs/react/components/tooltip) | 5 | 1 |
 | [Typography](https://heroui.com/en/docs/react/components/typography) | 5 | 1 |
 
 ## Sources and maintenance
@@ -50,9 +91,12 @@ Previews can show source in a collapsible code panel under the stage, like the H
 
 Follow the root [agent rules](../../AGENTS.md) and [example rules](../../example/AGENTS.md) when updating previews. Update the catalog, renderer, notes or limitation, and this coverage table together.
 
+Package-authored previews for the six expanded components without a HeroUI React page keep each demo's source in `example/gallery/expanded/code.ts`. A test compares every snippet with the code the preview runs, so change both together. Catalog snippets under `example/gallery/docs-examples/code/` repeat their renderer's demo function and the top-level helpers it uses, so regenerate or edit them with the renderer. Expanded-component previews replace upstream icon libraries with text glyphs and show local status text instead of browser alerts or submitted FormData; previews that need network data, virtualization, or render props are listed as gaps. The [adaptation notes](../../example/gallery/docs-examples/notes.ts) record each substitution.
+
 ## Verification
 
 The non-rendering coverage test checks that the catalog includes every implemented React component and every pinned MDX preview in page order, rejects stale limitation IDs and code map entries, and checks that examples import public adapters rather than upstream/private implementations. Both example TypeScript export conditions validate the composed public API.
+
 
 On December 13, 2026, the package build and both example TypeScript checks passed with all 372 adapted expanded-component snippets and the newly supported TagGroup error-message snippet temporarily materialized as standalone `.tsx` files. The temporary files were removed afterward. The TagGroup preview was checked against its live example and pinned source, and now preserves the Amenities options, controlled multiple selection, changing description, and recoverable error message. No unit tests or runtime checks were executed in that verification pass.
 

@@ -3,6 +3,7 @@ import type { ComponentType } from 'react';
 import { View } from 'react-native';
 
 import { DocsHeading } from '../docs-page';
+import type { ExpandedName } from '../expanded/pages';
 import type { ComponentName } from '../navigation';
 import { PreviewSection } from '../preview-section';
 import {
@@ -13,6 +14,47 @@ import {
   SliderDemo,
   SwitchDemo,
 } from './actions';
+import { alertDialogDemos } from './alert-dialog';
+import { modalDemos } from './modal';
+import { drawerDemos } from './drawer';
+import { sheetDemos } from './sheet';
+import { tooltipDemos } from './tooltip';
+import { checkboxGroupDemos } from './checkbox-group';
+import { errorMessageDemos } from './error-message';
+import { fieldsetDemos } from './fieldset';
+import { formDemos } from './form';
+import { numberFieldDemos } from './number-field';
+import { calendarDemos } from './calendar';
+import { rangeCalendarDemos } from './range-calendar';
+import { dateFieldDemos } from './date-field';
+import { timeFieldDemos } from './time-field';
+import { datePickerDemos } from './date-picker';
+import { dateRangePickerDemos } from './date-range-picker';
+import { colorAreaDemos } from './color-area';
+import { colorFieldDemos } from './color-field';
+import { colorPickerDemos } from './color-picker';
+import { colorSliderDemos } from './color-slider';
+import { colorSwatchDemos } from './color-swatch';
+import { colorSwatchPickerDemos } from './color-swatch-picker';
+import { listBoxDemos } from './list-box';
+import { tableDemos } from './table';
+import { dropdownDemos } from './dropdown';
+import { comboBoxDemos } from './combo-box';
+import { autocompleteDemos } from './autocomplete';
+import { breadcrumbsDemos } from './breadcrumbs';
+import { disclosureDemos } from './disclosure';
+import { disclosureGroupDemos } from './disclosure-group';
+import { paginationDemos } from './pagination';
+import { buttonGroupDemos } from './button-group';
+import { toggleButtonDemos } from './toggle-button';
+import { toggleButtonGroupDemos } from './toggle-button-group';
+import { toolbarDemos } from './toolbar';
+import { meterDemos } from './meter';
+import { progressBarDemos } from './progress-bar';
+import { progressCircleDemos } from './progress-circle';
+import { avatarGroupDemos } from './avatar-group';
+import { badgeDemos } from './badge';
+import { kbdDemos } from './kbd';
 import { docsExamples, type DocsComponentName } from './catalog';
 import { exampleCode } from './code';
 import {
@@ -38,39 +80,80 @@ import {
 import { InputGroupDemo, OTPDemo, SearchDemo, TextDemo } from './fields';
 import { limitations } from './limitations';
 import { exampleNotes } from './notes';
-import type { DemoProps } from './shared';
+import { byId, type DemoProps } from './shared';
 
 const renderers = {
   Accordion: AccordionDemo,
   Alert: AlertDemo,
+  AlertDialog: byId(alertDialogDemos),
+  Autocomplete: byId(autocompleteDemos),
   Avatar: AvatarDemo,
+  AvatarGroup: byId(avatarGroupDemos),
+  Badge: byId(badgeDemos),
+  Breadcrumbs: byId(breadcrumbsDemos),
   Button: ButtonDemo,
+  ButtonGroup: byId(buttonGroupDemos),
+  Calendar: byId(calendarDemos),
   Card: CardDemo,
   Checkbox: CheckboxDemo,
+  CheckboxGroup: byId(checkboxGroupDemos),
   Chip: ChipDemo,
   CloseButton: CloseButtonDemo,
+  ColorArea: byId(colorAreaDemos),
+  ColorField: byId(colorFieldDemos),
+  ColorPicker: byId(colorPickerDemos),
+  ColorSlider: byId(colorSliderDemos),
+  ColorSwatch: byId(colorSwatchDemos),
+  ColorSwatchPicker: byId(colorSwatchPickerDemos),
+  ComboBox: byId(comboBoxDemos),
+  DateField: byId(dateFieldDemos),
+  DatePicker: byId(datePickerDemos),
+  DateRangePicker: byId(dateRangePickerDemos),
   Description: TextDemo,
+  Disclosure: byId(disclosureDemos),
+  DisclosureGroup: byId(disclosureGroupDemos),
+  Drawer: byId(drawerDemos),
+  Dropdown: byId(dropdownDemos),
+  ErrorMessage: byId(errorMessageDemos),
   FieldError: TextDemo,
+  Fieldset: byId(fieldsetDemos),
+  Form: byId(formDemos),
   Input: TextDemo,
   InputGroup: InputGroupDemo,
   InputOTP: OTPDemo,
+  Kbd: byId(kbdDemos),
   Label: TextDemo,
+  ListBox: byId(listBoxDemos),
+  Meter: byId(meterDemos),
+  Modal: byId(modalDemos),
+  NumberField: byId(numberFieldDemos),
+  Pagination: byId(paginationDemos),
   Popover: PopoverDemo,
+  ProgressBar: byId(progressBarDemos),
+  ProgressCircle: byId(progressCircleDemos),
   RadioGroup: RadioGroupDemo,
+  RangeCalendar: byId(rangeCalendarDemos),
   ScrollShadow: ScrollShadowDemo,
   SearchField: SearchDemo,
   Select: SelectDemo,
   Separator: SeparatorDemo,
+  Sheet: byId(sheetDemos),
   Skeleton: SkeletonDemo,
   Slider: SliderDemo,
   Spinner: SpinnerDemo,
   Surface: SurfaceDemo,
   Switch: SwitchDemo,
+  Table: byId(tableDemos),
   Tabs: TabsDemo,
   TagGroup: TagGroupDemo,
   TextArea: TextDemo,
   TextField: TextDemo,
+  TimeField: byId(timeFieldDemos),
   Toast: ToastDemo,
+  ToggleButton: byId(toggleButtonDemos),
+  ToggleButtonGroup: byId(toggleButtonGroupDemos),
+  Toolbar: byId(toolbarDemos),
+  Tooltip: byId(tooltipDemos),
   Typography: TypographyDemo,
 } satisfies Record<DocsComponentName, ComponentType<DemoProps>>;
 
@@ -90,19 +173,55 @@ const fieldComponents = new Set<string>([
 
 /** Demos made of intrinsic-width controls are centered on the stage, as on the HeroUI site. */
 const centeredComponents = new Set<string>([
+  'AlertDialog',
+  'Autocomplete',
   'Avatar',
+  'AvatarGroup',
+  'Badge',
+  'Breadcrumbs',
   'Button',
+  'ButtonGroup',
+  'Calendar',
   'Card',
   'Chip',
   'CloseButton',
+  'ColorArea',
+  'ColorField',
+  'ColorPicker',
+  'ColorSlider',
+  'ColorSwatch',
+  'ColorSwatchPicker',
+  'ComboBox',
+  'DateField',
+  'DatePicker',
+  'DateRangePicker',
+  'Disclosure',
+  'DisclosureGroup',
+  'Drawer',
+  'Dropdown',
+  'Kbd',
+  'ListBox',
+  'Meter',
+  'Modal',
+  'NumberField',
+  'Pagination',
   'Popover',
+  'ProgressBar',
+  'ProgressCircle',
+  'RangeCalendar',
+  'Sheet',
   'Spinner',
+  'TimeField',
   'Toast',
+  'ToggleButton',
+  'ToggleButtonGroup',
+  'Toolbar',
+  'Tooltip',
 ]);
 
 export type DocsExamplesName = Exclude<
   ComponentName,
-  'PressableFeedback' | 'Markdown' | 'LoadingText' | 'SegmentedControl'
+  'PressableFeedback' | 'Markdown' | 'LoadingText' | 'SegmentedControl' | ExpandedName
 >;
 
 export function docsPageSlug(name: DocsExamplesName) {

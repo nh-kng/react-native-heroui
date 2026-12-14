@@ -1,3 +1,4 @@
+import { expandedPages, isExpandedName, type ExpandedName } from './expanded/pages';
 import type { ComponentName } from './navigation';
 
 export type GuideId =
@@ -34,30 +35,70 @@ export const guideTitles: Record<GuideId, string> = {
 
 /** Component groups follow the HeroUI React documentation sidebar order; package-authored components join the closest category alphabetically. */
 const componentGroups = {
-  Buttons: ['Button', 'CloseButton'],
+  Buttons: ['Button', 'ButtonGroup', 'CloseButton', 'ToggleButton', 'ToggleButtonGroup'],
   Forms: [
     'Checkbox',
+    'CheckboxGroup',
+    'ControlField',
     'Description',
+    'ErrorMessage',
     'FieldError',
+    'Fieldset',
+    'Form',
     'Input',
     'InputGroup',
     'InputOTP',
     'Label',
+    'NumberField',
     'RadioGroup',
     'SearchField',
     'TextArea',
     'TextField',
   ],
-  Navigation: ['Accordion', 'Tabs'],
-  Overlays: ['Popover', 'Toast'],
-  Collections: ['TagGroup'],
-  Controls: ['SegmentedControl', 'Slider', 'Switch'],
-  Feedback: ['Alert', 'LoadingText', 'Skeleton', 'Spinner'],
-  Layout: ['Card', 'Separator', 'Surface'],
-  Media: ['Avatar'],
-  Pickers: ['Select'],
-  Typography: ['Markdown', 'Typography'],
-  'Data Display': ['Chip'],
+  'Date and Time': [
+    'Calendar',
+    'DateField',
+    'DatePicker',
+    'DateRangePicker',
+    'RangeCalendar',
+    'TimeField',
+  ],
+  Colors: [
+    'ColorArea',
+    'ColorField',
+    'ColorPicker',
+    'ColorSlider',
+    'ColorSwatch',
+    'ColorSwatchPicker',
+  ],
+  Navigation: ['Accordion', 'Breadcrumbs', 'Disclosure', 'DisclosureGroup', 'Pagination', 'Tabs'],
+  Overlays: [
+    'AlertDialog',
+    'BottomSheet',
+    'Drawer',
+    'Dropdown',
+    'Modal',
+    'Popover',
+    'Sheet',
+    'Toast',
+    'Tooltip',
+  ],
+  Collections: ['EmptyState', 'Header', 'ListBox', 'TagGroup'],
+  Controls: ['SegmentedControl', 'Slider', 'Switch', 'SwitchGroup'],
+  Feedback: [
+    'Alert',
+    'LoadingText',
+    'Meter',
+    'ProgressBar',
+    'ProgressCircle',
+    'Skeleton',
+    'Spinner',
+  ],
+  Layout: ['Card', 'ListGroup', 'Separator', 'Surface', 'Toolbar'],
+  Media: ['Avatar', 'AvatarGroup'],
+  Pickers: ['Autocomplete', 'ComboBox', 'Select'],
+  Typography: ['Kbd', 'Markdown', 'Typography'],
+  'Data Display': ['Badge', 'Chip', 'Table'],
   Utilities: ['PressableFeedback', 'ScrollShadow'],
 } as const satisfies Record<string, readonly ComponentName[]>;
 
@@ -106,30 +147,81 @@ export function pageGroup(page: PageId) {
   return undefined;
 }
 
-export const componentDescriptions: Record<ComponentName, string> = {
+const catalogDescriptions: Record<Exclude<ComponentName, ExpandedName>, string> = {
   Accordion: 'A collapsible content panel for organizing information in a compact space.',
   Alert: 'Display important messages and notifications to users with status indicators.',
+  AlertDialog:
+    'Modal dialog for critical confirmations requiring user attention and explicit action.',
+  Autocomplete:
+    'An autocomplete combines a select with filtering, allowing users to search and select from a list of options.',
   Avatar: 'Display user profile images with customizable fallback content.',
+  AvatarGroup: 'Display a stacked or grid group of avatars with overflow counting.',
+  Badge:
+    'Displays a small indicator positioned relative to another element, commonly used for notification counts, status dots, and labels.',
+  Breadcrumbs: "Navigation breadcrumbs showing the current page's location within a hierarchy",
   Button: 'A clickable button component with multiple variants and states.',
+  ButtonGroup: 'Group related buttons together with consistent styling and spacing.',
+  Calendar:
+    'Composable date picker with month grid, navigation, and year picker support built on React Aria Calendar.',
   Card: 'Flexible container component for grouping related content and actions.',
   Checkbox:
     'Checkboxes allow users to select multiple items from a list of individual items, or to mark one individual item as selected.',
+  CheckboxGroup: 'A checkbox group component for managing multiple checkbox selections.',
   Chip: 'Small informational badges for displaying labels, statuses, and categories.',
   CloseButton: 'Button component for closing dialogs, modals, or dismissing content.',
+  ColorArea: 'A 2D color picker that allows users to select colors from a gradient area.',
+  ColorField:
+    'Color input field with labels, descriptions, and validation built on React Aria ColorField.',
+  ColorPicker:
+    'A composable color picker that synchronizes color value between multiple color components.',
+  ColorSlider: 'A color slider allows users to adjust an individual channel of a color value.',
+  ColorSwatch: 'A visual preview of a color value with accessibility support.',
+  ColorSwatchPicker:
+    'A list of color swatches that allows users to select a color from a predefined palette.',
+  ComboBox:
+    'A combo box combines a text input with a listbox, allowing users to filter a list of options to items matching a query.',
+  DateField:
+    'Date input field with labels, descriptions, and validation built on React Aria DateField.',
+  DatePicker:
+    'Composable date picker built on React Aria DatePicker with DateField and Calendar composition.',
+  DateRangePicker:
+    'Composable date range picker built on React Aria DateRangePicker with DateField and RangeCalendar composition.',
   Description: 'Provides supplementary text for form fields and other components.',
+  Disclosure:
+    'A disclosure is a collapsible section with a header containing a heading and a trigger button, and a panel that wraps the content.',
+  DisclosureGroup:
+    'Container that manages multiple Disclosure items with coordinated expanded states.',
+  Drawer: 'Slide-out panel for supplementary content and actions.',
+  Dropdown: 'A dropdown displays a list of actions or options that a user can choose.',
+  ErrorMessage: 'A low-level error message component for displaying errors.',
   FieldError: 'Displays validation error messages for form fields.',
+  Fieldset: 'Group related form controls with legends, descriptions, and actions.',
+  Form: 'Wrapper component for form validation and submission handling.',
   Input: 'Primitive single-line text input component.',
   InputGroup: 'Group related input controls with prefix and suffix elements for enhanced form fields.',
   InputOTP: 'A one-time password input component for verification codes and secure authentication.',
+  Kbd: 'Display keyboard shortcuts and key combinations.',
   Label: 'Renders an accessible label associated with form controls.',
+  ListBox: 'A listbox displays a list of options and allows a user to select one or more of them.',
   LoadingText:
     'Animated text for pending states with directional glyph shimmer, pulse, and static modes. Authored in this package.',
   Markdown:
     'Source-owned Markdown renderer with HeroUI typography, code blocks, tables, math, and streaming support. Authored in this package.',
+  Meter: 'A meter represents a quantity within a known range, or a fractional value.',
+  Modal: 'Dialog overlay for focused user interactions and important content.',
+  NumberField:
+    'Number input fields with increment/decrement buttons, validation, and internationalized formatting.',
+  Pagination:
+    'Page navigation with composable page links, previous/next buttons, and ellipsis indicators.',
   Popover: 'Displays rich content in an overlay triggered by a button or any custom element.',
   PressableFeedback:
     'Cross-platform press feedback with scale, highlight, and ripple parts. Specific to this adapter.',
+  ProgressBar:
+    'A progress bar shows either determinate or indeterminate progress of an operation over time.',
+  ProgressCircle: 'A circular progress indicator that shows determinate or indeterminate progress.',
   RadioGroup: 'Radio group for selecting a single option from a list.',
+  RangeCalendar:
+    'Composable date range picker with month grid, navigation, and year picker support built on React Aria RangeCalendar.',
   ScrollShadow:
     'Apply visual shadows to indicate scrollable content overflow with automatic detection of scroll position.',
   SearchField: 'Search input field with clear button and search icon.',
@@ -137,6 +229,7 @@ export const componentDescriptions: Record<ComponentName, string> = {
     'A compact set of mutually exclusive options presented as segments. Authored in this package.',
   Select: 'A select displays a collapsible list of options and allows a user to select one of them.',
   Separator: 'Visually divide content sections.',
+  Sheet: 'Swipeable overlay with native scroll snapping, partial positions, and nested sheets.',
   Skeleton:
     'Skeleton is a placeholder to show a loading state and the expected shape of a component.',
   Slider: 'A slider allows a user to select one or more values within a range.',
@@ -144,12 +237,25 @@ export const componentDescriptions: Record<ComponentName, string> = {
   Surface:
     'Container component that provides surface-level styling and context for child components.',
   Switch: 'A toggle switch component for boolean states.',
+  Table:
+    'Tables display structured data in rows and columns with support for sorting, selection, column resizing, and infinite scrolling.',
   Tabs: 'Tabs organize content into multiple sections and allow users to navigate between them.',
   TagGroup:
     'A focusable list of tags with support for keyboard navigation, selection, and removal.',
   TextArea: 'Primitive multiline text input component.',
   TextField: 'Composition-friendly text fields with labels, descriptions, and inline validation.',
+  TimeField:
+    'Time input field with labels, descriptions, and validation built on React Aria TimeField.',
   Toast:
     'Display temporary notifications and messages to users with automatic dismissal and customizable placement.',
+  ToggleButton: 'An interactive toggle control for on/off or selected/unselected states.',
+  ToggleButtonGroup:
+    'Groups multiple ToggleButtons into a unified control, allowing users to select one or multiple options.',
+  Toolbar: 'A container for interactive controls with arrow key navigation.',
+  Tooltip: 'Displays informative text when users hover over or focus on an element.',
   Typography: 'A semantic typography primitive for headings, body copy, and inline code.',
 };
+
+export function componentDescription(name: ComponentName) {
+  return isExpandedName(name) ? expandedPages[name].description : catalogDescriptions[name];
+}

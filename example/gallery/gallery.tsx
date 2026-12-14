@@ -12,16 +12,18 @@ import {
   type NativeSyntheticEvent,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { withUniwind } from 'uniwind';
 
 import { AppearanceControl } from './appearance-control';
 import { ComponentExamples } from './component-examples';
 import { docsPageSlug, type DocsExamplesName } from './docs-examples';
 import { TocProvider, useHeadingOffsets, useTocRegistry, type TocEntry } from './docs-page';
+import { expandedPages, isExpandedName } from './expanded/pages';
 import { GuidePage, guides } from './guides';
 import { Icon } from './icons';
 import { Navigation, Wordmark, type ComponentName, type ThemeControlsProps } from './navigation';
 import {
-  componentDescriptions,
+  componentDescription,
   isSamePage,
   pageGroup,
   pageKey,
@@ -29,6 +31,8 @@ import {
   pageTitle,
   type PageId,
 } from './sidebar';
+
+const StyledSafeAreaView = withUniwind(SafeAreaView);
 
 /** Breakpoints and column widths follow the HeroUI docs shell (md sidebar, xl table of contents). */
 const MD = 768;
@@ -47,20 +51,21 @@ const adapterOnly = new Set<ComponentName>([
 ]);
 
 function isDocsExamplesName(name: ComponentName): name is DocsExamplesName {
-  return !adapterOnly.has(name);
+  return !adapterOnly.has(name) && !isExpandedName(name);
 }
 
 function upstreamUrl(page: PageId) {
   if (page.kind === 'guide') {
     return page.id === 'introduction' ? 'https://heroui.com/en/docs/react/getting-started' : undefined;
   }
-  return isDocsExamplesName(page.id)
-    ? `https://heroui.com/en/docs/react/components/${docsPageSlug(page.id)}`
-    : undefined;
+  const slug = isExpandedName(page.id)
+    ? expandedPages[page.id].slug
+    : isDocsExamplesName(page.id) && docsPageSlug(page.id);
+  return slug ? `https://heroui.com/en/docs/react/components/${slug}` : undefined;
 }
 
 function pageDescription(page: PageId) {
-  return page.kind === 'guide' ? guides[page.id].description : componentDescriptions[page.id];
+  return page.kind === 'guide' ? guides[page.id].description : componentDescription(page.id);
 }
 
 export function Gallery(theme: ThemeControlsProps) {
@@ -80,7 +85,7 @@ export function Gallery(theme: ThemeControlsProps) {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-background" style={styles.fill}>
+    <StyledSafeAreaView className="bg-background" style={styles.fill}>
       <View
         className={`flex-row items-center gap-3 border-b border-separator ${isMd ? 'h-16 pe-6' : 'h-14 px-4'}`}>
         <View
@@ -128,7 +133,7 @@ export function Gallery(theme: ThemeControlsProps) {
             style={StyleSheet.absoluteFill}
             onPress={() => setDrawerOpen(false)}
           />
-          <SafeAreaView
+          <StyledSafeAreaView
             accessibilityViewIsModal
             className="bg-background"
             style={[styles.drawer, { width: Math.min(320, width - 48) }]}>
@@ -143,10 +148,10 @@ export function Gallery(theme: ThemeControlsProps) {
               </Typography.Paragraph>
               <AppearanceControl {...theme} className="w-full" />
             </View>
-          </SafeAreaView>
+          </StyledSafeAreaView>
         </View>
       </Modal>
-    </SafeAreaView>
+    </StyledSafeAreaView>
   );
 }
 

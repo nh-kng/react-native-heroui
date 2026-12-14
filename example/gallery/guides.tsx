@@ -132,7 +132,7 @@ export const guides: Record<GuideId, Guide> = {
       {
         title: 'What is included',
         body: `
-- 31 HeroUI component families, from Button and TextField to Select, Slider, and Toast
+- 78 HeroUI component families, from Button and TextField to Table, DatePicker, and ColorPicker
 - Adapter components: PressableFeedback, LoadingText, Markdown, SegmentedControl, SkeletonGroup, and Link
 - \`HeroUIProvider\` for color scheme and toast coordination
 - Owned sources pinned to HeroUI React 3.2.9 and HeroUI Native 1.1.2
@@ -142,6 +142,8 @@ export const guides: Record<GuideId, Guide> = {
         title: 'About this gallery',
         body: `
 Each component page follows its HeroUI React documentation page: the **Usage** preview, every **Examples** preview, and **Customization**. Previews are adapted to this package's public exports. When an upstream preview depends on an API the adapter does not expose, the page lists it under **Upstream API differences** instead of silently omitting it.
+
+Pages such as Modal, Table, and DatePicker show package-authored previews instead; their upstream previews are not adapted yet, and each page says so.
 
 LoadingText, Markdown, PressableFeedback, and SegmentedControl are authored for this package and have no HeroUI React counterpart; they appear in the closest sidebar category and their pages have no upstream documentation link.
 `,

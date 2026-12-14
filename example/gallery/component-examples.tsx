@@ -40,6 +40,8 @@ import { useState, type ComponentType, type ReactNode } from 'react';
 import { Platform, View } from 'react-native';
 
 import type { ComponentName } from './navigation';
+import { ExpandedExamples } from './expanded';
+import { isExpandedName, type ExpandedName } from './expanded/pages';
 import { PreviewSection } from './preview-section';
 
 function Row({ children }: { children: ReactNode }) {
@@ -444,7 +446,7 @@ function TypographyExamples() {
   );
 }
 
-const examples: Record<ComponentName, ComponentType> = {
+const examples: Partial<Record<Exclude<ComponentName, ExpandedName>, ComponentType>> = {
   SegmentedControl: SegmentedControlExamples,
   LoadingText: LoadingTextExamples,
   Markdown: MarkdownExamples,
@@ -484,6 +486,10 @@ const examples: Record<ComponentName, ComponentType> = {
 };
 
 export function ComponentExamples({ name }: { name: ComponentName }) {
-  const Examples = examples[name];
-  return name === 'SegmentedControl' || name === 'PressableFeedback' || name === 'Markdown' || name === 'LoadingText' ? <Examples /> : <DocsExamples name={name} />;
+  if (isExpandedName(name)) return <ExpandedExamples name={name} />;
+  if (name === 'SegmentedControl' || name === 'PressableFeedback' || name === 'Markdown' || name === 'LoadingText') {
+    const Examples = examples[name];
+    return Examples ? <Examples /> : null;
+  }
+  return <DocsExamples name={name} />;
 }

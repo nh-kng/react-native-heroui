@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ComponentType, ReactNode } from 'react';
 import { Platform, ScrollView, Text, View } from 'react-native';
 
 export function Row({ children }: { children: ReactNode }) {
@@ -28,4 +28,12 @@ export function NativeHorizontalScroller({
       {children}
     </ScrollView>
   );
+}
+
+/** Renders the standalone demo registered for a preview ID. */
+export function byId(demos: Readonly<Record<string, ComponentType>>) {
+  return function DemoById({ id }: DemoProps) {
+    const Demo = demos[id];
+    return Demo ? <Demo /> : null;
+  };
 }
