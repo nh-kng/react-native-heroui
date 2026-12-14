@@ -23,7 +23,7 @@ pnpm --filter heroui-example exec expo config --json
 
 `build` cleans generated output and compiles separate web and native declarations and JavaScript. `typecheck:fixtures` checks standalone consumers against those package exports. `watch` runs the two TypeScript compilers in watch mode.
 
-The Expo example scripts are `start`, `web`, `ios`, and `android`. The iOS and Android scripts start Expo for that platform; they do not run a native build.
+The example's `ios` and `android` scripts build and launch the native app. Use `start` to serve an installed native build or `web` to run the browser gallery. See [run the example](../../example/README.md#run-the-example).
 
 ## Layout
 

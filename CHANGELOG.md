@@ -30,6 +30,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- The example's iOS and Android tasks now build and launch the native React Native app. The shared start task targets an installed native build by default.
 - Button now inherits `variant`, `size`, `isDisabled`, and `fullWidth` from a surrounding ButtonGroup, Avatar inherits `size` and `color` from AvatarGroup, and native Separator takes its orientation from Toolbar. Explicit props still win, and nothing changes outside those groups.
 - Markdown code blocks no longer have a header or language caption. An always-visible Copy icon stays at the top right instead, and the `codeHeader` class-name slot is removed; style the button with `copyButton`.
 - The Markdown `table` class-name slot now styles the outer container on web, matching native, instead of the `<table>` element.

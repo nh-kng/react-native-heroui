@@ -6,20 +6,24 @@ Component pages group previews like the upstream page: Usage, then Examples, the
 
 Code panels and the fenced code blocks in Getting Started guides are syntax-highlighted with Shiki in `gallery/syntax-highlight.ts`, using a port of the HeroUI docs' muted light and dark themes. Guides and the Markdown component page wire it through the package's public `renderCodeBlock` hook (`gallery/highlighted-code.tsx`), which keeps the package's default code-block layout. The Markdown page's snippets omit the hook and the page says so; its streaming preview keeps the package's default code block. Shiki runs with its JavaScript regex engine and runtime-compiled grammars for CSS, diff, HTML, JavaScript, JSON, JSX, Python, shell, SQL, TSX, TypeScript, and YAML; other languages, and any runtime that cannot compile the grammars, fall back to plain text. Native highlighting has only been checked statically, not on a device.
 
-Math on the Markdown page is typeset on web with KaTeX, wired through the public `renderMath` hook (`gallery/markdown-math.web.tsx`). It uses KaTeX's MathML output, which the browser lays out itself, so no KaTeX stylesheet or fonts are loaded; systems without an installed math font show text-sized operators and brackets. The hook also adds the thin space after operator names and the column alignment that browsers leave out. Native typesets with MathJax 3's SVG output drawn by `react-native-svg` (`gallery/markdown-math.tsx`), with no native code, so it runs in Expo Go. Inline formulas are shifted onto the text baseline with an iOS-only correction measured on the iOS simulator. Manual checks in Expo Go on an Android 16 phone emulator confirmed inline baseline alignment without that correction, display formula layout, horizontal scrolling of wide formulas, and foreground colors in light and dark mode. TeX that MathJax rejects falls back to the package's source text.
+Math on the Markdown page is typeset on web with KaTeX, wired through the public `renderMath` hook (`gallery/markdown-math.web.tsx`). It uses KaTeX's MathML output, which the browser lays out itself, so no KaTeX stylesheet or fonts are loaded; systems without an installed math font show text-sized operators and brackets. The hook also adds the thin space after operator names and the column alignment that browsers leave out. Native typesets with MathJax 3's SVG output drawn by `react-native-svg` (`gallery/markdown-math.tsx`). Inline formulas are shifted onto the text baseline with an iOS-only correction measured on the iOS simulator. Earlier manual checks in Expo Go on an Android 16 phone emulator confirmed inline baseline alignment without that correction, display formula layout, horizontal scrolling of wide formulas, and foreground colors in light and dark mode. TeX that MathJax rejects falls back to the package's source text.
 
 Mermaid diagrams on the Markdown page are drawn on web through the public `renderMermaid` hook (`gallery/markdown-mermaid.web.tsx`). The engine is imported on first use, follows the light or dark appearance, and leaves the fenced source visible while it loads or when a diagram is invalid. A button beside copy switches between the diagram and its code; copy writes a PNG of the diagram in diagram view and the source in code view. Labels are drawn as SVG text rather than HTML so browsers allow the PNG export. Native has no diagram engine (`gallery/markdown-mermaid.tsx`) and shows the source.
 
-Install from the repository root with `pnpm install`. Then run one of these scripts from the root:
+## Run the example
+
+Install from the repository root with `pnpm install` and compile the workspace package with `pnpm run build`. For the first native launch, use Xcode for iOS or the Android SDK for Android, then run the corresponding command from the repository root. These commands generate the platform project as needed, build and install the example app, and start Metro. VS Code's `Example: ios + watch` and `Example: android + watch` tasks also watch the workspace package.
 
 ```sh
-pnpm --filter heroui-example start
-pnpm --filter heroui-example web
 pnpm --filter heroui-example ios
 pnpm --filter heroui-example android
 ```
 
-`ios` and `android` start Expo for the selected platform; they do not build a development client or native project. The app wraps its tree in the gesture-handler and safe-area roots required by HeroUI Native's provider. The app imports one `global.css`, which loads the package's unified stylesheet and includes the gallery's utility classes. Metro's Uniwind integration compiles that same file on native and web. The System/Light/Dark buttons select the shared provider theme; semantic and brand tokens come from one source. See [quick start](../docs/getting-started/quick-start.md#shared-token-customization) to override tokens in the global stylesheet.
+For JavaScript and TypeScript changes, use `pnpm --filter heroui-example start` or VS Code's `Example: start + watch` task with the native app already installed. Press `i` or `a` in Metro to open the installed iOS or Android build. Rebuild after changing native dependencies or configuration. See [Expo's local app development guide](https://docs.expo.dev/guides/local-app-development/).
+
+For the web gallery, run `pnpm --filter heroui-example web` or use VS Code's `Example: web + watch` task.
+
+The app wraps its tree in the gesture-handler and safe-area roots required by HeroUI Native's provider. The app imports one `global.css`, which loads the package's unified stylesheet and includes the gallery's utility classes. Metro's Uniwind integration compiles that same file on native and web. The System/Light/Dark buttons select the shared provider theme; semantic and brand tokens come from one source. See [quick start](../docs/getting-started/quick-start.md#shared-token-customization) to override tokens in the global stylesheet.
 
 Check the consumer and Expo configuration without launching a runtime:
 

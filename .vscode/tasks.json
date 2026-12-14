@@ -31,6 +31,7 @@
     },
     {
       "label": "Example: start + watch",
+      "detail": "Start Metro for an installed native example build.",
       "type": "shell",
       "command": "pnpm",
       "args": ["--filter", "heroui-example", "start"],
@@ -53,6 +54,7 @@
     },
     {
       "label": "Example: ios + watch",
+      "detail": "Build and launch the native iOS example with Metro.",
       "type": "shell",
       "command": "pnpm",
       "args": ["--filter", "heroui-example", "ios"],
@@ -64,6 +66,7 @@
     },
     {
       "label": "Example: android + watch",
+      "detail": "Build and launch the native Android example with Metro.",
       "type": "shell",
       "command": "pnpm",
       "args": ["--filter", "heroui-example", "android"],
