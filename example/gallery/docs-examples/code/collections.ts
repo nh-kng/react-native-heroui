@@ -634,40 +634,45 @@ export function Default() {
     </ScrollShadow>
   );
 }`,
-  'scroll-shadow-orientation': `import { Button, ScrollShadow, Typography } from '@nh-kng/react-native-heroui';
-import { useState } from 'react';
+  'scroll-shadow-orientation': `import { ScrollShadow, Typography } from '@nh-kng/react-native-heroui';
 import { Platform, ScrollView, View } from 'react-native';
 
+const scrollOrientations = [
+  { orientation: 'vertical', label: 'Vertical' },
+  { orientation: 'horizontal', label: 'Horizontal' },
+] as const;
+
 export function Orientation() {
-  const [horizontal, setHorizontal] = useState(false);
-
-  const content = (
-    <View
-      className={horizontal ? 'flex-row gap-6 p-4' : 'gap-4 p-4'}
-      style={horizontal ? { minWidth: 1200 } : undefined}>
-      {Array.from({ length: 15 }, (_, index) => (
-        <Typography.Paragraph key={index}>Item {index + 1}</Typography.Paragraph>
-      ))}
-    </View>
-  );
-
   return (
-    <>
-      <ScrollShadow orientation={horizontal ? 'horizontal' : 'vertical'} className="h-48 w-full">
-        {Platform.OS === 'web' ? (
-          content
-        ) : (
-          <ScrollView horizontal={horizontal} style={{ height: 192 }}>
-            {content}
-          </ScrollView>
-        )}
-      </ScrollShadow>
-      <Button onPress={() => setHorizontal(!horizontal)}>
-        <Button.Label>
-          {horizontal ? 'Use vertical scrolling' : 'Use horizontal scrolling'}
-        </Button.Label>
-      </Button>
-    </>
+    <View className="w-full gap-6">
+      {scrollOrientations.map(({ orientation, label }) => {
+        const horizontal = orientation === 'horizontal';
+        const content = (
+          <View
+            className={horizontal ? 'flex-row gap-6 p-4' : 'gap-4 p-4'}
+            style={horizontal ? { minWidth: 1200 } : undefined}>
+            {Array.from({ length: 15 }, (_, index) => (
+              <Typography.Paragraph key={index}>Item {index + 1}</Typography.Paragraph>
+            ))}
+          </View>
+        );
+
+        return (
+          <View key={orientation} className="gap-2">
+            <Typography.Paragraph weight="semibold">{label}</Typography.Paragraph>
+            <ScrollShadow orientation={orientation} className="h-48 w-full">
+              {Platform.OS === 'web' ? (
+                content
+              ) : (
+                <ScrollView horizontal={horizontal} style={{ height: 192 }}>
+                  {content}
+                </ScrollView>
+              )}
+            </ScrollShadow>
+          </View>
+        );
+      })}
+    </View>
   );
 }`,
   'scroll-shadow-size': `import { ScrollShadow, Typography } from '@nh-kng/react-native-heroui';
@@ -1583,45 +1588,37 @@ export function Disabled() {
     </TagGroup>
   );
 }`,
-  'tag-group-selection-modes': `import { Button, TagGroup } from '@nh-kng/react-native-heroui';
-import { useState } from 'react';
+  'tag-group-selection-modes': `import { Description, Label, TagGroup } from '@nh-kng/react-native-heroui';
 import { View } from 'react-native';
 
-const teams = ['Design', 'Engineering', 'Marketing'];
+const tagSelectionModes = [
+  { mode: 'none', label: 'No selection', description: 'Browse categories', selected: [] },
+  { mode: 'single', label: 'Single selection', description: 'Choose one category', selected: ['news'] },
+  {
+    mode: 'multiple',
+    label: 'Multiple selection',
+    description: 'Choose multiple categories',
+    selected: ['news', 'travel'],
+  },
+] as const;
 
 export function SelectionModes() {
-  const [selected, setSelected] = useState<Set<string>>(new Set());
-  const [mode, setMode] = useState<'none' | 'single' | 'multiple'>('multiple');
-
   return (
-    <>
-      <View className="flex-row flex-wrap items-center justify-center gap-3">
-        {(['none', 'single', 'multiple'] as const).map((next) => (
-          <Button
-            key={next}
-            variant={mode === next ? 'primary' : 'secondary'}
-            onPress={() => {
-              setMode(next);
-              setSelected(new Set());
-            }}>
-            <Button.Label>{next}</Button.Label>
-          </Button>
-        ))}
-      </View>
-      <TagGroup
-        selectionMode={mode}
-        selectedKeys={selected}
-        onSelectionChange={setSelected}
-        webProps={{ 'aria-label': 'Teams' }}>
-        <TagGroup.List>
-          {teams.map((tag) => (
-            <TagGroup.Item key={tag} id={tag} textValue={tag}>
-              <TagGroup.Label>{tag}</TagGroup.Label>
-            </TagGroup.Item>
-          ))}
-        </TagGroup.List>
-      </TagGroup>
-    </>
+    <View className="w-full gap-6">
+      {tagSelectionModes.map(({ mode, label, description, selected }) => (
+        <TagGroup key={mode} selectionMode={mode} defaultSelectedKeys={new Set(selected)}>
+          <Label>{label}</Label>
+          <TagGroup.List>
+            {['News', 'Travel', 'Gaming', 'Shopping'].map((tag) => (
+              <TagGroup.Item key={tag} id={tag.toLowerCase()} textValue={tag}>
+                <TagGroup.Label>{tag}</TagGroup.Label>
+              </TagGroup.Item>
+            ))}
+          </TagGroup.List>
+          <Description>{description}</Description>
+        </TagGroup>
+      ))}
+    </View>
   );
 }`,
   'tag-group-with-error-message': `import { Description, ErrorMessage, Label, TagGroup } from '@nh-kng/react-native-heroui';

@@ -570,17 +570,17 @@ export function CustomStyles() {
     </View>
   );
 }`,
-  'skeleton-basic': `import { Button, Skeleton, Typography } from '@nh-kng/react-native-heroui';
-import { useState } from 'react';
+  'skeleton-basic': `import { Skeleton, Typography } from '@nh-kng/react-native-heroui';
 import { View } from 'react-native';
 
 export function Basic() {
-  const [loading, setLoading] = useState(true);
-
   return (
-    <>
-      <View className="gap-4">
-        <View className="w-full gap-3">
+    <View className="w-full gap-6">
+      {([true, false] as const).map((loading) => (
+        <View key={String(loading)} className="gap-3">
+          <Typography.Paragraph weight="semibold">
+            {loading ? 'Loading' : 'Loaded'}
+          </Typography.Paragraph>
           <Skeleton isLoading={loading} className="h-24 w-full rounded-xl">
             <Typography.Paragraph>Content loaded</Typography.Paragraph>
           </Skeleton>
@@ -591,24 +591,21 @@ export function Basic() {
             <Typography.Paragraph>More details</Typography.Paragraph>
           </Skeleton>
         </View>
-      </View>
-      <Button variant="secondary" onPress={() => setLoading(!loading)}>
-        <Button.Label>{loading ? 'Show content' : 'Show skeleton'}</Button.Label>
-      </Button>
-    </>
+      ))}
+    </View>
   );
 }`,
-  'skeleton-text-content': `import { Button, Skeleton, Typography } from '@nh-kng/react-native-heroui';
-import { useState } from 'react';
+  'skeleton-text-content': `import { Skeleton, Typography } from '@nh-kng/react-native-heroui';
 import { View } from 'react-native';
 
 export function TextContent() {
-  const [loading, setLoading] = useState(true);
-
   return (
-    <>
-      <View className="gap-4">
-        <View className="w-full gap-3">
+    <View className="w-full gap-6">
+      {([true, false] as const).map((loading) => (
+        <View key={String(loading)} className="gap-3">
+          <Typography.Paragraph weight="semibold">
+            {loading ? 'Loading' : 'Loaded'}
+          </Typography.Paragraph>
           <Skeleton isLoading={loading} className="h-4 w-3/4 rounded-md">
             <Typography.Paragraph>Your content is ready</Typography.Paragraph>
           </Skeleton>
@@ -616,24 +613,21 @@ export function TextContent() {
             <Typography.Paragraph>More details</Typography.Paragraph>
           </Skeleton>
         </View>
-      </View>
-      <Button variant="secondary" onPress={() => setLoading(!loading)}>
-        <Button.Label>{loading ? 'Show content' : 'Show skeleton'}</Button.Label>
-      </Button>
-    </>
+      ))}
+    </View>
   );
 }`,
-  'skeleton-user-profile': `import { Avatar, Button, Skeleton, Typography } from '@nh-kng/react-native-heroui';
-import { useState } from 'react';
+  'skeleton-user-profile': `import { Avatar, Skeleton, Typography } from '@nh-kng/react-native-heroui';
 import { View } from 'react-native';
 
 export function UserProfile() {
-  const [loading, setLoading] = useState(true);
-
   return (
-    <>
-      <View className="gap-4">
-        <View className="w-full gap-3">
+    <View className="w-full gap-6">
+      {([true, false] as const).map((loading) => (
+        <View key={String(loading)} className="gap-3">
+          <Typography.Paragraph weight="semibold">
+            {loading ? 'Loading' : 'Loaded'}
+          </Typography.Paragraph>
           <Skeleton isLoading={loading} className="size-12 rounded-full">
             <Avatar>
               <Avatar.Fallback>JD</Avatar.Fallback>
@@ -649,71 +643,70 @@ export function UserProfile() {
             <Typography.Paragraph>More details</Typography.Paragraph>
           </Skeleton>
         </View>
-      </View>
-      <Button variant="secondary" onPress={() => setLoading(!loading)}>
-        <Button.Label>{loading ? 'Show content' : 'Show skeleton'}</Button.Label>
-      </Button>
-    </>
+      ))}
+    </View>
   );
 }`,
-  'skeleton-list': `import { Button, Skeleton, Typography } from '@nh-kng/react-native-heroui';
-import { useState } from 'react';
+  'skeleton-list': `import { Skeleton, Typography } from '@nh-kng/react-native-heroui';
 import { View } from 'react-native';
 
 export function List() {
-  const [loading, setLoading] = useState(true);
-
   return (
-    <>
-      <View className="gap-4">
-        {[1, 2, 3].map((item) => (
-          <View key={item} className="w-full gap-3">
-            <Skeleton isLoading={loading} className="h-24 w-full rounded-xl">
-              <Typography.Paragraph>Content loaded</Typography.Paragraph>
-            </Skeleton>
-            <Skeleton isLoading={loading} className="h-4 w-3/4 rounded-md">
-              <Typography.Paragraph>Your content is ready</Typography.Paragraph>
-            </Skeleton>
-            <Skeleton isLoading={loading} className="h-4 w-1/2 rounded-md">
-              <Typography.Paragraph>More details</Typography.Paragraph>
-            </Skeleton>
+    <View className="w-full gap-6">
+      {([true, false] as const).map((loading) => (
+        <View key={String(loading)} className="gap-3">
+          <Typography.Paragraph weight="semibold">
+            {loading ? 'Loading' : 'Loaded'}
+          </Typography.Paragraph>
+          <View className="gap-4">
+            {[1, 2, 3].map((item) => (
+              <View key={item} className="w-full gap-3">
+                <Skeleton isLoading={loading} className="h-24 w-full rounded-xl">
+                  <Typography.Paragraph>Content loaded</Typography.Paragraph>
+                </Skeleton>
+                <Skeleton isLoading={loading} className="h-4 w-3/4 rounded-md">
+                  <Typography.Paragraph>Your content is ready</Typography.Paragraph>
+                </Skeleton>
+                <Skeleton isLoading={loading} className="h-4 w-1/2 rounded-md">
+                  <Typography.Paragraph>More details</Typography.Paragraph>
+                </Skeleton>
+              </View>
+            ))}
           </View>
-        ))}
-      </View>
-      <Button variant="secondary" onPress={() => setLoading(!loading)}>
-        <Button.Label>{loading ? 'Show content' : 'Show skeleton'}</Button.Label>
-      </Button>
-    </>
+        </View>
+      ))}
+    </View>
   );
 }`,
-  'skeleton-grid': `import { Button, Skeleton, Typography } from '@nh-kng/react-native-heroui';
-import { useState } from 'react';
+  'skeleton-grid': `import { Skeleton, Typography } from '@nh-kng/react-native-heroui';
 import { View } from 'react-native';
 
 export function Grid() {
-  const [loading, setLoading] = useState(true);
-
   return (
-    <>
-      <View className="flex-row flex-wrap gap-4">
-        {[1, 2, 3].map((item) => (
-          <View key={item} className="min-w-28 flex-1 gap-3">
-            <Skeleton isLoading={loading} className="h-24 w-full rounded-xl">
-              <Typography.Paragraph>Content loaded</Typography.Paragraph>
-            </Skeleton>
-            <Skeleton isLoading={loading} className="h-4 w-3/4 rounded-md">
-              <Typography.Paragraph>Your content is ready</Typography.Paragraph>
-            </Skeleton>
-            <Skeleton isLoading={loading} className="h-4 w-1/2 rounded-md">
-              <Typography.Paragraph>More details</Typography.Paragraph>
-            </Skeleton>
+    <View className="w-full gap-6">
+      {([true, false] as const).map((loading) => (
+        <View key={String(loading)} className="gap-3">
+          <Typography.Paragraph weight="semibold">
+            {loading ? 'Loading' : 'Loaded'}
+          </Typography.Paragraph>
+          <View className="flex-row flex-wrap gap-4">
+            {[1, 2, 3].map((item) => (
+              <View key={item} className="min-w-28 flex-1 gap-3">
+                <Skeleton isLoading={loading} className="h-24 w-full rounded-xl">
+                  <Typography.Paragraph>Content loaded</Typography.Paragraph>
+                </Skeleton>
+                <Skeleton isLoading={loading} className="h-4 w-3/4 rounded-md">
+                  <Typography.Paragraph>Your content is ready</Typography.Paragraph>
+                </Skeleton>
+                <Skeleton isLoading={loading} className="h-4 w-1/2 rounded-md">
+                  <Typography.Paragraph>More details</Typography.Paragraph>
+                </Skeleton>
+              </View>
+            ))}
           </View>
-        ))}
-      </View>
-      <Button variant="secondary" onPress={() => setLoading(!loading)}>
-        <Button.Label>{loading ? 'Show content' : 'Show skeleton'}</Button.Label>
-      </Button>
-    </>
+        </View>
+      ))}
+    </View>
   );
 }`,
   'skeleton-animation-types': `import { Description, Skeleton } from '@nh-kng/react-native-heroui';
@@ -745,17 +738,17 @@ export function AnimationTypes() {
     </>
   );
 }`,
-  'skeleton-custom-styles': `import { Button, Skeleton, Typography } from '@nh-kng/react-native-heroui';
-import { useState } from 'react';
+  'skeleton-custom-styles': `import { Skeleton, Typography } from '@nh-kng/react-native-heroui';
 import { View } from 'react-native';
 
 export function CustomStyles() {
-  const [loading, setLoading] = useState(true);
-
   return (
-    <>
-      <View className="gap-4">
-        <View className="w-full gap-3">
+    <View className="w-full gap-6">
+      {([true, false] as const).map((loading) => (
+        <View key={String(loading)} className="gap-3">
+          <Typography.Paragraph weight="semibold">
+            {loading ? 'Loading' : 'Loaded'}
+          </Typography.Paragraph>
           <Skeleton isLoading={loading} className="h-24 w-full rounded-2xl bg-purple-200">
             <Typography.Paragraph>Content loaded</Typography.Paragraph>
           </Skeleton>
@@ -766,11 +759,8 @@ export function CustomStyles() {
             <Typography.Paragraph>More details</Typography.Paragraph>
           </Skeleton>
         </View>
-      </View>
-      <Button variant="secondary" onPress={() => setLoading(!loading)}>
-        <Button.Label>{loading ? 'Show content' : 'Show skeleton'}</Button.Label>
-      </Button>
-    </>
+      ))}
+    </View>
   );
 }`,
   'spinner-basic': `import { Spinner } from '@nh-kng/react-native-heroui';

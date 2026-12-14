@@ -328,37 +328,47 @@ export function TagGroupErrorMessageDemo() {
   );
 }
 
+const tagSelectionModes = [
+  { mode: 'none', label: 'No selection', description: 'Browse categories', selected: [] },
+  { mode: 'single', label: 'Single selection', description: 'Choose one category', selected: ['news'] },
+  {
+    mode: 'multiple',
+    label: 'Multiple selection',
+    description: 'Choose multiple categories',
+    selected: ['news', 'travel'],
+  },
+] as const;
+
+function TagGroupSelectionModes() {
+  return (
+    <View className="w-full gap-6">
+      {tagSelectionModes.map(({ mode, label, description, selected }) => (
+        <TagGroup key={mode} selectionMode={mode} defaultSelectedKeys={new Set(selected)}>
+          <Label>{label}</Label>
+          <TagGroup.List>
+            {['News', 'Travel', 'Gaming', 'Shopping'].map((tag) => (
+              <TagGroup.Item key={tag} id={tag.toLowerCase()} textValue={tag}>
+                <TagGroup.Label>{tag}</TagGroup.Label>
+              </TagGroup.Item>
+            ))}
+          </TagGroup.List>
+          <Description>{description}</Description>
+        </TagGroup>
+      ))}
+    </View>
+  );
+}
+
 export function TagGroupDemo({ id }: DemoProps) {
   const [tags, setTags] = useState(['Design', 'Engineering', 'Marketing']);
   const [selected, setSelected] = useState<Set<string>>(new Set());
-  const [mode, setMode] = useState<'none' | 'single' | 'multiple'>('multiple');
   const removable = id === 'tag-group-with-remove-button' || id === 'tag-group-with-list-data';
+  if (id === 'tag-group-selection-modes') return <TagGroupSelectionModes />;
   if (id === 'tag-group-with-error-message') return <TagGroupErrorMessageDemo />;
   return (
     <>
-      {id === 'tag-group-selection-modes' && (
-        <Row>
-          {(['none', 'single', 'multiple'] as const).map((next) => (
-            <Button
-              key={next}
-              variant={mode === next ? 'primary' : 'secondary'}
-              onPress={() => {
-                setMode(next);
-                setSelected(new Set());
-              }}>
-              <Button.Label>{next}</Button.Label>
-            </Button>
-          ))}
-        </Row>
-      )}
       <TagGroup
-        selectionMode={
-          id === 'tag-group-selection-modes'
-            ? mode
-            : id === 'tag-group-controlled'
-              ? 'multiple'
-              : 'none'
-        }
+        selectionMode={id === 'tag-group-controlled' ? 'multiple' : 'none'}
         selectedKeys={selected}
         onSelectionChange={setSelected}
         disabledKeys={id === 'tag-group-disabled' ? new Set(['Engineering']) : undefined}
@@ -405,9 +415,17 @@ export function TagGroupDemo({ id }: DemoProps) {
   );
 }
 
-export function ScrollShadowDemo({ id }: DemoProps) {
-  const [horizontal, setHorizontal] = useState(false);
+const scrollOrientations = [
+  { orientation: 'vertical', label: 'Vertical' },
+  { orientation: 'horizontal', label: 'Horizontal' },
+] as const;
+
+function ScrollShadowExample({
+  id,
+  orientation = 'vertical',
+}: DemoProps & { orientation?: (typeof scrollOrientations)[number]['orientation'] }) {
   const [visible, setVisible] = useState(true);
+  const horizontal = orientation === 'horizontal';
   const content = (
     <View
       className={horizontal ? 'flex-row gap-6 p-4' : 'gap-4 p-4'}
@@ -419,7 +437,7 @@ export function ScrollShadowDemo({ id }: DemoProps) {
   );
   const list = (
     <ScrollShadow
-      orientation={horizontal ? 'horizontal' : 'vertical'}
+      orientation={orientation}
       size={id === 'scroll-shadow-size' ? 80 : 40}
       className={
         id === 'scroll-shadow-custom-styles'
@@ -428,7 +446,10 @@ export function ScrollShadowDemo({ id }: DemoProps) {
       }
       webProps={{
         hideScrollBar: id === 'scroll-shadow-hide-scroll-bar',
-        onVisibilityChange: (value) => setVisible(value !== 'none'),
+        onVisibilityChange:
+          id === 'scroll-shadow-visibility-change'
+            ? (value) => setVisible(value !== 'none')
+            : undefined,
       }}>
       {Platform.OS === 'web' ? (
         content
@@ -455,19 +476,27 @@ export function ScrollShadowDemo({ id }: DemoProps) {
       ) : (
         list
       )}
-      {id === 'scroll-shadow-orientation' && (
-        <Button onPress={() => setHorizontal(!horizontal)}>
-          <Button.Label>
-            {horizontal ? 'Use vertical scrolling' : 'Use horizontal scrolling'}
-          </Button.Label>
-        </Button>
-      )}
       {id === 'scroll-shadow-visibility-change' && (
         <Description>
           Shadows: {visible ? 'visible' : 'hidden'} (web visibility callback)
         </Description>
       )}
     </>
+  );
+}
+
+export function ScrollShadowDemo({ id }: DemoProps) {
+  if (id !== 'scroll-shadow-orientation') return <ScrollShadowExample id={id} />;
+
+  return (
+    <View className="w-full gap-6">
+      {scrollOrientations.map(({ orientation, label }) => (
+        <View key={orientation} className="gap-2">
+          <Typography.Paragraph weight="semibold">{label}</Typography.Paragraph>
+          <ScrollShadowExample id={id} orientation={orientation} />
+        </View>
+      ))}
+    </View>
   );
 }
 

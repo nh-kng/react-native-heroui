@@ -281,7 +281,6 @@ export function SeparatorDemo({ id }: DemoProps) {
 }
 
 export function SkeletonDemo({ id }: DemoProps) {
-  const [loading, setLoading] = useState(true);
   if (id === 'skeleton-animation-types')
     return (
       <>
@@ -310,45 +309,49 @@ export function SkeletonDemo({ id }: DemoProps) {
   const profile = id === 'skeleton-user-profile';
   const count = id === 'skeleton-list' || id === 'skeleton-grid' ? 3 : 1;
   return (
-    <>
-      <View className={id === 'skeleton-grid' ? 'flex-row flex-wrap gap-4' : 'gap-4'}>
-        {Array.from({ length: count }, (_, index) => (
-          <View
-            key={index}
-            className={id === 'skeleton-grid' ? 'min-w-28 flex-1 gap-3' : 'w-full gap-3'}>
-            {profile && (
-              <Skeleton isLoading={loading} className="size-12 rounded-full">
-                <Avatar>
-                  <Avatar.Fallback>JD</Avatar.Fallback>
-                </Avatar>
-              </Skeleton>
-            )}
-            {id !== 'skeleton-text-content' && (
-              <Skeleton
-                isLoading={loading}
-                className={
-                  id === 'skeleton-custom-styles'
-                    ? 'h-24 w-full rounded-2xl bg-purple-200'
-                    : 'h-24 w-full rounded-xl'
-                }>
-                <Typography.Paragraph>Content loaded</Typography.Paragraph>
-              </Skeleton>
-            )}
-            <Skeleton isLoading={loading} className="h-4 w-3/4 rounded-md">
-              <Typography.Paragraph>
-                {profile ? 'Jane Doe' : 'Your content is ready'}
-              </Typography.Paragraph>
-            </Skeleton>
-            <Skeleton isLoading={loading} className="h-4 w-1/2 rounded-md">
-              <Typography.Paragraph>More details</Typography.Paragraph>
-            </Skeleton>
+    <View className="w-full gap-6">
+      {([true, false] as const).map((loading) => (
+        <View key={String(loading)} className="gap-3">
+          <Typography.Paragraph weight="semibold">
+            {loading ? 'Loading' : 'Loaded'}
+          </Typography.Paragraph>
+          <View className={id === 'skeleton-grid' ? 'flex-row flex-wrap gap-4' : 'gap-4'}>
+            {Array.from({ length: count }, (_, index) => (
+              <View
+                key={index}
+                className={id === 'skeleton-grid' ? 'min-w-28 flex-1 gap-3' : 'w-full gap-3'}>
+                {profile && (
+                  <Skeleton isLoading={loading} className="size-12 rounded-full">
+                    <Avatar>
+                      <Avatar.Fallback>JD</Avatar.Fallback>
+                    </Avatar>
+                  </Skeleton>
+                )}
+                {id !== 'skeleton-text-content' && (
+                  <Skeleton
+                    isLoading={loading}
+                    className={
+                      id === 'skeleton-custom-styles'
+                        ? 'h-24 w-full rounded-2xl bg-purple-200'
+                        : 'h-24 w-full rounded-xl'
+                    }>
+                    <Typography.Paragraph>Content loaded</Typography.Paragraph>
+                  </Skeleton>
+                )}
+                <Skeleton isLoading={loading} className="h-4 w-3/4 rounded-md">
+                  <Typography.Paragraph>
+                    {profile ? 'Jane Doe' : 'Your content is ready'}
+                  </Typography.Paragraph>
+                </Skeleton>
+                <Skeleton isLoading={loading} className="h-4 w-1/2 rounded-md">
+                  <Typography.Paragraph>More details</Typography.Paragraph>
+                </Skeleton>
+              </View>
+            ))}
           </View>
-        ))}
-      </View>
-      <Button variant="secondary" onPress={() => setLoading(!loading)}>
-        <Button.Label>{loading ? 'Show content' : 'Show skeleton'}</Button.Label>
-      </Button>
-    </>
+        </View>
+      ))}
+    </View>
   );
 }
 

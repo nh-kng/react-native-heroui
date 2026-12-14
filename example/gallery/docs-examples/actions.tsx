@@ -12,14 +12,31 @@ import {
   Switch,
   Typography,
 } from '@nh-kng/react-native-heroui';
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import Svg, { Path } from 'react-native-svg';
 import { Platform, View } from 'react-native';
 
 import { Glyph, Row, sizes, type DemoProps } from './shared';
 
-export function ButtonDemo({ id }: DemoProps) {
+function ButtonLoadingState() {
   const [pending, setPending] = useState(false);
+
+  useEffect(() => {
+    if (!pending) return;
+
+    const timeout = setTimeout(() => setPending(false), 2000);
+    return () => clearTimeout(timeout);
+  }, [pending]);
+
+  return (
+    <Button isLoading={pending} onPress={() => setPending(true)}>
+      {pending ? <Spinner size="sm" /> : <Glyph>📎</Glyph>}
+      <Button.Label>{pending ? 'Uploading…' : 'Upload file'}</Button.Label>
+    </Button>
+  );
+}
+
+export function ButtonDemo({ id }: DemoProps) {
   const [count, setCount] = useState(0);
   if (id === 'button-variants')
     return (
@@ -60,19 +77,13 @@ export function ButtonDemo({ id }: DemoProps) {
         <Typography.Paragraph>Items: {count}</Typography.Paragraph>
       </Row>
     );
-  if (id === 'button-loading' || id === 'button-loading-state')
+  if (id === 'button-loading-state') return <ButtonLoadingState />;
+  if (id === 'button-loading')
     return (
-      <>
-        <Button isLoading={id === 'button-loading' || pending}>
-          <Spinner size="sm" />
-          <Button.Label>{pending ? 'Saving changes…' : 'Save changes'}</Button.Label>
-        </Button>
-        {id === 'button-loading-state' && (
-          <Button variant="secondary" onPress={() => setPending(!pending)}>
-            <Button.Label>{pending ? 'Finish saving' : 'Start saving'}</Button.Label>
-          </Button>
-        )}
-      </>
+      <Button isLoading>
+        <Spinner size="sm" />
+        <Button.Label>Uploading…</Button.Label>
+      </Button>
     );
   if (id === 'button-disabled')
     return (

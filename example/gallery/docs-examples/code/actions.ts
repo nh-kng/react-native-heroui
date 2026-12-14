@@ -92,26 +92,29 @@ export function Loading() {
   return (
     <Button isLoading>
       <Spinner size="sm" />
-      <Button.Label>Save changes</Button.Label>
+      <Button.Label>Uploading…</Button.Label>
     </Button>
   );
 }`,
   'button-loading-state': `import { Button, Spinner } from '@nh-kng/react-native-heroui';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Text } from 'react-native';
 
 export function LoadingState() {
   const [pending, setPending] = useState(false);
 
+  useEffect(() => {
+    if (!pending) return;
+
+    const timeout = setTimeout(() => setPending(false), 2000);
+    return () => clearTimeout(timeout);
+  }, [pending]);
+
   return (
-    <>
-      <Button isLoading={pending}>
-        <Spinner size="sm" />
-        <Button.Label>{pending ? 'Saving changes…' : 'Save changes'}</Button.Label>
-      </Button>
-      <Button variant="secondary" onPress={() => setPending(!pending)}>
-        <Button.Label>{pending ? 'Finish saving' : 'Start saving'}</Button.Label>
-      </Button>
-    </>
+    <Button isLoading={pending} onPress={() => setPending(true)}>
+      {pending ? <Spinner size="sm" /> : <Text className="text-base text-foreground">📎</Text>}
+      <Button.Label>{pending ? 'Uploading…' : 'Upload file'}</Button.Label>
+    </Button>
   );
 }`,
   'button-full-width': `import { Button } from '@nh-kng/react-native-heroui';

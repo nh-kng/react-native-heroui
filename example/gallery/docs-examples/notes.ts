@@ -19,6 +19,7 @@ export const exampleNotes: Readonly<Record<string, string>> = {
     'A separate clear action resets the shared controlled value; Select.ClearButton is not exported by the adapter.',
   'avatar-variants':
     'Web uses the upstream soft/default variant. Native demonstrates equivalent color treatments with utility classes.',
+  'button-loading-state': 'The upload is simulated locally and finishes after two seconds.',
   'button-social': 'Visual composition only. Authentication is not connected.',
   'button-custom-variants':
     'The custom treatment uses className while retaining the public Button variant contract.',
