@@ -1,42 +1,14 @@
 /*
- * Derived from heroui-native/src/components/menu/menu.tsx at 1980fbbbd6e8112cf9363614abec683379e89da3.
+ * Derived from heroui-native/src/components/menu/menu.tsx at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
-import type BottomSheet from '@gorhom/bottom-sheet';
 import { createContext, forwardRef, useMemo } from 'react';
 import type { GestureResponderEvent } from 'react-native';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeOut } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useThemeColor } from '../../helpers/external/hooks/index.js';
-import { cn } from '../../helpers/external/utils/index.js';
-import {
-  BottomSheetContent,
-  CheckIcon,
-  FullWindowOverlay,
-  HeroText,
-  ThemeBackground,
-} from '../../helpers/internal/components/index.js';
-import {
-  AnimationSettingsProvider,
-  useAnimationSettings,
-} from '../../helpers/internal/contexts/index.js';
-import {
-  usePopupOverlayAnimation,
-  usePopupPopoverContentAnimation,
-  usePopupRootAnimation,
-} from '../../helpers/internal/hooks/index.js';
-import type {
-  PressableRef,
-  TextRef,
-  ViewRef,
-} from '../../helpers/internal/types/index.js';
-import { childrenToString } from '../../helpers/internal/utils/index.js';
-import * as MenuPrimitives from '../../primitives/menu/index.js';
-import * as MenuPrimitivesTypes from '../../primitives/menu/menu.types.js';
-import { CloseButton } from '../close-button/index.js';
-import { useSubMenu } from '../sub-menu/index.js';
+
 import {
   MenuAnimationProvider,
   useMenuAnimation,
@@ -68,6 +40,35 @@ import type {
   MenuRootProps,
   MenuTriggerProps,
 } from './menu.types.js';
+import { useThemeColor } from '../../helpers/external/hooks/index.js';
+import { cn } from '../../helpers/external/utils/index.js';
+import {
+  CheckIcon,
+  FullWindowOverlay,
+  HeroText,
+  ThemeBackground,
+} from '../../helpers/internal/components/index.js';
+import { PopupSheetContent } from '../../helpers/internal/components/popup-sheet-content.js';
+import {
+  AnimationSettingsProvider,
+  useAnimationSettings,
+} from '../../helpers/internal/contexts/index.js';
+import {
+  usePopupOverlayAnimation,
+  usePopupPopoverContentAnimation,
+  usePopupRootAnimation,
+} from '../../helpers/internal/hooks/index.js';
+import type {
+  PressableRef,
+  TextRef,
+  ViewRef,
+} from '../../helpers/internal/types/index.js';
+import { childrenToString } from '../../helpers/internal/utils/index.js';
+import * as MenuPrimitives from '../../primitives/menu/index.js';
+import * as MenuPrimitivesTypes from '../../primitives/menu/menu.types.js';
+import type { BottomSheetRef } from '../bottom-sheet/bottom-sheet.types.js';
+import { CloseButton } from '../close-button/index.js';
+import { useSubMenu } from '../sub-menu/index.js';
 
 const AnimatedOverlay = Animated.createAnimatedComponent(
   MenuPrimitives.Overlay
@@ -158,25 +159,38 @@ const MenuPortal = ({
   unstable_accessibilityContainerViewIsModal,
   ...props
 }: MenuPortalProps) => {
+  const { presentation } = useMenu();
   const animationSettingsContext = useAnimationSettings();
   const animationContext = useMenuAnimation();
 
   const portalClassName = menuClassNames.portal({ className });
 
+  /**
+   * The bottom sheet presents natively above everything, so it skips the
+   * full-window overlay layer that floating content needs.
+   */
+  const content = (
+    <View className={portalClassName} pointerEvents="box-none">
+      {children}
+    </View>
+  );
+
   return (
     <MenuPrimitives.Portal {...props}>
       <AnimationSettingsProvider value={animationSettingsContext}>
         <MenuAnimationProvider value={animationContext}>
-          <FullWindowOverlay
-            disableFullWindowOverlay={disableFullWindowOverlay}
-            unstable_accessibilityContainerViewIsModal={
-              unstable_accessibilityContainerViewIsModal
-            }
-          >
-            <View className={portalClassName} pointerEvents="box-none">
-              {children}
-            </View>
-          </FullWindowOverlay>
+          {presentation === 'bottom-sheet' ? (
+            content
+          ) : (
+            <FullWindowOverlay
+              disableFullWindowOverlay={disableFullWindowOverlay}
+              unstable_accessibilityContainerViewIsModal={
+                unstable_accessibilityContainerViewIsModal
+              }
+            >
+              {content}
+            </FullWindowOverlay>
+          )}
         </MenuAnimationProvider>
       </AnimationSettingsProvider>
     </MenuPrimitives.Portal>
@@ -194,19 +208,21 @@ const MenuOverlay = forwardRef<
     ref
   ) => {
     const { isOpen, presentation } = useMenu();
-    const { progress, isDragging } = useMenuAnimation();
 
     const overlayClassName = menuClassNames.overlay({ className });
 
     const { rContainerStyle, entering, exiting } = usePopupOverlayAnimation({
-      progress: presentation === 'bottom-sheet' ? progress : undefined,
-      isDragging: presentation === 'bottom-sheet' ? isDragging : undefined,
       animation,
     });
 
     const overlayStyle = isAnimatedStyleActive
       ? [rContainerStyle, style]
       : style;
+
+    // The bottom sheet dims the screen natively.
+    if (presentation === 'bottom-sheet') {
+      return null;
+    }
 
     return (
       <Animated.View
@@ -219,7 +235,6 @@ const MenuOverlay = forwardRef<
           ref={ref}
           className={overlayClassName}
           style={overlayStyle}
-          forceMount={presentation === 'bottom-sheet' ? true : undefined}
           pointerEvents={isOpen ? 'auto' : 'none'}
           {...props}
         />
@@ -420,7 +435,7 @@ const MenuContentPopover = forwardRef<
         <AnimatedContent
           placement={placement}
           accessible={false}
-          accessibilityElementsHidden={true}
+          accessibilityElementsHidden
           importantForAccessibility="no"
           pointerEvents="none"
           collapsable={false}
@@ -443,53 +458,34 @@ const MenuContentPopover = forwardRef<
 // --------------------------------------------------
 
 const MenuContentBottomSheet = forwardRef<
-  BottomSheet,
+  BottomSheetRef,
   MenuContentBottomSheetProps
 >(
   (
     {
       children,
-      index: initialIndex,
-      backgroundClassName,
-      handleIndicatorClassName,
+      presentation: _presentation,
       contentContainerClassName: contentContainerClassNameProp,
-      contentContainerProps,
-      animation,
-      animationConfigs,
-      ...restProps
+      ...props
     },
     ref
   ) => {
     const { isOpen, onOpenChange } = useMenu();
-
-    const { progress, isDragging } = useMenuAnimation();
 
     const contentContainerClassName = menuClassNames.contentBottomSheet({
       className: contentContainerClassNameProp,
     });
 
     return (
-      <BottomSheetContent
+      <PopupSheetContent
         ref={ref}
-        index={initialIndex}
-        backgroundClassName={backgroundClassName}
-        handleIndicatorClassName={handleIndicatorClassName}
-        contentContainerClassName={contentContainerClassName}
-        contentContainerProps={contentContainerProps}
-        animation={animation}
-        animationConfigs={animationConfigs}
-        backgroundStyle={[
-          menuStyleSheet.borderCurve,
-          restProps.backgroundStyle,
-        ]}
         isOpen={isOpen}
-        progress={progress}
-        isDragging={isDragging}
         onOpenChange={onOpenChange}
-        {...restProps}
+        contentContainerClassName={contentContainerClassName}
+        {...props}
       >
         {children}
-      </BottomSheetContent>
+      </PopupSheetContent>
     );
   }
 );
@@ -497,7 +493,7 @@ const MenuContentBottomSheet = forwardRef<
 // --------------------------------------------------
 
 const MenuContent = forwardRef<
-  MenuPrimitivesTypes.ContentRef | BottomSheet,
+  MenuPrimitivesTypes.ContentRef | BottomSheetRef,
   MenuContentProps
 >((props, ref) => {
   const { presentation: contextPresentation } = useMenu();
@@ -513,7 +509,7 @@ const MenuContent = forwardRef<
   if (props.presentation === 'bottom-sheet') {
     return (
       <MenuContentBottomSheet
-        ref={ref as React.Ref<BottomSheet>}
+        ref={ref as React.Ref<BottomSheetRef>}
         {...(props as MenuContentBottomSheetProps)}
       />
     );

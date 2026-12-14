@@ -1,44 +1,71 @@
 /*
- * Derived from heroui-native/src/components/bottom-sheet/bottom-sheet.animation.ts at 1980fbbbd6e8112cf9363614abec683379e89da3.
+ * Derived from heroui-native/src/components/bottom-sheet/bottom-sheet.animation.ts at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
-import type { BottomSheetAnimationContextValue } from './bottom-sheet.types.js';
-import { useAnimationSettings } from '../../helpers/internal/contexts/animation-settings-context.js';
-import type { AnimationDisabled } from '../../helpers/internal/types/animation.js';
-import { getAnimationState , getIsAnimationDisabledValue } from '../../helpers/internal/utils/animation.js';
-import { createContext } from '../../helpers/internal/utils/create-context.js';
+import type { ReanimatedTrueSheetContextValue } from '@lodev09/react-native-true-sheet/reanimated';
+import {
+  Extrapolation,
+  interpolate,
+  useDerivedValue,
+} from 'react-native-reanimated';
 
-const [BottomSheetAnimationProvider, useBottomSheetAnimation] =
-  createContext<BottomSheetAnimationContextValue>({
-    name: 'BottomSheetAnimationContext',
-  });
+import { MISSING_PACKAGE_ERROR } from './bottom-sheet.constants.js';
+import type { UseBottomSheetAnimationReturn } from './bottom-sheet.types.js';
+import { useCombinedAnimationDisabledState } from '../../helpers/internal/hooks/index.js';
+import type { AnimationRootDisableAll } from '../../helpers/internal/types/index.js';
+import TrueSheetReanimatedPackage from '../../optional/true-sheet-reanimated.js';
 
-export { BottomSheetAnimationProvider, useBottomSheetAnimation };
+/**
+ * Animation hook for BottomSheet root component. Resolves the `disable-all`
+ * cascade for the sheet's animated descendants.
+ */
+export function useBottomSheetRootAnimation(options: {
+  animation: AnimationRootDisableAll | undefined;
+}) {
+  const { animation } = options;
+
+  const isAllAnimationsDisabled = useCombinedAnimationDisabledState(animation);
+
+  return {
+    isAllAnimationsDisabled,
+  };
+}
+
+// --------------------------------------------------
+
+function useTrueSheetValues(): ReanimatedTrueSheetContextValue {
+  const useReanimatedTrueSheet =
+    TrueSheetReanimatedPackage?.useReanimatedTrueSheet;
+
+  if (!useReanimatedTrueSheet) {
+    throw new Error(MISSING_PACKAGE_ERROR);
+  }
+
+  return useReanimatedTrueSheet();
+}
 
 // --------------------------------------------------
 
 /**
- * Animation hook for BottomSheet Content component
- * Handles animation disabled state based on local and global animation settings
+ * Returns the live animation values of the enclosing `BottomSheet`.
+ * Must be called inside `BottomSheet`, which owns the sheet's values.
+ *
+ * @example
+ * ```tsx
+ * const { animatedPosition } = useBottomSheetAnimation();
+ * const style = useAnimatedStyle(() => ({
+ *   transform: [{ translateY: animatedPosition.get() - 40 }],
+ * }));
+ * ```
  */
-export function useBottomSheetContentAnimation(options: {
-  /** Animation configuration for bottom sheet content */
-  animation: AnimationDisabled | undefined;
-}) {
-  const { animation } = options;
+export function useBottomSheetAnimation(): UseBottomSheetAnimationReturn {
+  const trueSheetValues = useTrueSheetValues();
+  const { animatedIndex } = trueSheetValues;
 
-  // Read from global animation context (always available in compound parts)
-  const { isAllAnimationsDisabled } = useAnimationSettings();
+  const progress = useDerivedValue(() =>
+    interpolate(animatedIndex.get(), [-1, 0], [0, 1], Extrapolation.CLAMP)
+  );
 
-  const { isAnimationDisabled } = getAnimationState(animation);
-
-  const isAnimationDisabledValue = getIsAnimationDisabledValue({
-    isAnimationDisabled,
-    isAllAnimationsDisabled,
-  });
-
-  return {
-    isAnimationDisabledValue,
-  };
+  return { ...trueSheetValues, progress };
 }

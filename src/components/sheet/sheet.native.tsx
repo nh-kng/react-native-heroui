@@ -1,4 +1,4 @@
-import { createContext, forwardRef, useContext, type ComponentRef } from 'react';
+import { createContext, forwardRef, useCallback, useContext, useRef, type ComponentRef } from 'react';
 import { ScrollView, useWindowDimensions, View, type Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -9,9 +9,10 @@ import type {
   SheetProps,
   SheetTriggerProps,
 } from './sheet.types.js';
-import { BottomSheet } from '../../primitives/native/components/bottom-sheet/index.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
-import GorhomBottomSheetPackage from '../../primitives/native/optional/gorhom-bottom-sheet.js';
+import { PopupSheetContent } from '../../primitives/native/helpers/internal/components/popup-sheet-content.js';
+import { Pressable as SlotPressable } from '../../primitives/native/primitives/slot/index.js';
+import { assignRef } from '../shared/assign-ref.js';
 import { wrapNativeText } from '../shared/native-parts.js';
 import { createPanelParts, PanelCloseContext } from '../shared/panel-layout.native.js';
 import type { PanelPlacement, SnapPoint } from '../shared/panel-types.js';
@@ -34,15 +35,16 @@ export type SheetFooterRef = View;
 export type SheetCloseTriggerRef = View;
 
 const TOP_GAP = 32;
-const DETACHED_GAP = 8;
-
 interface SheetSettings {
   placement: PanelPlacement;
   isDismissable: boolean;
   isDetached: boolean;
+  open: boolean;
+  setOpen: (open: boolean) => void;
   snapPoints?: SnapPoint[];
 }
 const SettingsContext = createContext<SheetSettings | null>(null);
+const SheetScrollContext = createContext<React.RefObject<SheetBodyRef | null> | null>(null);
 
 function useSheetSettings() {
   const settings = useContext(SettingsContext);
@@ -57,7 +59,6 @@ const parts = createPanelParts('Sheet', {
   closeTrigger: 'end-3 top-3',
 });
 
-/** The bottom placement uses the optional gorhom bottom sheet; other edges use a panel. */
 function SheetRoot({
   children,
   isOpen,
@@ -70,26 +71,26 @@ function SheetRoot({
 }: SheetProps) {
   const [open, setOpen] = useControllableValue(isOpen, defaultOpen, onOpenChange);
   return (
-    <SettingsContext value={{ placement, isDismissable, isDetached, snapPoints }}>
-      {placement === 'bottom' ? (
-        <PanelCloseContext value={() => setOpen(false)}>
-          <BottomSheet isOpen={open} onOpenChange={setOpen}>
+    <SettingsContext value={{ placement, isDismissable, isDetached, open, setOpen, snapPoints }}>
+      <SheetScrollContext value={null}>
+        {placement === 'bottom' ? (
+          <PanelCloseContext value={() => setOpen(false)}>{children}</PanelCloseContext>
+        ) : (
+          <PanelRoot isOpen={open} onOpenChange={setOpen}>
             {children}
-          </BottomSheet>
-        </PanelCloseContext>
-      ) : (
-        <PanelRoot isOpen={open} onOpenChange={setOpen}>
-          {children}
-        </PanelRoot>
-      )}
+          </PanelRoot>
+        )}
+      </SheetScrollContext>
     </SettingsContext>
   );
 }
 
 function SheetTrigger({ children }: SheetTriggerProps) {
-  const { placement } = useSheetSettings();
+  const { placement, open, setOpen } = useSheetSettings();
   return placement === 'bottom' ? (
-    <BottomSheet.Trigger asChild>{children}</BottomSheet.Trigger>
+    <SlotPressable role="button" aria-expanded={open} onPress={() => setOpen(!open)}>
+      {children}
+    </SlotPressable>
   ) : (
     <PanelTrigger>{children}</PanelTrigger>
   );
@@ -100,10 +101,11 @@ const SheetContent = forwardRef<SheetContentRef, SheetContentProps>(function She
   ref
 ) {
   const settings = useSheetSettings();
-  const { placement, isDismissable, isDetached, snapPoints } = settings;
+  const { placement, isDismissable, isDetached, open, setOpen, snapPoints } = settings;
   const close = useContext(PanelCloseContext);
   const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
+  const scrollableRef = useRef<SheetBodyRef | null>(null);
   const content = (
     <SettingsContext value={settings}>
       <PanelCloseContext value={close}>{children}</PanelCloseContext>
@@ -124,39 +126,40 @@ const SheetContent = forwardRef<SheetContentRef, SheetContentProps>(function She
       </PanelContent>
     );
   }
-  const hasSnapPoints = snapPoints !== undefined && snapPoints.length > 0;
+  const maxContentHeight = Math.max(1, height - insets.top - TOP_GAP);
+  const availableHeight = Math.max(1, height);
+  const fullHeightFraction = maxContentHeight / availableHeight;
+  const partialDetents = (snapPoints ?? [])
+    .map((point) =>
+      typeof point === 'number'
+        ? point / availableHeight
+        : (Number.parseFloat(point) / 100) * fullHeightFraction
+    )
+    .filter((point) => point > 0 && point < fullHeightFraction);
+  const detents = [...new Set(partialDetents)].sort((a, b) => a - b).slice(0, 2);
+  const hasSnapPoints = Boolean(snapPoints?.length);
   return (
-    <BottomSheet.Portal>
-      <BottomSheet.Overlay
-        variant={variant === 'blur' ? 'blur' : 'default'}
-        className={variant === 'transparent' ? 'bg-transparent' : undefined}
-        isCloseOnPress={isDismissable}
-      />
-      <BottomSheet.Content
-        handleComponent={null}
-        enablePanDownToClose={isDismissable}
-        enableDynamicSizing={!hasSnapPoints}
-        // Full height is the implicit last stop, as on web.
-        snapPoints={hasSnapPoints ? [...snapPoints, '100%'] : undefined}
-        topInset={insets.top + TOP_GAP}
-        maxDynamicContentSize={height - insets.top - TOP_GAP}
-        detached={isDetached}
-        bottomInset={isDetached ? insets.bottom + DETACHED_GAP : 0}
-        style={isDetached ? { marginHorizontal: DETACHED_GAP } : undefined}
-        backgroundClassName={isDetached ? 'rounded-2xl' : 'rounded-t-2xl'}
-        contentContainerClassName={cn('p-0', hasSnapPoints ? 'h-full' : 'flex-none')}>
-        <View
-          {...nativeProps}
-          ref={ref}
-          role="dialog"
-          accessibilityViewIsModal
-          accessibilityLabel={accessibilityLabel}
-          className={cn(hasSnapPoints && 'flex-1', className)}
-          style={[{ paddingBottom: isDetached ? 0 : insets.bottom }, nativeProps?.style]}>
-          {content}
-        </View>
-      </BottomSheet.Content>
-    </BottomSheet.Portal>
+    <PopupSheetContent
+      isOpen={open}
+      onOpenChange={setOpen}
+      dismissible={isDismissable}
+      detents={hasSnapPoints ? [...detents, 1] : ['auto']}
+      maxContentHeight={maxContentHeight}
+      presentation={isDetached ? 'form' : 'page'}
+      dimBlur={variant === 'blur' ? 'default' : undefined}
+      dimOpacity={variant === 'transparent' ? 0 : undefined}
+      grabber={false}
+      scrollableRef={scrollableRef}
+      contentRef={ref}
+      contentProps={{
+        'aria-labelledby': undefined,
+        ...nativeProps,
+        accessibilityLabel,
+        accessibilityViewIsModal: true,
+      }}
+      contentContainerClassName={cn('p-0', hasSnapPoints && 'flex-1', className)}>
+      <SheetScrollContext value={scrollableRef}>{content}</SheetScrollContext>
+    </PopupSheetContent>
   );
 });
 
@@ -184,26 +187,31 @@ const SheetBody = forwardRef<SheetBodyRef, SheetBodyProps>(function SheetBody(
   { children, className, nativeProps },
   ref
 ) {
-  const { placement, snapPoints } = useSheetSettings();
+  const { snapPoints } = useSheetSettings();
+  const scrollableRef = useContext(SheetScrollContext);
+  const setRef = useCallback((instance: SheetBodyRef | null) => {
+    if (scrollableRef) scrollableRef.current = instance;
+    const cleanup = assignRef(ref, instance);
+    return () => {
+      if (scrollableRef) scrollableRef.current = null;
+      if (cleanup) cleanup();
+      else assignRef(ref, null);
+    };
+  }, [ref, scrollableRef]);
   const content = (
     <View className={cn('px-5 py-2', className)}>
       {wrapNativeText(children, 'text-start text-sm text-overlay-foreground')}
     </View>
   );
-  // A sheet sized by its content has nothing to scroll until it reaches the maximum height.
-  const Scroll: typeof ScrollView =
-    placement === 'bottom'
-      ? (GorhomBottomSheetPackage?.BottomSheetScrollView ?? ScrollView)
-      : ScrollView;
   return (
-    <Scroll
+    <ScrollView
       bounces={false}
       keyboardShouldPersistTaps="handled"
       {...nativeProps}
-      ref={ref}
+      ref={setRef}
       style={[snapPoints?.length ? { flex: 1 } : { flexShrink: 1 }, nativeProps?.style]}>
       {content}
-    </Scroll>
+    </ScrollView>
   );
 });
 

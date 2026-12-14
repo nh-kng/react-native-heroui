@@ -10,4 +10,4 @@ Each platform retains its pinned upstream component CSS; web slot generators ret
 
 Web adds an accent indicator color in `styles/web-only.css` to match the title's `accent-soft-foreground` token; the pinned React stylesheet colors only the accent title. The copied upstream CSS remains unchanged.
 
-Native 1.1.x moved bottom-sheet presentation from `@gorhom/bottom-sheet` to TrueSheet. That migration is deferred: the native files listed in [retained-source-map.json](../../../docs/upstream/retained-source-map.json) keep the Native 1.0.11 gorhom implementation, and other Native 1.1.2 changes are incorporated.
+The Native toast provider uses the upstream overlay integration to display toasts above a TrueSheet.

@@ -1,12 +1,12 @@
 /*
- * Derived from heroui-native/src/components/menu/menu.types.ts at 1980fbbbd6e8112cf9363614abec683379e89da3.
+ * Derived from heroui-native/src/components/menu/menu.types.ts at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
-import type { BottomSheetProps } from '@gorhom/bottom-sheet';
 import type { ReactNode } from 'react';
 import type { TextProps, ViewProps } from 'react-native';
 import type { SharedValue, WithTimingConfig } from 'react-native-reanimated';
+
 import type {
   Animation,
   AnimationRootDisableAll,
@@ -192,8 +192,7 @@ export interface MenuContentPopoverProps
  * Menu Content props for 'bottom-sheet' presentation
  */
 export interface MenuContentBottomSheetProps
-  extends Partial<BottomSheetProps>,
-    BaseBottomSheetContentProps {
+  extends BaseBottomSheetContentProps {
   /**
    * Presentation mode for the menu
    */

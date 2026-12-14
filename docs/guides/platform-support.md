@@ -20,7 +20,7 @@ Web TagGroup recognizes the public RemoveButton compound part, including inside 
 
 ## Shared component coverage
 
-The public surface covers the 31 families listed in the [component API](../api/components.md), the 47 [expanded components](../api/expanded-components.md), plus PressableFeedback, LoadingText, Markdown, SegmentedControl, SkeletonGroup, Link, and HeroUIProvider. LoadingText and SegmentedControl are authored in this package, and web SkeletonGroup is an authored provider over Skeleton; the HeroUI-based implementations are copied from the pinned React 3.2.9 and Native 1.1.2 baselines (Native bottom-sheet presentation stays on the 1.0.11 gorhom implementation); installed HeroUI packages remain development dependencies. Same-name coverage describes API availability, not identical rendering, accessibility, or animation geometry.
+The public surface covers the 31 families listed in the [component API](../api/components.md), the 47 [expanded components](../api/expanded-components.md), plus PressableFeedback, LoadingText, Markdown, SegmentedControl, SkeletonGroup, Link, and HeroUIProvider. LoadingText and SegmentedControl are authored in this package, and web SkeletonGroup is an authored provider over Skeleton; the HeroUI-based implementations are copied from the pinned React 3.2.9 and Native 1.1.2 baselines; installed HeroUI packages remain development dependencies. Same-name coverage describes API availability, not identical rendering, accessibility, or animation geometry.
 
 The expanded surface is checked through package builds, native/web TypeScript consumers, example checks under both export conditions, stylesheet compilation, non-rendering unit tests, and Expo config inspection. Focused Chromium checks in light and dark themes cover CloseButton, SearchField, InputGroup, TextArea, TagGroup, and Toast, including field adornment geometry, search clearing, tag removal, and theme colors. Other browser engines, full accessibility audits, native rendering, and native compilation remain unverified.
 
@@ -28,7 +28,7 @@ The expanded components pair the pinned React implementation and CSS on web with
 
 LoadingText uses CSS text clipping on web and the required MaskedView peer with Reanimated and SVG on native. See its [API reference](../api/components.md#loadingtext) for reduced motion, accessibility, installation, and verification limits.
 
-Web Avatar is source-owned and needs no extra peer. Native ScrollShadow uses the existing react-native-svg peer for its default gradient. Native BottomSheet, bottom Sheet, and the bottom-sheet presentation of Popover and Select require the optional `@gorhom/bottom-sheet` peer; Popover and Select default to popovers. Native optional screens and blur behavior remains upstream-owned.
+Web Avatar is source-owned and needs no extra peer. Native ScrollShadow uses the existing react-native-svg peer for its default gradient. Native BottomSheet, bottom Sheet, and the bottom-sheet presentation of Popover and Select require the optional `@lodev09/react-native-true-sheet` peer; Popover and Select default to popovers. Native optional screens and blur behavior remains upstream-owned.
 
 HeroUIProvider now supplies the shared toast manager. Setting `nativeProps.config.toast` to false or `"disabled"` disables the native host; `useToast` requires an enabled provider. Web queues are scoped to their provider and cleaned up when it unmounts.
 

@@ -82,11 +82,11 @@ export const exampleNotes: Readonly<Record<string, string>> = {
   'drawer-navigation':
     'Navigation rows close the drawer; they do not route anywhere in the gallery.',
   'sheet-snap-points':
-    'Snap points are given in pixels as numbers. Native bottom sheets snap through @gorhom/bottom-sheet; the backdrop fade timing is the web behavior.',
+    'Numeric snap points are given in pixels. Native converts them to TrueSheet detents and uses the system backdrop.',
   'sheet-snap-points-custom-fade':
-    'Both platforms snap at the three points. The backdrop fade after the last detent is the web behavior; native fades the backdrop as @gorhom/bottom-sheet opens.',
+    'Web uses all three partial snap points and the configured fade. Native uses the first two partial points and reserves the third detent for full height.',
   'sheet-placements':
-    'Native left, right, and top sheets use an authored edge panel; native bottom sheets use @gorhom/bottom-sheet.',
+    'Native left, right, and top sheets use edge panels. Native bottom sheets use TrueSheet and request a form presentation on supported iPads.',
   'sheet-with-form':
     'Form.Submit replaces the form attribute on the submit button, and controlled state closes the sheet after submission. Submission is local; nothing is sent.',
   'sheet-professions-picker':

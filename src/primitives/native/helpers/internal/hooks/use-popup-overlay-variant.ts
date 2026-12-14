@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-native/src/helpers/internal/hooks/use-popup-overlay-variant.ts at 1980fbbbd6e8112cf9363614abec683379e89da3.
+ * Derived from heroui-native/src/helpers/internal/hooks/use-popup-overlay-variant.ts at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
@@ -19,7 +19,7 @@ const IS_BLUR_SUPPORTED = Platform.OS === 'ios' && Boolean(ExpoBlur);
 
 /**
  * Resolves the effective overlay variant for the popup components whose
- * overlay paints a solid backdrop (Dialog, BottomSheet).
+ * overlay paints a solid backdrop (Dialog).
  *
  * When `variant` is omitted, the `glass` library theme defaults to `blur`;
  * every other theme defaults to `default`. A requested `blur` variant is

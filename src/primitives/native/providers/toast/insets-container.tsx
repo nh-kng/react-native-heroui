@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-native/src/providers/toast/insets-container.tsx at 1980fbbbd6e8112cf9363614abec683379e89da3.
+ * Derived from heroui-native/src/providers/toast/insets-container.tsx at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
@@ -9,7 +9,10 @@ import { Platform, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { ToastInsets } from './types.js';
-import { FullWindowOverlay } from '../../helpers/internal/components/full-window-overlay.js';
+import {
+  AboveNativeSheet,
+  FullWindowOverlay,
+} from '../../helpers/internal/components/index.js';
 
 interface InsetsContainerProps {
   /**
@@ -93,7 +96,7 @@ export function InsetsContainer({
   );
 
   if (Platform.OS !== 'ios') {
-    return content;
+    return <AboveNativeSheet>{content}</AboveNativeSheet>;
   }
 
   return (

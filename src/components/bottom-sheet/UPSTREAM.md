@@ -8,7 +8,7 @@ Derived from HeroUI React 3.2.9 at a546e9e348361a2236dfaa54db6df7d6be714d76 and 
 
 ## Behavior
 
-- Native requires the optional @gorhom/bottom-sheet peer and keeps the pinned HeroUI Native 1.0.11 implementation; the later TrueSheet engine stays out so the package has one sheet engine.
+- Native requires the optional TrueSheet peer and shares the controlled state, snap point mapping, and compound parts of bottom `Sheet`.
 
 ## Styling
 

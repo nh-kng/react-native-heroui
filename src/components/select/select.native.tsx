@@ -9,7 +9,8 @@ import type {
   SelectContentProps,
   SelectItemProps,
 } from './select.types.js';
-import { Select as N } from '../../primitives/native/components/select/index.js';
+import { Select as N, useSelect } from '../../primitives/native/components/select/index.js';
+import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 export type * from './select.types.js';
 
 export type SelectRootRef = ComponentRef<typeof N<'single'>>;
@@ -77,6 +78,22 @@ const SelectContent = forwardRef<SelectContentRef, SelectContentProps>(function 
   { children, className, nativeProps },
   ref
 ) {
+  const { presentation } = useSelect();
+  if (nativeProps?.presentation === 'bottom-sheet' ||
+      (nativeProps?.presentation === undefined && presentation === 'bottom-sheet')) {
+    return (
+      <N.Content
+        {...nativeProps}
+        ref={ref}
+        presentation="bottom-sheet"
+        contentContainerClassName={cn(
+          nativeProps?.presentation === 'bottom-sheet' && nativeProps.contentContainerClassName,
+          className
+        )}>
+        {children}
+      </N.Content>
+    );
+  }
   const contentProps = nativeProps ?? { presentation: 'popover' as const };
   return (
     <N.Portal>

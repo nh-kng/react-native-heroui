@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-native/src/providers/hero-ui-native/provider.tsx at 1980fbbbd6e8112cf9363614abec683379e89da3.
+ * Derived from heroui-native/src/providers/hero-ui-native/provider.tsx at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
@@ -9,13 +9,29 @@ import { SafeAreaListener } from 'react-native-safe-area-context';
 import { Uniwind } from 'uniwind';
 
 import type { HeroUINativeProviderProps } from './types.js';
-import { LayoutDirectionProvider } from '../../helpers/internal/contexts/layout-direction-context.js';
-import { useDevInfo } from '../../helpers/internal/hooks/use-dev-info.js';
+import { LayoutDirectionProvider } from '../../helpers/internal/contexts/index.js';
+import { useDevInfo } from '../../helpers/internal/hooks/index.js';
+import TrueSheetPackage from '../../optional/true-sheet.js';
 import { PortalHost } from '../../primitives/portal/index.js';
 import { GlobalAnimationSettingsProvider } from '../animation-settings/index.js';
 import { TextComponentProvider } from '../text-component/provider.js';
 import { TextInputComponentProvider } from '../text-input-component/provider.js';
 import { ToastProvider } from '../toast/provider.js';
+
+const TrueSheetProvider = TrueSheetPackage?.TrueSheetProvider;
+
+/**
+ * Wraps the tree in TrueSheet's provider when the optional package is
+ * installed. It passes through on native; on web it hosts the sheet
+ * registry and portal that `BottomSheet` needs.
+ */
+function SheetProvider({ children }: { children: React.ReactNode }) {
+  if (!TrueSheetProvider) {
+    return <>{children}</>;
+  }
+
+  return <TrueSheetProvider>{children}</TrueSheetProvider>;
+}
 
 /**
  * HeroUINativeProvider Component
@@ -31,6 +47,7 @@ import { ToastProvider } from '../toast/provider.js';
  * - Global text input component configuration
  * - Toast notification system
  * - Portal management for overlays
+ * - TrueSheet provider for `BottomSheet` (when the package is installed)
  *
  * @param {HeroUINativeProviderProps} props - Provider configuration props
  * @param {ReactNode} props.children - Child components to wrap
@@ -62,25 +79,27 @@ const HeroUINativeProvider: React.FC<HeroUINativeProviderProps> = ({
         Uniwind.updateInsets(insets);
       }}
     >
-      <LayoutDirectionProvider value={layoutDirectionValue}>
-        <GlobalAnimationSettingsProvider animation={animation}>
-          <TextComponentProvider value={{ textProps }}>
-            <TextInputComponentProvider value={{ textInputProps }}>
-              {isToastEnabled ? (
-                <ToastProvider {...toastProps}>
-                  {children}
-                  <PortalHost />
-                </ToastProvider>
-              ) : (
-                <>
-                  {children}
-                  <PortalHost />
-                </>
-              )}
-            </TextInputComponentProvider>
-          </TextComponentProvider>
-        </GlobalAnimationSettingsProvider>
-      </LayoutDirectionProvider>
+      <SheetProvider>
+        <LayoutDirectionProvider value={layoutDirectionValue}>
+          <GlobalAnimationSettingsProvider animation={animation}>
+            <TextComponentProvider value={{ textProps }}>
+              <TextInputComponentProvider value={{ textInputProps }}>
+                {isToastEnabled ? (
+                  <ToastProvider {...toastProps}>
+                    {children}
+                    <PortalHost />
+                  </ToastProvider>
+                ) : (
+                  <>
+                    {children}
+                    <PortalHost />
+                  </>
+                )}
+              </TextInputComponentProvider>
+            </TextComponentProvider>
+          </GlobalAnimationSettingsProvider>
+        </LayoutDirectionProvider>
+      </SheetProvider>
     </SafeAreaListener>
   );
 };

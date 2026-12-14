@@ -8,7 +8,7 @@ The entire `src/` tree is copied, including components, primitives, providers, h
 
 React, React Native, gesture-handler, Reanimated, worklets, safe-area-context, SVG, tailwind-variants, tailwind-merge, Uniwind, and Tailwind stay external dependencies. Node declarations supply `Error.captureStackTrace` and `NodeJS.Timeout` types used by the preserved source.
 
-Native 1.1.x replaces `@gorhom/bottom-sheet` with the TrueSheet native module (`@lodev09/react-native-true-sheet`). TrueSheet is installed only as a development dependency so the baseline compiles; it is not a peer of this package. The TrueSheet migration is not incorporated into the owned implementation: the BottomSheet, Popover/Select sheet presentation, provider, and overlay files listed in [retained-source-map.json](retained-source-map.json) keep the v1.0.11 gorhom implementation, archived unchanged under `baselines/retained/heroui-native-1.0.11/` and verified against that commit. `@gorhom/bottom-sheet` therefore remains the optional peer and development dependency. Optional `expo-blur` and `react-native-screens` integrations use guarded runtime loading and are not required for this static build. The published owned implementation retains these optional peer declarations; see the root package manifest.
+The owned native implementation uses HeroUI Native 1.1.2’s TrueSheet integration for BottomSheet, Popover and Select sheet presentation, the provider, and overlays. The root package declares `@lodev09/react-native-true-sheet` as an optional peer. `expo-blur` and `react-native-screens` remain guarded optional integrations.
 
 ## Build and limits
 

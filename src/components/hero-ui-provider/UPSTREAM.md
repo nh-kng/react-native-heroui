@@ -14,4 +14,4 @@ Stage 2 public implementation; source baseline checkpoint: `31dfac3`.
 
 Use the [owned source map](../../../docs/upstream/owned-source-map.json) for every copied file and transformed destination, including support modules under `src/primitives/`. Compare upstream changes from the last incorporated revision; reconcile local contracts and shared styles before applying them. Upstream changes through React 3.2.9 and Native 1.1.2 have been reviewed and incorporated, except those listed in the owned source map as known unapplied changes.
 
-Native 1.1.x moved bottom-sheet presentation from `@gorhom/bottom-sheet` to TrueSheet. That migration is deferred: the native files listed in [retained-source-map.json](../../../docs/upstream/retained-source-map.json) keep the Native 1.0.11 gorhom implementation, and other Native 1.1.2 changes are incorporated.
+The owned Native provider mounts TrueSheet’s provider when the optional peer is installed.

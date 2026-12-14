@@ -1,5 +1,5 @@
 /*
- * Derived from heroui-native/src/helpers/internal/components/popup-overlay-blur-view.tsx at 1980fbbbd6e8112cf9363614abec683379e89da3.
+ * Derived from heroui-native/src/helpers/internal/components/popup-overlay-blur-view.tsx at 3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7.
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
@@ -52,7 +52,7 @@ export interface PopupOverlayBlurProps {
 }
 
 /**
- * Blur backdrop layer rendered behind the Dialog and BottomSheet overlays
+ * Blur backdrop layer rendered behind the Dialog overlay
  * when the overlay `variant` resolves to `blur`.
  *
  * Blur intensity mirrors the overlay's progress-driven opacity animation:

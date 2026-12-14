@@ -6,7 +6,7 @@ The Git submodule pointers, file map, and unchanged copies under `baselines/` de
 
 `verify:upstream` checks exact versions, commits, indexed Git submodule pointers, remote URLs, clean submodule working trees, component records, source selection coverage, exclusions, file checksums, retained older-revision files, and local resolution of runtime imports. It detects extra files in the baseline as well as missing records.
 
-Owned files that deliberately keep an older upstream revision are listed in [retained-source-map.json](retained-source-map.json) with a reason. Their unchanged upstream copies live under `baselines/retained/<repository>-<version>/` and are checked against that commit's Git blobs, so the owned map can trace them after the main baseline moves on. The Native 1.1.x TrueSheet migration is currently retained this way at Native 1.0.11.
+Owned files that deliberately keep an older upstream revision are listed in [retained-source-map.json](retained-source-map.json) with a reason. Their unchanged upstream copies live under `baselines/retained/<repository>-<version>/` and are checked against that commit's Git blobs, so the owned map can trace them after the main baseline moves on. The retained map is empty after the TrueSheet migration.
 
 ## Synchronization
 

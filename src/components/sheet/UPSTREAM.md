@@ -8,7 +8,7 @@ Derived from HeroUI React 3.2.9 at a546e9e348361a2236dfaa54db6df7d6be714d76 and 
 
 ## Behavior
 
-- The native bottom placement uses the optional @gorhom/bottom-sheet peer. Other native placements use the authored edge panel, which ignores snapPoints.
+- The native bottom placement uses TrueSheet and reserves one of its three detents for full height. Other native placements use the authored edge panel, which ignores `snapPoints`.
 - Handle, Body, Close, and CloseTrigger retain the sheet settings and close action inside the native portal on every edge.
 - Nested sheet scaling is web only.
 

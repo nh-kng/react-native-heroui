@@ -21,9 +21,7 @@
       "lastReviewedCommit": "3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7",
       "lastIncorporatedCommit": "3fe24b219c0dfc0fbd91a582ea6e1f507b0f87d7",
       "version": "1.1.2",
-      "knownUnappliedChanges": [
-        "TrueSheet migration (BottomSheet, Popover/Select bottom-sheet presentation, provider TrueSheetProvider, AboveNativeSheet overlays) is not applied; the files listed in docs/upstream/retained-source-map.json keep the 1.0.11 @gorhom/bottom-sheet implementation."
-      ],
+      "knownUnappliedChanges": [],
       "license": "Apache-2.0",
       "licenseNotice": "docs/upstream/licenses/heroui-native.txt"
     }
@@ -46,19 +44,19 @@
       "local": "src/components/chip/chip.styles.ts"
     },
     {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/components/bottom-sheet/bottom-sheet.animation.ts",
+      "baseline": "baselines/heroui-native/src/components/bottom-sheet/bottom-sheet.animation.ts",
       "local": "src/primitives/native/components/bottom-sheet/bottom-sheet.animation.ts"
     },
     {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/components/bottom-sheet/bottom-sheet.constants.ts",
+      "baseline": "baselines/heroui-native/src/components/bottom-sheet/bottom-sheet.constants.ts",
       "local": "src/primitives/native/components/bottom-sheet/bottom-sheet.constants.ts"
     },
     {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/components/bottom-sheet/bottom-sheet.styles.ts",
+      "baseline": "baselines/heroui-native/src/components/bottom-sheet/bottom-sheet.styles.ts",
       "local": "src/primitives/native/components/bottom-sheet/bottom-sheet.styles.ts"
     },
     {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/components/bottom-sheet/bottom-sheet.types.ts",
+      "baseline": "baselines/heroui-native/src/components/bottom-sheet/bottom-sheet.types.ts",
       "local": "src/primitives/native/components/bottom-sheet/bottom-sheet.types.ts"
     },
     {
@@ -406,12 +404,8 @@
       "local": "src/primitives/native/components/toast/toast.types.ts"
     },
     {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/helpers/external/hooks/index.ts",
+      "baseline": "baselines/heroui-native/src/helpers/external/hooks/index.ts",
       "local": "src/primitives/native/helpers/external/hooks/index.ts"
-    },
-    {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/helpers/external/hooks/use-bottom-sheet-aware-handlers.ts",
-      "local": "src/primitives/native/helpers/external/hooks/use-bottom-sheet-aware-handlers.ts"
     },
     {
       "baseline": "baselines/heroui-native/src/helpers/external/hooks/use-is-on-surface.ts",
@@ -442,14 +436,6 @@
       "local": "src/primitives/native/helpers/internal/components/animated-check-icon.tsx"
     },
     {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/helpers/internal/components/bottom-sheet-content-container.tsx",
-      "local": "src/primitives/native/helpers/internal/components/bottom-sheet-content-container.tsx"
-    },
-    {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/helpers/internal/components/bottom-sheet-content.tsx",
-      "local": "src/primitives/native/helpers/internal/components/bottom-sheet-content.tsx"
-    },
-    {
       "baseline": "baselines/heroui-native/src/helpers/internal/components/check-icon.tsx",
       "local": "src/primitives/native/helpers/internal/components/check-icon.tsx"
     },
@@ -466,7 +452,7 @@
       "local": "src/primitives/native/helpers/internal/components/close-icon.tsx"
     },
     {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/helpers/internal/components/full-window-overlay.tsx",
+      "baseline": "baselines/heroui-native/src/helpers/internal/components/full-window-overlay.tsx",
       "local": "src/primitives/native/helpers/internal/components/full-window-overlay.tsx"
     },
     {
@@ -478,11 +464,11 @@
       "local": "src/primitives/native/helpers/internal/components/hero-text.tsx"
     },
     {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/helpers/internal/components/index.ts",
+      "baseline": "baselines/heroui-native/src/helpers/internal/components/index.ts",
       "local": "src/primitives/native/helpers/internal/components/index.ts"
     },
     {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/helpers/internal/components/popup-overlay-blur-view.tsx",
+      "baseline": "baselines/heroui-native/src/helpers/internal/components/popup-overlay-blur-view.tsx",
       "local": "src/primitives/native/helpers/internal/components/popup-overlay-blur-view.tsx"
     },
     {
@@ -498,15 +484,11 @@
       "local": "src/primitives/native/helpers/internal/contexts/animation-settings-context.ts"
     },
     {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/helpers/internal/contexts/bottom-sheet-is-dragging-context.ts",
-      "local": "src/primitives/native/helpers/internal/contexts/bottom-sheet-is-dragging-context.ts"
-    },
-    {
       "baseline": "baselines/heroui-native/src/helpers/internal/contexts/form-field-context.ts",
       "local": "src/primitives/native/helpers/internal/contexts/form-field-context.ts"
     },
     {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/helpers/internal/contexts/index.ts",
+      "baseline": "baselines/heroui-native/src/helpers/internal/contexts/index.ts",
       "local": "src/primitives/native/helpers/internal/contexts/index.ts"
     },
     {
@@ -520,10 +502,6 @@
     {
       "baseline": "baselines/heroui-native/src/helpers/internal/hooks/use-augmented-ref.ts",
       "local": "src/primitives/native/helpers/internal/hooks/use-augmented-ref.ts"
-    },
-    {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/helpers/internal/hooks/use-bottom-sheet-gesture-handlers.ts",
-      "local": "src/primitives/native/helpers/internal/hooks/use-bottom-sheet-gesture-handlers.ts"
     },
     {
       "baseline": "baselines/heroui-native/src/helpers/internal/hooks/use-combined-animation-disabled-state.ts",
@@ -546,10 +524,6 @@
       "local": "src/primitives/native/helpers/internal/hooks/use-library-theme.ts"
     },
     {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/helpers/internal/hooks/use-popup-bottom-sheet-content-animation.ts",
-      "local": "src/primitives/native/helpers/internal/hooks/use-popup-bottom-sheet-content-animation.ts"
-    },
-    {
       "baseline": "baselines/heroui-native/src/helpers/internal/hooks/use-popup-dialog-content-animation.ts",
       "local": "src/primitives/native/helpers/internal/hooks/use-popup-dialog-content-animation.ts"
     },
@@ -558,7 +532,7 @@
       "local": "src/primitives/native/helpers/internal/hooks/use-popup-overlay-animation.ts"
     },
     {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/helpers/internal/hooks/use-popup-overlay-variant.ts",
+      "baseline": "baselines/heroui-native/src/helpers/internal/hooks/use-popup-overlay-variant.ts",
       "local": "src/primitives/native/helpers/internal/hooks/use-popup-overlay-variant.ts"
     },
     {
@@ -582,7 +556,7 @@
       "local": "src/primitives/native/helpers/internal/types/animation.ts"
     },
     {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/helpers/internal/types/bottom-sheet.ts",
+      "baseline": "baselines/heroui-native/src/helpers/internal/types/bottom-sheet.ts",
       "local": "src/primitives/native/helpers/internal/types/bottom-sheet.ts"
     },
     {
@@ -626,16 +600,8 @@
       "local": "src/primitives/native/optional/expo-blur.ts"
     },
     {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/optional/gorhom-bottom-sheet.ts",
-      "local": "src/primitives/native/optional/gorhom-bottom-sheet.ts"
-    },
-    {
       "baseline": "baselines/heroui-native/src/optional/react-native-screens.ts",
       "local": "src/primitives/native/optional/react-native-screens.ts"
-    },
-    {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/primitives/bottom-sheet/bottom-sheet.types.ts",
-      "local": "src/primitives/native/primitives/bottom-sheet/bottom-sheet.types.ts"
     },
     {
       "baseline": "baselines/heroui-native/src/primitives/label/index.ts",
@@ -714,7 +680,7 @@
       "local": "src/primitives/native/providers/hero-ui-native/index.ts"
     },
     {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/providers/hero-ui-native/provider.tsx",
+      "baseline": "baselines/heroui-native/src/providers/hero-ui-native/provider.tsx",
       "local": "src/primitives/native/providers/hero-ui-native/provider.tsx"
     },
     {
@@ -746,7 +712,7 @@
       "local": "src/primitives/native/providers/text-input-component/types.ts"
     },
     {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/providers/toast/insets-container.tsx",
+      "baseline": "baselines/heroui-native/src/providers/toast/insets-container.tsx",
       "local": "src/primitives/native/providers/toast/insets-container.tsx"
     },
     {
@@ -1598,7 +1564,7 @@
       "local": "styles/shared/components/avatar.css"
     },
     {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/styles/components/bottom-sheet.css",
+      "baseline": "baselines/heroui-native/src/styles/components/bottom-sheet.css",
       "local": "styles/shared/components/bottom-sheet.css"
     },
     {
@@ -2150,7 +2116,7 @@
       "local": "src/primitives/native/components/popover/arrow-svg.tsx"
     },
     {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/components/popover/popover.types.ts",
+      "baseline": "baselines/heroui-native/src/components/popover/popover.types.ts",
       "local": "src/primitives/native/components/popover/popover.types.ts"
     },
     {
@@ -2166,7 +2132,7 @@
       "local": "src/primitives/native/components/popover/popover.styles.ts"
     },
     {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/components/popover/popover.tsx",
+      "baseline": "baselines/heroui-native/src/components/popover/popover.tsx",
       "local": "src/primitives/native/components/popover/popover.tsx"
     },
     {
@@ -2342,7 +2308,7 @@
       "local": "src/primitives/native/components/select/select.styles.ts"
     },
     {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/components/select/select.types.ts",
+      "baseline": "baselines/heroui-native/src/components/select/select.types.ts",
       "local": "src/primitives/native/components/select/select.types.ts"
     },
     {
@@ -2350,7 +2316,7 @@
       "local": "src/primitives/native/components/select/select.animation.ts"
     },
     {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/components/select/select.tsx",
+      "baseline": "baselines/heroui-native/src/components/select/select.tsx",
       "local": "src/primitives/native/components/select/select.tsx"
     },
     {
@@ -3258,11 +3224,11 @@
       "local": "src/primitives/native/primitives/menu/menu.types.ts"
     },
     {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/primitives/menu/menu.tsx",
+      "baseline": "baselines/heroui-native/src/primitives/menu/menu.tsx",
       "local": "src/primitives/native/primitives/menu/menu.tsx"
     },
     {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/components/menu/menu.types.ts",
+      "baseline": "baselines/heroui-native/src/components/menu/menu.types.ts",
       "local": "src/primitives/native/components/menu/menu.types.ts"
     },
     {
@@ -3318,23 +3284,15 @@
       "local": "src/primitives/native/components/menu/menu.styles.ts"
     },
     {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/components/menu/menu.tsx",
+      "baseline": "baselines/heroui-native/src/components/menu/menu.tsx",
       "local": "src/primitives/native/components/menu/menu.tsx"
     },
     {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/primitives/bottom-sheet/bottom-sheet.tsx",
-      "local": "src/primitives/native/primitives/bottom-sheet/bottom-sheet.tsx"
-    },
-    {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/primitives/bottom-sheet/index.ts",
-      "local": "src/primitives/native/primitives/bottom-sheet/index.ts"
-    },
-    {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/components/bottom-sheet/bottom-sheet.tsx",
+      "baseline": "baselines/heroui-native/src/components/bottom-sheet/bottom-sheet.tsx",
       "local": "src/primitives/native/components/bottom-sheet/bottom-sheet.tsx"
     },
     {
-      "baseline": "baselines/retained/heroui-native-1.0.11/src/components/bottom-sheet/index.ts",
+      "baseline": "baselines/heroui-native/src/components/bottom-sheet/index.ts",
       "local": "src/primitives/native/components/bottom-sheet/index.ts"
     },
     {
@@ -3848,6 +3806,22 @@
     {
       "baseline": "baselines/heroui-react/packages/react/src/components/tooltip/index.ts",
       "local": "src/primitives/web/components/tooltip/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/bottom-sheet/bottom-sheet.utils.ts",
+      "local": "src/primitives/native/components/bottom-sheet/bottom-sheet.utils.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/helpers/internal/components/popup-sheet-content.tsx",
+      "local": "src/primitives/native/helpers/internal/components/popup-sheet-content.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/optional/true-sheet.ts",
+      "local": "src/primitives/native/optional/true-sheet.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/optional/true-sheet-reanimated.ts",
+      "local": "src/primitives/native/optional/true-sheet-reanimated.ts"
     }
   ],
   "components": [
@@ -4027,9 +4001,7 @@
       "stylingDeviations": [
         "Web retains the original React slot classes and complete pinned React CSS; native retains Native semantic component styles."
       ],
-      "knownUnappliedChanges": [
-        "Native 1.1.x TrueSheet bottom-sheet migration is deferred; affected native files keep the 1.0.11 @gorhom/bottom-sheet implementation listed in docs/upstream/retained-source-map.json."
-      ]
+      "knownUnappliedChanges": []
     },
     {
       "name": "input",
@@ -4447,9 +4419,7 @@
       "stylingDeviations": [
         "Web uses the complete pinned React component CSS and original slot classes; native uses the pinned Native semantic CSS. Platform animation geometry remains distinct."
       ],
-      "knownUnappliedChanges": [
-        "Native 1.1.x TrueSheet bottom-sheet migration is deferred; affected native files keep the 1.0.11 @gorhom/bottom-sheet implementation listed in docs/upstream/retained-source-map.json."
-      ]
+      "knownUnappliedChanges": []
     },
     {
       "name": "radio-group",
@@ -4574,9 +4544,7 @@
       "stylingDeviations": [
         "Web uses the complete pinned React component CSS and original slot classes; native uses the pinned Native semantic CSS. Platform animation geometry remains distinct."
       ],
-      "knownUnappliedChanges": [
-        "Native 1.1.x TrueSheet bottom-sheet migration is deferred; affected native files keep the 1.0.11 @gorhom/bottom-sheet implementation listed in docs/upstream/retained-source-map.json."
-      ]
+      "knownUnappliedChanges": []
     },
     {
       "name": "separator",
@@ -4907,9 +4875,7 @@
         "Web uses the complete pinned React component CSS and original slot classes; native uses the pinned Native semantic CSS. Platform animation geometry remains distinct.",
         "Web accent toast indicators use accent-soft-foreground to match their titles, filling the pinned React stylesheet's missing accent indicator rule."
       ],
-      "knownUnappliedChanges": [
-        "Native 1.1.x TrueSheet bottom-sheet migration is deferred; affected native files keep the 1.0.11 @gorhom/bottom-sheet implementation listed in docs/upstream/retained-source-map.json."
-      ]
+      "knownUnappliedChanges": []
     },
     {
       "name": "loading-text",
@@ -5328,7 +5294,7 @@
         "Content assembles the web Popover and Menu or the native Menu Portal, Overlay, and popover Content. Selection lives on Group with string key sets. Submenu takes SubmenuTrigger and SubmenuContent."
       ],
       "behaviorDeviations": [
-        "Menu in both upstream libraries is represented by Dropdown; no Menu alias is exported. Native keeps the HeroUI Native 1.0.11 popover presentation.",
+        "Menu in both upstream libraries is represented by Dropdown; no Menu alias is exported. Native Dropdown keeps the popover presentation.",
         "Native submenus expand in place over the menu; web submenus open a nested popover. Select-all is ignored on web so key sets stay explicit."
       ],
       "stylingDeviations": [
@@ -5886,7 +5852,7 @@
         "placement, isDismissable, snapPoints, and isDetached live on Root. Snap points are pixels or percentages; full size is the implicit last stop."
       ],
       "behaviorDeviations": [
-        "The native bottom placement uses the optional @gorhom/bottom-sheet peer. Other native placements use the authored edge panel, which ignores snapPoints.",
+        "The native bottom placement uses the optional TrueSheet peer. Other native placements use the authored edge panel, which ignores snapPoints.",
         "Nested sheet scaling is web only."
       ],
       "stylingDeviations": [
@@ -5919,7 +5885,7 @@
         "The same parts and props as Sheet without placement."
       ],
       "behaviorDeviations": [
-        "Native requires the optional @gorhom/bottom-sheet peer and keeps the pinned HeroUI Native 1.0.11 implementation; the later TrueSheet engine stays out so the package has one sheet engine."
+        "Native requires the optional TrueSheet peer and follows the native detent and dismissal behavior."
       ],
       "stylingDeviations": [
         "Both platforms inherit Sheet styling."

@@ -8,4 +8,4 @@ Controlled empty selections use an internal owned Select controlled-state flag; 
 
 Each platform retains its pinned upstream component CSS; web slot generators retain the original React classes. Rendering, interaction and accessibility remain unverified.
 
-Native 1.1.x moved bottom-sheet presentation from `@gorhom/bottom-sheet` to TrueSheet. That migration is deferred: the native files listed in [retained-source-map.json](../../../docs/upstream/retained-source-map.json) keep the Native 1.0.11 gorhom implementation, and other Native 1.1.2 changes are incorporated.
+Native bottom-sheet presentation uses TrueSheet. The `nativeProps` for that presentation accept TrueSheet options such as `detents` and `dismissible`.

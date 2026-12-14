@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@internationalized/date": "3.12.4",
+    "@lodev09/react-native-true-sheet": "4.2.1",
     "@nh-kng/react-native-heroui": "workspace:*",
     "@react-aria/utils": "3.34.1",
     "@react-native-masked-view/masked-view": "0.3.2",

@@ -36,7 +36,9 @@ All of them are checked statically only. Rendering, animation, gestures, and scr
 | `Dropdown` | Trigger, Content, Group, GroupLabel, Item, ItemIndicator, ItemTitle, ItemDescription, Separator, Submenu, SubmenuTrigger, SubmenuContent | Native submenus expand in place; web submenus open beside the menu. |
 | `Tooltip` | Trigger, Content | Opens on hover and keyboard focus on web, and on long press on native. |
 
-Native `BottomSheet` and bottom `Sheet` need the optional [`@gorhom/bottom-sheet`](https://github.com/gorhom/react-native-bottom-sheet) peer (`^5.2.9`). HeroUI Native 1.1.2 uses TrueSheet instead; this package [stays on gorhom](../development/compatibility.md) so it has one sheet engine. Native sheets on the other edges ignore `snapPoints`.
+Native `BottomSheet` and bottom `Sheet` require the optional [TrueSheet](https://sheet.lodev09.com/) peer. Their shared controlled props and compound parts still apply. TrueSheet allows three detents, so native uses the first two distinct, ascending partial snap points and reserves the last detent for full height. With no snap points, the sheet sizes to its content. `isDetached` requests a form sheet on supported iPads. Native sheets on the other edges ignore `snapPoints`.
+
+For native Popover and Select, set `nativeProps={{ presentation: 'bottom-sheet' }}` on the root. To customize the sheet, pass native props such as `{ presentation: 'bottom-sheet', detents: [0.5, 1], dismissible: true }` to Content. For custom scrollable content, use a regular scroll view with `scrollableRef`. TrueSheet handles backdrop and swipe dismissal. Existing native hosts must include TrueSheet in a new native build.
 
 ## Collections and pickers
 
