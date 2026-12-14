@@ -1,5 +1,5 @@
-import { Description, Table, Typography } from '@nh-kng/react-native-heroui';
-import { useState, type ReactNode } from 'react';
+import { Description, Markdown, Table, Typography } from '@nh-kng/react-native-heroui';
+import { Fragment, type ReactNode } from 'react';
 import { Platform, View } from 'react-native';
 
 import { CodePanel } from '../../code-panel';
@@ -14,61 +14,53 @@ import type { Platforms } from './types';
 const platformLabel = (platform: Platforms) =>
   platform === 'both' ? 'Web and native' : platform === 'web' ? 'Web only' : 'Native only';
 
-function Subheading({ children }: { children: string }) {
+function Subheading({ children }: { children: ReactNode }) {
   return <Typography.Heading type="h3">{children}</Typography.Heading>;
 }
 
 function ReferenceTable({
+  label,
   columns,
   rows,
+  contentClassName,
 }: {
-  columns: string[];
+  label: string;
+  columns: { label: string; width?: number; minWidth?: number }[];
   rows: { key: string; cells: ReactNode[] }[];
+  contentClassName?: string;
 }) {
-  const [width, setWidth] = useState(0);
-  const stacked = width < 640;
   return (
-    <View
-      onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
-      className="min-w-0 overflow-hidden rounded-xl border border-border">
-      {!stacked && (
-        <View className="flex-row gap-4 bg-background-secondary p-3">
-          {columns.map((column) => (
-            <View key={column} style={{ flex: column === 'Description' ? 2 : 1, minWidth: 0 }}>
-              <Typography.Paragraph type="body-sm" weight="semibold">
-                {column}
-              </Typography.Paragraph>
-            </View>
-          ))}
-        </View>
-      )}
-      {rows.map((row) => (
-        <View
-          key={row.key}
-          className={`gap-4 border-t border-border p-3 ${stacked ? '' : 'flex-row'}`}>
-          {row.cells.map((value, index) => (
-            <View
-              key={columns[index]}
-              className="gap-1"
-              style={{
-                flex: stacked ? undefined : columns[index] === 'Description' ? 2 : 1,
-                minWidth: 0,
-              }}>
-              {stacked && (
-                <Typography.Paragraph type="body-xs" color="muted" weight="medium">
-                  {columns[index]}
-                </Typography.Paragraph>
-              )}
-              {value}
-            </View>
-          ))}
-        </View>
-      ))}
-    </View>
+    <Table variant="primary" className="min-w-0">
+      <Table.ScrollContainer>
+        <Table.Content accessibilityLabel={label} className={contentClassName}>
+          <Table.Header>
+            {columns.map((column, index) => (
+              <Table.Column
+                key={column.label}
+                id={column.label}
+                isRowHeader={index === 0}
+                width={column.width}
+                minWidth={column.minWidth}>
+                {column.label}
+              </Table.Column>
+            ))}
+          </Table.Header>
+          <Table.Body>
+            {rows.map((row) => (
+              <Table.Row key={row.key} id={row.key}>
+                {row.cells.map((value, index) => (
+                  <Table.Cell key={columns[index].label}>{value}</Table.Cell>
+                ))}
+              </Table.Row>
+            ))}
+          </Table.Body>
+        </Table.Content>
+      </Table.ScrollContainer>
+    </Table>
   );
 }
 
-function Cell({ children }: { children: string }) {
+function ReferenceText({ children }: { children: ReactNode }) {
   return (
     <Typography.Paragraph
       type="body-sm"
@@ -77,6 +69,12 @@ function Cell({ children }: { children: string }) {
       {children}
     </Typography.Paragraph>
   );
+}
+
+function ReferenceDescription({ children }: { children: string }) {
+  if (!/[`*]|\]\(/.test(children)) return <ReferenceText>{children}</ReferenceText>;
+
+  return <Markdown classNames={{ paragraph: 'mb-0 text-sm leading-6' }}>{children}</Markdown>;
 }
 
 function SourceCode({ code, language = 'tsx' }: { code: string; language?: string }) {
@@ -123,11 +121,20 @@ export function GlobalStylingReference({ name }: { name: DocsComponentName }) {
         </>
       ) : (
         <Description>
-          {native
-            ? styling.native.length
-              ? 'No component-root override snippet is available. Choose a class from the native reference below for the intended public part, or use className utilities and typed nativeProps.'
-              : 'This implementation has no dedicated native component classes. Customize its public parts with className utilities and typed nativeProps.'
-            : 'No compatible upstream Global CSS snippet is available. Use the web classes below, or className utilities on public parts.'}
+          {native ? (
+            <>
+              {styling.native.length
+                ? 'No component-root override snippet is available. Choose a class from the native reference below for the intended public part, or use '
+                : 'This implementation has no dedicated native component classes. Customize its public parts with '}
+              <Typography.Code>className</Typography.Code> utilities and typed{' '}
+              <Typography.Code>nativeProps</Typography.Code>.
+            </>
+          ) : (
+            <>
+              No compatible upstream Global CSS snippet is available. Use the web classes below, or{' '}
+              <Typography.Code>className</Typography.Code> utilities on public parts.
+            </>
+          )}
         </Description>
       )}
     </View>
@@ -141,20 +148,26 @@ export function StylingReferenceSection({ name }: { name: DocsComponentName }) {
       <DocsHeading level={2}>Styling reference</DocsHeading>
       <Description>
         Classes defined in the shipped stylesheets and reached through this component’s
-        implementation, including composed parts. Web and native class names can differ. Use
-        className on the public part you want to customize.
+        implementation, including composed parts. Web and native class names can differ. Use{' '}
+        <Typography.Code>className</Typography.Code> on the public part you want to customize.
       </Description>
       <Subheading>Web classes</Subheading>
       {styling.web.length ? (
         <ReferenceTable
-          columns={['Class', 'Description']}
+          label="Web classes"
+          columns={[
+            { label: 'Class', minWidth: 152 },
+            { label: 'Description', minWidth: 136 },
+          ]}
           rows={styling.web.map((item) => ({
             key: item.name,
             cells: [
-              <Cell key="name">{`.${item.name}`}</Cell>,
-              <Cell key="description">
+              <ReferenceText>
+                <Typography.Code>{`.${item.name}`}</Typography.Code>
+              </ReferenceText>,
+              <ReferenceDescription>
                 {item.description || 'Shipped class; see the stylesheet for its declarations.'}
-              </Cell>,
+              </ReferenceDescription>,
             ],
           }))}
         />
@@ -162,15 +175,22 @@ export function StylingReferenceSection({ name }: { name: DocsComponentName }) {
         <Description>No dedicated web component classes.</Description>
       )}
       {styling.webFiles.map((file) => (
-        <Cell key={file}>{file}</Cell>
+        <ReferenceText key={file}>
+          <Typography.Code>{file}</Typography.Code>
+        </ReferenceText>
       ))}
       <Subheading>Native classes</Subheading>
       {styling.native.length ? (
         <ReferenceTable
-          columns={['Class']}
+          label="Native classes"
+          columns={[{ label: 'Class' }]}
           rows={styling.native.map((name) => ({
             key: name,
-            cells: [<Cell key="name">{`.${name}`}</Cell>],
+            cells: [
+              <ReferenceText>
+                <Typography.Code>{`.${name}`}</Typography.Code>
+              </ReferenceText>,
+            ],
           }))}
         />
       ) : (
@@ -180,18 +200,31 @@ export function StylingReferenceSection({ name }: { name: DocsComponentName }) {
         </Description>
       )}
       {styling.nativeFiles.map((file) => (
-        <Cell key={file}>{file}</Cell>
+        <ReferenceText key={file}>
+          <Typography.Code>{file}</Typography.Code>
+        </ReferenceText>
       ))}
       {styling.states.length > 0 && (
         <>
           <Subheading>Web interactive states</Subheading>
           <ReferenceTable
-            columns={['State', 'Selectors']}
+            label="Web interactive states"
+            columns={[
+              { label: 'State', width: 112 },
+              { label: 'Selectors', minWidth: 184 },
+            ]}
             rows={styling.states.map((state) => ({
               key: state.name,
               cells: [
-                <Cell key="name">{state.name}</Cell>,
-                <Cell key="selectors">{state.selectors.join(', ')}</Cell>,
+                <ReferenceText>{state.name}</ReferenceText>,
+                <ReferenceText>
+                  {state.selectors.map((selector, index) => (
+                    <Fragment key={selector}>
+                      {index > 0 && ', '}
+                      <Typography.Code>{selector}</Typography.Code>
+                    </Fragment>
+                  ))}
+                </ReferenceText>,
               ],
             }))}
           />
@@ -207,54 +240,49 @@ export function ApiReferenceSection({ name }: { name: ComponentName }) {
       <DocsHeading level={2}>API reference</DocsHeading>
       <Description>
         Public props from this package’s web and native types. Required props are marked below. A
-        dash means no verified default is documented. webProps and nativeProps contain platform
-        options with adapter-owned props and refs omitted; refs remain platform-specific.
+        dash means no verified default is documented. <Typography.Code>webProps</Typography.Code>{' '}
+        and <Typography.Code>nativeProps</Typography.Code> contain platform options with
+        adapter-owned props and refs omitted; refs remain platform-specific.
       </Description>
       {apiReference[name].map((part) => (
         <View key={part.name} className="gap-3">
-          <Subheading>{part.name}</Subheading>
+          <Subheading>
+            <Typography.Code className="text-2xl">{part.name}</Typography.Code>
+          </Subheading>
           <Description>{platformLabel(part.platforms)}</Description>
           {part.aliasOf ? (
-            <Description>{`Alias of ${part.aliasOf}; accepts the same props.`}</Description>
+            <Description>
+              Alias of <Typography.Code>{part.aliasOf}</Typography.Code>; accepts the same props.
+            </Description>
           ) : part.props.length ? (
-            <Table variant="secondary" className="rounded-xl border border-border">
-              <Table.ScrollContainer>
-                <Table.Content accessibilityLabel={`${part.name} props`} className="min-w-[720px]">
-                  <Table.Header>
-                    <Table.Column id="prop" width={176} isRowHeader>
-                      Prop
-                    </Table.Column>
-                    <Table.Column id="type" minWidth={200}>
-                      Type
-                    </Table.Column>
-                    <Table.Column id="default" width={112}>
-                      Default
-                    </Table.Column>
-                    <Table.Column id="description" minWidth={232}>
-                      Description
-                    </Table.Column>
-                  </Table.Header>
-                  <Table.Body>
-                    {part.props.map((prop) => (
-                      <Table.Row key={prop.name} id={prop.name}>
-                        <Table.Cell>
-                          <Cell>{`${prop.name}${prop.required ? ' (required)' : ''}`}</Cell>
-                        </Table.Cell>
-                        <Table.Cell>
-                          <Cell>{prop.type}</Cell>
-                        </Table.Cell>
-                        <Table.Cell>
-                          <Cell>{prop.default || '—'}</Cell>
-                        </Table.Cell>
-                        <Table.Cell>
-                          <Cell>{`${prop.description}${prop.platforms === 'both' ? '' : ` (${platformLabel(prop.platforms)})`}`}</Cell>
-                        </Table.Cell>
-                      </Table.Row>
-                    ))}
-                  </Table.Body>
-                </Table.Content>
-              </Table.ScrollContainer>
-            </Table>
+            <ReferenceTable
+              label={`${part.name} props`}
+              contentClassName="min-w-[720px]"
+              columns={[
+                { label: 'Prop', width: 176 },
+                { label: 'Type', minWidth: 200 },
+                { label: 'Default', width: 112 },
+                { label: 'Description', minWidth: 232 },
+              ]}
+              rows={part.props.map((prop) => ({
+                key: prop.name,
+                cells: [
+                  <ReferenceText>
+                    <Typography.Code>{prop.name}</Typography.Code>
+                    {prop.required && ' (required)'}
+                  </ReferenceText>,
+                  <ReferenceText>
+                    <Typography.Code>{prop.type}</Typography.Code>
+                  </ReferenceText>,
+                  <ReferenceText>
+                    {prop.default ? <Typography.Code>{prop.default}</Typography.Code> : '—'}
+                  </ReferenceText>,
+                  <ReferenceDescription>
+                    {`${prop.description}${prop.platforms === 'both' ? '' : ` (${platformLabel(prop.platforms)})`}`}
+                  </ReferenceDescription>,
+                ],
+              }))}
+            />
           ) : (
             <Description>No public props.</Description>
           )}
