@@ -2,6 +2,7 @@ import { SegmentedControlExamples } from './examples/segmented-control';
 import { LoadingTextExamples } from './examples/loading-text';
 import { MarkdownExamples } from './examples/markdown';
 import { DocsExamples } from './docs-examples';
+import { ApiReferenceSection } from './docs-examples/reference/sections';
 import { SurfaceExamples } from './examples/surface';
 import { SeparatorExamples } from './examples/separator';
 import { SpinnerExamples } from './examples/spinner';
@@ -486,10 +487,22 @@ const examples: Partial<Record<Exclude<ComponentName, ExpandedName>, ComponentTy
 };
 
 export function ComponentExamples({ name }: { name: ComponentName }) {
-  if (isExpandedName(name)) return <ExpandedExamples name={name} />;
+  if (isExpandedName(name)) {
+    return (
+      <>
+        <ExpandedExamples name={name} />
+        <ApiReferenceSection name={name} />
+      </>
+    );
+  }
   if (name === 'SegmentedControl' || name === 'PressableFeedback' || name === 'Markdown' || name === 'LoadingText') {
     const Examples = examples[name];
-    return Examples ? <Examples /> : null;
+    return (
+      <>
+        {Examples && <Examples />}
+        <ApiReferenceSection name={name} />
+      </>
+    );
   }
   return <DocsExamples name={name} />;
 }

@@ -1,8 +1,9 @@
-import { Description, Typography } from '@nh-kng/react-native-heroui';
+import { Description, Table, Typography } from '@nh-kng/react-native-heroui';
 import { useState, type ReactNode } from 'react';
 import { Platform, View } from 'react-native';
 
 import { CodePanel } from '../../code-panel';
+import type { ComponentName } from '../../component-names';
 import { DocsHeading } from '../../docs-page';
 import type { DocsComponentName } from '../catalog';
 import { anatomies } from './anatomy';
@@ -200,7 +201,7 @@ export function StylingReferenceSection({ name }: { name: DocsComponentName }) {
   );
 }
 
-export function ApiReferenceSection({ name }: { name: DocsComponentName }) {
+export function ApiReferenceSection({ name }: { name: ComponentName }) {
   return (
     <View className="gap-6">
       <DocsHeading level={2}>API reference</DocsHeading>
@@ -216,18 +217,44 @@ export function ApiReferenceSection({ name }: { name: DocsComponentName }) {
           {part.aliasOf ? (
             <Description>{`Alias of ${part.aliasOf}; accepts the same props.`}</Description>
           ) : part.props.length ? (
-            <ReferenceTable
-              columns={['Prop', 'Type', 'Default', 'Description']}
-              rows={part.props.map((prop) => ({
-                key: prop.name,
-                cells: [
-                  <Cell key="name">{`${prop.name}${prop.required ? ' (required)' : ''}`}</Cell>,
-                  <Cell key="type">{prop.type}</Cell>,
-                  <Cell key="default">{prop.default || '—'}</Cell>,
-                  <Cell key="description">{`${prop.description}${prop.platforms === 'both' ? '' : ` (${platformLabel(prop.platforms)})`}`}</Cell>,
-                ],
-              }))}
-            />
+            <Table variant="secondary" className="rounded-xl border border-border">
+              <Table.ScrollContainer>
+                <Table.Content accessibilityLabel={`${part.name} props`} className="min-w-[720px]">
+                  <Table.Header>
+                    <Table.Column id="prop" width={176} isRowHeader>
+                      Prop
+                    </Table.Column>
+                    <Table.Column id="type" minWidth={200}>
+                      Type
+                    </Table.Column>
+                    <Table.Column id="default" width={112}>
+                      Default
+                    </Table.Column>
+                    <Table.Column id="description" minWidth={232}>
+                      Description
+                    </Table.Column>
+                  </Table.Header>
+                  <Table.Body>
+                    {part.props.map((prop) => (
+                      <Table.Row key={prop.name} id={prop.name}>
+                        <Table.Cell>
+                          <Cell>{`${prop.name}${prop.required ? ' (required)' : ''}`}</Cell>
+                        </Table.Cell>
+                        <Table.Cell>
+                          <Cell>{prop.type}</Cell>
+                        </Table.Cell>
+                        <Table.Cell>
+                          <Cell>{prop.default || '—'}</Cell>
+                        </Table.Cell>
+                        <Table.Cell>
+                          <Cell>{`${prop.description}${prop.platforms === 'both' ? '' : ` (${platformLabel(prop.platforms)})`}`}</Cell>
+                        </Table.Cell>
+                      </Table.Row>
+                    ))}
+                  </Table.Body>
+                </Table.Content>
+              </Table.ScrollContainer>
+            </Table>
           ) : (
             <Description>No public props.</Description>
           )}

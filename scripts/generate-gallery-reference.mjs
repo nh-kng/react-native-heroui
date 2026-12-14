@@ -27,14 +27,13 @@ const walk = (dir) =>
 const reactPages = walk(reactDocs);
 const nativePages = walk(nativeDocs);
 
-async function loadCatalog() {
-  const { outputText } = ts.transpileModule(read('example/gallery/docs-examples/catalog.ts'), {
+async function loadGalleryData(file) {
+  const { outputText } = ts.transpileModule(read(`example/gallery/${file}`), {
     compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
   });
-  const module = await import(
+  return import(
     `data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`
   );
-  return module.docsExamples;
 }
 
 // ---------------------------------------------------------------- upstream MDX
@@ -380,8 +379,18 @@ const noDefault = (value) => !value || value === '-' || value === '—' || value
 
 // ---------------------------------------------------------------- build
 
-const catalog = await loadCatalog();
-const names = Object.keys(catalog);
+const [{ docsExamples }, { components }, { expandedPages }] = await Promise.all([
+  loadGalleryData('docs-examples/catalog.ts'),
+  loadGalleryData('component-names.ts'),
+  loadGalleryData('expanded/pages.ts'),
+]);
+const catalogNames = Object.keys(docsExamples);
+const names = [
+  ...catalogNames,
+  ...[...components, ...Object.keys(expandedPages)]
+    .filter((name) => !Object.hasOwn(docsExamples, name))
+    .sort(),
+];
 const webProgram = createProgram('tsconfig.web.json');
 const nativeProgram = createProgram('tsconfig.native.json');
 const web = parts(webProgram, 'src/index.web.ts', names);
@@ -392,10 +401,11 @@ const styling = {};
 const report = { missingDescriptions: [] };
 
 for (const name of names) {
-  const slug = catalog[name].slug;
-  const source = upstreamPage(slug);
+  const slug = docsExamples[name]?.slug;
+  const source = slug ? upstreamPage(slug) : '';
+  const nativeSlug = slug ?? name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
   const tables = apiTables(source);
-  const nativeTables = apiTables(nativePage(slug));
+  const nativeTables = apiTables(nativePage(nativeSlug));
   const webParts = web.get(name).parts;
   const nativeParts = native.get(name).parts;
   const partNames = [...new Set([...webParts, ...nativeParts].map((part) => part.name))];
@@ -458,6 +468,7 @@ for (const name of names) {
     return { name: partName, platforms: w && n ? 'both' : w ? 'web' : 'native', props };
   });
 
+  if (!slug) continue;
   const classes = componentClasses(web.get(name).file, native.get(name).file, slug);
   const upstream = upstreamStyling(source, classes.web, classes.webFiles);
   styling[name] = {
@@ -490,8 +501,8 @@ const files = {
     header(
       'Props of every public part, read from both platform entry points and annotated from JSDoc or matching upstream rows.'
     ) +
-    imports('ApiPart') +
-    `export const apiReference: ${typed('ApiPart[]')} = ${JSON.stringify(api, null, 2)};\n`,
+    `import type { ComponentName } from '../../component-names';\nimport type { ApiPart } from './types';\n\n` +
+    `export const apiReference: Record<ComponentName, ApiPart[]> = ${JSON.stringify(api, null, 2)};\n`,
   'styling.ts':
     header("BEM classes this package's web and native stylesheets define for each component.") +
     imports('StylingReference') +

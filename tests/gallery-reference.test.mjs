@@ -17,14 +17,16 @@ async function loadTypeScript(path) {
 }
 
 const { docsExamples } = await loadTypeScript('example/gallery/docs-examples/catalog.ts');
+const { components } = await loadTypeScript('example/gallery/component-names.ts');
+const { expandedPages } = await loadTypeScript('example/gallery/expanded/pages.ts');
 const { anatomies } = await loadTypeScript('example/gallery/docs-examples/reference/anatomy.ts');
 const { apiReference } = await loadTypeScript('example/gallery/docs-examples/reference/api.ts');
 const { stylingReference } = await loadTypeScript(
   'example/gallery/docs-examples/reference/styling.ts'
 );
 
-test('every catalog page has anatomy, public part props, and platform styling references', () => {
-  for (const reference of [anatomies, apiReference, stylingReference]) {
+test('every catalog page has anatomy and platform styling references', () => {
+  for (const reference of [anatomies, stylingReference]) {
     assert.deepEqual(Object.keys(reference).sort(), Object.keys(docsExamples).sort());
   }
   const publicParts = new Set(
@@ -37,7 +39,15 @@ test('every catalog page has anatomy, public part props, and platform styling re
     for (const tag of snippet.matchAll(/<([A-Z][\w]*(?:\.[A-Z][\w]*)*)\b/g)) {
       assert.ok(publicParts.has(tag[1]), `${name} anatomy uses public part ${tag[1]}`);
     }
-    const parts = apiReference[name];
+  }
+});
+
+test('every gallery component page has public part props', () => {
+  assert.deepEqual(
+    Object.keys(apiReference).sort(),
+    [...components, ...Object.keys(expandedPages)].sort()
+  );
+  for (const [name, parts] of Object.entries(apiReference)) {
     assert.ok(
       parts.some((part) => part.name === name),
       `${name} has a root reference`
