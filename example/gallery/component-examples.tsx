@@ -1,6 +1,5 @@
 import { SegmentedControlExamples } from './examples/segmented-control';
 import { LoadingTextExamples } from './examples/loading-text';
-import { MarkdownExamples } from './examples/markdown';
 import { DocsExamples } from './docs-examples';
 import { ApiReferenceSection } from './docs-examples/reference/sections';
 import { SurfaceExamples } from './examples/surface';
@@ -34,16 +33,21 @@ import {
   Input,
   Label,
   PressableFeedback,
+  Spinner,
   TextField,
   Typography,
 } from '@nh-kng/react-native-heroui';
-import { useState, type ComponentType, type ReactNode } from 'react';
+import { lazy, Suspense, useState, type ComponentType, type ReactNode } from 'react';
 import { Platform, View } from 'react-native';
 
 import type { ComponentName } from './navigation';
 import { ExpandedExamples } from './expanded';
 import { isExpandedName, type ExpandedName } from './expanded/pages';
 import { PreviewSection } from './preview-section';
+
+const MarkdownExamples = lazy(async () => ({
+  default: (await import('./examples/markdown')).MarkdownExamples,
+}));
 
 function Row({ children }: { children: ReactNode }) {
   return <View className="flex-row flex-wrap items-center justify-center gap-3">{children}</View>;
@@ -499,7 +503,7 @@ export function ComponentExamples({ name }: { name: ComponentName }) {
     const Examples = examples[name];
     return (
       <>
-        {Examples && <Examples />}
+        {Examples && <Suspense fallback={<Spinner />}><Examples /></Suspense>}
         <ApiReferenceSection name={name} />
       </>
     );

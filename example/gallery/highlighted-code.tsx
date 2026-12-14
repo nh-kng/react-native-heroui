@@ -25,7 +25,29 @@ function useCodeScheme(): CodeScheme {
 /** Tokenizes `code` for the active appearance; `undefined` means render the plain text. */
 export function useCodeTokens(code: string, language: string | undefined): CodeTokens | undefined {
   const scheme = useCodeScheme();
-  return useMemo(() => tokenizeCode(code, language, scheme), [code, language, scheme]);
+  const webTokens = useMemo(
+    () => Platform.OS === 'web' ? tokenizeCode(code, language, scheme) : undefined,
+    [code, language, scheme]
+  );
+  const [highlighted, setHighlighted] = useState<{
+    code: string;
+    language: string;
+    scheme: CodeScheme;
+    tokens: CodeTokens | undefined;
+  }>();
+
+  useEffect(() => {
+    if (Platform.OS === 'web' || !isHighlightable(language)) return;
+    const task = requestIdleCallback(() => {
+      setHighlighted({ code, language, scheme, tokens: tokenizeCode(code, language, scheme) });
+    });
+    return () => cancelIdleCallback(task);
+  }, [code, language, scheme]);
+
+  if (Platform.OS === 'web') return webTokens;
+  return highlighted?.code === code && highlighted.language === language && highlighted.scheme === scheme
+    ? highlighted.tokens
+    : undefined;
 }
 
 /** The colored spans of one source line, for nesting inside a `Text`. */
