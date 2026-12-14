@@ -4,7 +4,10 @@ import { forwardRef, useContext } from 'react';
 import { resolveButtonState } from './button-state.js';
 import type { ButtonBackgroundProps, ButtonLabelProps, ButtonProps } from './button.types.js';
 import { Button as NativeButton } from '../../primitives/native/components/button/index.js';
-import { ButtonGroupItemContext } from '../shared/button-group-context.js';
+import {
+  ButtonGroupItemContext,
+  ButtonGroupSeparatorVariantContext,
+} from '../shared/button-group-context.js';
 import { segmentBorders, segmentCorners } from '../shared/segment.js';
 export type {
   ButtonBackgroundProps,
@@ -65,24 +68,26 @@ const ButtonRoot: ForwardRefExoticComponent<ButtonProps & RefAttributes<ButtonRe
   if (group) {
     return (
       <ButtonGroupItemContext value={null}>
-        <NativeButton
-          {...nativeProps}
-          {...GROUPED_FEEDBACK}
-          ref={ref}
-          accessibilityState={{ disabled, busy: loading }}
-          className={resolvedClassName}
-          style={[
-            segmentCorners(group.segment),
-            resolvedVariant === 'outline' && segmentBorders(group.segment),
-            nativeProps?.style,
-          ]}
-          isDisabled={disabled}
-          isIconOnly={isIconOnly}
-          onPress={onPress}
-          size={size ?? group.size}
-          variant={resolvedVariant}>
-          {children}
-        </NativeButton>
+        <ButtonGroupSeparatorVariantContext value={resolvedVariant ?? 'primary'}>
+          <NativeButton
+            {...nativeProps}
+            {...GROUPED_FEEDBACK}
+            ref={ref}
+            accessibilityState={{ disabled, busy: loading }}
+            className={resolvedClassName}
+            style={[
+              segmentCorners(group.segment),
+              resolvedVariant === 'outline' && segmentBorders(group.segment),
+              nativeProps?.style,
+            ]}
+            isDisabled={disabled}
+            isIconOnly={isIconOnly}
+            onPress={onPress}
+            size={size ?? group.size}
+            variant={resolvedVariant}>
+            {children}
+          </NativeButton>
+        </ButtonGroupSeparatorVariantContext>
       </ButtonGroupItemContext>
     );
   }

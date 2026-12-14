@@ -12,3 +12,5 @@ export interface ButtonGroupItem extends Pick<
 
 /** Set for each direct child of a ButtonGroup. Button clears it for its own children. */
 export const ButtonGroupItemContext = createContext<ButtonGroupItem | null>(null);
+
+export const ButtonGroupSeparatorVariantContext = createContext<ButtonProps['variant']>(undefined);

@@ -15,3 +15,5 @@ export interface ToggleGroupItem {
 
 /** Native state each ToggleButton reads from its ToggleButtonGroup. */
 export const ToggleGroupItemContext = createContext<ToggleGroupItem | null>(null);
+
+export const ToggleButtonStyleContext = createContext({ labelClassName: '', isSelected: false });

@@ -15,9 +15,9 @@ All of them are checked statically only. Rendering, animation, gestures, and scr
 
 | Component | Parts | Notes |
 | --- | --- | --- |
-| `ButtonGroup` | Separator | Passes `variant`, `size`, and other Button props to its buttons and joins their corners. |
+| `ButtonGroup` | Separator | Passes `variant`, `size`, and other Button props to its buttons and joins their corners. Place `ButtonGroup.Separator` inside each button that needs a divider centered along its leading edge. On native, the divider color follows the button variant. |
 | `ToggleButton` | Label | `isSelected`, `defaultSelected`, `onSelectedChange`. Children can be a function of the state. |
-| `ToggleButtonGroup` | Separator | Items are `ToggleButton`s with an `id`. `isDetached` separates them. |
+| `ToggleButtonGroup` | Separator | Items are `ToggleButton`s with an `id`. Place `ToggleButtonGroup.Separator` inside each button that needs a divider. On native, the divider color follows the button's selection state. `isDetached` adds spacing and hides dividers. |
 | `Toolbar` | — | `orientation` and `isAttached`. Arrow-key movement is web only. |
 | `Breadcrumbs` | Item | The last item is the current page. Native opens links with `Linking` unless `onNavigate` is set. |
 | `Pagination` | Summary, Content, Item, Link, Previous, PreviousIcon, Next, NextIcon, Ellipsis | The application owns the page state. |

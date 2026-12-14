@@ -62,6 +62,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- Improved native ButtonGroup and ToggleButtonGroup divider contrast in light and dark themes. Dividers use the foreground color of the containing button's variant or selection state and stay centered along the full edge of padded buttons.
+- Aligned the edges of attached vertical ToggleButtonGroups on native when button labels have different widths.
 - Removed extra Markdown list-item and nested-list gaps on web and native while retaining spacing between separate paragraphs within an item. Native inline code now uses a rounded inline container instead of relying on nested text backgrounds to draw its corners.
 - Aligned native Markdown list, heading, and inline-code spacing with the web defaults using Typography components, tight/loose list gaps, and adjacent-margin handling. Removed display math backgrounds and rounded corners on both platforms while preserving horizontal overflow scrolling.
 - Fixed native Drawer and Sheet close actions and sheet parts losing their contexts inside portals, stale DateRangePicker drafts after controlled resets, calendar and era loss when adding date precision, and color alpha rounding during parsing and web conversion.

@@ -1,11 +1,11 @@
-import { createContext, forwardRef, useContext } from 'react';
+import { forwardRef, useContext } from 'react';
 import { Pressable, type Text, type View } from 'react-native';
 
 import type { ToggleButtonLabelProps, ToggleButtonProps } from './toggle-button.types.js';
 import { cn, tv } from '../../primitives/native/helpers/external/utils/cn.js';
 import { HeroText } from '../../primitives/native/helpers/internal/components/hero-text.js';
 import { segmentCorners } from '../shared/segment.js';
-import { ToggleGroupItemContext } from '../shared/toggle-group-context.js';
+import { ToggleButtonStyleContext, ToggleGroupItemContext } from '../shared/toggle-group-context.js';
 import { useControllableValue } from '../shared/use-controllable-value.js';
 
 export type * from './toggle-button.types.js';
@@ -38,8 +38,6 @@ const styles = tv({
     isGrouped: { true: { root: 'active:scale-100' } },
   },
 });
-
-const LabelClassContext = createContext('');
 
 const ToggleButtonRoot = forwardRef<ToggleButtonRootRef, ToggleButtonProps>(function ToggleButton(
   {
@@ -85,7 +83,7 @@ const ToggleButtonRoot = forwardRef<ToggleButtonRootRef, ToggleButtonProps>(func
       ? children({ isSelected: selected, isDisabled: disabled })
       : children;
   return (
-    <LabelClassContext value={labelClass}>
+    <ToggleButtonStyleContext value={{ labelClassName: labelClass, isSelected: selected }}>
       <Pressable
         {...nativeProps}
         ref={ref}
@@ -100,7 +98,12 @@ const ToggleButtonRoot = forwardRef<ToggleButtonRootRef, ToggleButtonProps>(func
         }}
         style={[group?.segment && segmentCorners(group.segment), nativeProps?.style as object]}
         className={root({
-          className: cn(fullWidth && 'w-full', group?.isStretched && 'flex-1', className),
+          className: cn(
+            fullWidth && 'w-full',
+            group?.isStretched && 'flex-1',
+            group?.segment?.orientation === 'vertical' && 'self-stretch',
+            className
+          ),
         })}>
         {typeof content === 'string' || typeof content === 'number' ? (
           <HeroText className={labelClass}>{content}</HeroText>
@@ -108,14 +111,15 @@ const ToggleButtonRoot = forwardRef<ToggleButtonRootRef, ToggleButtonProps>(func
           content
         )}
       </Pressable>
-    </LabelClassContext>
+    </ToggleButtonStyleContext>
   );
 });
 
 const ToggleButtonLabel = forwardRef<ToggleButtonLabelRef, ToggleButtonLabelProps>(
   function ToggleButtonLabel({ children, className, nativeProps }, ref) {
+    const { labelClassName } = useContext(ToggleButtonStyleContext);
     return (
-      <HeroText {...nativeProps} ref={ref} className={cn(useContext(LabelClassContext), className)}>
+      <HeroText {...nativeProps} ref={ref} className={cn(labelClassName, className)}>
         {children}
       </HeroText>
     );

@@ -9,7 +9,7 @@ import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { GroupSeparator } from '../shared/group-separator.native.js';
 import { segmentAt, type Orientation } from '../shared/segment.js';
 import { toggleSelection } from '../shared/selection-state.js';
-import { ToggleGroupItemContext } from '../shared/toggle-group-context.js';
+import { ToggleButtonStyleContext, ToggleGroupItemContext } from '../shared/toggle-group-context.js';
 import { ToolbarOrientationContext } from '../shared/toolbar-context.js';
 import { useControllableValue } from '../shared/use-controllable-value.js';
 
@@ -88,8 +88,13 @@ const ToggleButtonGroupRoot = forwardRef<ToggleButtonGroupRootRef, ToggleButtonG
 
 function ToggleButtonGroupSeparator({ className, nativeProps }: ToggleButtonGroupSeparatorProps) {
   const orientation = useContext(SeparatorContext);
+  const { isSelected } = useContext(ToggleButtonStyleContext);
   return orientation ? (
-    <GroupSeparator orientation={orientation} className={className} nativeProps={nativeProps} />
+    <GroupSeparator
+      orientation={orientation}
+      className={cn(isSelected ? 'bg-accent-soft-foreground' : 'bg-default-foreground', className)}
+      nativeProps={nativeProps}
+    />
   ) : null;
 }
 

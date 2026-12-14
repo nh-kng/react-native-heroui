@@ -3,7 +3,10 @@ import { View } from 'react-native';
 
 import type { ButtonGroupProps, ButtonGroupSeparatorProps } from './button-group.types.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
-import { ButtonGroupItemContext } from '../shared/button-group-context.js';
+import {
+  ButtonGroupItemContext,
+  ButtonGroupSeparatorVariantContext,
+} from '../shared/button-group-context.js';
 import { GroupSeparator } from '../shared/group-separator.native.js';
 import { segmentAt, type Orientation } from '../shared/segment.js';
 import { ToolbarOrientationContext } from '../shared/toolbar-context.js';
@@ -12,6 +15,16 @@ export type * from './button-group.types.js';
 export type ButtonGroupRootRef = View;
 
 const OrientationContext = createContext<Orientation>('horizontal');
+
+const separatorColors: Record<NonNullable<ButtonGroupProps['variant']>, string> = {
+  primary: 'bg-accent-foreground',
+  secondary: 'bg-accent-soft-foreground',
+  tertiary: 'bg-default-foreground',
+  outline: 'bg-default-foreground',
+  ghost: 'bg-default-foreground',
+  danger: 'bg-danger-foreground',
+  'danger-soft': 'bg-danger-soft-foreground',
+};
 
 const ButtonGroupRoot = forwardRef<ButtonGroupRootRef, ButtonGroupProps>(function ButtonGroup(
   {
@@ -63,8 +76,13 @@ const ButtonGroupRoot = forwardRef<ButtonGroupRootRef, ButtonGroupProps>(functio
 
 function ButtonGroupSeparator({ className, nativeProps }: ButtonGroupSeparatorProps) {
   const orientation = useContext(OrientationContext);
+  const variant = useContext(ButtonGroupSeparatorVariantContext);
   return (
-    <GroupSeparator orientation={orientation} className={className} nativeProps={nativeProps} />
+    <GroupSeparator
+      orientation={orientation}
+      className={cn(variant && separatorColors[variant], className)}
+      nativeProps={nativeProps}
+    />
   );
 }
 

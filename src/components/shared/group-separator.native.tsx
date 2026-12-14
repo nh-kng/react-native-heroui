@@ -1,5 +1,5 @@
 import { forwardRef } from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import type { ViewOptions } from './platform-options.js';
 import type { Orientation } from './segment.js';
@@ -17,17 +17,18 @@ export const GroupSeparator = forwardRef<View, GroupSeparatorProps>(function Gro
   ref
 ) {
   return (
-    <View
-      {...nativeProps}
-      ref={ref}
-      pointerEvents="none"
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      className={cn(
-        'absolute rounded-sm bg-foreground opacity-15',
-        orientation === 'horizontal' ? 'start-0 top-1/4 h-1/2 w-px' : 'start-1/4 top-0 h-px w-1/2',
-        className
-      )}
-    />
+    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+      <View
+        {...nativeProps}
+        ref={ref}
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        className={cn(
+          'absolute rounded-sm bg-foreground opacity-20',
+          orientation === 'horizontal' ? 'start-0 top-1/4 h-1/2 w-px' : 'start-1/4 top-0 h-px w-1/2',
+          className
+        )}
+      />
+    </View>
   );
 });
