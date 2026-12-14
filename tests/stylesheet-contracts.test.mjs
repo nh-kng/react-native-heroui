@@ -191,11 +191,28 @@ test('Markdown defaults compile into the web stylesheet with scoped slots and se
   assert.match(css, /\.markdown__table-scroll\s*\{[^}]*overflow-x: auto/);
   assert.match(css, /\.markdown__table\s*\{[^}]*border-radius: var\(--radius-lg\);[^}]*overflow: hidden/);
   assert.match(css, /\.markdown__table-content\s*\{[^}]*width: max-content;[^}]*min-width: 100%/);
-  assert.match(css, /\.markdown__code-text,\s*\.markdown__code-scroll,\s*\.markdown__table-scroll\s*\{[^}]*scrollbar-color: (?:transparent transparent|#0000 #0000)/);
-  const revealed = [...css.matchAll(/([^{}]+)\{[^{}]*scrollbar-color: var\(--color-muted\)/g)].map((match) => match[1]).join();
-  for (const selector of ['.markdown__code-block:hover', '.markdown__table:hover .markdown__table-scroll', '.markdown__table-scroll:focus-visible']) assert.ok(revealed.includes(selector), selector);
+  const scrollRegions = String.raw`:is\(\.markdown__code-text, \.markdown__code-scroll, \.markdown__table-scroll\)`;
+  assert.match(css, new RegExp(String.raw`${scrollRegions}\s*\{[^}]*scrollbar-color: auto`));
+  assert.match(css, new RegExp(String.raw`${scrollRegions}::-webkit-scrollbar\s*\{[^}]*height: 10px`));
+  assert.match(css, new RegExp(String.raw`${scrollRegions}::-webkit-scrollbar-thumb\s*\{[^}]*background-color: (?:transparent|#0000)`));
+  assert.match(css, /@supports not selector\(::-webkit-scrollbar\)\s*\{[^}]*scrollbar-color: (?:transparent transparent|#0000 #0000)/);
+  const revealed = (declaration) => [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((match) => match[2].includes(declaration)).map((match) => match[1]).join();
+  const drawn = revealed('background-color: var(--color-muted)');
+  const standard = revealed('scrollbar-color: var(--color-muted)');
+  for (const selector of ['.markdown__code-block:hover', '.markdown__table:hover .markdown__table-scroll', '.markdown__table-scroll):is(:hover, :focus-visible)']) {
+    assert.ok(drawn.includes(selector), selector);
+    assert.ok(standard.includes(selector), selector);
+  }
   assert.match(css, /\.markdown__code-copy\s*\{[^}]*position: absolute/);
   assert.match(css, /\.markdown__link\s*\{[^}]*color: var\(--color-link\)/);
+  const displayMath = css.match(/\.markdown__math--display\s*\{([^}]+)\}/)?.[1];
+  assert.ok(displayMath);
+  assert.doesNotMatch(displayMath, /background|border-radius/);
+  const sourceMath = css.match(/pre\.markdown__math\s*\{([^}]+)\}/)?.[1];
+  assert.ok(sourceMath);
+  assert.match(sourceMath, /overflow-x: auto/);
+  assert.match(sourceMath, /white-space: pre/);
+  assert.doesNotMatch(sourceMath, /background|border-radius/);
   const shared = readFileSync(path.join(root, 'styles/shared/components/index.css'), 'utf8');
   assert.ok(shared.includes("@import './markdown.css'"));
   assert.ok(!css.includes('.md-content'), 'No application stylesheet injection is retained');

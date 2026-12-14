@@ -582,6 +582,7 @@ Special symbols: < > & { } [ ] ( )
   },
   {
     title: 'Mathematical Expressions',
+    description: 'Typeset by passing KaTeX on web and MathJax on native to the renderMath hook, which the snippets omit. Without a hook, Markdown shows the TeX source.',
     subsections: [
       {
         title: 'Inline Mathematics',
@@ -670,6 +671,24 @@ x^2, & x \\geq 0 \\\\
 `,
       },
       {
+        title: 'Inline and Display Together',
+        body: `
+**Itô's lemma.** Let \\(X_t\\) be an Itô process with drift \\(\\mu_t\\) and volatility \\(\\sigma_t\\), driven by a Brownian motion \\(B_t\\):
+
+\\[
+dX_t = \\mu_t \\, dt + \\sigma_t \\, dB_t
+\\]
+
+If \\(f(t, x)\\) is once continuously differentiable in \\(t\\) and twice in \\(x\\), then \\(f(t, X_t)\\) is also an Itô process, and
+
+\\[
+df = \\left( \\frac{\\partial f}{\\partial t} + \\mu_t \\frac{\\partial f}{\\partial x} + \\frac{\\sigma_t^2}{2} \\frac{\\partial^2 f}{\\partial x^2} \\right) dt + \\sigma_t \\frac{\\partial f}{\\partial x} \\, dB_t
+\\]
+
+The extra term \\(\\frac{\\sigma_t^2}{2} \\frac{\\partial^2 f}{\\partial x^2}\\) has no counterpart in the ordinary chain rule.
+`,
+      },
+      {
         title: 'Currency Escaping',
         body: `
 A product costs $5.
@@ -683,6 +702,7 @@ This sentence contains $20 and $30 without intending mathematical rendering.
   },
   {
     title: 'Mermaid Diagrams',
+    description: 'Drawn on web by passing Mermaid to the renderMermaid hook, which the snippets omit. Without a hook, and on native here, Markdown shows the diagram source.',
     subsections: [
       {
         title: 'Flowchart',

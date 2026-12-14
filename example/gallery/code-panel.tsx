@@ -50,7 +50,7 @@ export function CodePanel({ code, language = 'tsx' }: { code: string; language?:
             </Text>
           ))}
         </View>
-        <ScrollView horizontal className="flex-1" contentContainerStyle={styles.code}>
+        <ScrollView horizontal className="markdown__code-scroll flex-1" contentContainerStyle={styles.code}>
           <View>
             {visible.map((line, index) => (
               <Text

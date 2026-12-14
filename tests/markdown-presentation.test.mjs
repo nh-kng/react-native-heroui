@@ -18,6 +18,7 @@ import {
 import { resolveMarkdownReplacement } from '../build/web/components/markdown/markdown-renderers.js';
 import { parseMarkdownWeb } from '../build/web/primitives/web/components/markdown/parser.js';
 import { parseMarkdownNative } from '../build/native/primitives/native/components/markdown/lib/parser.js';
+import { nativeMarkdownSpacing } from '../build/native/primitives/native/components/markdown/lib/spacing.js';
 import {
   markdownColumnWidths,
   markdownTableMeasurementKey,
@@ -212,6 +213,35 @@ test('native tasks preserve starts, nested states and loose paragraph structure'
   assert.ok(tight.every(({ children }) => children.every(({ type }) => type !== 'paragraph')));
 });
 
+test('native block spacing avoids stacked paragraph, heading and list margins', () => {
+  const tree = parseMarkdownNative('Body\n\n# First\n\n## Second\n\n- one\n- two');
+  const classes = tree.map((_, index) => nativeMarkdownSpacing(tree, index, []));
+  assert.equal(classes[0], 'markdown__block--trim-bottom');
+  assert.equal(classes[1], 'markdown__block--trim-bottom');
+  assert.equal(classes[2], '');
+  assert.equal(classes[3], 'markdown__list--native markdown__block--trim-top');
+  const list = tree[3];
+  for (const [index] of list.children.entries())
+    assert.equal(nativeMarkdownSpacing(list.children, index, [list]), 'markdown__list-item--native');
+});
+
+test('native loose and nested lists replace terminal margins without flattening paragraphs', () => {
+  const [list] = parseMarkdownNative('- first paragraph\n\n  second paragraph\n\n- next');
+  assert.equal(nativeMarkdownSpacing([list], 0, []), 'markdown__list--native markdown__list--loose');
+  const item = list.children[0];
+  assert.equal(item.children.length, 2);
+  assert.equal(nativeMarkdownSpacing(item.children, 0, [item, list]), '');
+  assert.equal(nativeMarkdownSpacing(item.children, 1, [item, list]), 'markdown__block--trim-bottom');
+
+  const [outer] = parseMarkdownNative('- outer\n  - nested');
+  const parent = outer.children[0];
+  const index = parent.children.findIndex(({ type }) => type === 'bullet_list');
+  assert.equal(
+    nativeMarkdownSpacing(parent.children, index, [parent, outer]),
+    'markdown__list--native markdown__list--nested'
+  );
+});
+
 test('table columns follow measured maxima, distribute spare width and cap long cells', () => {
   assert.deepEqual(
     markdownColumnWidths(
@@ -239,7 +269,7 @@ test('table columns follow measured maxima, distribute spare width and cap long 
 // Inspect created elements without mounting React, React Native, or a renderer.
 const boundaryModules = {
   'react-native': `export const Linking = { calls: [], openURL(url) { this.calls.push(url); return Promise.resolve(); } }; export const Text = 'Text', View = 'View', Pressable = 'Pressable', ScrollView = 'ScrollView'; export const Platform = { OS: 'ios' };`,
-  'typography.native.js': `export const Typography = { Heading: 'Typography.Heading', Paragraph: 'Typography.Paragraph' };`,
+  'typography.native.js': `export const Typography = { Heading: 'Typography.Heading', Paragraph: 'Typography.Paragraph', Code: 'Typography.Code' };`,
   'separator.native.js': `export const Separator = 'Separator';`,
   'callout.native.js': `export const MarkdownCallout = 'MarkdownCallout';`,
   './copy-button.js': `export const MarkdownCopyButton = 'MarkdownCopyButton';`,
@@ -287,8 +317,21 @@ test('native composition maps heading, inline typography, separators, tasks and 
   assert.ok(output.some(({ type }) => type === 'Separator'));
   assert.ok(
     output.some(
-      ({ props }) =>
-        props.className === 'markdown__inline-code bg-surface' && props.children === 'code'
+      ({ type, props }) =>
+        type === 'Typography.Code' &&
+        props.className === 'markdown__inline-code bg-surface' &&
+        props.nativeProps.accessibilityLabel === 'code' &&
+        props.children === 'code' &&
+        props.nativeProps.style.backgroundColor === 'transparent'
+    )
+  );
+  assert.ok(
+    output.some(
+      ({ type, props }) =>
+        type === 'View' &&
+        props.className === 'markdown__inline-code bg-surface' &&
+        props.style.overflow === 'hidden' &&
+        props.children.type === 'Typography.Code'
     )
   );
   assert.deepEqual(
@@ -305,6 +348,17 @@ test('native composition maps heading, inline typography, separators, tasks and 
   );
 });
 
+test('native ordered markers use body typography and preserve multi-digit ordered starts', () => {
+  const output = elements(renderMarkdownNative(
+    parseMarkdownNative('9. first\n10. second'), { children: '' }, markdownWebTheme
+  ));
+  const markers = output.filter(({ type, props }) =>
+    type === 'Typography.Paragraph' && props.className === 'markdown__list-marker'
+  );
+  assert.deepEqual(markers.map(({ props }) => props.children), ['9.', '10.']);
+  assert.ok(markers.every(({ props }) => props.nativeProps.style.includeFontPadding === false));
+});
+
 test('escaped math closing delimiters stay inside source on both platforms', () => {
   for (const [source, expected] of [
     [String.raw`\[a \\] b\]`, String.raw`a \\] b`],
@@ -318,6 +372,30 @@ test('escaped math closing delimiters stay inside source on both platforms', () 
     );
     assert.equal(web.source, expected);
     assert.equal(native.content, expected);
+  }
+});
+
+test('display math inside quotes, lists and callouts excludes container markers on both platforms', () => {
+  for (const [source, expected] of [
+    ['> \\[\n> E = mc^2\n> \\]', 'E = mc^2'],
+    ['> > \\[\n> > a > b\n> > \\]', 'a > b'],
+    ['- a\n\n  \\[\n  x\n    y\n  \\]', 'x\n  y'],
+    ['> [!NOTE]\n> \\[\n> z\n> \\]', 'z'],
+  ]) {
+    const web = [...parseMarkdownWeb(source).metadata.values()].filter(
+      ({ kind }) => kind === 'math'
+    );
+    const native = flatten(parseMarkdownNative(source)).filter(({ type }) =>
+      type.startsWith('math_')
+    );
+    assert.deepEqual(
+      web.map(({ context }) => [context.mode, context.source]),
+      [['display', expected]]
+    );
+    assert.deepEqual(
+      native.map(({ content }) => content),
+      [expected]
+    );
   }
 });
 

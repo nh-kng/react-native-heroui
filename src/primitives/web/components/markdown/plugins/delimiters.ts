@@ -88,7 +88,7 @@ export function normalizeBracketMath(tree: Root, source: string) {
     const end = child.position?.end.offset;
     if (start === undefined || end === undefined || !source.slice(start, end).startsWith('\\['))
       return;
-    const value = source.slice(start + 2, end - 2).replace(/^\r?\n|\r?\n$/g, '');
+    const value = child.value.replace(/^\r?\n|\r?\n$/g, '');
     parent.children[index] = {
       type: 'math',
       meta: null,

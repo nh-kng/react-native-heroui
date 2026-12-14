@@ -4,6 +4,8 @@ import { Platform, Text, View } from 'react-native';
 
 import { DocsHeading } from '../docs-page';
 import { renderHighlightedCodeBlock } from '../highlighted-code';
+import { renderTypesetMath } from '../markdown-math';
+import { renderMermaidDiagram } from '../markdown-mermaid';
 import { PreviewSection } from '../preview-section';
 import { markdownShowcaseIntro, markdownShowcaseSections } from './markdown-showcase';
 
@@ -168,6 +170,17 @@ export function RendererHooks() {
   );
 }`;
 
+function ShowcaseMarkdown({ children }: { children: string }) {
+  return (
+    <Markdown
+      renderCodeBlock={renderHighlightedCodeBlock}
+      renderMath={renderTypesetMath}
+      renderMermaid={renderMermaidDiagram}>
+      {children}
+    </Markdown>
+  );
+}
+
 export function MarkdownExamples() {
   const [end, setEnd] = useState(18);
   const [copied, setCopied] = useState('');
@@ -179,11 +192,12 @@ export function MarkdownExamples() {
     <>
       <PreviewSection title="Themed defaults" code={markdownCode(markdownShowcaseIntro)}>
         <Typography.Paragraph type="body-sm" color="muted">
-          Use Appearance to compare light and dark tokens. Math and Mermaid show readable source
-          until an engine is configured. The package ships no syntax highlighter: this page colors
-          code by passing a Shiki renderer to renderCodeBlock, which the snippets omit.
+          Use Appearance to compare light and dark tokens. The package ships no syntax highlighter,
+          math typesetter, or diagram engine: this page passes Shiki to renderCodeBlock, KaTeX (web)
+          and MathJax (native) to renderMath, and Mermaid (web) to renderMermaid, which the snippets
+          omit. Diagrams show readable source on native.
         </Typography.Paragraph>
-        <Markdown renderCodeBlock={renderHighlightedCodeBlock}>{markdownShowcaseIntro}</Markdown>
+        <ShowcaseMarkdown>{markdownShowcaseIntro}</ShowcaseMarkdown>
       </PreviewSection>
       {markdownShowcaseSections.map((section) =>
         section.subsections ? (
@@ -200,7 +214,7 @@ export function MarkdownExamples() {
                 title={subsection.title}
                 level={3}
                 code={markdownCode(subsection.body)}>
-                <Markdown renderCodeBlock={renderHighlightedCodeBlock}>{subsection.body}</Markdown>
+                <ShowcaseMarkdown>{subsection.body}</ShowcaseMarkdown>
               </PreviewSection>
             ))}
           </View>
@@ -209,7 +223,7 @@ export function MarkdownExamples() {
             key={section.title}
             title={section.title}
             code={markdownCode(section.body ?? '')}>
-            <Markdown renderCodeBlock={renderHighlightedCodeBlock}>{section.body ?? ''}</Markdown>
+            <ShowcaseMarkdown>{section.body ?? ''}</ShowcaseMarkdown>
           </PreviewSection>
         ),
       )}
@@ -217,7 +231,7 @@ export function MarkdownExamples() {
         <Typography.Paragraph type="body-sm" color="muted">
           GitHub-style alerts use HeroUI surfaces and semantic colors. Use Appearance to compare light and dark modes.
         </Typography.Paragraph>
-        <Markdown renderCodeBlock={renderHighlightedCodeBlock}>{callouts}</Markdown>
+        <ShowcaseMarkdown>{callouts}</ShowcaseMarkdown>
       </PreviewSection>
       <PreviewSection title="Code block options" code={codeOptionsCode}>
         <Typography.Paragraph type="body-sm" color="muted">

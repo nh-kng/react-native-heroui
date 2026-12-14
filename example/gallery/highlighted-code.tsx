@@ -4,7 +4,7 @@ import {
   type MarkdownCodeBlockPresentation,
   type MarkdownProps,
 } from '@nh-kng/react-native-heroui';
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { type ComponentProps, Fragment, useEffect, useMemo, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useUniwind } from 'uniwind';
 
@@ -41,8 +41,66 @@ export function CodeTokenSpans({ tokens }: { tokens: CodeTokens[number] }) {
   );
 }
 
-const copyLabels = { idle: 'Copy code', copied: 'Code copied', failed: 'Copy failed' };
 const copyIcons = { idle: 'copy', copied: 'check', failed: 'close' } as const;
+
+/** Icon button for a code-block corner. */
+export function CodeActionButton({
+  icon,
+  label,
+  onPress,
+}: {
+  icon: ComponentProps<typeof Icon>['name'];
+  label: string;
+  onPress: () => void;
+}) {
+  return (
+    <Button
+      isIconOnly
+      size="sm"
+      variant="ghost"
+      className="markdown__copy-button"
+      webProps={{ 'aria-label': label }}
+      nativeProps={{ accessibilityLabel: label, hitSlop: 6 }}
+      onPress={onPress}>
+      <Icon name={icon} size={16} tone="muted" />
+    </Button>
+  );
+}
+
+/** Runs `onCopy` and briefly shows whether it succeeded; `subject` names what is copied. */
+export function CodeCopyButton({
+  subject = 'Code',
+  onCopy,
+}: {
+  subject?: string;
+  onCopy: () => Promise<void>;
+}) {
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const labels = {
+    idle: `Copy ${subject.toLowerCase()}`,
+    copied: `${subject} copied`,
+    failed: 'Copy failed',
+  };
+
+  useEffect(() => {
+    if (copyState === 'idle') return;
+    const timer = setTimeout(() => setCopyState('idle'), 2000);
+    return () => clearTimeout(timer);
+  }, [copyState]);
+
+  return (
+    <CodeActionButton
+      icon={copyIcons[copyState]}
+      label={labels[copyState]}
+      onPress={() => {
+        onCopy().then(
+          () => setCopyState('copied'),
+          () => setCopyState('failed')
+        );
+      }}
+    />
+  );
+}
 
 function MarkdownHighlightedCode({
   context,
@@ -53,34 +111,13 @@ function MarkdownHighlightedCode({
 }) {
   const source = context.source.replace(/\n$/, '');
   const tokens = useCodeTokens(source, context.language);
-  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
-
-  useEffect(() => {
-    if (copyState === 'idle') return;
-    const timer = setTimeout(() => setCopyState('idle'), 2000);
-    return () => clearTimeout(timer);
-  }, [copyState]);
 
   return (
     <View className={presentation.className}>
       <CodeBody source={source} tokens={tokens} presentation={presentation} />
       {presentation.showCopyButton && (
         <View className="markdown__code-copy">
-          <Button
-            isIconOnly
-            size="sm"
-            variant="ghost"
-            className="markdown__copy-button"
-            webProps={{ 'aria-label': copyLabels[copyState] }}
-            nativeProps={{ accessibilityLabel: copyLabels[copyState], hitSlop: 6 }}
-            onPress={() => {
-              copyCode(context.source).then(
-                () => setCopyState('copied'),
-                () => setCopyState('failed')
-              );
-            }}>
-            <Icon name={copyIcons[copyState]} size={16} tone="muted" />
-          </Button>
+          <CodeCopyButton onCopy={() => copyCode(context.source)} />
         </View>
       )}
     </View>
@@ -93,17 +130,24 @@ const hiddenFromAccessibility = {
   'aria-hidden': true,
 } as const;
 
-function CodeBody({
+/** Code text with optional line numbers; `paddingRight` reserves room for more than one corner button. */
+export function CodeBody({
   source,
   tokens,
   presentation,
+  paddingRight,
 }: {
   source: string;
-  tokens: CodeTokens | undefined;
+  tokens?: CodeTokens;
   presentation: MarkdownCodeBlockPresentation;
+  paddingRight?: number;
 }) {
   const lines = source.split('\n');
-  const textStyle = [styles.code, { color: presentation.theme.foreground }];
+  const textStyle = [
+    styles.code,
+    { color: presentation.theme.foreground },
+    paddingRight === undefined ? undefined : { paddingRight },
+  ];
   const lineContent = (index: number) =>
     tokens?.[index]?.length ? <CodeTokenSpans tokens={tokens[index]} /> : lines[index] || ' ';
   const gutterWidth = String(lines.length).length * 9 + 12;

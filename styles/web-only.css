@@ -158,7 +158,11 @@
   .markdown__code-line-number,
   .markdown__inline-code,
   .markdown__math { font-family: var(--font-mono, monospace); }
-  pre.markdown__math { overflow-x: auto; white-space: pre; padding: calc(var(--spacing) * 3); background-color: var(--color-surface); border-radius: var(--radius-md); }
+  .markdown__math math { font-family: 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Noto Sans Math', math; }
+  .markdown__math--display math { font-size: 1.21em; }
+  .markdown__math mtd { padding: 0.5ex 0.4em; }
+  .markdown__math mfrac { padding-inline: 0.12em; }
+  pre.markdown__math { overflow-x: auto; white-space: pre; padding: calc(var(--spacing) * 3); }
   .markdown__quote { border-inline-start-style: solid; }
   .markdown__code-block,
   .markdown__table,
@@ -167,7 +171,9 @@
   ul.markdown__list, ol.markdown__list { list-style-type: none; }
   .markdown__list-item { position: relative; padding-inline-start: calc(var(--spacing) * 6); }
   .markdown__list-marker { position: absolute; inset-inline-start: 0; top: 0; }
-  .markdown__list .markdown__list { margin-block: calc(var(--spacing) * 1); }
+  .markdown__list .markdown__list { margin-block: 0; }
+  .markdown__list-item > .markdown__paragraph:last-child,
+  .markdown__list-item > .markdown__paragraph:has(+ .markdown__list) { margin-bottom: 0; }
   .markdown__list-item:has(> .markdown__task-control),
   .markdown__list-item:has(> .markdown__paragraph > .markdown__task-control) { list-style-type: none; padding-inline-start: 0; }
   .markdown__task-control { display: inline-block; width: calc(var(--spacing) * 4); height: calc(var(--spacing) * 4); margin-top: 0; vertical-align: -.125em; }
@@ -180,19 +186,90 @@
   .markdown__table-scroll { overflow-x: auto; }
   .markdown__table-content { width: max-content; min-width: 100%; border-collapse: collapse; }
   .markdown__table-content > :last-child > tr:last-child > * { border-bottom-width: 0; }
-  .markdown__code-text,
-  .markdown__code-scroll,
-  .markdown__table-scroll { scrollbar-width: thin; scrollbar-color: transparent transparent; }
-  .markdown__code-block:hover :is(.markdown__code-text, .markdown__code-scroll),
-  .markdown__table:hover .markdown__table-scroll,
-  .markdown__code-text:focus-visible,
-  .markdown__table-scroll:focus-visible { scrollbar-color: var(--color-muted) transparent; }
-  @media (hover: none) {
-    .markdown__code-text,
-    .markdown__code-scroll,
-    .markdown__table-scroll { scrollbar-color: var(--color-muted) transparent; }
+  @supports selector(::-webkit-scrollbar) {
+    :is(.markdown__code-text, .markdown__code-scroll, .markdown__table-scroll) { scrollbar-width: auto; scrollbar-color: auto; }
+    :is(.markdown__code-text, .markdown__code-scroll, .markdown__table-scroll)::-webkit-scrollbar { width: 10px; height: 10px; }
+    :is(.markdown__code-text, .markdown__code-scroll, .markdown__table-scroll)::-webkit-scrollbar-track { background-color: transparent; }
+    :is(.markdown__code-text, .markdown__code-scroll, .markdown__table-scroll)::-webkit-scrollbar-thumb { background-color: transparent; background-clip: padding-box; border: 3px solid transparent; border-radius: 9999px; }
+    .markdown__code-block:hover :is(.markdown__code-text, .markdown__code-scroll)::-webkit-scrollbar-thumb,
+    .markdown__table:hover .markdown__table-scroll::-webkit-scrollbar-thumb,
+    :is(.markdown__code-text, .markdown__code-scroll, .markdown__table-scroll):is(:hover, :focus-visible)::-webkit-scrollbar-thumb { background-color: var(--color-muted); }
+    @media (hover: none) {
+      :is(.markdown__code-text, .markdown__code-scroll, .markdown__table-scroll)::-webkit-scrollbar-thumb { background-color: var(--color-muted); }
+    }
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    :is(.markdown__code-text, .markdown__code-scroll, .markdown__table-scroll) { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+    .markdown__code-block:hover :is(.markdown__code-text, .markdown__code-scroll),
+    .markdown__table:hover .markdown__table-scroll,
+    :is(.markdown__code-text, .markdown__code-scroll, .markdown__table-scroll):is(:hover, :focus-visible) { scrollbar-color: var(--color-muted) transparent; }
+    @media (hover: none) {
+      :is(.markdown__code-text, .markdown__code-scroll, .markdown__table-scroll) { scrollbar-color: var(--color-muted) transparent; }
+    }
   }
   .markdown__table-scroll:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+  .table__viewport { position: relative; min-width: 0; }
+  .table__header-background { display: none; }
+  .table-root--secondary .table__header-background {
+    display: block;
+    position: absolute;
+    pointer-events: none;
+    top: var(--table-header-top, 0px);
+    left: var(--table-scroll-left, 0px);
+    width: var(--table-scroll-width, 100%);
+    height: var(--table-header-height, 0px);
+    border-radius: min(32px, var(--radius-2xl));
+    background-color: var(--color-surface-secondary);
+  }
+  .table-root--secondary .table__scroll-container { position: relative; }
+  .table-root--secondary .table__scroll-container .table__header .table__column[data-slot="table-column"] {
+    background-color: transparent;
+    border-radius: 0;
+  }
+  .table-root--primary {
+    --table-radius: min(32px, calc(var(--radius) * 2.5));
+    --table-inset: var(--spacing);
+    --table-inner-radius: max(0px, calc(var(--table-radius) - var(--table-inset)));
+    border-radius: var(--table-radius);
+    padding-inline: var(--table-inset);
+    padding-bottom: var(--table-inset);
+  }
+  .table-root--primary .table__scroll-container { border-radius: var(--table-inner-radius); }
+  .table-root--primary .table__scroll-container[data-table-body-clip] {
+    mask:
+      linear-gradient(#000 0 0) top / 100% var(--table-body-top) no-repeat,
+      linear-gradient(#000 0 0) center var(--table-body-top) / calc(100% - 2 * var(--table-inner-radius)) 100% no-repeat,
+      linear-gradient(#000 0 0) left calc(var(--table-body-top) + var(--table-inner-radius)) / 100% 100% no-repeat,
+      radial-gradient(circle at bottom right, #000 calc(var(--table-inner-radius) - 0.5px), transparent var(--table-inner-radius)) left var(--table-body-top) / var(--table-inner-radius) var(--table-inner-radius) no-repeat,
+      radial-gradient(circle at bottom left, #000 calc(var(--table-inner-radius) - 0.5px), transparent var(--table-inner-radius)) right var(--table-body-top) / var(--table-inner-radius) var(--table-inner-radius) no-repeat;
+  }
+  .table-root--primary .table__body tr:first-child td:is(:first-child, :last-child) { border-start-start-radius: 0; border-start-end-radius: 0; }
+  .table-root--primary .table__body tr:last-child td:is(:first-child, :last-child) { border-end-start-radius: 0; border-end-end-radius: 0; }
+  .table-root--primary .table__body:not(tbody) { border-radius: 0; }
+  @supports selector(::-webkit-scrollbar) {
+    .table__scroll-container { scrollbar-width: auto; scrollbar-color: auto; }
+    .table__scroll-container::-webkit-scrollbar { width: 10px; height: 10px; }
+    .table__scroll-container::-webkit-scrollbar-track { background-color: transparent; }
+    .table-root--primary .table__scroll-container::-webkit-scrollbar-track { background-color: var(--color-surface); }
+    .table__scroll-container::-webkit-scrollbar-thumb { background-color: transparent; background-clip: padding-box; border: 3px solid transparent; border-radius: 9999px; }
+    .table-root:hover .table__scroll-container::-webkit-scrollbar-thumb,
+    .table__scroll-container:is(:hover, :focus-visible)::-webkit-scrollbar-thumb { background-color: var(--color-muted); }
+    @media (hover: none) {
+      .table__scroll-container::-webkit-scrollbar-thumb { background-color: var(--color-muted); }
+    }
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    .table__scroll-container { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+    .table-root--primary .table__scroll-container { scrollbar-color: transparent var(--color-surface); }
+    .table-root:hover .table__scroll-container,
+    .table__scroll-container:is(:hover, :focus-visible) { scrollbar-color: var(--color-muted) transparent; }
+    .table-root--primary:hover .table__scroll-container,
+    .table-root--primary .table__scroll-container:is(:hover, :focus-visible) { scrollbar-color: var(--color-muted) var(--color-surface); }
+    @media (hover: none) {
+      .table__scroll-container { scrollbar-color: var(--color-muted) transparent; }
+      .table-root--primary .table__scroll-container { scrollbar-color: var(--color-muted) var(--color-surface); }
+    }
+  }
   .markdown__table-header { font-weight: 600; }
   .markdown__table-header,
   .markdown__table-cell { text-align: start; vertical-align: top; }

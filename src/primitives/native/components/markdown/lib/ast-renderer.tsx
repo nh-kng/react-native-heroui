@@ -6,6 +6,7 @@ import type { TextStyle } from 'react-native';
 import { MarkdownCopyButton } from './copy-button.js';
 import { MarkdownImage } from './image.js';
 import { nativeMarkdownRule } from './render-rules.js';
+import { nativeMarkdownSpacing } from './spacing.js';
 import {
   codeGutterInset,
   codeStyles,
@@ -156,8 +157,11 @@ export function renderMarkdownNative(
     node: ASTNode,
     parents: ASTNode[],
     inText = false,
-    inherited: TextStyle = {}
+    inherited: TextStyle = { includeFontPadding: false },
+    spacingClass = ''
   ): ReactNode {
+    const nodeSlot = (name: MarkdownSlot) =>
+      markdownClass(name, options.classNames, spacingClass);
     const textStyle = {
       ...inherited,
       ...(node.type === 'strong'
@@ -169,7 +173,15 @@ export function renderMarkdownNative(
             : {}),
     };
     const children = (inside = false) =>
-      node.children.map((child) => render(child, [node, ...parents], inside, textStyle));
+      node.children.map((child, index) =>
+        render(
+          child,
+          [node, ...parents],
+          inside,
+          textStyle,
+          nativeMarkdownSpacing(node.children, index, [node, ...parents])
+        )
+      );
     if (node.type === 'callout' && node.callout)
       return <MarkdownCallout key={node.key} {...node.callout} classNames={options.classNames}>{node.children.length ? children() : null}</MarkdownCallout>;
     if (node.type === 'image')
@@ -260,16 +272,17 @@ export function renderMarkdownNative(
           ? `${Number(list.attributes.start ?? 1) + node.index}${node.markup}`
           : '\u2022';
       return (
-        <View key={node.key} className={slot('listItem')} style={markdownStructure.row}>
+        <View key={node.key} className={nodeSlot('listItem')} style={markdownStructure.row}>
           {task === undefined ? (
-            <Text
+            <Typography.Paragraph
+              nativeProps={{ style: { includeFontPadding: false, flexShrink: 0 } }}
               className={markdownClass(
                 'listMarker',
                 options.classNames,
                 list?.type === 'ordered_list' ? undefined : 'markdown__list-marker--bullet'
               )}>
               {marker}
-            </Text>
+            </Typography.Paragraph>
           ) : (
             <View
               className="markdown__task-control"
@@ -297,7 +310,7 @@ export function renderMarkdownNative(
         <Typography.Heading
           key={node.key}
           type={heading}
-          className={slot('heading')}
+          className={nodeSlot('heading')}
           nativeProps={{ style: textStyle }}>
           {children(true)}
         </Typography.Heading>
@@ -307,7 +320,7 @@ export function renderMarkdownNative(
       return (
         <Typography.Paragraph
           key={node.key}
-          className={slot('paragraph')}
+          className={nodeSlot('paragraph')}
           nativeProps={{ style: textStyle }}>
           {children(true)}
         </Typography.Paragraph>
@@ -348,18 +361,34 @@ export function renderMarkdownNative(
           </Typography.Paragraph>
         );
       }
-      const inline = (
+      const inline = node.type === 'code_inline' ? (
+        <View
+          key={node.key}
+          collapsable={false}
+          className={slot('inlineCode')}
+          style={{ maxWidth: '100%', overflow: 'hidden' }}>
+          <Typography.Code
+            className={slot('inlineCode')}
+            nativeProps={{
+              selectable: true,
+              accessibilityLabel: node.content,
+              style: {
+                ...textStyle,
+                backgroundColor: 'transparent',
+                borderRadius: 0,
+                paddingHorizontal: 0,
+                paddingVertical: 0,
+              },
+            }}>
+            {content}
+          </Typography.Code>
+        </View>
+      ) : (
         <Text
           key={node.key}
           selectable
-          className={
-            node.type === 'code_inline'
-              ? slot('inlineCode')
-              : node.type === 'link'
-                ? slot('link')
-                : undefined
-          }
-          style={node.type === 'code_inline' ? [textStyle, markdownMonospace] : textStyle}
+          className={node.type === 'link' ? slot('link') : undefined}
+          style={textStyle}
           accessibilityRole={node.type === 'link' ? 'link' : undefined}
           onPress={node.type === 'link' ? () => openLink(node.attributes.href ?? '') : undefined}>
           {content}
@@ -390,11 +419,11 @@ export function renderMarkdownNative(
       node.type === 'blockquote'
         ? slot('quote')
         : node.type.endsWith('_list')
-          ? slot('list')
+          ? nodeSlot('list')
           : node.type === 'paragraph'
-            ? slot('paragraph')
+            ? nodeSlot('paragraph')
             : heading
-              ? slot('heading')
+              ? nodeSlot('heading')
               : undefined;
     return (
       <View key={node.key} className={className} accessibilityRole={heading ? 'header' : undefined}>
@@ -402,5 +431,7 @@ export function renderMarkdownNative(
       </View>
     );
   }
-  return tree.map((node) => render(node, []));
+  return tree.map((node, index) =>
+    render(node, [], false, undefined, nativeMarkdownSpacing(tree, index, []))
+  );
 }
