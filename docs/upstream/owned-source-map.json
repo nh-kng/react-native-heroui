@@ -3252,6 +3252,602 @@
     {
       "baseline": "baselines/heroui-native/src/helpers/internal/hooks/use-web-content-layout-sync.ts",
       "local": "src/primitives/native/helpers/internal/hooks/use-web-content-layout-sync.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/primitives/menu/menu.types.ts",
+      "local": "src/primitives/native/primitives/menu/menu.types.ts"
+    },
+    {
+      "baseline": "baselines/retained/heroui-native-1.0.11/src/primitives/menu/menu.tsx",
+      "local": "src/primitives/native/primitives/menu/menu.tsx"
+    },
+    {
+      "baseline": "baselines/retained/heroui-native-1.0.11/src/components/menu/menu.types.ts",
+      "local": "src/primitives/native/components/menu/menu.types.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/primitives/menu/index.ts",
+      "local": "src/primitives/native/primitives/menu/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/primitives/sub-menu/sub-menu.types.ts",
+      "local": "src/primitives/native/primitives/sub-menu/sub-menu.types.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/primitives/sub-menu/sub-menu.tsx",
+      "local": "src/primitives/native/primitives/sub-menu/sub-menu.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/primitives/sub-menu/index.ts",
+      "local": "src/primitives/native/primitives/sub-menu/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/sub-menu/sub-menu.constants.ts",
+      "local": "src/primitives/native/components/sub-menu/sub-menu.constants.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/sub-menu/sub-menu.types.ts",
+      "local": "src/primitives/native/components/sub-menu/sub-menu.types.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/sub-menu/sub-menu.animation.ts",
+      "local": "src/primitives/native/components/sub-menu/sub-menu.animation.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/sub-menu/sub-menu.styles.ts",
+      "local": "src/primitives/native/components/sub-menu/sub-menu.styles.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/sub-menu/sub-menu.tsx",
+      "local": "src/primitives/native/components/sub-menu/sub-menu.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/sub-menu/index.ts",
+      "local": "src/primitives/native/components/sub-menu/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/menu/menu.animation.ts",
+      "local": "src/primitives/native/components/menu/menu.animation.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/menu/menu.constants.ts",
+      "local": "src/primitives/native/components/menu/menu.constants.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/menu/menu.styles.ts",
+      "local": "src/primitives/native/components/menu/menu.styles.ts"
+    },
+    {
+      "baseline": "baselines/retained/heroui-native-1.0.11/src/components/menu/menu.tsx",
+      "local": "src/primitives/native/components/menu/menu.tsx"
+    },
+    {
+      "baseline": "baselines/retained/heroui-native-1.0.11/src/primitives/bottom-sheet/bottom-sheet.tsx",
+      "local": "src/primitives/native/primitives/bottom-sheet/bottom-sheet.tsx"
+    },
+    {
+      "baseline": "baselines/retained/heroui-native-1.0.11/src/primitives/bottom-sheet/index.ts",
+      "local": "src/primitives/native/primitives/bottom-sheet/index.ts"
+    },
+    {
+      "baseline": "baselines/retained/heroui-native-1.0.11/src/components/bottom-sheet/bottom-sheet.tsx",
+      "local": "src/primitives/native/components/bottom-sheet/bottom-sheet.tsx"
+    },
+    {
+      "baseline": "baselines/retained/heroui-native-1.0.11/src/components/bottom-sheet/index.ts",
+      "local": "src/primitives/native/components/bottom-sheet/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/primitives/dialog/dialog.types.ts",
+      "local": "src/primitives/native/primitives/dialog/dialog.types.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/dialog/dialog.types.ts",
+      "local": "src/primitives/native/components/dialog/dialog.types.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/dialog/dialog.animation.ts",
+      "local": "src/primitives/native/components/dialog/dialog.animation.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/dialog/dialog.constants.ts",
+      "local": "src/primitives/native/components/dialog/dialog.constants.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/dialog/dialog.styles.ts",
+      "local": "src/primitives/native/components/dialog/dialog.styles.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/primitives/dialog/dialog.tsx",
+      "local": "src/primitives/native/primitives/dialog/dialog.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/primitives/dialog/index.ts",
+      "local": "src/primitives/native/primitives/dialog/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/dialog/dialog.tsx",
+      "local": "src/primitives/native/components/dialog/dialog.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/dialog/index.ts",
+      "local": "src/primitives/native/components/dialog/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/menu/index.ts",
+      "local": "src/primitives/native/components/menu/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/list-group/list-group.constants.ts",
+      "local": "src/primitives/native/components/list-group/list-group.constants.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/list-group/list-group.styles.ts",
+      "local": "src/primitives/native/components/list-group/list-group.styles.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/list-group/list-group.types.ts",
+      "local": "src/primitives/native/components/list-group/list-group.types.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/list-group/list-group.tsx",
+      "local": "src/primitives/native/components/list-group/list-group.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/list-group/index.ts",
+      "local": "src/primitives/native/components/list-group/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/control-field/control-field.animation.ts",
+      "local": "src/primitives/native/components/control-field/control-field.animation.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/control-field/control-field.constants.ts",
+      "local": "src/primitives/native/components/control-field/control-field.constants.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/control-field/control-field.styles.ts",
+      "local": "src/primitives/native/components/control-field/control-field.styles.ts"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/control-field/control-field.tsx",
+      "local": "src/primitives/native/components/control-field/control-field.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-native/src/components/control-field/index.ts",
+      "local": "src/primitives/native/components/control-field/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/alert-dialog/alert-dialog.tsx",
+      "local": "src/primitives/web/components/alert-dialog/alert-dialog.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/alert-dialog/index.ts",
+      "local": "src/primitives/web/components/alert-dialog/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/utils/use-resize-observer.ts",
+      "local": "src/primitives/web/utils/use-resize-observer.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/autocomplete/autocomplete.tsx",
+      "local": "src/primitives/web/components/autocomplete/autocomplete.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/autocomplete/index.ts",
+      "local": "src/primitives/web/components/autocomplete/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/avatar-group/avatar-group.tsx",
+      "local": "src/primitives/web/components/avatar-group/avatar-group.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/avatar-group/index.ts",
+      "local": "src/primitives/web/components/avatar-group/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/badge/badge.tsx",
+      "local": "src/primitives/web/components/badge/badge.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/badge/index.ts",
+      "local": "src/primitives/web/components/badge/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/breadcrumbs/breadcrumbs.tsx",
+      "local": "src/primitives/web/components/breadcrumbs/breadcrumbs.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/breadcrumbs/index.ts",
+      "local": "src/primitives/web/components/breadcrumbs/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/calendar/calendar-day-view-grid-body.tsx",
+      "local": "src/primitives/web/components/calendar/calendar-day-view-grid-body.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/calendar/calendar-day-view-grid-header.tsx",
+      "local": "src/primitives/web/components/calendar/calendar-day-view-grid-header.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/utils/use-controlled-state.ts",
+      "local": "src/primitives/web/utils/use-controlled-state.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/calendar-year-picker/year-picker-context.ts",
+      "local": "src/primitives/web/components/calendar-year-picker/year-picker-context.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/calendar/calendar.tsx",
+      "local": "src/primitives/web/components/calendar/calendar.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/calendar-year-picker/use-calendar-state.ts",
+      "local": "src/primitives/web/components/calendar-year-picker/use-calendar-state.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/calendar-year-picker/calendar-year-picker.tsx",
+      "local": "src/primitives/web/components/calendar-year-picker/calendar-year-picker.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/calendar-year-picker/index.ts",
+      "local": "src/primitives/web/components/calendar-year-picker/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/calendar/index.ts",
+      "local": "src/primitives/web/components/calendar/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/checkbox-group/index.ts",
+      "local": "src/primitives/web/components/checkbox-group/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/color-area/color-area.tsx",
+      "local": "src/primitives/web/components/color-area/color-area.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/color-area/index.ts",
+      "local": "src/primitives/web/components/color-area/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/color-field/color-field.tsx",
+      "local": "src/primitives/web/components/color-field/color-field.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/color-input-group/color-input-group.tsx",
+      "local": "src/primitives/web/components/color-input-group/color-input-group.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/color-input-group/index.ts",
+      "local": "src/primitives/web/components/color-input-group/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/color-field/index.ts",
+      "local": "src/primitives/web/components/color-field/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/color-picker/color-picker.tsx",
+      "local": "src/primitives/web/components/color-picker/color-picker.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/color-picker/index.ts",
+      "local": "src/primitives/web/components/color-picker/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/color-slider/color-slider.tsx",
+      "local": "src/primitives/web/components/color-slider/color-slider.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/color-slider/index.ts",
+      "local": "src/primitives/web/components/color-slider/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/color-swatch/color-swatch.tsx",
+      "local": "src/primitives/web/components/color-swatch/color-swatch.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/color-swatch/index.ts",
+      "local": "src/primitives/web/components/color-swatch/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/color-swatch-picker/color-swatch-picker.tsx",
+      "local": "src/primitives/web/components/color-swatch-picker/color-swatch-picker.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/color-swatch-picker/index.ts",
+      "local": "src/primitives/web/components/color-swatch-picker/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/date-field/date-field.tsx",
+      "local": "src/primitives/web/components/date-field/date-field.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/date-input-group/date-input-group.tsx",
+      "local": "src/primitives/web/components/date-input-group/date-input-group.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/date-input-group/index.ts",
+      "local": "src/primitives/web/components/date-input-group/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/date-field/index.ts",
+      "local": "src/primitives/web/components/date-field/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/date-picker/date-picker.tsx",
+      "local": "src/primitives/web/components/date-picker/date-picker.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/date-picker/index.ts",
+      "local": "src/primitives/web/components/date-picker/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/date-range-picker/date-range-picker.tsx",
+      "local": "src/primitives/web/components/date-range-picker/date-range-picker.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/date-range-picker/index.ts",
+      "local": "src/primitives/web/components/date-range-picker/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/disclosure/disclosure.tsx",
+      "local": "src/primitives/web/components/disclosure/disclosure.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/disclosure/index.ts",
+      "local": "src/primitives/web/components/disclosure/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/disclosure-group/disclosure-group.tsx",
+      "local": "src/primitives/web/components/disclosure-group/disclosure-group.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/disclosure-group/use-disclosure-group-navigation.ts",
+      "local": "src/primitives/web/components/disclosure-group/use-disclosure-group-navigation.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/disclosure-group/index.ts",
+      "local": "src/primitives/web/components/disclosure-group/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/hooks/use-overlay-state.ts",
+      "local": "src/primitives/web/hooks/use-overlay-state.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/drawer/drawer.utils.ts",
+      "local": "src/primitives/web/components/drawer/drawer.utils.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/drawer/drawer.tsx",
+      "local": "src/primitives/web/components/drawer/drawer.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/drawer/index.ts",
+      "local": "src/primitives/web/components/drawer/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/menu-item/menu-item.tsx",
+      "local": "src/primitives/web/components/menu-item/menu-item.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/menu-item/index.ts",
+      "local": "src/primitives/web/components/menu-item/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/menu-section/menu-section.tsx",
+      "local": "src/primitives/web/components/menu-section/menu-section.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/menu-section/index.ts",
+      "local": "src/primitives/web/components/menu-section/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/dropdown/dropdown.tsx",
+      "local": "src/primitives/web/components/dropdown/dropdown.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/dropdown/index.ts",
+      "local": "src/primitives/web/components/dropdown/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/empty-state/empty-state.tsx",
+      "local": "src/primitives/web/components/empty-state/empty-state.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/empty-state/index.ts",
+      "local": "src/primitives/web/components/empty-state/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/error-message/error-message.tsx",
+      "local": "src/primitives/web/components/error-message/error-message.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/error-message/index.ts",
+      "local": "src/primitives/web/components/error-message/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/fieldset/fieldset.tsx",
+      "local": "src/primitives/web/components/fieldset/fieldset.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/fieldset/index.ts",
+      "local": "src/primitives/web/components/fieldset/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/form/form.tsx",
+      "local": "src/primitives/web/components/form/form.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/form/index.ts",
+      "local": "src/primitives/web/components/form/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/header/header.tsx",
+      "local": "src/primitives/web/components/header/header.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/header/index.ts",
+      "local": "src/primitives/web/components/header/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/kbd/kbd.constants.ts",
+      "local": "src/primitives/web/components/kbd/kbd.constants.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/kbd/kbd.tsx",
+      "local": "src/primitives/web/components/kbd/kbd.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/kbd/index.ts",
+      "local": "src/primitives/web/components/kbd/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/menu/menu.tsx",
+      "local": "src/primitives/web/components/menu/menu.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/menu/index.ts",
+      "local": "src/primitives/web/components/menu/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/meter/meter.tsx",
+      "local": "src/primitives/web/components/meter/meter.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/meter/index.ts",
+      "local": "src/primitives/web/components/meter/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/modal/modal.tsx",
+      "local": "src/primitives/web/components/modal/modal.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/modal/index.ts",
+      "local": "src/primitives/web/components/modal/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/number-field/number-field.tsx",
+      "local": "src/primitives/web/components/number-field/number-field.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/number-field/index.ts",
+      "local": "src/primitives/web/components/number-field/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/pagination/pagination.tsx",
+      "local": "src/primitives/web/components/pagination/pagination.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/pagination/index.ts",
+      "local": "src/primitives/web/components/pagination/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/progress-bar/progress-bar.tsx",
+      "local": "src/primitives/web/components/progress-bar/progress-bar.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/progress-bar/index.ts",
+      "local": "src/primitives/web/components/progress-bar/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/progress-circle/progress-circle.tsx",
+      "local": "src/primitives/web/components/progress-circle/progress-circle.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/progress-circle/index.ts",
+      "local": "src/primitives/web/components/progress-circle/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/range-calendar/range-calendar.tsx",
+      "local": "src/primitives/web/components/range-calendar/range-calendar.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/range-calendar/index.ts",
+      "local": "src/primitives/web/components/range-calendar/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/sheet/types.ts",
+      "local": "src/primitives/web/components/sheet/types.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/sheet/context.ts",
+      "local": "src/primitives/web/components/sheet/context.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/sheet/sheet.utils.ts",
+      "local": "src/primitives/web/components/sheet/sheet.utils.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/sheet/use-sheet-handle-drag.ts",
+      "local": "src/primitives/web/components/sheet/use-sheet-handle-drag.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/sheet/sheet-lifecycle.tsx",
+      "local": "src/primitives/web/components/sheet/sheet-lifecycle.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/sheet/sheet.tsx",
+      "local": "src/primitives/web/components/sheet/sheet.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/sheet/index.ts",
+      "local": "src/primitives/web/components/sheet/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/switch-group/switch-group.tsx",
+      "local": "src/primitives/web/components/switch-group/switch-group.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/switch-group/index.ts",
+      "local": "src/primitives/web/components/switch-group/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/table/table.tsx",
+      "local": "src/primitives/web/components/table/table.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/table/index.ts",
+      "local": "src/primitives/web/components/table/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/time-field/time-field.tsx",
+      "local": "src/primitives/web/components/time-field/time-field.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/time-field/index.ts",
+      "local": "src/primitives/web/components/time-field/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/toggle-button-group/toggle-button-group.tsx",
+      "local": "src/primitives/web/components/toggle-button-group/toggle-button-group.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/toggle-button-group/index.ts",
+      "local": "src/primitives/web/components/toggle-button-group/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/toggle-button/toggle-button.tsx",
+      "local": "src/primitives/web/components/toggle-button/toggle-button.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/toggle-button/index.ts",
+      "local": "src/primitives/web/components/toggle-button/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/toolbar/toolbar.tsx",
+      "local": "src/primitives/web/components/toolbar/toolbar.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/toolbar/index.ts",
+      "local": "src/primitives/web/components/toolbar/index.ts"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/tooltip/tooltip.tsx",
+      "local": "src/primitives/web/components/tooltip/tooltip.tsx"
+    },
+    {
+      "baseline": "baselines/heroui-react/packages/react/src/components/tooltip/index.ts",
+      "local": "src/primitives/web/components/tooltip/index.ts"
     }
   ],
   "components": [
@@ -4362,6 +4958,1534 @@
       ],
       "stylingDeviations": [
         "Uses primary Tabs semantic tokens with a CSS sliding pill on web and a measured Reanimated indicator on native."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "badge",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/badge/badge.native.tsx",
+        "src/components/badge/badge.styles.ts",
+        "src/components/badge/badge.types.ts",
+        "src/components/badge/badge.web.tsx",
+        "src/components/badge/index.native.ts",
+        "src/components/badge/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/badge"
+        }
+      ],
+      "apiTransformations": [
+        "Shared direct props and compound parts normalize the pinned React API; typed platform options exclude adapter-owned props and refs.",
+        "Use Badge.Label for composed native text; bare strings are wrapped automatically."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package because HeroUI Native has no counterpart.",
+        "Native placement stays on a physical corner in mirrored layouts, matching the web CSS."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native translates the pinned React sizes, radii, colors, and states to the shared semantic tokens."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "kbd",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/kbd/index.native.ts",
+        "src/components/kbd/index.web.ts",
+        "src/components/kbd/kbd.native.tsx",
+        "src/components/kbd/kbd.types.ts",
+        "src/components/kbd/kbd.web.tsx"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/kbd"
+        }
+      ],
+      "apiTransformations": [
+        "Shared direct props and compound parts normalize the pinned React API; typed platform options exclude adapter-owned props and refs."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package because HeroUI Native has no counterpart.",
+        "Native Abbr exposes the key name as its accessibility label in place of the HTML title."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native translates the pinned React sizes, radii, colors, and states to the shared semantic tokens."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "header",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/header/header.native.tsx",
+        "src/components/header/header.types.ts",
+        "src/components/header/header.web.tsx",
+        "src/components/header/index.native.ts",
+        "src/components/header/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/header"
+        }
+      ],
+      "apiTransformations": [
+        "Shared direct props and compound parts normalize the pinned React API; typed platform options exclude adapter-owned props and refs."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package because HeroUI Native has no counterpart.",
+        "Native renders a text element; the web header participates in React Aria collections."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native translates the pinned React sizes, radii, colors, and states to the shared semantic tokens."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "empty-state",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/empty-state/empty-state.native.tsx",
+        "src/components/empty-state/empty-state.types.ts",
+        "src/components/empty-state/empty-state.web.tsx",
+        "src/components/empty-state/index.native.ts",
+        "src/components/empty-state/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/empty-state"
+        }
+      ],
+      "apiTransformations": [
+        "Shared direct props and compound parts normalize the pinned React API; typed platform options exclude adapter-owned props and refs."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package because HeroUI Native has no counterpart.",
+        "Both platforms fall back to the upstream \"No results found\" text."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native translates the pinned React sizes, radii, colors, and states to the shared semantic tokens."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "meter",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/meter/index.native.ts",
+        "src/components/meter/index.web.ts",
+        "src/components/meter/meter.native.tsx",
+        "src/components/meter/meter.types.ts",
+        "src/components/meter/meter.web.tsx"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/meter"
+        }
+      ],
+      "apiTransformations": [
+        "Shared direct props and compound parts normalize the pinned React API; typed platform options exclude adapter-owned props and refs."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package because HeroUI Native has no counterpart.",
+        "Native exposes the progressbar accessibility role with value, range, and text because React Native has no meter role mapping."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native translates the pinned React sizes, radii, colors, and states to the shared semantic tokens."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "progress-bar",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/progress-bar/index.native.ts",
+        "src/components/progress-bar/index.web.ts",
+        "src/components/progress-bar/progress-bar.native.tsx",
+        "src/components/progress-bar/progress-bar.types.ts",
+        "src/components/progress-bar/progress-bar.web.tsx"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/progress-bar"
+        }
+      ],
+      "apiTransformations": [
+        "Shared direct props and compound parts normalize the pinned React API; typed platform options exclude adapter-owned props and refs."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package because HeroUI Native has no counterpart.",
+        "Native reproduces the 300ms width transition and the 1.5s indeterminate sweep with Reanimated, and stops both for reduced motion or disabled HeroUI animations."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native translates the pinned React sizes, radii, colors, and states to the shared semantic tokens."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "progress-circle",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/progress-circle/index.native.ts",
+        "src/components/progress-circle/index.web.ts",
+        "src/components/progress-circle/progress-circle.native.tsx",
+        "src/components/progress-circle/progress-circle.types.ts",
+        "src/components/progress-circle/progress-circle.web.tsx"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/progress-circle"
+        }
+      ],
+      "apiTransformations": [
+        "Shared direct props and compound parts normalize the pinned React API; typed platform options exclude adapter-owned props and refs."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package because HeroUI Native has no counterpart.",
+        "Native draws the upstream geometry with react-native-svg, animates the dash offset over 300ms, and spins once per second while indeterminate."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native translates the pinned React sizes, radii, colors, and states to the shared semantic tokens.",
+        "className on TrackCircle and FillCircle applies on web only; use nativeProps.stroke on native."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "modal",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/modal/index.native.ts",
+        "src/components/modal/index.web.ts",
+        "src/components/modal/modal.native.tsx",
+        "src/components/modal/modal.types.ts",
+        "src/components/modal/modal.web.tsx"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/modal"
+        },
+        {
+          "repository": "heroui-native",
+          "origin": "src/components/dialog"
+        }
+      ],
+      "apiTransformations": [
+        "Shared Root, Trigger, Content, Header, Icon, Title, Description, Body, Footer, Close, and CloseTrigger parts. Content assembles the web Backdrop, Container, and Dialog or the native Portal, Overlay, and Content; layer options stay in nested webProps and nativeProps.",
+        "Trigger and Close each take one pressable element. Close runs the child press handler before closing."
+      ],
+      "behaviorDeviations": [
+        "Native Dialog is the counterpart of React Modal; no Dialog alias is exported.",
+        "The owned native dialog primitive adds isBackDismissDisabled so isDismissable={false} also covers the hardware back button; upstream always closes.",
+        "Native swipe dismissal is off by default because the web dialog has none; enable it with nativeProps.content.isSwipeable. Body scrolls on overflow on both platforms."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS. Native keeps the pinned Dialog surface and overlay while using the web widths, 24px padding, text sizes, spacing, and narrow-screen bottom placement."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "alert-dialog",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/alert-dialog/alert-dialog.native.tsx",
+        "src/components/alert-dialog/alert-dialog.types.ts",
+        "src/components/alert-dialog/alert-dialog.web.tsx",
+        "src/components/alert-dialog/index.native.ts",
+        "src/components/alert-dialog/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/alert-dialog"
+        },
+        {
+          "repository": "heroui-native",
+          "origin": "src/components/dialog"
+        }
+      ],
+      "apiTransformations": [
+        "Shared Root, Trigger, Content, Header, Icon, Title, Description, Body, Footer, Close, and CloseTrigger parts. Content assembles the web Backdrop, Container, and Dialog or the native Portal, Overlay, and Content; layer options stay in nested webProps and nativeProps.",
+        "Trigger and Close each take one pressable element. Close runs the child press handler before closing."
+      ],
+      "behaviorDeviations": [
+        "Outside presses, Escape, and the back button do not dismiss by default, matching React AlertDialog. Native reuses Dialog with the alertdialog role.",
+        "The owned native dialog primitive adds isBackDismissDisabled so isDismissable={false} also covers the hardware back button; upstream always closes.",
+        "Native swipe dismissal is off by default because the web dialog has none; enable it with nativeProps.content.isSwipeable. Body scrolls on overflow on both platforms."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS. Native keeps the pinned Dialog surface and overlay while using the web widths, 24px padding, text sizes, spacing, and narrow-screen bottom placement."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "avatar-group",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/avatar-group/avatar-group-state.ts",
+        "src/components/avatar-group/avatar-group.native.tsx",
+        "src/components/avatar-group/avatar-group.types.ts",
+        "src/components/avatar-group/avatar-group.web.tsx",
+        "src/components/avatar-group/index.native.ts",
+        "src/components/avatar-group/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/avatar-group"
+        }
+      ],
+      "apiTransformations": [
+        "Shared size, color, isGrid, max, and overlap props with an AvatarGroup.Count part. Avatars inherit size and color when they omit them; the upstream variant prop is not shared."
+      ],
+      "behaviorDeviations": [
+        "Root composition is authored on both platforms so the package Avatar adapter, which supplies its own defaults, can inherit group values. An explicit Count replaces the automatic overflow count."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native draws a 2px background-colored seam for both overlap modes; the transparent clip mask is web only."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "breadcrumbs",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/breadcrumbs/breadcrumbs.native.tsx",
+        "src/components/breadcrumbs/breadcrumbs.types.ts",
+        "src/components/breadcrumbs/breadcrumbs.web.tsx",
+        "src/components/breadcrumbs/index.native.ts",
+        "src/components/breadcrumbs/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/breadcrumbs"
+        }
+      ],
+      "apiTransformations": [
+        "Items take href, isDisabled, and children. Root onNavigate replaces navigation for app routers, following Link."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package. The last item is the current page and is not pressable; links underline while pressed because native has no hover."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native translates the pinned React sizes, radii, colors, and states to the shared semantic tokens."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "dropdown",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/dropdown/dropdown.native.tsx",
+        "src/components/dropdown/dropdown.types.ts",
+        "src/components/dropdown/dropdown.web.tsx",
+        "src/components/dropdown/index.native.ts",
+        "src/components/dropdown/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/dropdown"
+        },
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/menu-item"
+        },
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/menu-section"
+        },
+        {
+          "repository": "heroui-native",
+          "origin": "src/components/menu"
+        },
+        {
+          "repository": "heroui-native",
+          "origin": "src/components/sub-menu"
+        }
+      ],
+      "apiTransformations": [
+        "Content assembles the web Popover and Menu or the native Menu Portal, Overlay, and popover Content. Selection lives on Group with string key sets. Submenu takes SubmenuTrigger and SubmenuContent."
+      ],
+      "behaviorDeviations": [
+        "Menu in both upstream libraries is represented by Dropdown; no Menu alias is exported. Native keeps the HeroUI Native 1.0.11 popover presentation.",
+        "Native submenus expand in place over the menu; web submenus open a nested popover. Select-all is ignored on web so key sets stay explicit."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native overrides menu spacing, row height, text sizes, and indicator size with the React values."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "tooltip",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/tooltip/index.native.ts",
+        "src/components/tooltip/index.web.ts",
+        "src/components/tooltip/tooltip.native.tsx",
+        "src/components/tooltip/tooltip.types.ts",
+        "src/components/tooltip/tooltip.web.tsx"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/tooltip"
+        },
+        {
+          "repository": "heroui-native",
+          "origin": "src/components/popover"
+        }
+      ],
+      "apiTransformations": [
+        "Root delay and closeDelay, one focusable trigger element, and Content with placement and showArrow."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package over the owned Popover. It opens on long press and closes after closeDelay (1500ms by default); it has no overlay and does not take modal focus. Web opens on hover and keyboard focus and does not open on touch."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native uses the React width limit, padding, radius, and text size on the overlay surface."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "list-group",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/list-group/index.native.ts",
+        "src/components/list-group/index.web.ts",
+        "src/components/list-group/list-group.native.tsx",
+        "src/components/list-group/list-group.types.ts",
+        "src/components/list-group/list-group.web.tsx"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/surface"
+        },
+        {
+          "repository": "heroui-native",
+          "origin": "src/components/list-group"
+        }
+      ],
+      "apiTransformations": [
+        "Items become buttons when onPress is set and stay static otherwise. ItemSuffix shows a chevron when empty."
+      ],
+      "behaviorDeviations": [
+        "The web side is authored in this package because HeroUI React has no counterpart. It uses React Aria button semantics for pressable rows.",
+        "Both platforms dim pressed rows to 70% opacity; upstream native has no default press feedback."
+      ],
+      "stylingDeviations": [
+        "Native uses the shared list-group CSS. Web repeats its spacing, type, and colors with shared token utilities on the pinned Surface."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "control-field",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/control-field/control-field.native.tsx",
+        "src/components/control-field/control-field.types.ts",
+        "src/components/control-field/control-field.web.tsx",
+        "src/components/control-field/index.native.ts",
+        "src/components/control-field/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/checkbox"
+        },
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/switch"
+        },
+        {
+          "repository": "heroui-native",
+          "origin": "src/components/control-field"
+        }
+      ],
+      "apiTransformations": [
+        "Root control selects checkbox or switch semantics for the whole row, replacing the upstream Indicator variant. The upstream radio variant is not shared; use RadioGroup."
+      ],
+      "behaviorDeviations": [
+        "The web side is authored in this package because HeroUI React has no counterpart. The inner input owns name, description, role, and keyboard behavior; a row click forwards to it.",
+        "Native exposes the row as one checkbox or switch element."
+      ],
+      "stylingDeviations": [
+        "Both platforms use the shared row layout and each platform control style."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "button-group",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/button-group/button-group.native.tsx",
+        "src/components/button-group/button-group.types.ts",
+        "src/components/button-group/button-group.web.tsx",
+        "src/components/button-group/index.native.ts",
+        "src/components/button-group/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/button-group"
+        }
+      ],
+      "apiTransformations": [
+        "Direct children inherit size, variant, isDisabled, and fullWidth; a Button prop wins over the group. Place Separator inside every Button after the first."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package because HeroUI Native has no counterpart.",
+        "The package Button reads a shared group context on both platforms. Native squares inner corners, drops inner outline borders, and keeps grouped buttons from scaling."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native translates the pinned React sizes, radii, colors, and states to the shared semantic tokens."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "toggle-button",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/toggle-button/index.native.ts",
+        "src/components/toggle-button/index.web.ts",
+        "src/components/toggle-button/toggle-button.native.tsx",
+        "src/components/toggle-button/toggle-button.types.ts",
+        "src/components/toggle-button/toggle-button.web.tsx"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/toggle-button"
+        }
+      ],
+      "apiTransformations": [
+        "isSelected, defaultSelected, and onSelectedChange follow Switch and Checkbox. Children may be a function of the selected and disabled state. Label styles composed native text."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package because HeroUI Native has no counterpart.",
+        "Native exposes the togglebutton role, or radio inside a single-selection group."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native translates the pinned React sizes, radii, colors, and states to the shared semantic tokens.",
+        "Native heights follow the React touch sizes: 36, 40, and 44. Press and selection colors change without the web transition."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "toggle-button-group",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/toggle-button-group/index.native.ts",
+        "src/components/toggle-button-group/index.web.ts",
+        "src/components/toggle-button-group/toggle-button-group.native.tsx",
+        "src/components/toggle-button-group/toggle-button-group.types.ts",
+        "src/components/toggle-button-group/toggle-button-group.web.tsx"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/toggle-button-group"
+        }
+      ],
+      "apiTransformations": [
+        "String key sets replace React Aria keys. Each button needs an id. Place Separator inside every button after the first."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package because HeroUI Native has no counterpart.",
+        "Native exposes a radiogroup for single selection and a toolbar for multiple selection."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native translates the pinned React sizes, radii, colors, and states to the shared semantic tokens."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "toolbar",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/toolbar/index.native.ts",
+        "src/components/toolbar/index.web.ts",
+        "src/components/toolbar/toolbar.native.tsx",
+        "src/components/toolbar/toolbar.types.ts",
+        "src/components/toolbar/toolbar.web.tsx"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/toolbar"
+        }
+      ],
+      "apiTransformations": [
+        "Orientation, isAttached, and accessibilityLabel are shared."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package because HeroUI Native has no counterpart.",
+        "Orientation flows to nested ButtonGroup, ToggleButtonGroup, and Separator on both platforms. Arrow-key navigation is web only."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native translates the pinned React sizes, radii, colors, and states to the shared semantic tokens."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "pagination",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/pagination/index.native.ts",
+        "src/components/pagination/index.web.ts",
+        "src/components/pagination/pagination.native.tsx",
+        "src/components/pagination/pagination.types.ts",
+        "src/components/pagination/pagination.web.tsx"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/pagination"
+        }
+      ],
+      "apiTransformations": [
+        "Link, Previous, and Next take onPress, isDisabled, and accessibilityLabel; Link also takes isActive. The component is controlled by its handlers and does not compute pages."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package because HeroUI Native has no counterpart.",
+        "Native stacks summary and pages below a 640px window width, matching the web sm breakpoint, and flips its chevrons for RTL."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native translates the pinned React sizes, radii, colors, and states to the shared semantic tokens."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "disclosure",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/disclosure/disclosure.native.tsx",
+        "src/components/disclosure/disclosure.types.ts",
+        "src/components/disclosure/disclosure.web.tsx",
+        "src/components/disclosure/index.native.ts",
+        "src/components/disclosure/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/disclosure"
+        }
+      ],
+      "apiTransformations": [
+        "Use Trigger with Heading, Content, Body, and Indicator. Root needs an id inside DisclosureGroup."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package because HeroUI Native has no counterpart.",
+        "Native animates measured height and opacity over 200ms, rotates the indicator, and hides collapsed content from accessibility. Content mounts on first expansion."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native translates the pinned React sizes, radii, colors, and states to the shared semantic tokens."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "disclosure-group",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/disclosure-group/disclosure-group.native.tsx",
+        "src/components/disclosure-group/disclosure-group.types.ts",
+        "src/components/disclosure-group/disclosure-group.web.tsx",
+        "src/components/disclosure-group/index.native.ts",
+        "src/components/disclosure-group/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/disclosure-group"
+        }
+      ],
+      "apiTransformations": [
+        "expandedKeys, defaultExpandedKeys, and onExpandedChange use string sets. Only one disclosure opens unless allowsMultipleExpanded is set."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package because HeroUI Native has no counterpart.",
+        "The upstream navigation hook is not shared."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native translates the pinned React sizes, radii, colors, and states to the shared semantic tokens."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "form",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/form/form.native.tsx",
+        "src/components/form/form.types.ts",
+        "src/components/form/form.web.tsx",
+        "src/components/form/index.native.ts",
+        "src/components/form/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/form"
+        }
+      ],
+      "apiTransformations": [
+        "onSubmit takes no event. Submit wraps one pressable element."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package because HeroUI Native has no counterpart.",
+        "Web submits through requestSubmit, so native validation and Enter apply. Native has no form element: Submit dismisses the keyboard and calls onSubmit, and validationErrors stays a web option."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native translates the pinned React sizes, radii, colors, and states to the shared semantic tokens."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "fieldset",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/fieldset/fieldset.native.tsx",
+        "src/components/fieldset/fieldset.types.ts",
+        "src/components/fieldset/fieldset.web.tsx",
+        "src/components/fieldset/index.native.ts",
+        "src/components/fieldset/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/fieldset"
+        }
+      ],
+      "apiTransformations": [
+        "isDisabled replaces the DOM disabled attribute. Legend, Group, and Actions are shared."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package because HeroUI Native has no counterpart.",
+        "Web forwards the disabled state to descendant controls. Native dims the group and blocks touches but does not change descendant props, so also disable controls that screen readers must report as disabled."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native translates the pinned React sizes, radii, colors, and states to the shared semantic tokens."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "error-message",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/error-message/error-message.native.tsx",
+        "src/components/error-message/error-message.types.ts",
+        "src/components/error-message/error-message.web.tsx",
+        "src/components/error-message/index.native.ts",
+        "src/components/error-message/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/error-message"
+        }
+      ],
+      "apiTransformations": [
+        "Text content only. FieldError remains the part tied to an invalid field."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package because HeroUI Native has no counterpart.",
+        "Upstream React renders nothing outside a React Aria field; this adapter renders plain text there so both platforms show the message."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native translates the pinned React sizes, radii, colors, and states to the shared semantic tokens."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "checkbox-group",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/checkbox-group/checkbox-group.native.tsx",
+        "src/components/checkbox-group/checkbox-group.types.ts",
+        "src/components/checkbox-group/checkbox-group.web.tsx",
+        "src/components/checkbox-group/index.native.ts",
+        "src/components/checkbox-group/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/checkbox-group"
+        },
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/checkbox"
+        },
+        {
+          "repository": "heroui-native",
+          "origin": "src/components/checkbox"
+        }
+      ],
+      "apiTransformations": [
+        "value, defaultValue, and onValueChange use string arrays. Item renders its own checkbox control and label."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package because HeroUI Native has no counterpart.",
+        "The standalone Checkbox stays independent of the group; use Item inside it. Native exposes each row as one checkbox."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native translates the pinned React sizes, radii, colors, and states to the shared semantic tokens."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "switch-group",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/switch-group/index.native.ts",
+        "src/components/switch-group/index.web.ts",
+        "src/components/switch-group/switch-group.native.tsx",
+        "src/components/switch-group/switch-group.types.ts",
+        "src/components/switch-group/switch-group.web.tsx"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/switch-group"
+        }
+      ],
+      "apiTransformations": [
+        "orientation and accessibilityLabel are shared."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package because HeroUI Native has no counterpart.",
+        "This is a layout group; each Switch keeps its own state."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native translates the pinned React sizes, radii, colors, and states to the shared semantic tokens."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "number-field",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/number-field/index.native.ts",
+        "src/components/number-field/index.web.ts",
+        "src/components/number-field/number-field-state.ts",
+        "src/components/number-field/number-field.native.tsx",
+        "src/components/number-field/number-field.types.ts",
+        "src/components/number-field/number-field.web.tsx"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/number-field"
+        }
+      ],
+      "apiTransformations": [
+        "value, defaultValue, and onValueChange use numbers, with NaN for empty. Group, Input, IncrementButton, and DecrementButton are shared."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package because HeroUI Native has no counterpart.",
+        "Native parses localized digits and separators, commits on blur, snaps to step, and supports screen-reader increment and decrement. Press-and-hold repeat, wheel, and arrow keys are web only."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native translates the pinned React sizes, radii, colors, and states to the shared semantic tokens.",
+        "The native group is 48px high to match the native Input."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "drawer",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/drawer/drawer.native.tsx",
+        "src/components/drawer/drawer.types.ts",
+        "src/components/drawer/drawer.web.tsx",
+        "src/components/drawer/index.native.ts",
+        "src/components/drawer/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/drawer"
+        },
+        {
+          "repository": "heroui-native",
+          "origin": "src/components/dialog"
+        }
+      ],
+      "apiTransformations": [
+        "Content assembles the web Backdrop, Content, and Dialog or the native portal, overlay, and panel. Handle, Header, Title, Description, Body, Footer, Close, and CloseTrigger are shared."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package over the owned Dialog portal. It matches the 250ms enter, 200ms exit, 30% distance, and 500px/s flick rules.",
+        "On native, left and right panels drag from any part of the surface; top and bottom panels drag from Handle so the body can scroll. left and right swap in RTL layouts on both platforms."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native uses the React width, height, padding, and corner values plus safe-area insets."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "sheet",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/sheet/index.native.ts",
+        "src/components/sheet/index.web.ts",
+        "src/components/sheet/sheet.native.tsx",
+        "src/components/sheet/sheet.types.ts",
+        "src/components/sheet/sheet.web.tsx"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/sheet"
+        },
+        {
+          "repository": "heroui-native",
+          "origin": "src/components/bottom-sheet"
+        },
+        {
+          "repository": "heroui-native",
+          "origin": "src/components/dialog"
+        }
+      ],
+      "apiTransformations": [
+        "placement, isDismissable, snapPoints, and isDetached live on Root. Snap points are pixels or percentages; full size is the implicit last stop."
+      ],
+      "behaviorDeviations": [
+        "The native bottom placement uses the optional @gorhom/bottom-sheet peer. Other native placements use the authored edge panel, which ignores snapPoints.",
+        "Nested sheet scaling is web only."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native uses the React header, body, footer, handle, and corner values plus safe-area insets."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "bottom-sheet",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/bottom-sheet/bottom-sheet.native.tsx",
+        "src/components/bottom-sheet/bottom-sheet.types.ts",
+        "src/components/bottom-sheet/bottom-sheet.web.tsx",
+        "src/components/bottom-sheet/index.native.ts",
+        "src/components/bottom-sheet/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/sheet"
+        },
+        {
+          "repository": "heroui-native",
+          "origin": "src/components/bottom-sheet"
+        }
+      ],
+      "apiTransformations": [
+        "The same parts and props as Sheet without placement."
+      ],
+      "behaviorDeviations": [
+        "Native requires the optional @gorhom/bottom-sheet peer and keeps the pinned HeroUI Native 1.0.11 implementation; the later TrueSheet engine stays out so the package has one sheet engine."
+      ],
+      "stylingDeviations": [
+        "Both platforms inherit Sheet styling."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "list-box",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/list-box/index.native.ts",
+        "src/components/list-box/index.web.ts",
+        "src/components/list-box/list-box.native.tsx",
+        "src/components/list-box/list-box.types.ts",
+        "src/components/list-box/list-box.web.tsx"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/list-box"
+        },
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/list-box-item"
+        },
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/list-box-section"
+        }
+      ],
+      "apiTransformations": [
+        "Root, Item, ItemIndicator, ItemTitle, ItemDescription, Section, and SectionLabel share selection by string key."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package. It shares the press scale, checkmark drawing, single and multiple selection, and disabled rules. Typeahead, arrow-key navigation, virtualization, and drag and drop are web only."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native uses the React spacing, radius, and type values."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "combo-box",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/combo-box/combo-box.native.tsx",
+        "src/components/combo-box/combo-box.types.ts",
+        "src/components/combo-box/combo-box.web.tsx",
+        "src/components/combo-box/index.native.ts",
+        "src/components/combo-box/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/combo-box"
+        },
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/input"
+        },
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/list-box"
+        }
+      ],
+      "apiTransformations": [
+        "items supplies labels for filtering and for the selected text. value is one string, or a list when selectionMode is multiple."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package.",
+        "Case- and accent-insensitive label filtering follows the React Aria filter. The native list tracks its field every frame and flips above it when the keyboard leaves too little room.",
+        "Text that matches nothing is restored on blur unless allowsCustomValue is set. Clearing the text clears a single choice."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "The native field matches Input and Select height; the list uses the React popover and item values."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "autocomplete",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/autocomplete/autocomplete.native.tsx",
+        "src/components/autocomplete/autocomplete.types.ts",
+        "src/components/autocomplete/autocomplete.web.tsx",
+        "src/components/autocomplete/index.native.ts",
+        "src/components/autocomplete/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/autocomplete"
+        },
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/search-field"
+        },
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/list-box"
+        },
+        {
+          "repository": "heroui-native",
+          "origin": "src/components/search-field"
+        }
+      ],
+      "apiTransformations": [
+        "items supplies labels for filtering and for the selected text. Content adds the search field; Trigger adds the chevron."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package over the owned SearchField.",
+        "Case- and accent-insensitive label filtering follows the React Aria filter. The native list tracks its field every frame and flips above it when the keyboard leaves too little room."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "The native field matches Input and Select height; the list uses the React popover and item values."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "table",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/table/index.native.ts",
+        "src/components/table/index.web.ts",
+        "src/components/table/table-state.ts",
+        "src/components/table/table.native.tsx",
+        "src/components/table/table.types.ts",
+        "src/components/table/table.web.tsx"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/table"
+        },
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/checkbox"
+        },
+        {
+          "repository": "heroui-native",
+          "origin": "src/components/checkbox"
+        }
+      ],
+      "apiTransformations": [
+        "Root, ScrollContainer, Content, Header, Column, Body, Row, Cell, Footer, and SelectionCheckbox are shared. selectedKeys is a key set or all, as in React Aria."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package with flexbox rows. Columns take a fixed width or share the remaining space; they do not size to their content as an HTML table does.",
+        "Columns must be direct children of Header, and cells direct children of Row.",
+        "Column resizing, tree rows, load-more rows, drag and drop, and virtualization are web-only upstream features without a shared API."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native uses the React spacing, separators, radii, and type values."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "calendar",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/calendar/calendar.native.tsx",
+        "src/components/calendar/calendar.types.ts",
+        "src/components/calendar/calendar.web.tsx",
+        "src/components/calendar/index.native.ts",
+        "src/components/calendar/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/calendar"
+        },
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/calendar-year-picker"
+        }
+      ],
+      "apiTransformations": [
+        "PreviousButton and NextButton replace NavButton slots. Grid assembles the weekday row and day cells; YearPickerTrigger and YearPickerGrid assemble the CalendarYearPicker parts."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package over @internationalized/date with the same limits (1900 to 2099), week layout, paging, and year picker.",
+        "The native locale is the one the JavaScript engine reports. Web reads it from the React Aria I18nProvider.",
+        "Arrow-key navigation, hover, week and day views, and non-Gregorian display calendars are web only.",
+        "Selecting several separate days is not part of the shared API."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native uses the React widths, spacing, radii, and state colors."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "range-calendar",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/range-calendar/index.native.ts",
+        "src/components/range-calendar/index.web.ts",
+        "src/components/range-calendar/range-calendar.native.tsx",
+        "src/components/range-calendar/range-calendar.types.ts",
+        "src/components/range-calendar/range-calendar.web.tsx"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/range-calendar"
+        },
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/calendar-year-picker"
+        }
+      ],
+      "apiTransformations": [
+        "The same parts as Calendar with a start and end value."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package over @internationalized/date with the same limits (1900 to 2099), week layout, paging, and year picker.",
+        "The native locale is the one the JavaScript engine reports. Web reads it from the React Aria I18nProvider.",
+        "Arrow-key navigation, hover, week and day views, and non-Gregorian display calendars are web only.",
+        "The first press starts a range and the second completes it. Days beyond the nearest unavailable day are blocked while selecting unless allowsNonContiguousRanges is set."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native uses the React band, corner, and end-cap values."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "date-field",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/date-field/date-field.native.tsx",
+        "src/components/date-field/date-field.types.ts",
+        "src/components/date-field/date-field.web.tsx",
+        "src/components/date-field/index.native.ts",
+        "src/components/date-field/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/date-field"
+        },
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/date-input-group"
+        }
+      ],
+      "apiTransformations": [
+        "Root, Group, Input, Prefix, and Suffix are shared. Input renders its own segments."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package. Segment order and separators come from the locale. Typed digits advance to the next segment, a complete value is reported at once, an impossible date waits for blur, and null is reported after every segment is cleared, as in React Aria.",
+        "The native locale is the one the JavaScript engine reports. Web reads it from the React Aria I18nProvider.",
+        "Era segments and a hidden native form input are web only."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "The native field matches Input height."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "time-field",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/time-field/index.native.ts",
+        "src/components/time-field/index.web.ts",
+        "src/components/time-field/time-field.native.tsx",
+        "src/components/time-field/time-field.types.ts",
+        "src/components/time-field/time-field.web.tsx"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/time-field"
+        },
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/date-input-group"
+        }
+      ],
+      "apiTransformations": [
+        "Root, Group, Input, Prefix, and Suffix are shared. Input renders its own segments."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package. Segment order and separators come from the locale. Typed digits advance to the next segment, a complete value is reported at once, an impossible date waits for blur, and null is reported after every segment is cleared, as in React Aria.",
+        "The native locale is the one the JavaScript engine reports. Web reads it from the React Aria I18nProvider.",
+        "Era segments and a hidden native form input are web only."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "The native field matches Input height."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "date-picker",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/date-picker/date-picker.native.tsx",
+        "src/components/date-picker/date-picker.types.ts",
+        "src/components/date-picker/date-picker.web.tsx",
+        "src/components/date-picker/index.native.ts",
+        "src/components/date-picker/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/date-picker"
+        },
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/date-field"
+        },
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/calendar"
+        },
+        {
+          "repository": "heroui-native",
+          "origin": "src/components/popover"
+        }
+      ],
+      "apiTransformations": [
+        "Root, Group, Input, Trigger, and Content are shared. Content defaults to a Calendar."
+      ],
+      "behaviorDeviations": [
+        "The native side combines the authored DateField and Calendar in the owned Popover, positioned against the whole field.",
+        "The native locale is the one the JavaScript engine reports. Web reads it from the React Aria I18nProvider.",
+        "Era segments and a hidden native form input are web only."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "The native field matches Input height; the popover uses the React padding and radius."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "date-range-picker",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/date-range-picker/date-range-picker.native.tsx",
+        "src/components/date-range-picker/date-range-picker.types.ts",
+        "src/components/date-range-picker/date-range-picker.web.tsx",
+        "src/components/date-range-picker/index.native.ts",
+        "src/components/date-range-picker/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/date-range-picker"
+        },
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/date-field"
+        },
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/range-calendar"
+        },
+        {
+          "repository": "heroui-native",
+          "origin": "src/components/popover"
+        }
+      ],
+      "apiTransformations": [
+        "Root, Group, Input with part, RangeSeparator, Trigger, and Content are shared. Content defaults to a RangeCalendar."
+      ],
+      "behaviorDeviations": [
+        "The native side combines two authored segment inputs and RangeCalendar in the owned Popover. A change is reported once both ends are filled.",
+        "The native locale is the one the JavaScript engine reports. Web reads it from the React Aria I18nProvider.",
+        "Era segments and a hidden native form input are web only."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "The native field matches Input height; the popover uses the React padding and radius."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "color-area",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/color-area/color-area.native.tsx",
+        "src/components/color-area/color-area.types.ts",
+        "src/components/color-area/color-area.web.tsx",
+        "src/components/color-area/index.native.ts",
+        "src/components/color-area/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/color-area"
+        }
+      ],
+      "apiTransformations": [
+        "Colors are passed as CSS-style strings or HsbaColor objects and reported as HsbaColor. parseColor and formatColor convert between them. Web converts to React Aria colors at the adapter boundary.",
+        "The channels default to hsb saturation and brightness. React Aria picks hue and saturation for an hsb color when no channels are given."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package with Gesture Handler and react-native-svg gradients. Inside a ColorPicker it edits the picker color unless it has its own value.",
+        "Keyboard movement is web only; native offers accessibility actions for both channels."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native uses the React size, radius, border, dot, and thumb values."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "color-slider",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/color-slider/color-slider.native.tsx",
+        "src/components/color-slider/color-slider.types.ts",
+        "src/components/color-slider/color-slider.web.tsx",
+        "src/components/color-slider/index.native.ts",
+        "src/components/color-slider/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/color-slider"
+        }
+      ],
+      "apiTransformations": [
+        "Colors are passed as CSS-style strings or HsbaColor objects and reported as HsbaColor. parseColor and formatColor convert between them. Web converts to React Aria colors at the adapter boundary.",
+        "channel is required and implies its color space; colorSpace only chooses between hsb and hsl saturation."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package with Gesture Handler and react-native-svg gradients. Inside a ColorPicker it edits the picker color unless it has its own value.",
+        "A vertical native slider stacks its parts in the order they are written; web always places Output above and Label below."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native uses the React track, end-cap, and thumb values."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "color-swatch",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/color-swatch/color-swatch.native.tsx",
+        "src/components/color-swatch/color-swatch.types.ts",
+        "src/components/color-swatch/color-swatch.web.tsx",
+        "src/components/color-swatch/index.native.ts",
+        "src/components/color-swatch/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/color-swatch"
+        }
+      ],
+      "apiTransformations": [
+        "Colors are passed as CSS-style strings or HsbaColor objects and reported as HsbaColor. parseColor and formatColor convert between them. Web converts to React Aria colors at the adapter boundary."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package. Without a color it shows the surrounding ColorPicker color.",
+        "Web names the color in words for assistive technology; native falls back to its hex value."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native uses the React sizes, radii, and transparency pattern."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "color-swatch-picker",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/color-swatch-picker/color-swatch-picker.native.tsx",
+        "src/components/color-swatch-picker/color-swatch-picker.types.ts",
+        "src/components/color-swatch-picker/color-swatch-picker.web.tsx",
+        "src/components/color-swatch-picker/index.native.ts",
+        "src/components/color-swatch-picker/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/color-swatch-picker"
+        }
+      ],
+      "apiTransformations": [
+        "Colors are passed as CSS-style strings or HsbaColor objects and reported as HsbaColor. parseColor and formatColor convert between them. Web converts to React Aria colors at the adapter boundary.",
+        "Item renders Swatch and Indicator by default."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package as a radio group. Inside a ColorPicker it edits the picker color unless it has its own value.",
+        "Arrow-key navigation and hover growth are web only."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native uses the React sizes, radii, selected ring, and scale values."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "color-picker",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/color-picker/color-picker.native.tsx",
+        "src/components/color-picker/color-picker.types.ts",
+        "src/components/color-picker/color-picker.web.tsx",
+        "src/components/color-picker/index.native.ts",
+        "src/components/color-picker/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/color-picker"
+        },
+        {
+          "repository": "heroui-native",
+          "origin": "src/components/popover"
+        }
+      ],
+      "apiTransformations": [
+        "Colors are passed as CSS-style strings or HsbaColor objects and reported as HsbaColor. parseColor and formatColor convert between them. Web converts to React Aria colors at the adapter boundary.",
+        "Content replaces Popover and aligns with the start of the trigger."
+      ],
+      "behaviorDeviations": [
+        "The native side uses the owned Popover and shares its color with the controls inside it."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "Native uses the React width, padding, gap, and radius."
+      ],
+      "knownUnappliedChanges": []
+    },
+    {
+      "name": "color-field",
+      "status": "unified",
+      "publicPaths": [
+        "src/components/color-field/color-field-state.ts",
+        "src/components/color-field/color-field.native.tsx",
+        "src/components/color-field/color-field.types.ts",
+        "src/components/color-field/color-field.web.tsx",
+        "src/components/color-field/index.native.ts",
+        "src/components/color-field/index.web.ts"
+      ],
+      "sources": [
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/color-field"
+        },
+        {
+          "repository": "heroui-react",
+          "origin": "packages/react/src/components/color-input-group"
+        }
+      ],
+      "apiTransformations": [
+        "Colors are passed as CSS-style strings or HsbaColor objects and reported as HsbaColor. parseColor and formatColor convert between them. Web converts to React Aria colors at the adapter boundary.",
+        "Group, Input, Prefix, and Suffix come from ColorInputGroup. channel edits one channel as a number."
+      ],
+      "behaviorDeviations": [
+        "The native side is authored in this package. Text is committed on blur; text that holds no color restores the old one, and an empty field reports null.",
+        "Arrow-key and wheel stepping are web only."
+      ],
+      "stylingDeviations": [
+        "Web uses the pinned React component CSS and slot classes.",
+        "The native field matches Input height."
       ],
       "knownUnappliedChanges": []
     }

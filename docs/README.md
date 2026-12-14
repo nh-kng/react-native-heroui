@@ -12,6 +12,7 @@ This index covers package setup, the owned public components, styling, platform 
 
 - [API overview](api/README.md) — root and component subpath exports.
 - [Components](api/components.md) — props, compound parts, field composition, LoadingText, and refs.
+- [Expanded components](api/expanded-components.md) — overlays, collections, forms, dates, colors, and feedback added to complete both HeroUI inventories.
 - [SegmentedControl](api/segmented-control.md) — single selection, Tabs styling, and an automatic sliding indicator.
 - [Markdown](api/markdown.md) — themed defaults, slots, copying, renderer hooks, and platform limitations.
 - [Types](api/types.md) — shared props and platform escape hatches.

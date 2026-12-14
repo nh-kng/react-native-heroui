@@ -1,17 +1,20 @@
-import { forwardRef, type ComponentRef } from 'react';
+import { forwardRef, useContext, type ComponentRef } from 'react';
 
 import type { AvatarProps, AvatarImageProps, AvatarFallbackProps } from './avatar.types.js';
 import * as W from '../../primitives/web/components/avatar/index.js';
+import { AvatarGroupDefaultsContext } from '../shared/avatar-group-context.js';
 export type * from './avatar.types.js';
 
 export type AvatarRootRef = ComponentRef<typeof W.Avatar>;
 const AvatarRoot = forwardRef<AvatarRootRef, AvatarProps>(function AvatarRoot(
-  { children, className, size = 'md', color = 'accent', webProps, nativeProps },
+  { children, className, size, color, webProps, nativeProps },
   ref
 ) {
   const Target = W.Avatar;
+  const group = useContext(AvatarGroupDefaultsContext);
   return (
-    <Target {...webProps} ref={ref} className={className} size={size} color={color}>
+    <Target {...webProps} ref={ref} className={className} size={size ?? group.size ?? 'md'}
+      color={color ?? group.color ?? 'accent'}>
       {children}
     </Target>
   );

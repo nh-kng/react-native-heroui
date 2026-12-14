@@ -8,7 +8,6 @@
 import type {ComponentPropsWithRef, ReactElement, ReactNode} from "react";
 import React, {Children, createContext, isValidElement, use} from "react";
 import {useIsHidden} from "react-aria/private/collections/Hidden";
-import type {ButtonProps} from "react-aria-components/Button";
 import {Button} from "react-aria-components/Button";
 import type {ComboBoxValueRenderProps} from "react-aria-components/ComboBox";
 import {
@@ -169,7 +168,7 @@ ComboBoxValue.displayName = "HeroUI.ComboBox.Value";
 /* -------------------------------------------------------------------------------------------------
  * ComboBox Trigger
  * -----------------------------------------------------------------------------------------------*/
-interface ComboBoxTriggerProps extends ButtonProps {
+interface ComboBoxTriggerProps extends ComponentPropsWithRef<typeof Button> {
   className?: string;
   children?: ReactNode;
 }

@@ -20,6 +20,8 @@
     "./loading-text.native.tsx",
     "./segmented-control.native.tsx",
     "./skeleton-group.native.tsx",
-    "./link.native.tsx"
+    "./link.native.tsx",
+    "./expanded-contracts.tsx",
+    "./expanded.native.tsx"
   ]
 }

@@ -1,9 +1,11 @@
 import type { ComponentRef, ForwardRefExoticComponent, RefAttributes } from 'react';
-import { forwardRef } from 'react';
+import { forwardRef, useContext } from 'react';
 
 import { resolveButtonState } from './button-state.js';
 import type { ButtonBackgroundProps, ButtonLabelProps, ButtonProps } from './button.types.js';
 import { Button as NativeButton } from '../../primitives/native/components/button/index.js';
+import { ButtonGroupItemContext } from '../shared/button-group-context.js';
+import { segmentBorders, segmentCorners } from '../shared/segment.js';
 export type {
   ButtonBackgroundProps,
   ButtonLabelProps,
@@ -12,6 +14,12 @@ export type {
   ButtonProps,
   ButtonWebProps,
 } from './button.types.js';
+
+// Grouped buttons keep their edges aligned, so only the highlight responds to a press.
+const GROUPED_FEEDBACK = {
+  feedbackVariant: 'scale-highlight',
+  animation: { scale: { value: 1 } },
+} as const;
 
 export type ButtonRef = ComponentRef<typeof NativeButton>;
 
@@ -22,8 +30,8 @@ const ButtonRoot: ForwardRefExoticComponent<ButtonProps & RefAttributes<ButtonRe
   {
     children,
     className,
-    fullWidth = false,
-    isDisabled = false,
+    fullWidth,
+    isDisabled,
     isIconOnly,
     isLoading = false,
     isPending = false,
@@ -35,13 +43,49 @@ const ButtonRoot: ForwardRefExoticComponent<ButtonProps & RefAttributes<ButtonRe
   },
   ref
 ) {
+  const group = useContext(ButtonGroupItemContext);
   const { isDisabled: disabled, isLoading: loading } = resolveButtonState(
-    isDisabled,
+    isDisabled ?? group?.isDisabled,
     isLoading,
     isPending
   );
   const resolvedClassName =
-    [className, fullWidth ? 'w-full' : undefined].filter(Boolean).join(' ') || undefined;
+    [
+      className,
+      (fullWidth ?? group?.fullWidth)
+        ? group?.segment.orientation === 'horizontal'
+          ? 'flex-1'
+          : 'w-full'
+        : undefined,
+    ]
+      .filter(Boolean)
+      .join(' ') || undefined;
+  const resolvedVariant = variant ?? group?.variant;
+
+  if (group) {
+    return (
+      <ButtonGroupItemContext value={null}>
+        <NativeButton
+          {...nativeProps}
+          {...GROUPED_FEEDBACK}
+          ref={ref}
+          accessibilityState={{ disabled, busy: loading }}
+          className={resolvedClassName}
+          style={[
+            segmentCorners(group.segment),
+            resolvedVariant === 'outline' && segmentBorders(group.segment),
+            nativeProps?.style,
+          ]}
+          isDisabled={disabled}
+          isIconOnly={isIconOnly}
+          onPress={onPress}
+          size={size ?? group.size}
+          variant={resolvedVariant}>
+          {children}
+        </NativeButton>
+      </ButtonGroupItemContext>
+    );
+  }
 
   return (
     <NativeButton

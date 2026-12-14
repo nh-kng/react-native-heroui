@@ -234,6 +234,7 @@ The [Expo gallery](../../example/gallery/navigation.tsx) includes each public UI
 
 ## Related documentation
 
+- [Expanded components](expanded-components.md)
 - [Web input defaults and mouse events](../guides/platform-support.md#web-input-defaults-and-mouse-events)
 - [Type conventions](types.md)
 - [Quick start](../getting-started/quick-start.md)

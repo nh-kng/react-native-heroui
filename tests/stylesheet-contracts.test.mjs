@@ -201,6 +201,23 @@ test('Markdown defaults compile into the web stylesheet with scoped slots and se
   assert.ok(!css.includes('.md-content'), 'No application stylesheet injection is retained');
 });
 
+test('web tables reveal a drawn scrollbar and clip the primary card on the scroll container', () => {
+  assert.match(css, /\.table-root--primary\s*\{[^}]*--table-inner-radius: max\(0px, calc\(var\(--table-radius\) - var\(--table-inset\)\)\)/);
+  assert.match(css, /\.table-root--primary \.table__scroll-container\s*\{[^}]*border-radius: var\(--table-inner-radius\)/);
+  assert.match(css, /\.table-root--primary \.table__body tr:last-child td:is\(:first-child, :last-child\)\s*\{[^}]*border-end-end-radius: 0/);
+  assert.match(css, /\.table-root--primary \.table__body tr:first-child td:is\(:first-child, :last-child\)\s*\{[^}]*border-start-end-radius: 0/);
+  assert.match(css, /\.table-root--primary \.table__scroll-container\[data-table-body-clip\]\s*\{[^}]*mask:[^}]*var\(--table-body-top\)[^}]*radial-gradient\(circle at (?:100% 100%|right bottom|bottom right)/);
+  assert.match(css, /\.table__scroll-container::-webkit-scrollbar\s*\{[^}]*height: 10px/);
+  assert.match(css, /\.table-root--primary \.table__scroll-container::-webkit-scrollbar-track\s*\{[^}]*background-color: var\(--color-surface\)/);
+  assert.match(css, /\.table-root:hover \.table__scroll-container::-webkit-scrollbar-thumb/);
+});
+
+test('secondary tables paint the rounded header behind the stationary viewport', () => {
+  assert.match(css, /\.table__viewport\s*\{[^}]*position: relative/);
+  assert.match(css, /\.table-root--secondary \.table__header-background\s*\{[^}]*pointer-events: none;[^}]*height: var\(--table-header-height, 0px\);[^}]*border-radius: min\(32px, var\(--radius-2xl\)\);[^}]*background-color: var\(--color-surface-secondary\)/);
+  assert.match(css, /\.table-root--secondary \.table__scroll-container \.table__header \.table__column\[data-slot="table-column"\]\s*\{[^}]*background-color: (?:transparent|#0000);[^}]*border-radius: 0/);
+});
+
 test('segmented controls compile a shared track, decorative sliding pill, focus, and reduced-motion styles', () => {
   assert.match(css, /\.segmented-control\s*\{[^}]*position: relative/);
   assert.match(css, /\.segmented-control__list\s*\{[^}]*(?:flex-wrap: nowrap|flex-flow: row(?: nowrap)?;)/);

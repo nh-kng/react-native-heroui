@@ -5,6 +5,7 @@ import { resolveButtonState } from './button-state.js';
 import { buttonClassNames } from './button.styles.js';
 import type { ButtonBackgroundProps, ButtonLabelProps, ButtonProps } from './button.types.js';
 import { Button as WebButton } from '../../primitives/web/components/button/index.js';
+import { ButtonGroupItemContext } from '../shared/button-group-context.js';
 import { mouseBoundary } from '../shared/mouse-boundary.web.js';
 export type {
   ButtonBackgroundProps,
@@ -24,7 +25,7 @@ const ButtonRoot = forwardRef<ButtonRef, ButtonProps>(function ButtonRoot(
     children,
     className,
     fullWidth,
-    isDisabled = false,
+    isDisabled,
     isIconOnly,
     isLoading = false,
     isPending = false,
@@ -36,28 +37,34 @@ const ButtonRoot = forwardRef<ButtonRef, ButtonProps>(function ButtonRoot(
   },
   ref
 ) {
+  const group = useContext(ButtonGroupItemContext);
+  const resolvedSize = size ?? group?.size;
   const { isDisabled: disabled, isLoading: loading } = resolveButtonState(
-    isDisabled,
+    isDisabled ?? group?.isDisabled,
     isLoading,
     isPending
   );
 
   return (
-    <ButtonSizeContext value={size ?? 'md'}>
+    <ButtonSizeContext value={resolvedSize ?? 'md'}>
       <WebButton.Root
         {...webProps}
         {...mouseBoundary(webProps)}
         ref={ref}
         aria-busy={loading || undefined}
         className={[className, 'relative'].filter(Boolean).join(' ')}
-        fullWidth={fullWidth}
+        fullWidth={fullWidth ?? group?.fullWidth}
         isDisabled={disabled}
         isIconOnly={isIconOnly}
         isPending={loading}
         onPress={onPress}
-        size={size}
-        variant={variant}>
-        {children}
+        size={resolvedSize}
+        variant={variant ?? group?.variant}>
+        {group ? (
+          <ButtonGroupItemContext value={null}>{children}</ButtonGroupItemContext>
+        ) : (
+          children
+        )}
       </WebButton.Root>
     </ButtonSizeContext>
   );

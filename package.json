@@ -695,6 +695,711 @@
       "types": "./build/web/components/segmented-control/index.web.d.ts",
       "import": "./build/web/components/segmented-control/index.web.js",
       "default": "./build/web/components/segmented-control/index.web.js"
+    },
+    "./badge": {
+      "react-native": {
+        "types": "./build/native/components/badge/index.native.d.ts",
+        "import": "./build/native/components/badge/index.native.js",
+        "default": "./build/native/components/badge/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/badge/index.web.d.ts",
+        "import": "./build/web/components/badge/index.web.js",
+        "default": "./build/web/components/badge/index.web.js"
+      },
+      "types": "./build/web/components/badge/index.web.d.ts",
+      "import": "./build/web/components/badge/index.web.js",
+      "default": "./build/web/components/badge/index.web.js"
+    },
+    "./kbd": {
+      "react-native": {
+        "types": "./build/native/components/kbd/index.native.d.ts",
+        "import": "./build/native/components/kbd/index.native.js",
+        "default": "./build/native/components/kbd/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/kbd/index.web.d.ts",
+        "import": "./build/web/components/kbd/index.web.js",
+        "default": "./build/web/components/kbd/index.web.js"
+      },
+      "types": "./build/web/components/kbd/index.web.d.ts",
+      "import": "./build/web/components/kbd/index.web.js",
+      "default": "./build/web/components/kbd/index.web.js"
+    },
+    "./header": {
+      "react-native": {
+        "types": "./build/native/components/header/index.native.d.ts",
+        "import": "./build/native/components/header/index.native.js",
+        "default": "./build/native/components/header/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/header/index.web.d.ts",
+        "import": "./build/web/components/header/index.web.js",
+        "default": "./build/web/components/header/index.web.js"
+      },
+      "types": "./build/web/components/header/index.web.d.ts",
+      "import": "./build/web/components/header/index.web.js",
+      "default": "./build/web/components/header/index.web.js"
+    },
+    "./empty-state": {
+      "react-native": {
+        "types": "./build/native/components/empty-state/index.native.d.ts",
+        "import": "./build/native/components/empty-state/index.native.js",
+        "default": "./build/native/components/empty-state/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/empty-state/index.web.d.ts",
+        "import": "./build/web/components/empty-state/index.web.js",
+        "default": "./build/web/components/empty-state/index.web.js"
+      },
+      "types": "./build/web/components/empty-state/index.web.d.ts",
+      "import": "./build/web/components/empty-state/index.web.js",
+      "default": "./build/web/components/empty-state/index.web.js"
+    },
+    "./meter": {
+      "react-native": {
+        "types": "./build/native/components/meter/index.native.d.ts",
+        "import": "./build/native/components/meter/index.native.js",
+        "default": "./build/native/components/meter/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/meter/index.web.d.ts",
+        "import": "./build/web/components/meter/index.web.js",
+        "default": "./build/web/components/meter/index.web.js"
+      },
+      "types": "./build/web/components/meter/index.web.d.ts",
+      "import": "./build/web/components/meter/index.web.js",
+      "default": "./build/web/components/meter/index.web.js"
+    },
+    "./progress-bar": {
+      "react-native": {
+        "types": "./build/native/components/progress-bar/index.native.d.ts",
+        "import": "./build/native/components/progress-bar/index.native.js",
+        "default": "./build/native/components/progress-bar/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/progress-bar/index.web.d.ts",
+        "import": "./build/web/components/progress-bar/index.web.js",
+        "default": "./build/web/components/progress-bar/index.web.js"
+      },
+      "types": "./build/web/components/progress-bar/index.web.d.ts",
+      "import": "./build/web/components/progress-bar/index.web.js",
+      "default": "./build/web/components/progress-bar/index.web.js"
+    },
+    "./progress-circle": {
+      "react-native": {
+        "types": "./build/native/components/progress-circle/index.native.d.ts",
+        "import": "./build/native/components/progress-circle/index.native.js",
+        "default": "./build/native/components/progress-circle/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/progress-circle/index.web.d.ts",
+        "import": "./build/web/components/progress-circle/index.web.js",
+        "default": "./build/web/components/progress-circle/index.web.js"
+      },
+      "types": "./build/web/components/progress-circle/index.web.d.ts",
+      "import": "./build/web/components/progress-circle/index.web.js",
+      "default": "./build/web/components/progress-circle/index.web.js"
+    },
+    "./modal": {
+      "react-native": {
+        "types": "./build/native/components/modal/index.native.d.ts",
+        "import": "./build/native/components/modal/index.native.js",
+        "default": "./build/native/components/modal/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/modal/index.web.d.ts",
+        "import": "./build/web/components/modal/index.web.js",
+        "default": "./build/web/components/modal/index.web.js"
+      },
+      "types": "./build/web/components/modal/index.web.d.ts",
+      "import": "./build/web/components/modal/index.web.js",
+      "default": "./build/web/components/modal/index.web.js"
+    },
+    "./alert-dialog": {
+      "react-native": {
+        "types": "./build/native/components/alert-dialog/index.native.d.ts",
+        "import": "./build/native/components/alert-dialog/index.native.js",
+        "default": "./build/native/components/alert-dialog/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/alert-dialog/index.web.d.ts",
+        "import": "./build/web/components/alert-dialog/index.web.js",
+        "default": "./build/web/components/alert-dialog/index.web.js"
+      },
+      "types": "./build/web/components/alert-dialog/index.web.d.ts",
+      "import": "./build/web/components/alert-dialog/index.web.js",
+      "default": "./build/web/components/alert-dialog/index.web.js"
+    },
+    "./avatar-group": {
+      "react-native": {
+        "types": "./build/native/components/avatar-group/index.native.d.ts",
+        "import": "./build/native/components/avatar-group/index.native.js",
+        "default": "./build/native/components/avatar-group/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/avatar-group/index.web.d.ts",
+        "import": "./build/web/components/avatar-group/index.web.js",
+        "default": "./build/web/components/avatar-group/index.web.js"
+      },
+      "types": "./build/web/components/avatar-group/index.web.d.ts",
+      "import": "./build/web/components/avatar-group/index.web.js",
+      "default": "./build/web/components/avatar-group/index.web.js"
+    },
+    "./breadcrumbs": {
+      "react-native": {
+        "types": "./build/native/components/breadcrumbs/index.native.d.ts",
+        "import": "./build/native/components/breadcrumbs/index.native.js",
+        "default": "./build/native/components/breadcrumbs/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/breadcrumbs/index.web.d.ts",
+        "import": "./build/web/components/breadcrumbs/index.web.js",
+        "default": "./build/web/components/breadcrumbs/index.web.js"
+      },
+      "types": "./build/web/components/breadcrumbs/index.web.d.ts",
+      "import": "./build/web/components/breadcrumbs/index.web.js",
+      "default": "./build/web/components/breadcrumbs/index.web.js"
+    },
+    "./dropdown": {
+      "react-native": {
+        "types": "./build/native/components/dropdown/index.native.d.ts",
+        "import": "./build/native/components/dropdown/index.native.js",
+        "default": "./build/native/components/dropdown/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/dropdown/index.web.d.ts",
+        "import": "./build/web/components/dropdown/index.web.js",
+        "default": "./build/web/components/dropdown/index.web.js"
+      },
+      "types": "./build/web/components/dropdown/index.web.d.ts",
+      "import": "./build/web/components/dropdown/index.web.js",
+      "default": "./build/web/components/dropdown/index.web.js"
+    },
+    "./tooltip": {
+      "react-native": {
+        "types": "./build/native/components/tooltip/index.native.d.ts",
+        "import": "./build/native/components/tooltip/index.native.js",
+        "default": "./build/native/components/tooltip/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/tooltip/index.web.d.ts",
+        "import": "./build/web/components/tooltip/index.web.js",
+        "default": "./build/web/components/tooltip/index.web.js"
+      },
+      "types": "./build/web/components/tooltip/index.web.d.ts",
+      "import": "./build/web/components/tooltip/index.web.js",
+      "default": "./build/web/components/tooltip/index.web.js"
+    },
+    "./list-group": {
+      "react-native": {
+        "types": "./build/native/components/list-group/index.native.d.ts",
+        "import": "./build/native/components/list-group/index.native.js",
+        "default": "./build/native/components/list-group/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/list-group/index.web.d.ts",
+        "import": "./build/web/components/list-group/index.web.js",
+        "default": "./build/web/components/list-group/index.web.js"
+      },
+      "types": "./build/web/components/list-group/index.web.d.ts",
+      "import": "./build/web/components/list-group/index.web.js",
+      "default": "./build/web/components/list-group/index.web.js"
+    },
+    "./control-field": {
+      "react-native": {
+        "types": "./build/native/components/control-field/index.native.d.ts",
+        "import": "./build/native/components/control-field/index.native.js",
+        "default": "./build/native/components/control-field/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/control-field/index.web.d.ts",
+        "import": "./build/web/components/control-field/index.web.js",
+        "default": "./build/web/components/control-field/index.web.js"
+      },
+      "types": "./build/web/components/control-field/index.web.d.ts",
+      "import": "./build/web/components/control-field/index.web.js",
+      "default": "./build/web/components/control-field/index.web.js"
+    },
+    "./button-group": {
+      "react-native": {
+        "types": "./build/native/components/button-group/index.native.d.ts",
+        "import": "./build/native/components/button-group/index.native.js",
+        "default": "./build/native/components/button-group/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/button-group/index.web.d.ts",
+        "import": "./build/web/components/button-group/index.web.js",
+        "default": "./build/web/components/button-group/index.web.js"
+      },
+      "types": "./build/web/components/button-group/index.web.d.ts",
+      "import": "./build/web/components/button-group/index.web.js",
+      "default": "./build/web/components/button-group/index.web.js"
+    },
+    "./toggle-button": {
+      "react-native": {
+        "types": "./build/native/components/toggle-button/index.native.d.ts",
+        "import": "./build/native/components/toggle-button/index.native.js",
+        "default": "./build/native/components/toggle-button/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/toggle-button/index.web.d.ts",
+        "import": "./build/web/components/toggle-button/index.web.js",
+        "default": "./build/web/components/toggle-button/index.web.js"
+      },
+      "types": "./build/web/components/toggle-button/index.web.d.ts",
+      "import": "./build/web/components/toggle-button/index.web.js",
+      "default": "./build/web/components/toggle-button/index.web.js"
+    },
+    "./toggle-button-group": {
+      "react-native": {
+        "types": "./build/native/components/toggle-button-group/index.native.d.ts",
+        "import": "./build/native/components/toggle-button-group/index.native.js",
+        "default": "./build/native/components/toggle-button-group/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/toggle-button-group/index.web.d.ts",
+        "import": "./build/web/components/toggle-button-group/index.web.js",
+        "default": "./build/web/components/toggle-button-group/index.web.js"
+      },
+      "types": "./build/web/components/toggle-button-group/index.web.d.ts",
+      "import": "./build/web/components/toggle-button-group/index.web.js",
+      "default": "./build/web/components/toggle-button-group/index.web.js"
+    },
+    "./toolbar": {
+      "react-native": {
+        "types": "./build/native/components/toolbar/index.native.d.ts",
+        "import": "./build/native/components/toolbar/index.native.js",
+        "default": "./build/native/components/toolbar/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/toolbar/index.web.d.ts",
+        "import": "./build/web/components/toolbar/index.web.js",
+        "default": "./build/web/components/toolbar/index.web.js"
+      },
+      "types": "./build/web/components/toolbar/index.web.d.ts",
+      "import": "./build/web/components/toolbar/index.web.js",
+      "default": "./build/web/components/toolbar/index.web.js"
+    },
+    "./pagination": {
+      "react-native": {
+        "types": "./build/native/components/pagination/index.native.d.ts",
+        "import": "./build/native/components/pagination/index.native.js",
+        "default": "./build/native/components/pagination/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/pagination/index.web.d.ts",
+        "import": "./build/web/components/pagination/index.web.js",
+        "default": "./build/web/components/pagination/index.web.js"
+      },
+      "types": "./build/web/components/pagination/index.web.d.ts",
+      "import": "./build/web/components/pagination/index.web.js",
+      "default": "./build/web/components/pagination/index.web.js"
+    },
+    "./disclosure": {
+      "react-native": {
+        "types": "./build/native/components/disclosure/index.native.d.ts",
+        "import": "./build/native/components/disclosure/index.native.js",
+        "default": "./build/native/components/disclosure/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/disclosure/index.web.d.ts",
+        "import": "./build/web/components/disclosure/index.web.js",
+        "default": "./build/web/components/disclosure/index.web.js"
+      },
+      "types": "./build/web/components/disclosure/index.web.d.ts",
+      "import": "./build/web/components/disclosure/index.web.js",
+      "default": "./build/web/components/disclosure/index.web.js"
+    },
+    "./disclosure-group": {
+      "react-native": {
+        "types": "./build/native/components/disclosure-group/index.native.d.ts",
+        "import": "./build/native/components/disclosure-group/index.native.js",
+        "default": "./build/native/components/disclosure-group/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/disclosure-group/index.web.d.ts",
+        "import": "./build/web/components/disclosure-group/index.web.js",
+        "default": "./build/web/components/disclosure-group/index.web.js"
+      },
+      "types": "./build/web/components/disclosure-group/index.web.d.ts",
+      "import": "./build/web/components/disclosure-group/index.web.js",
+      "default": "./build/web/components/disclosure-group/index.web.js"
+    },
+    "./form": {
+      "react-native": {
+        "types": "./build/native/components/form/index.native.d.ts",
+        "import": "./build/native/components/form/index.native.js",
+        "default": "./build/native/components/form/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/form/index.web.d.ts",
+        "import": "./build/web/components/form/index.web.js",
+        "default": "./build/web/components/form/index.web.js"
+      },
+      "types": "./build/web/components/form/index.web.d.ts",
+      "import": "./build/web/components/form/index.web.js",
+      "default": "./build/web/components/form/index.web.js"
+    },
+    "./fieldset": {
+      "react-native": {
+        "types": "./build/native/components/fieldset/index.native.d.ts",
+        "import": "./build/native/components/fieldset/index.native.js",
+        "default": "./build/native/components/fieldset/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/fieldset/index.web.d.ts",
+        "import": "./build/web/components/fieldset/index.web.js",
+        "default": "./build/web/components/fieldset/index.web.js"
+      },
+      "types": "./build/web/components/fieldset/index.web.d.ts",
+      "import": "./build/web/components/fieldset/index.web.js",
+      "default": "./build/web/components/fieldset/index.web.js"
+    },
+    "./error-message": {
+      "react-native": {
+        "types": "./build/native/components/error-message/index.native.d.ts",
+        "import": "./build/native/components/error-message/index.native.js",
+        "default": "./build/native/components/error-message/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/error-message/index.web.d.ts",
+        "import": "./build/web/components/error-message/index.web.js",
+        "default": "./build/web/components/error-message/index.web.js"
+      },
+      "types": "./build/web/components/error-message/index.web.d.ts",
+      "import": "./build/web/components/error-message/index.web.js",
+      "default": "./build/web/components/error-message/index.web.js"
+    },
+    "./checkbox-group": {
+      "react-native": {
+        "types": "./build/native/components/checkbox-group/index.native.d.ts",
+        "import": "./build/native/components/checkbox-group/index.native.js",
+        "default": "./build/native/components/checkbox-group/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/checkbox-group/index.web.d.ts",
+        "import": "./build/web/components/checkbox-group/index.web.js",
+        "default": "./build/web/components/checkbox-group/index.web.js"
+      },
+      "types": "./build/web/components/checkbox-group/index.web.d.ts",
+      "import": "./build/web/components/checkbox-group/index.web.js",
+      "default": "./build/web/components/checkbox-group/index.web.js"
+    },
+    "./switch-group": {
+      "react-native": {
+        "types": "./build/native/components/switch-group/index.native.d.ts",
+        "import": "./build/native/components/switch-group/index.native.js",
+        "default": "./build/native/components/switch-group/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/switch-group/index.web.d.ts",
+        "import": "./build/web/components/switch-group/index.web.js",
+        "default": "./build/web/components/switch-group/index.web.js"
+      },
+      "types": "./build/web/components/switch-group/index.web.d.ts",
+      "import": "./build/web/components/switch-group/index.web.js",
+      "default": "./build/web/components/switch-group/index.web.js"
+    },
+    "./number-field": {
+      "react-native": {
+        "types": "./build/native/components/number-field/index.native.d.ts",
+        "import": "./build/native/components/number-field/index.native.js",
+        "default": "./build/native/components/number-field/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/number-field/index.web.d.ts",
+        "import": "./build/web/components/number-field/index.web.js",
+        "default": "./build/web/components/number-field/index.web.js"
+      },
+      "types": "./build/web/components/number-field/index.web.d.ts",
+      "import": "./build/web/components/number-field/index.web.js",
+      "default": "./build/web/components/number-field/index.web.js"
+    },
+    "./drawer": {
+      "react-native": {
+        "types": "./build/native/components/drawer/index.native.d.ts",
+        "import": "./build/native/components/drawer/index.native.js",
+        "default": "./build/native/components/drawer/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/drawer/index.web.d.ts",
+        "import": "./build/web/components/drawer/index.web.js",
+        "default": "./build/web/components/drawer/index.web.js"
+      },
+      "types": "./build/web/components/drawer/index.web.d.ts",
+      "import": "./build/web/components/drawer/index.web.js",
+      "default": "./build/web/components/drawer/index.web.js"
+    },
+    "./sheet": {
+      "react-native": {
+        "types": "./build/native/components/sheet/index.native.d.ts",
+        "import": "./build/native/components/sheet/index.native.js",
+        "default": "./build/native/components/sheet/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/sheet/index.web.d.ts",
+        "import": "./build/web/components/sheet/index.web.js",
+        "default": "./build/web/components/sheet/index.web.js"
+      },
+      "types": "./build/web/components/sheet/index.web.d.ts",
+      "import": "./build/web/components/sheet/index.web.js",
+      "default": "./build/web/components/sheet/index.web.js"
+    },
+    "./bottom-sheet": {
+      "react-native": {
+        "types": "./build/native/components/bottom-sheet/index.native.d.ts",
+        "import": "./build/native/components/bottom-sheet/index.native.js",
+        "default": "./build/native/components/bottom-sheet/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/bottom-sheet/index.web.d.ts",
+        "import": "./build/web/components/bottom-sheet/index.web.js",
+        "default": "./build/web/components/bottom-sheet/index.web.js"
+      },
+      "types": "./build/web/components/bottom-sheet/index.web.d.ts",
+      "import": "./build/web/components/bottom-sheet/index.web.js",
+      "default": "./build/web/components/bottom-sheet/index.web.js"
+    },
+    "./list-box": {
+      "react-native": {
+        "types": "./build/native/components/list-box/index.native.d.ts",
+        "import": "./build/native/components/list-box/index.native.js",
+        "default": "./build/native/components/list-box/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/list-box/index.web.d.ts",
+        "import": "./build/web/components/list-box/index.web.js",
+        "default": "./build/web/components/list-box/index.web.js"
+      },
+      "types": "./build/web/components/list-box/index.web.d.ts",
+      "import": "./build/web/components/list-box/index.web.js",
+      "default": "./build/web/components/list-box/index.web.js"
+    },
+    "./combo-box": {
+      "react-native": {
+        "types": "./build/native/components/combo-box/index.native.d.ts",
+        "import": "./build/native/components/combo-box/index.native.js",
+        "default": "./build/native/components/combo-box/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/combo-box/index.web.d.ts",
+        "import": "./build/web/components/combo-box/index.web.js",
+        "default": "./build/web/components/combo-box/index.web.js"
+      },
+      "types": "./build/web/components/combo-box/index.web.d.ts",
+      "import": "./build/web/components/combo-box/index.web.js",
+      "default": "./build/web/components/combo-box/index.web.js"
+    },
+    "./autocomplete": {
+      "react-native": {
+        "types": "./build/native/components/autocomplete/index.native.d.ts",
+        "import": "./build/native/components/autocomplete/index.native.js",
+        "default": "./build/native/components/autocomplete/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/autocomplete/index.web.d.ts",
+        "import": "./build/web/components/autocomplete/index.web.js",
+        "default": "./build/web/components/autocomplete/index.web.js"
+      },
+      "types": "./build/web/components/autocomplete/index.web.d.ts",
+      "import": "./build/web/components/autocomplete/index.web.js",
+      "default": "./build/web/components/autocomplete/index.web.js"
+    },
+    "./table": {
+      "react-native": {
+        "types": "./build/native/components/table/index.native.d.ts",
+        "import": "./build/native/components/table/index.native.js",
+        "default": "./build/native/components/table/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/table/index.web.d.ts",
+        "import": "./build/web/components/table/index.web.js",
+        "default": "./build/web/components/table/index.web.js"
+      },
+      "types": "./build/web/components/table/index.web.d.ts",
+      "import": "./build/web/components/table/index.web.js",
+      "default": "./build/web/components/table/index.web.js"
+    },
+    "./calendar": {
+      "react-native": {
+        "types": "./build/native/components/calendar/index.native.d.ts",
+        "import": "./build/native/components/calendar/index.native.js",
+        "default": "./build/native/components/calendar/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/calendar/index.web.d.ts",
+        "import": "./build/web/components/calendar/index.web.js",
+        "default": "./build/web/components/calendar/index.web.js"
+      },
+      "types": "./build/web/components/calendar/index.web.d.ts",
+      "import": "./build/web/components/calendar/index.web.js",
+      "default": "./build/web/components/calendar/index.web.js"
+    },
+    "./range-calendar": {
+      "react-native": {
+        "types": "./build/native/components/range-calendar/index.native.d.ts",
+        "import": "./build/native/components/range-calendar/index.native.js",
+        "default": "./build/native/components/range-calendar/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/range-calendar/index.web.d.ts",
+        "import": "./build/web/components/range-calendar/index.web.js",
+        "default": "./build/web/components/range-calendar/index.web.js"
+      },
+      "types": "./build/web/components/range-calendar/index.web.d.ts",
+      "import": "./build/web/components/range-calendar/index.web.js",
+      "default": "./build/web/components/range-calendar/index.web.js"
+    },
+    "./date-field": {
+      "react-native": {
+        "types": "./build/native/components/date-field/index.native.d.ts",
+        "import": "./build/native/components/date-field/index.native.js",
+        "default": "./build/native/components/date-field/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/date-field/index.web.d.ts",
+        "import": "./build/web/components/date-field/index.web.js",
+        "default": "./build/web/components/date-field/index.web.js"
+      },
+      "types": "./build/web/components/date-field/index.web.d.ts",
+      "import": "./build/web/components/date-field/index.web.js",
+      "default": "./build/web/components/date-field/index.web.js"
+    },
+    "./time-field": {
+      "react-native": {
+        "types": "./build/native/components/time-field/index.native.d.ts",
+        "import": "./build/native/components/time-field/index.native.js",
+        "default": "./build/native/components/time-field/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/time-field/index.web.d.ts",
+        "import": "./build/web/components/time-field/index.web.js",
+        "default": "./build/web/components/time-field/index.web.js"
+      },
+      "types": "./build/web/components/time-field/index.web.d.ts",
+      "import": "./build/web/components/time-field/index.web.js",
+      "default": "./build/web/components/time-field/index.web.js"
+    },
+    "./date-picker": {
+      "react-native": {
+        "types": "./build/native/components/date-picker/index.native.d.ts",
+        "import": "./build/native/components/date-picker/index.native.js",
+        "default": "./build/native/components/date-picker/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/date-picker/index.web.d.ts",
+        "import": "./build/web/components/date-picker/index.web.js",
+        "default": "./build/web/components/date-picker/index.web.js"
+      },
+      "types": "./build/web/components/date-picker/index.web.d.ts",
+      "import": "./build/web/components/date-picker/index.web.js",
+      "default": "./build/web/components/date-picker/index.web.js"
+    },
+    "./date-range-picker": {
+      "react-native": {
+        "types": "./build/native/components/date-range-picker/index.native.d.ts",
+        "import": "./build/native/components/date-range-picker/index.native.js",
+        "default": "./build/native/components/date-range-picker/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/date-range-picker/index.web.d.ts",
+        "import": "./build/web/components/date-range-picker/index.web.js",
+        "default": "./build/web/components/date-range-picker/index.web.js"
+      },
+      "types": "./build/web/components/date-range-picker/index.web.d.ts",
+      "import": "./build/web/components/date-range-picker/index.web.js",
+      "default": "./build/web/components/date-range-picker/index.web.js"
+    },
+    "./color-area": {
+      "react-native": {
+        "types": "./build/native/components/color-area/index.native.d.ts",
+        "import": "./build/native/components/color-area/index.native.js",
+        "default": "./build/native/components/color-area/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/color-area/index.web.d.ts",
+        "import": "./build/web/components/color-area/index.web.js",
+        "default": "./build/web/components/color-area/index.web.js"
+      },
+      "types": "./build/web/components/color-area/index.web.d.ts",
+      "import": "./build/web/components/color-area/index.web.js",
+      "default": "./build/web/components/color-area/index.web.js"
+    },
+    "./color-slider": {
+      "react-native": {
+        "types": "./build/native/components/color-slider/index.native.d.ts",
+        "import": "./build/native/components/color-slider/index.native.js",
+        "default": "./build/native/components/color-slider/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/color-slider/index.web.d.ts",
+        "import": "./build/web/components/color-slider/index.web.js",
+        "default": "./build/web/components/color-slider/index.web.js"
+      },
+      "types": "./build/web/components/color-slider/index.web.d.ts",
+      "import": "./build/web/components/color-slider/index.web.js",
+      "default": "./build/web/components/color-slider/index.web.js"
+    },
+    "./color-swatch": {
+      "react-native": {
+        "types": "./build/native/components/color-swatch/index.native.d.ts",
+        "import": "./build/native/components/color-swatch/index.native.js",
+        "default": "./build/native/components/color-swatch/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/color-swatch/index.web.d.ts",
+        "import": "./build/web/components/color-swatch/index.web.js",
+        "default": "./build/web/components/color-swatch/index.web.js"
+      },
+      "types": "./build/web/components/color-swatch/index.web.d.ts",
+      "import": "./build/web/components/color-swatch/index.web.js",
+      "default": "./build/web/components/color-swatch/index.web.js"
+    },
+    "./color-swatch-picker": {
+      "react-native": {
+        "types": "./build/native/components/color-swatch-picker/index.native.d.ts",
+        "import": "./build/native/components/color-swatch-picker/index.native.js",
+        "default": "./build/native/components/color-swatch-picker/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/color-swatch-picker/index.web.d.ts",
+        "import": "./build/web/components/color-swatch-picker/index.web.js",
+        "default": "./build/web/components/color-swatch-picker/index.web.js"
+      },
+      "types": "./build/web/components/color-swatch-picker/index.web.d.ts",
+      "import": "./build/web/components/color-swatch-picker/index.web.js",
+      "default": "./build/web/components/color-swatch-picker/index.web.js"
+    },
+    "./color-picker": {
+      "react-native": {
+        "types": "./build/native/components/color-picker/index.native.d.ts",
+        "import": "./build/native/components/color-picker/index.native.js",
+        "default": "./build/native/components/color-picker/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/color-picker/index.web.d.ts",
+        "import": "./build/web/components/color-picker/index.web.js",
+        "default": "./build/web/components/color-picker/index.web.js"
+      },
+      "types": "./build/web/components/color-picker/index.web.d.ts",
+      "import": "./build/web/components/color-picker/index.web.js",
+      "default": "./build/web/components/color-picker/index.web.js"
+    },
+    "./color-field": {
+      "react-native": {
+        "types": "./build/native/components/color-field/index.native.d.ts",
+        "import": "./build/native/components/color-field/index.native.js",
+        "default": "./build/native/components/color-field/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/color-field/index.web.d.ts",
+        "import": "./build/web/components/color-field/index.web.js",
+        "default": "./build/web/components/color-field/index.web.js"
+      },
+      "types": "./build/web/components/color-field/index.web.d.ts",
+      "import": "./build/web/components/color-field/index.web.js",
+      "default": "./build/web/components/color-field/index.web.js"
     }
   },
   "sideEffects": [

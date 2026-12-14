@@ -1,0 +1,68 @@
+import { tv } from '../../primitives/native/helpers/external/utils/cn.js';
+
+const solid = {
+  default: { root: 'bg-default', label: 'text-default-foreground' },
+  accent: { root: 'bg-accent', label: 'text-accent-foreground' },
+  success: { root: 'bg-success', label: 'text-success-foreground' },
+  warning: { root: 'bg-warning', label: 'text-warning-foreground' },
+  danger: { root: 'bg-danger', label: 'text-danger-foreground' },
+} as const;
+const soft = {
+  default: { root: 'bg-default-soft', label: 'text-default-soft-foreground' },
+  accent: { root: 'bg-accent-soft', label: 'text-accent-soft-foreground' },
+  success: { root: 'bg-success-soft', label: 'text-success-soft-foreground' },
+  warning: { root: 'bg-warning-soft', label: 'text-warning-soft-foreground' },
+  danger: { root: 'bg-danger-soft', label: 'text-danger-soft-foreground' },
+} as const;
+const colors = ['default', 'accent', 'success', 'warning', 'danger'] as const;
+
+export const badgeStyles = tv({
+  slots: {
+    root: 'absolute shrink-0 flex-row items-center justify-center gap-0.5 border border-background',
+    label: 'px-0.5 font-medium',
+  },
+  variants: {
+    size: {
+      sm: { root: 'min-h-4 min-w-4 rounded-xl', label: 'text-[10px] leading-[13px]' },
+      md: { root: 'min-h-7 min-w-7 rounded-3xl', label: 'text-xs leading-[16px]' },
+      lg: { root: 'min-h-8 min-w-8 rounded-2xl', label: 'text-sm leading-[20px]' },
+    },
+    variant: { primary: '', secondary: '', soft: '' },
+    color: { default: '', accent: '', success: '', warning: '', danger: '' },
+  },
+  compoundVariants: colors.flatMap((color) => [
+    { variant: 'primary' as const, color, class: solid[color] },
+    { variant: 'soft' as const, color, class: soft[color] },
+    {
+      variant: 'secondary' as const,
+      color,
+      class: {
+        root: 'bg-default',
+        label: color === 'default' ? 'text-default-foreground' : soft[color].label,
+      },
+    },
+  ]),
+  defaultVariants: { size: 'md', variant: 'primary', color: 'default' },
+});
+
+export interface BadgeOffset {
+  top?: 0;
+  bottom?: 0;
+  left?: 0;
+  right?: 0;
+  transform: [{ translateX: `${number}%` }, { translateY: `${number}%` }];
+}
+
+/** Anchors to a physical corner; React Native swaps left and right in mirrored layouts. */
+export function badgeOffset(
+  placement: 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left',
+  isMirrored: boolean
+): BadgeOffset {
+  const isTop = placement.startsWith('top');
+  const isRight = placement.endsWith('right');
+  return {
+    ...(isTop ? { top: 0 } : { bottom: 0 }),
+    ...(isRight !== isMirrored ? { right: 0 } : { left: 0 }),
+    transform: [{ translateX: isRight ? '25%' : '-25%' }, { translateY: isTop ? '-25%' : '25%' }],
+  };
+}

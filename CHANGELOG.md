@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Added `parseColor`, `formatColor`, and the `HsbaColor` type for the color components.
+- Added 47 components on web and native, completing the HeroUI React 3.2.9 and HeroUI Native 1.1.2 inventories: AlertDialog, Autocomplete, AvatarGroup, Badge, BottomSheet, Breadcrumbs, ButtonGroup, Calendar, CheckboxGroup, ColorArea, ColorField, ColorPicker, ColorSlider, ColorSwatch, ColorSwatchPicker, ComboBox, ControlField, DateField, DatePicker, DateRangePicker, Disclosure, DisclosureGroup, Drawer, Dropdown, EmptyState, ErrorMessage, Fieldset, Form, Header, Kbd, ListBox, ListGroup, Meter, Modal, NumberField, Pagination, ProgressBar, ProgressCircle, RangeCalendar, Sheet, SwitchGroup, Table, TimeField, ToggleButton, ToggleButtonGroup, Toolbar, and Tooltip. Each has one shared contract, root and subpath exports, typed platform props, refs, and gallery previews. Platforms without an upstream implementation use one authored in this package to match the other side's sizes, tokens, and behavior.
 - Added Markdown code-block layout options on web and native: `showLineNumbers` (default `true`) shows a line-number gutter and `wrapCodeLines` (default `false`) wraps long lines instead of scrolling them. Custom `renderCodeBlock` and `renderMermaid` hooks receive both values through the new `MarkdownCodeBlockPresentation`, and the new `codeLineNumber` class-name slot styles the gutter, which defaults to the `--color-border-tertiary` token.
 - Added Link for destination navigation with a required `href`, shared disabled state, accessible name, `onNavigate` router integration, and `onNavigationError`, plus root/subpath exports, typed platform props, and refs. Web uses the pinned React Link and scopes `onNavigate` to a React Aria router; native uses the pinned LinkButton with link semantics and React Native `Linking`.
 - Added SkeletonGroup with a shared `isLoading` and `isSkeletonOnly` root, Items that inherit the nearest group's loading state, root/subpath exports, typed platform props, and web refs. Native promotes the pinned HeroUI Native SkeletonGroup; web is a package-authored provider over Skeleton.
@@ -26,6 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Button now inherits `variant`, `size`, `isDisabled`, and `fullWidth` from a surrounding ButtonGroup, Avatar inherits `size` and `color` from AvatarGroup, and native Separator takes its orientation from Toolbar. Explicit props still win, and nothing changes outside those groups.
 - Markdown code blocks no longer have a header or language caption. An always-visible Copy icon stays at the top right instead, and the `codeHeader` class-name slot is removed; style the button with `copyButton`.
 - The Markdown `table` class-name slot now styles the outer container on web, matching native, instead of the `<table>` element.
 - Default Markdown code blocks now show line numbers. Pass `showLineNumbers={false}` to restore the previous gutterless layout; copied code is unchanged.
@@ -54,6 +57,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- Fixed Table horizontal scrolling looking unscrollable: web now draws a thin scrollbar on hover, keyboard focus, or touch devices, matching Markdown tables. The primary variant's inner card radius now equals the outer radius minus its padding on web and native. Viewport clipping and measured body-start corner masks keep all visible card corners rounded while the content scrolls, including beneath variable-height headers. The secondary header now paints its rounded background at the viewport edges on both platforms so its right corners remain visible during horizontal overflow.
+- Fixed native range selection crossing unavailable days more than two years from its anchor, stale pending anchors after external value changes, and year navigation displaying months outside date bounds. Disabled calendars now also disable year selection.
+- Fixed native Drawer and Sheet close actions and sheet parts losing their contexts inside portals, stale DateRangePicker drafts after controlled resets, calendar and era loss when adding date precision, and color alpha rounding during parsing and web conversion.
 - Fixed web PressableFeedback overlay positioning and clipping previously gated behind native stylesheet imports. Added distinct configurable hover and pressed overlays, independent Ripple hover feedback, and a pointer-origin ripple with size-aware expansion, independent opacity animations, overlapping rapid taps, minimum press visibility, graceful release and cancellation fades, and reduced-motion support. Native behavior and the compound React API are unchanged.
 - Fixed web accent toast icons retaining the default foreground by matching the title's accent color, filling an omission in the pinned React styles.
 - Restored the complete pinned HeroUI React CSS and original web slot classes across components, including default browser tokens, animation utilities/keyframes, state styles, accordion expansion, tabs, switches, overlays, toast stacking, and skeleton shimmer. Both web-capable stylesheet entries include these styles; Native component rules are gated out of the browser. `tw-animate-css` is now a shipped dependency.
