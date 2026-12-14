@@ -384,6 +384,14 @@
       ]
     },
     {
+      "local": "src/primitives/native/components/markdown/lib/spacing.ts",
+      "kind": "authored",
+      "sources": [],
+      "transformations": [
+        "Applies native Markdown spacing based on adjacent blocks and list nesting."
+      ]
+    },
+    {
       "local": "src/primitives/native/components/markdown/lib/table.tsx",
       "kind": "authored",
       "sources": [],
