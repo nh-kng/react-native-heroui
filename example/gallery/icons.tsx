@@ -1,9 +1,10 @@
 import Svg, { Path } from 'react-native-svg';
 import { useCSSVariable } from 'uniwind';
 
-type IconName = 'menu' | 'close' | 'search' | 'arrow-left' | 'arrow-right' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'chevron-down' | 'copy' | 'check' | 'globe' | 'arrow-up-right' | 'code' | 'diagram';
+type IconName = 'brand' | 'menu' | 'close' | 'search' | 'arrow-left' | 'arrow-right' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'chevron-down' | 'copy' | 'check' | 'globe' | 'arrow-up-right' | 'code' | 'diagram';
 
 const paths: Record<IconName, string> = {
+  brand: 'M20 35.9116V78.9366C20 80.9702 21.0468 82.8599 22.7689 83.9354L52.1434 102.279C56.0579 104.723 61.1281 101.903 61.1281 97.2801V61.1142C61.1281 59.0335 62.2235 57.1071 64.0098 56.0467L81.9281 45.4096V138.101C81.9281 142.708 86.9678 145.531 90.8833 143.118L121.202 124.432C122.941 123.36 124 121.461 124 119.415V30.4047C124 25.8203 119.004 22.9935 115.088 25.3615L81.9281 45.4096V5.89883C81.9281 1.32685 76.9566 -1.50179 73.0394 0.841368L22.8649 30.8541C21.0882 31.9169 20 33.8378 20 35.9116Z',
   menu: 'M4 7h16M4 12h16M4 17h16',
   search: 'M16 16l4 4M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z',
   'arrow-left': 'M20 12H4m7 7-7-7 7-7',
@@ -31,12 +32,13 @@ export function Icon({
   tone?: 'foreground' | 'muted';
 }) {
   const color = useCSSVariable(tone === 'muted' ? '--color-muted' : '--color-foreground');
+  const resolvedColor = typeof color === 'string' ? color : 'currentColor';
   return (
-    <Svg viewBox="0 0 24 24" width={size} height={size} pointerEvents="none">
+    <Svg viewBox={name === 'brand' ? '-8 -8 160 160' : '0 0 24 24'} width={size} height={size} pointerEvents="none">
       <Path
         d={paths[name]}
-        fill="none"
-        stroke={typeof color === 'string' ? color : 'currentColor'}
+        fill={name === 'brand' ? resolvedColor : 'none'}
+        stroke={name === 'brand' ? 'none' : resolvedColor}
         strokeWidth={2}
         strokeLinecap="round"
         strokeLinejoin="round"

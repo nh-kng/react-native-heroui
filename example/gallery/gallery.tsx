@@ -35,6 +35,7 @@ const MarkdownTopicExamples = lazy(async () => ({
 }));
 const XL = 1280;
 const MAIN_WIDTH = 892;
+const GUIDE_WIDTH = 720;
 const TOC_WIDTH = 228;
 
 function upstreamUrl(page: PageId) {
@@ -64,6 +65,7 @@ export default function DocsPage({
   const { width } = useWindowDimensions();
   const isMd = width >= SIDEBAR_BREAKPOINT;
   const isXl = width >= XL;
+  const isReadingGuide = page.kind === 'guide' && page.id !== 'chat' && page.id !== 'all-components';
   const theme = useGalleryTheme();
   const pagePadding = { paddingHorizontal: isMd ? 40 : 16, paddingTop: isMd ? 40 : 24 };
   const scrollRef = useRef<ScrollView>(null);
@@ -178,7 +180,10 @@ export default function DocsPage({
         scrollEventThrottle={32}
         onScroll={isXl ? onScroll : undefined}
         onContentSizeChange={isXl ? measure : undefined}>
-        <View ref={contentRef} collapsable={!isXl} style={[styles.main, pagePadding]}>
+        <View
+          ref={contentRef}
+          collapsable={!isXl}
+          style={[styles.main, isReadingGuide && styles.guide, pagePadding]}>
           {isXl ? <TocProvider registry={registry}>{content}</TocProvider> : content}
         </View>
       </ScrollView>
@@ -217,6 +222,7 @@ const styles = StyleSheet.create({
   body: { flex: 1, flexDirection: 'row', minHeight: 0 },
   scrollContent: { flexGrow: 1 },
   main: { width: '100%', maxWidth: MAIN_WIDTH, alignSelf: 'center', paddingBottom: 64 },
+  guide: { maxWidth: GUIDE_WIDTH },
 });
 
 function SectionSpacing() {

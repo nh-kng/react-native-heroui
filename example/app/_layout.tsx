@@ -42,6 +42,7 @@ function GalleryNavigator() {
   const pathname = usePathname();
   const { theme } = useUniwind();
   const background = useCSSVariable('--color-background');
+  const border = useCSSVariable('--color-border');
   const compact = width < SIDEBAR_BREAKPOINT;
 
   return (
@@ -57,6 +58,7 @@ function GalleryNavigator() {
           drawerStyle: {
             width: compact ? Math.min(320, width - 48) : SIDEBAR_WIDTH,
             backgroundColor: 'transparent',
+            borderRightColor: typeof border === 'string' ? border : 'transparent',
           },
           sceneStyle: {
             backgroundColor: typeof background === 'string' ? background : 'transparent',

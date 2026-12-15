@@ -24,6 +24,7 @@ const navigationItemHeight = Platform.OS === 'web' ? 'h-9 md:h-8' : 'h-11';
 function Wordmark({ compact = false }: { compact?: boolean }) {
   return (
     <View className="min-w-0 flex-1 flex-row items-center gap-2">
+      <Icon name="brand" size={24} />
       <Typography.Paragraph weight="semibold">HeroUI</Typography.Paragraph>
       {!compact && (
         <View className="rounded-full bg-background-secondary px-2 py-0.5">
@@ -62,7 +63,6 @@ export function GalleryHeader({ navigation }: DrawerHeaderProps) {
   const { width } = useWindowDimensions();
   const router = useRouter();
   const pathname = usePathname();
-  const theme = useGalleryTheme();
   const compact = width < SIDEBAR_BREAKPOINT;
   const searching = pathname === '/search';
   const showBack = searching || (compact && pathname !== '/' && pathname !== '/components');
@@ -74,7 +74,7 @@ export function GalleryHeader({ navigation }: DrawerHeaderProps) {
   return (
     <StyledSafeAreaView edges={['top']} className="bg-background">
       <View
-        className={`flex-row items-center gap-3 border-b border-separator px-4 ${compact ? 'h-14' : 'h-16'}`}>
+        className={`flex-row items-center gap-3 border-b border-border/60 px-4 ${compact ? 'h-14' : 'h-16 md:px-8'}`}>
         {showBack ? (
           <IconButton icon="arrow-left" label="Go back" onPress={goBack} />
         ) : (
@@ -94,7 +94,6 @@ export function GalleryHeader({ navigation }: DrawerHeaderProps) {
             onPress={() => router.push({ pathname: '/search', params: { from: pathname } })}
           />
         )}
-        {!compact && <AppearanceControl {...theme} className="w-56" />}
       </View>
     </StyledSafeAreaView>
   );
@@ -110,10 +109,10 @@ export function GalleryDrawer({ navigation }: DrawerContentComponentProps) {
 
   return (
     <StyledSafeAreaView className="flex-1 bg-background" edges={['top']}>
-      <View className="h-14 flex-row items-center gap-2 border-b border-separator px-4">
-        <Typography.Heading type="h3" className="flex-1">
+      <View className="h-14 flex-row items-center gap-2 border-b border-border/60 px-5 md:h-16">
+        <Typography.Paragraph weight="medium" color="muted" className="flex-1">
           Browse
-        </Typography.Heading>
+        </Typography.Paragraph>
         {compact && (
           <IconButton
             icon="close"
@@ -129,11 +128,9 @@ export function GalleryDrawer({ navigation }: DrawerContentComponentProps) {
           if (pagePath(page) !== pathname) router.push(pagePath(page));
         }}
       />
-      {compact && (
-        <View className="border-t border-separator p-4">
-          <AppearanceControl {...theme} className="w-full" />
-        </View>
-      )}
+      <View className="border-t border-border/60 p-4">
+        <AppearanceControl {...theme} className="w-full" />
+      </View>
     </StyledSafeAreaView>
   );
 }
@@ -223,11 +220,12 @@ function Navigation({
         renderItem={({ item }) => {
           if (item.type !== 'page') {
             return (
-              <View className={item.type === 'section' ? 'px-2 pb-1 pt-4' : 'px-2 pb-1 pt-3'}>
+              <View className={item.type === 'section' ? 'px-2 pb-2 pt-6' : 'px-2 pb-1 pt-3'}>
                 <Typography.Paragraph
-                  type="body-sm"
-                  color="muted"
-                  weight={item.type === 'section' ? 'medium' : 'normal'}>
+                  type={item.type === 'section' ? 'body-xs' : 'body-sm'}
+                  color={item.type === 'section' ? 'default' : 'muted'}
+                  weight={item.type === 'section' ? 'semibold' : 'normal'}
+                  className={item.type === 'section' ? 'uppercase tracking-wider' : undefined}>
                   {item.title}
                 </Typography.Paragraph>
               </View>
@@ -239,9 +237,12 @@ function Navigation({
               nativeProps={{ 'aria-selected': active }}
               webProps={{ 'aria-current': active ? 'page' : undefined }}
               onPress={() => onSelect(item.page)}
-              className={`w-full ${navigationItemHeight} justify-center rounded-lg px-2 ${active ? 'bg-default' : ''}`}>
+              className={`w-full ${navigationItemHeight} justify-center rounded-lg px-2 ${active ? 'bg-accent-soft' : ''}`}>
               <PressableFeedback.Highlight />
-              <Typography.Paragraph type="body-sm" weight={active ? 'medium' : 'normal'}>
+              <Typography.Paragraph
+                type="body-sm"
+                className={active ? 'text-accent-soft-foreground' : 'text-foreground'}
+                weight={active ? 'medium' : 'normal'}>
                 {pageTitle(item.page)}
               </Typography.Paragraph>
             </PressableFeedback>

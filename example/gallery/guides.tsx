@@ -23,13 +23,18 @@ interface Guide {
   sections: Section[];
 }
 
+const guideProse = {
+  paragraph: 'font-normal leading-7 text-foreground/80',
+  listItem: 'font-normal leading-7 text-foreground/80',
+};
+
 function Sections({ sections, ...theme }: { sections: Section[] } & ThemeControlsProps) {
   return (
     <>
       {sections.map(({ title, body, level = 2, Extra }) => (
-        <View key={title} className="gap-4">
-          <DocsHeading level={level}>{title}</DocsHeading>
-          {body ? <Markdown renderCodeBlock={renderHighlightedCodeBlock}>{body.trim()}</Markdown> : null}
+        <View key={title} className="gap-3">
+          <DocsHeading level={level} className="pt-0">{title}</DocsHeading>
+          {body ? <Markdown classNames={guideProse} renderCodeBlock={renderHighlightedCodeBlock}>{body.trim()}</Markdown> : null}
           {Extra ? <Extra {...theme} /> : null}
         </View>
       ))}
@@ -386,9 +391,9 @@ export function GuidePage({ id, ...theme }: { id: Exclude<GuideId, 'all-componen
   if (id === 'chat') return <ChatDemo />;
   const guide = guides[id];
   return (
-    <>
-      {guide.intro ? <Markdown renderCodeBlock={renderHighlightedCodeBlock}>{guide.intro.trim()}</Markdown> : null}
+    <View className="gap-8">
+      {guide.intro ? <Markdown classNames={guideProse} renderCodeBlock={renderHighlightedCodeBlock}>{guide.intro.trim()}</Markdown> : null}
       <Sections sections={guide.sections} {...theme} />
-    </>
+    </View>
   );
 }

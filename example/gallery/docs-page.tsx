@@ -55,13 +55,13 @@ export function TocProvider({ registry, children }: { registry: TocRegistry; chi
 }
 
 /** Section heading that registers itself with the page's table of contents. */
-export function DocsHeading({ level, children }: { level: 2 | 3; children: string }) {
+export function DocsHeading({ level, children, className }: { level: 2 | 3; children: string; className?: string }) {
   const registry = useContext(TocContext);
   const id = useId();
   const ref = useRef<HostView>(null);
   useEffect(() => registry?.register({ id, title: children, level, ref }), [registry, id, children, level]);
   return (
-    <View ref={ref} collapsable={false} className={level === 2 ? 'pt-4' : 'pt-2'}>
+    <View ref={ref} collapsable={false} className={className ?? (level === 2 ? 'pt-4' : 'pt-2')}>
       <Typography.Heading type={level === 2 ? 'h2' : 'h3'}>{children}</Typography.Heading>
     </View>
   );
