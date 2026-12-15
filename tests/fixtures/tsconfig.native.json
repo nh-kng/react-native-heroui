@@ -23,6 +23,7 @@
     "./link.native.tsx",
     "./expanded-contracts.tsx",
     "./expanded.native.tsx",
-    "./chat.tsx"
+    "./chat.tsx",
+    "./voice.native.ts"
   ]
 }

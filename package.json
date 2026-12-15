@@ -136,6 +136,17 @@
       "import": "./build/web/components/chat/index.web.js",
       "default": "./build/web/components/chat/index.web.js"
     },
+    "./voice": {
+      "react-native": null,
+      "browser": {
+        "types": "./build/web/components/voice/index.web.d.ts",
+        "import": "./build/web/components/voice/index.web.js",
+        "default": "./build/web/components/voice/index.web.js"
+      },
+      "types": "./build/web/components/voice/index.web.d.ts",
+      "import": "./build/web/components/voice/index.web.js",
+      "default": "./build/web/components/voice/index.web.js"
+    },
     "./button": {
       "react-native": {
         "types": "./build/native/components/button/index.native.d.ts",

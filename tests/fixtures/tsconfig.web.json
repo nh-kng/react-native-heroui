@@ -23,6 +23,7 @@
     "./link.web.tsx",
     "./expanded-contracts.tsx",
     "./expanded.web.tsx",
-    "./chat.tsx"
+    "./chat.tsx",
+    "./voice.web.tsx"
   ]
 }

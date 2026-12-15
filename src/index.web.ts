@@ -99,3 +99,4 @@ export * from './components/color-swatch-picker/index.web.js';
 export * from './components/color-picker/index.web.js';
 export * from './components/color-field/index.web.js';
 export * from './components/chat/index.web.js';
+export * from './components/voice/index.web.js';
