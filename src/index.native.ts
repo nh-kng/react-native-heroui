@@ -98,3 +98,4 @@ export * from './components/color-swatch/index.native.js';
 export * from './components/color-swatch-picker/index.native.js';
 export * from './components/color-picker/index.native.js';
 export * from './components/color-field/index.native.js';
+export * from './components/chat/index.native.js';

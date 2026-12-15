@@ -178,7 +178,7 @@ function MarkdownListItem({ node, className, children, ...props }: ElementProps)
   );
 }
 
-function CodeBlock({
+export function CodeBlock({
   context,
   options,
 }: {

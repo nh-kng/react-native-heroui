@@ -22,6 +22,7 @@
     "./skeleton-group.web.tsx",
     "./link.web.tsx",
     "./expanded-contracts.tsx",
-    "./expanded.web.tsx"
+    "./expanded.web.tsx",
+    "./chat.tsx"
   ]
 }

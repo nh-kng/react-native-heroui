@@ -121,6 +121,21 @@
       "import": "./build/web/index.web.js",
       "default": "./build/web/index.web.js"
     },
+    "./chat": {
+      "react-native": {
+        "types": "./build/native/components/chat/index.native.d.ts",
+        "import": "./build/native/components/chat/index.native.js",
+        "default": "./build/native/components/chat/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/chat/index.web.d.ts",
+        "import": "./build/web/components/chat/index.web.js",
+        "default": "./build/web/components/chat/index.web.js"
+      },
+      "types": "./build/web/components/chat/index.web.d.ts",
+      "import": "./build/web/components/chat/index.web.js",
+      "default": "./build/web/components/chat/index.web.js"
+    },
     "./button": {
       "react-native": {
         "types": "./build/native/components/button/index.native.d.ts",

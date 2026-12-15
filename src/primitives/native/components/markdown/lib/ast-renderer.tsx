@@ -39,7 +39,7 @@ import type { HeadingType } from '../../../../../components/typography/typograph
 import { Typography } from '../../../../../components/typography/typography.native.js';
 import type { ASTNode } from '../markdown.types.js';
 
-function CodeBlock({
+export function CodeBlock({
   context,
   options,
 }: {

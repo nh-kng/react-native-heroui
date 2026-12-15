@@ -22,6 +22,7 @@
     "./skeleton-group.native.tsx",
     "./link.native.tsx",
     "./expanded-contracts.tsx",
-    "./expanded.native.tsx"
+    "./expanded.native.tsx",
+    "./chat.tsx"
   ]
 }
