@@ -2,6 +2,8 @@
 
 Source-owned React components based on pinned HeroUI React and Native implementations. The package includes all 31 shared HeroUI component families, 47 further components that complete both HeroUI inventories, PressableFeedback, LoadingText, SegmentedControl, SkeletonGroup, Link, a theme and toast provider, shared contracts, and one semantic styling system for web, iOS, and Android. See the [component API](docs/api/components.md) for the complete surface.
 
+Build chat interfaces on all three platforms and add recording and playback on the web with the [AI chat and voice components](docs/api/chat.md).
+
 ## Install
 
 Install the package and its peer dependencies for the platforms you target. Web implementations use React DOM and React Aria. Native implementations use React Native, Uniwind, and native gesture and animation peers. HeroUI component packages are no longer runtime dependencies.

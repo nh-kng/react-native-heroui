@@ -14,6 +14,7 @@ This index covers package setup, the owned public components, styling, platform 
 - [Components](api/components.md) — props, compound parts, field composition, LoadingText, and refs.
 - [Expanded components](api/expanded-components.md) — overlays, collections, forms, dates, colors, and feedback added to complete both HeroUI inventories.
 - [SegmentedControl](api/segmented-control.md) — single selection, Tabs styling, and an automatic sliding indicator.
+- [AI Chat and web voice](api/chat.md) — conversation, composer, response UI, and browser audio controls.
 - [Markdown](api/markdown.md) — themed defaults, slots, copying, renderer hooks, and platform limitations.
 - [Types](api/types.md) — shared props and platform escape hatches.
 - [Platform support](guides/platform-support.md) — renderers, styles, and verification limits.
