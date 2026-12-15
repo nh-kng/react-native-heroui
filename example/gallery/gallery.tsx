@@ -121,6 +121,15 @@ export default function DocsPage({
       )}
     </View>
   );
+  if (page.kind === 'guide' && page.id === 'chat') {
+    return (
+      <View style={[styles.fill, pagePadding]} className="min-h-0 pb-4">
+        {header}
+        <GuidePage id={page.id} {...theme} />
+      </View>
+    );
+  }
+
   const footer = <FooterNavigation page={page} onSelect={onSelect} />;
 
   if (Platform.OS !== 'web' && !isXl && sections) {

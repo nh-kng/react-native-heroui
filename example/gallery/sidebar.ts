@@ -8,7 +8,8 @@ export type GuideId =
   | 'platform-support'
   | 'colors'
   | 'theming'
-  | 'dark-mode';
+  | 'dark-mode'
+  | 'chat';
 
 export const markdownPages = {
   'code-blocks': {
@@ -68,6 +69,7 @@ export const guideTitles: Record<GuideId, string> = {
   colors: 'Colors',
   theming: 'Theming',
   'dark-mode': 'Dark Mode',
+  chat: 'AI Chat',
 };
 
 /** Component groups follow the HeroUI React documentation sidebar order; package-authored components join the closest category alphabetically. */
@@ -153,6 +155,7 @@ export const sidebar: readonly SidebarSection[] = [
     groups: [
       { title: 'Overview', pages: (['introduction', 'quick-start', 'all-components', 'platform-support'] as const).map(guide) },
       { title: 'Handbook', pages: (['colors', 'theming', 'dark-mode'] as const).map(guide) },
+      { title: 'Examples', pages: [guide('chat')] },
     ],
   },
   {

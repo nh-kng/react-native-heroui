@@ -4,6 +4,7 @@ import { View } from 'react-native';
 
 import { AppearanceControl } from './appearance-control';
 import { DocsHeading } from './docs-page';
+import { ChatDemo } from './examples/chat';
 import { renderHighlightedCodeBlock } from './highlighted-code';
 import type { ThemeControlsProps } from './navigation';
 import { PreviewFrame } from './preview-section';
@@ -346,6 +347,10 @@ Every component accepts \`className\`. Compound parts such as \`Card.Header\` or
       },
     ],
   },
+  chat: {
+    description: 'Send a message, try a sample attachment, or stop a simulated reply.',
+    sections: [],
+  },
   'dark-mode': {
     description: 'Follow the system appearance or force light or dark mode through the provider.',
     sections: [
@@ -378,6 +383,7 @@ Each token has a light and a dark value. When you override tokens, define both \
 };
 
 export function GuidePage({ id, ...theme }: { id: Exclude<GuideId, 'all-components'> } & ThemeControlsProps) {
+  if (id === 'chat') return <ChatDemo />;
   const guide = guides[id];
   return (
     <>
