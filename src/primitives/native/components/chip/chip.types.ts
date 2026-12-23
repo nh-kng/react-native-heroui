@@ -20,7 +20,7 @@ export type ChipVariant = 'primary' | 'secondary' | 'tertiary' | 'soft';
 /**
  * Chip color variants
  */
-export type ChipColor = 'accent' | 'default' | 'success' | 'warning' | 'danger';
+export type ChipColor = 'accent' | 'information' | 'default' | 'success' | 'warning' | 'danger';
 
 /**
  * Props for the main Chip component

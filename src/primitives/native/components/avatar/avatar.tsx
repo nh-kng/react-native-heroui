@@ -232,12 +232,14 @@ const DefaultFallbackIcon: React.FC<{
   const [
     themeColorDefaultForeground,
     themeColorAccent,
+    themeColorInformation,
     themeColorSuccess,
     themeColorWarning,
     themeColorDanger,
   ] = useThemeColor([
     'default-soft-foreground',
     'accent-soft-foreground',
+    'information-soft-foreground',
     'success-soft-foreground',
     'warning-soft-foreground',
     'danger-soft-foreground',
@@ -248,6 +250,7 @@ const DefaultFallbackIcon: React.FC<{
   const defaultIconColorMap: Record<AvatarColor, string> = {
     default: themeColorDefaultForeground,
     accent: themeColorAccent,
+    information: themeColorInformation,
     success: themeColorSuccess,
     warning: themeColorWarning,
     danger: themeColorDanger,

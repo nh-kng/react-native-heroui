@@ -16,6 +16,7 @@ import type { AnimationRoot , AnimationValue } from '../../helpers/internal/type
 export type ToastVariant =
   | 'default'
   | 'accent'
+  | 'information'
   | 'success'
   | 'warning'
   | 'danger';

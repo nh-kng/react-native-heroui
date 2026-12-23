@@ -18,6 +18,7 @@ import { useIsomorphicLayoutEffect } from '../../primitives/web/hooks/use-isomor
 import { cn } from '../../styles/web/index.js';
 import { withPressHandler } from '../shared/press-handler.js';
 import { useControllableValue } from '../shared/use-controllable-value.js';
+import { resolveWebColor } from '../shared/web-color.js';
 
 export type * from './alert-dialog.types.js';
 
@@ -144,8 +145,9 @@ const AlertDialogIcon = forwardRef<AlertDialogIconRef, AlertDialogIconProps>(
     ref
   ) {
     const Target = W.AlertDialog.Icon<'div'>;
+    const web = resolveWebColor('alert-dialog__icon', status, className);
     return (
-      <Target {...webProps} ref={ref} className={className} status={status}>
+      <Target {...webProps} ref={ref} className={web.className} status={web.color}>
         {children}
       </Target>
     );

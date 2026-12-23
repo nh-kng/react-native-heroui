@@ -14,7 +14,7 @@ export interface ProgressBarProps {
   valueLabel?: string;
   /** Number formatting for the value text. Percent formatting uses the filled fraction. Defaults to percent. */
   formatOptions?: Intl.NumberFormatOptions;
-  color?: 'default' | 'accent' | 'success' | 'warning' | 'danger';
+  color?: 'default' | 'accent' | 'information' | 'success' | 'warning' | 'danger';
   size?: 'sm' | 'md' | 'lg';
   accessibilityLabel?: string;
   webProps?: PlatformOptions<

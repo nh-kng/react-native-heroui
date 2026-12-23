@@ -7,6 +7,7 @@ import type {
   ProgressCircleFillCircleProps,
 } from './progress-circle.types.js';
 import * as W from '../../primitives/web/components/progress-circle/index.js';
+import { resolveWebColor } from '../shared/web-color.js';
 
 export type * from './progress-circle.types.js';
 
@@ -31,18 +32,19 @@ const ProgressCircleRoot = forwardRef<ProgressCircleRootRef, ProgressCircleProps
     ref
   ) {
     const Target = W.ProgressCircle;
+    const web = resolveWebColor('progress-circle', color, className);
     return (
       <Target
         {...webProps}
         ref={ref}
-        className={className}
+        className={web.className}
         value={value}
         minValue={minValue}
         maxValue={maxValue}
         isIndeterminate={isIndeterminate}
         valueLabel={valueLabel}
         formatOptions={formatOptions}
-        color={color}
+        color={web.color}
         size={size}
         aria-label={accessibilityLabel}>
         {children}

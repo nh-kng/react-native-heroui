@@ -60,6 +60,10 @@
     background-color: var(--color-accent);
   }
 
+  .chip__root--variant-primary--color-information {
+    background-color: var(--color-information);
+  }
+
   .chip__root--variant-primary--color-default {
     background-color: var(--color-default);
   }
@@ -78,6 +82,10 @@
 
   .chip__root--variant-soft--color-accent {
     background-color: var(--color-accent-soft);
+  }
+
+  .chip__root--variant-soft--color-information {
+    background-color: var(--color-information-soft);
   }
 
   .chip__root--variant-soft--color-default {
@@ -123,6 +131,10 @@
     color: var(--color-accent-foreground);
   }
 
+  .chip__label--variant-primary--color-information {
+    color: var(--color-information-foreground);
+  }
+
   .chip__label--variant-primary--color-default {
     color: var(--color-default-foreground);
   }
@@ -141,6 +153,10 @@
 
   .chip__label--variant-secondary--color-accent {
     color: var(--color-accent-soft-foreground);
+  }
+
+  .chip__label--variant-secondary--color-information {
+    color: var(--color-information-soft-foreground);
   }
 
   .chip__label--variant-secondary--color-default {
@@ -163,6 +179,10 @@
     color: var(--color-accent-soft-foreground);
   }
 
+  .chip__label--variant-tertiary--color-information {
+    color: var(--color-information-soft-foreground);
+  }
+
   .chip__label--variant-tertiary--color-default {
     color: var(--color-default-soft-foreground);
   }
@@ -181,6 +201,10 @@
 
   .chip__label--variant-soft--color-accent {
     color: var(--color-accent-soft-foreground);
+  }
+
+  .chip__label--variant-soft--color-information {
+    color: var(--color-information-soft-foreground);
   }
 
   .chip__label--variant-soft--color-default {

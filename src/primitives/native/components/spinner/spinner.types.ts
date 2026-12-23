@@ -24,7 +24,7 @@ export type SpinnerSize = 'sm' | 'md' | 'lg';
 /**
  * Base spinner color variants
  */
-export type SpinnerColor = 'default' | 'success' | 'warning' | 'danger';
+export type SpinnerColor = 'default' | 'information' | 'success' | 'warning' | 'danger';
 
 /**
  * Animation configuration for spinner root component

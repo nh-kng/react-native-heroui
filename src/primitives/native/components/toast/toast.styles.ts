@@ -81,6 +81,7 @@ const label = tv({
     variant: {
       default: 'toast__label--variant-default',
       accent: 'toast__label--variant-accent',
+      information: 'toast__label--variant-information',
       success: 'toast__label--variant-success',
       warning: 'toast__label--variant-warning',
       danger: 'toast__label--variant-danger',
@@ -101,6 +102,7 @@ const action = tv({
     variant: {
       default: '',
       accent: '',
+      information: '',
       success: 'toast__action--variant-success',
       warning: 'toast__action--variant-warning',
       danger: '',

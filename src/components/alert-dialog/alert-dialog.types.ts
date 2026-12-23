@@ -91,7 +91,7 @@ export interface AlertDialogIconProps {
   /** Replaces the default status icon. */
   children?: ReactNode;
   className?: string;
-  status?: 'default' | 'accent' | 'success' | 'warning' | 'danger';
+  status?: 'default' | 'accent' | 'information' | 'success' | 'warning' | 'danger';
   webProps?: PlatformOptions<ComponentProps<typeof W.AlertDialog.Icon<'div'>>, 'status'>;
   nativeProps?: ViewOptions;
 }

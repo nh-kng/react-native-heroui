@@ -9,7 +9,7 @@ export type ChipWebProps = Omit<ComponentProps<typeof WebChip.Root<'span'>>, Own
 export interface ChipProps {
   children?: ReactNode;
   className?: string;
-  color?: 'accent' | 'default' | 'success' | 'warning' | 'danger';
+  color?: 'accent' | 'information' | 'default' | 'success' | 'warning' | 'danger';
   size?: 'sm' | 'md' | 'lg';
   variant?: 'primary' | 'secondary' | 'tertiary' | 'soft';
   nativeProps?: ChipNativeProps;

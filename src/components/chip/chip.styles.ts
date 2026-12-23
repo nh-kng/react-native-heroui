@@ -21,6 +21,7 @@ const root = tv({
     },
     color: {
       accent: '',
+      information: '',
       default: '',
       success: '',
       warning: '',
@@ -33,6 +34,11 @@ const root = tv({
       variant: 'primary',
       color: 'accent',
       className: 'chip__root--variant-primary--color-accent',
+    },
+    {
+      variant: 'primary',
+      color: 'information',
+      className: 'chip__root--variant-primary--color-information',
     },
     {
       variant: 'primary',
@@ -59,6 +65,11 @@ const root = tv({
       variant: 'soft',
       color: 'accent',
       className: 'chip__root--variant-soft--color-accent',
+    },
+    {
+      variant: 'soft',
+      color: 'information',
+      className: 'chip__root--variant-soft--color-information',
     },
     {
       variant: 'soft',
@@ -113,6 +124,7 @@ const label = tv({
     },
     color: {
       accent: '',
+      information: '',
       default: '',
       success: '',
       warning: '',
@@ -125,6 +137,11 @@ const label = tv({
       variant: 'primary',
       color: 'accent',
       className: 'chip__label--variant-primary--color-accent',
+    },
+    {
+      variant: 'primary',
+      color: 'information',
+      className: 'chip__label--variant-primary--color-information',
     },
     {
       variant: 'primary',
@@ -154,6 +171,11 @@ const label = tv({
     },
     {
       variant: 'secondary',
+      color: 'information',
+      className: 'chip__label--variant-secondary--color-information',
+    },
+    {
+      variant: 'secondary',
       color: 'default',
       className: 'chip__label--variant-secondary--color-default',
     },
@@ -180,6 +202,11 @@ const label = tv({
     },
     {
       variant: 'tertiary',
+      color: 'information',
+      className: 'chip__label--variant-tertiary--color-information',
+    },
+    {
+      variant: 'tertiary',
       color: 'default',
       className: 'chip__label--variant-tertiary--color-default',
     },
@@ -203,6 +230,11 @@ const label = tv({
       variant: 'soft',
       color: 'accent',
       className: 'chip__label--variant-soft--color-accent',
+    },
+    {
+      variant: 'soft',
+      color: 'information',
+      className: 'chip__label--variant-soft--color-information',
     },
     {
       variant: 'soft',

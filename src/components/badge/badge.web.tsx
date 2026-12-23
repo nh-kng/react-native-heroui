@@ -2,6 +2,7 @@ import { forwardRef, type ComponentRef } from 'react';
 
 import type { BadgeProps, BadgeAnchorProps, BadgeLabelProps } from './badge.types.js';
 import * as W from '../../primitives/web/components/badge/index.js';
+import { resolveWebColor } from '../shared/web-color.js';
 
 export type * from './badge.types.js';
 
@@ -11,12 +12,13 @@ const BadgeRoot = forwardRef<BadgeRootRef, BadgeProps>(function BadgeRoot(
   ref
 ) {
   const Target = W.Badge<'span'>;
+  const web = resolveWebColor('badge', color, className);
   return (
     <Target
       {...webProps}
       ref={ref}
-      className={className}
-      color={color}
+      className={web.className}
+      color={web.color}
       size={size}
       variant={variant}
       placement={placement}>

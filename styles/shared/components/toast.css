@@ -71,6 +71,10 @@
     color: var(--color-accent-soft-foreground);
   }
 
+  .toast__label--variant-information {
+    color: var(--color-information-soft-foreground);
+  }
+
   .toast__label--variant-success {
     color: var(--color-success-soft-foreground);
   }

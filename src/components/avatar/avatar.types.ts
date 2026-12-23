@@ -19,7 +19,7 @@ export interface AvatarProps {
   children?: ReactNode;
   className?: string;
   size?: 'sm' | 'md' | 'lg';
-  color?: 'default' | 'accent' | 'success' | 'warning' | 'danger';
+  color?: 'default' | 'accent' | 'information' | 'success' | 'warning' | 'danger';
   nativeProps?: PlatformOptions<
     ComponentProps<typeof N.Avatar>,
     'children' | 'className' | 'ref' | 'asChild' | 'size' | 'color'

@@ -25,6 +25,7 @@ const root = tv({
     },
     color: {
       accent: '',
+      information: '',
       default: '',
       success: '',
       warning: '',
@@ -37,6 +38,11 @@ const root = tv({
       variant: 'soft',
       color: 'accent',
       className: 'avatar__root--variant-soft--color-accent',
+    },
+    {
+      variant: 'soft',
+      color: 'information',
+      className: 'avatar__root--variant-soft--color-information',
     },
     {
       variant: 'soft',
@@ -124,6 +130,9 @@ const fallback = tv({
       },
       accent: {
         text: 'avatar__fallback-text--color-accent',
+      },
+      information: {
+        text: 'avatar__fallback-text--color-information',
       },
       success: {
         text: 'avatar__fallback-text--color-success',

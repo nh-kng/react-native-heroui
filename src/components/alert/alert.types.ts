@@ -18,7 +18,7 @@ type PlatformOptions<T, K extends PropertyKey> = T extends unknown
 export interface AlertProps {
   children?: ReactNode;
   className?: string;
-  status?: 'default' | 'accent' | 'success' | 'warning' | 'danger';
+  status?: 'default' | 'accent' | 'information' | 'success' | 'warning' | 'danger';
   nativeProps?: PlatformOptions<
     ComponentProps<typeof N.Alert>,
     'children' | 'className' | 'ref' | 'asChild' | 'status'

@@ -10,7 +10,7 @@ const PATHS = {
     'M8 13.5a5.5 5.5 0 1 0 0-11a5.5 5.5 0 0 0 0 11M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14m1-4.5a1 1 0 1 1-2 0a1 1 0 0 1 2 0M8.75 5a.75.75 0 0 0-1.5 0v2.5a.75.75 0 0 0 1.5 0z',
 } as const;
 
-export type IconStatus = 'default' | 'accent' | 'success' | 'warning' | 'danger';
+export type IconStatus = 'default' | 'accent' | 'information' | 'success' | 'warning' | 'danger';
 
 export function StatusIcon({
   status,
@@ -21,7 +21,10 @@ export function StatusIcon({
   color: string;
   size?: number;
 }) {
-  const path = status === 'default' || status === 'accent' ? PATHS.info : PATHS[status];
+  const path =
+    status === 'default' || status === 'accent' || status === 'information'
+      ? PATHS.info
+      : PATHS[status];
   return (
     <Svg width={size} height={size} viewBox="0 0 16 16" fill="none">
       <Path d={path} fill={color} fillRule="evenodd" clipRule="evenodd" />

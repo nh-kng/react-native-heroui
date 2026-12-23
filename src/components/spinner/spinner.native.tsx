@@ -1,4 +1,5 @@
 import { forwardRef, type ComponentRef } from 'react';
+import { useResolveClassNames } from 'uniwind';
 
 import { spinnerColorToNative } from './spinner-mapping.js';
 import type { SpinnerProps } from './spinner.types.js';
@@ -11,13 +12,14 @@ const SpinnerRoot = forwardRef<SpinnerRootRef, SpinnerProps>(function SpinnerRoo
   ref
 ) {
   const Target = N.Spinner;
+  const { color: textColor } = useResolveClassNames(className ?? '');
   return (
     <Target
       {...nativeProps}
       ref={ref}
       className={className}
       size={size}
-      color={spinnerColorToNative(color)}
+      color={typeof textColor === 'string' ? textColor : spinnerColorToNative(color)}
       isLoading={isLoading}
     />
   );

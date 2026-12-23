@@ -56,24 +56,48 @@ test('unmeasured and non-finite segments cannot position a visible indicator', (
 test('Appearance remains a sibling after the scrolling component links', async () => {
   const { readFile } = await import('node:fs/promises');
   const { default: ts } = await import('typescript');
-  const source = await readFile(new URL('../example/gallery/navigation.tsx', import.meta.url), 'utf8');
-  const ast = ts.createSourceFile('navigation.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-  const scrollViews = [];
-  const controls = [];
-  function visit(node) {
-    if (ts.isJsxElement(node)) {
-      const tag = node.openingElement.tagName.getText(ast);
-      if (tag === 'ScrollView') scrollViews.push(node);
-      if (tag === 'SegmentedControl') controls.push(node);
-    }
-    ts.forEachChild(node, visit);
-  }
-  visit(ast);
-  assert.equal(scrollViews.length, 1);
+  const parse = async (name) =>
+    ts.createSourceFile(
+      name,
+      await readFile(new URL(`../example/gallery/${name}`, import.meta.url), 'utf8'),
+      ts.ScriptTarget.Latest,
+      true,
+      ts.ScriptKind.TSX
+    );
+  const tags = (root, ast, name) => {
+    const found = [];
+    const visit = (node) => {
+      const tag = ts.isJsxElement(node) ? node.openingElement : node;
+      if (
+        (ts.isJsxElement(node) || ts.isJsxSelfClosingElement(node)) &&
+        tag.tagName.getText(ast) === name
+      )
+        found.push(node);
+      ts.forEachChild(node, visit);
+    };
+    visit(root);
+    return found;
+  };
+  const component = (ast, name) =>
+    ast.statements.find((node) => ts.isFunctionDeclaration(node) && node.name?.text === name);
+
+  const navigation = await parse('navigation.tsx');
+  const drawer = component(navigation, 'GalleryDrawer');
+  const links = component(navigation, 'Navigation');
+  assert.ok(drawer && links);
+  assert.equal(tags(links, navigation, 'FlatList').length, 1, 'component links scroll');
+  assert.equal(tags(links, navigation, 'AppearanceControl').length, 0);
+  const [list, ...otherLists] = tags(drawer, navigation, 'Navigation');
+  const [control, ...otherControls] = tags(drawer, navigation, 'AppearanceControl');
+  assert.ok(list && control);
+  assert.equal(otherLists.length + otherControls.length, 0);
+  assert.ok(control.pos >= list.end, 'theme settings follow the scrolling links');
+
+  const appearance = await parse('appearance-control.tsx');
+  const controls = tags(appearance, appearance, 'SegmentedControl');
   assert.equal(controls.length, 1);
-  assert.ok(controls[0].pos > scrollViews[0].end, 'theme settings follow the closed ScrollView');
-  assert.match(controls[0].getText(ast), /value=\{colorScheme\}/);
-  assert.match(controls[0].getText(ast), /onColorSchemeChange\(scheme\)/);
+  assert.match(controls[0].getText(appearance), /value=\{colorScheme\}/);
+  assert.match(controls[0].getText(appearance), /onColorSchemeChange\(match\)/);
 });
 
 test('native layout coordinates include the list offset inside the root track', () => {

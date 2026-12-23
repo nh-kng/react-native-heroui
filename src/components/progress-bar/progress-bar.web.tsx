@@ -7,6 +7,7 @@ import type {
   ProgressBarFillProps,
 } from './progress-bar.types.js';
 import * as W from '../../primitives/web/components/progress-bar/index.js';
+import { resolveWebColor } from '../shared/web-color.js';
 
 export type * from './progress-bar.types.js';
 
@@ -30,18 +31,19 @@ const ProgressBarRoot = forwardRef<ProgressBarRootRef, ProgressBarProps>(functio
   ref
 ) {
   const Target = W.ProgressBar;
+  const web = resolveWebColor('progress-bar', color, className);
   return (
     <Target
       {...webProps}
       ref={ref}
-      className={className}
+      className={web.className}
       value={value}
       minValue={minValue}
       maxValue={maxValue}
       isIndeterminate={isIndeterminate}
       valueLabel={valueLabel}
       formatOptions={formatOptions}
-      color={color}
+      color={web.color}
       size={size}
       aria-label={accessibilityLabel}>
       {children}

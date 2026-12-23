@@ -7,6 +7,7 @@ import type {
   MeterFillProps,
 } from './meter.types.js';
 import * as W from '../../primitives/web/components/meter/index.js';
+import { resolveWebColor } from '../shared/web-color.js';
 
 export type * from './meter.types.js';
 
@@ -29,17 +30,18 @@ const MeterRoot = forwardRef<MeterRootRef, MeterProps>(function MeterRoot(
   ref
 ) {
   const Target = W.Meter;
+  const web = resolveWebColor('meter', color, className);
   return (
     <Target
       {...webProps}
       ref={ref}
-      className={className}
+      className={web.className}
       value={value}
       minValue={minValue}
       maxValue={maxValue}
       valueLabel={valueLabel}
       formatOptions={formatOptions}
-      color={color}
+      color={web.color}
       size={size}
       aria-label={accessibilityLabel}>
       {children}

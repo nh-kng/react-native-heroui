@@ -3,6 +3,7 @@ import { normalizeExpandedKeys } from '../build/web/components/accordion/accordi
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { findSelectOption, isSelectControlled } from '../build/web/components/select/select-mapping.js';
+import { resolveWebColor } from '../build/web/components/shared/web-color.js';
 import { nativeToastOptions, webToastOptions } from '../build/web/components/toast/toast-mapping.js';
 import { createWebToastManager } from '../build/web/components/toast/toast-manager.web.js';
 import { ToastQueue } from '../build/web/primitives/web/components/toast/index.js';
@@ -64,5 +65,17 @@ test('accordion applies the same single/multiple expansion contract to supplied 
 
 test('spinner maps semantic accent to the native default instead of passing an invalid color literal', () => {
   assert.equal(spinnerColorToNative('accent'), 'default');
-  for (const color of ['success','warning','danger']) assert.equal(spinnerColorToNative(color), color);
+  for (const color of ['information','success','warning','danger']) assert.equal(spinnerColorToNative(color), color);
+});
+
+test('web renders information as a recolored accent and leaves other colors alone', () => {
+  assert.deepEqual(resolveWebColor('chip', 'information', 'mt-2'), {
+    color: 'accent',
+    className: 'chip--information mt-2',
+  });
+  assert.deepEqual(resolveWebColor('chip', 'success', 'mt-2'), { color: 'success', className: 'mt-2' });
+  assert.deepEqual(resolveWebColor('chip', undefined, undefined), {
+    color: undefined,
+    className: undefined,
+  });
 });

@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from 'react';
 
 import { Toast as N } from '../../primitives/native/components/toast/index.js';
 import { Toast as W } from '../../primitives/web/components/toast/index.js';
-export type ToastVariant = 'default' | 'accent' | 'success' | 'warning' | 'danger';
+export type ToastVariant = 'default' | 'accent' | 'information' | 'success' | 'warning' | 'danger';
 export interface ToastOptions {
   title: string;
   description?: string;

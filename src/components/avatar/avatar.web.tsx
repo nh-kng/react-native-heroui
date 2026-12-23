@@ -3,6 +3,8 @@ import { forwardRef, useContext, type ComponentRef } from 'react';
 import type { AvatarProps, AvatarImageProps, AvatarFallbackProps } from './avatar.types.js';
 import * as W from '../../primitives/web/components/avatar/index.js';
 import { AvatarGroupDefaultsContext } from '../shared/avatar-group-context.js';
+import { resolveWebColor } from '../shared/web-color.js';
+
 export type * from './avatar.types.js';
 
 export type AvatarRootRef = ComponentRef<typeof W.Avatar>;
@@ -12,9 +14,10 @@ const AvatarRoot = forwardRef<AvatarRootRef, AvatarProps>(function AvatarRoot(
 ) {
   const Target = W.Avatar;
   const group = useContext(AvatarGroupDefaultsContext);
+  const web = resolveWebColor('avatar', color ?? group.color ?? 'accent', className);
   return (
-    <Target {...webProps} ref={ref} className={className} size={size ?? group.size ?? 'md'}
-      color={color ?? group.color ?? 'accent'}>
+    <Target {...webProps} ref={ref} className={web.className} size={size ?? group.size ?? 'md'}
+      color={web.color}>
       {children}
     </Target>
   );

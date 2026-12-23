@@ -18,7 +18,7 @@ type PlatformOptions<T, K extends PropertyKey> = T extends unknown
 export interface SpinnerProps {
   className?: string;
   size?: 'sm' | 'md' | 'lg';
-  color?: 'accent' | 'success' | 'warning' | 'danger';
+  color?: 'accent' | 'information' | 'success' | 'warning' | 'danger';
   isLoading?: boolean;
   nativeProps?: PlatformOptions<
     ComponentProps<typeof N.Spinner>,

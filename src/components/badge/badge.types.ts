@@ -6,7 +6,7 @@ import type { PlatformOptions, TextOptions, ViewOptions } from '../shared/platfo
 export interface BadgeProps {
   children?: ReactNode;
   className?: string;
-  color?: 'default' | 'accent' | 'success' | 'warning' | 'danger';
+  color?: 'default' | 'accent' | 'information' | 'success' | 'warning' | 'danger';
   size?: 'sm' | 'md' | 'lg';
   variant?: 'primary' | 'secondary' | 'soft';
   placement?: 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left';

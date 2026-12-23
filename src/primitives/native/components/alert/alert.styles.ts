@@ -47,6 +47,7 @@ const title = tv({
     status: {
       default: 'alert__title--status-default',
       accent: 'alert__title--status-accent',
+      information: 'alert__title--status-information',
       success: 'alert__title--status-success',
       warning: 'alert__title--status-warning',
       danger: 'alert__title--status-danger',

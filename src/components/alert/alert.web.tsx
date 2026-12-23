@@ -8,6 +8,8 @@ import type {
   AlertDescriptionProps,
 } from './alert.types.js';
 import * as W from '../../primitives/web/components/alert/index.js';
+import { resolveWebColor } from '../shared/web-color.js';
+
 export type * from './alert.types.js';
 
 export type AlertRootRef = ComponentRef<typeof W.Alert.Root<'div'>>;
@@ -16,8 +18,9 @@ const AlertRoot = forwardRef<AlertRootRef, AlertProps>(function AlertRoot(
   ref
 ) {
   const Target = W.Alert.Root<'div'>;
+  const web = resolveWebColor('alert', status, className);
   return (
-    <Target {...webProps} ref={ref} className={className} status={status}>
+    <Target {...webProps} ref={ref} className={web.className} status={web.color}>
       {children}
     </Target>
   );

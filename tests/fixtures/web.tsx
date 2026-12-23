@@ -44,6 +44,9 @@ export function WebConsumerFixture() {
         webProps={{ slot: 'save-action' }}>
         <Button.Label webProps={{ title: 'Save' }}>Save</Button.Label>
       </Button>
+      <Chip color="information">Tip</Chip>
+      {/* @ts-expect-error The Information color is spelled out */}
+      <Chip color="info">Tip</Chip>
       <Chip color="success" size="sm" variant="soft">
         <Chip.Label>Ready</Chip.Label>
       </Chip>

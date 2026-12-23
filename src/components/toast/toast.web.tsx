@@ -8,6 +8,8 @@ import type {
   ToastCloseProps,
 } from './toast.types.js';
 import { Toast as W } from '../../primitives/web/components/toast/index.js';
+import { resolveWebColor } from '../shared/web-color.js';
+
 export type * from './toast.types.js';
 export { useToast } from './toast-context.js';
 export type ToastRootRef = ComponentRef<typeof W>;
@@ -19,8 +21,10 @@ const ToastRoot = forwardRef<ToastRootRef, ToastProps>(function ToastRoot(
     throw new Error(
       'Toast.Root requires the lifecycle props supplied by the platform toast renderer. Use useToast() for shared notifications.'
     );
+  const web = resolveWebColor('toast', variant, className);
+
   return (
-    <W {...webProps} ref={ref} className={className} variant={variant}>
+    <W {...webProps} ref={ref} className={web.className} variant={web.color}>
       {children}
     </W>
   );

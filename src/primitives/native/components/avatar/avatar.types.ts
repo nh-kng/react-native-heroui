@@ -48,6 +48,7 @@ export type AvatarVariant = 'default' | 'soft';
  */
 export type AvatarColor =
   | 'accent'
+  | 'information'
   | 'default'
   | 'success'
   | 'warning'

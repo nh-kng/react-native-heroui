@@ -59,6 +59,9 @@ export function NativeConsumerFixture() {
         nativeProps={{ delayLongPress: 400 }}>
         <Button.Label nativeProps={{ allowFontScaling: false }}>Save</Button.Label>
       </ButtonSubpath>
+      <Chip color="information">Tip</Chip>
+      {/* @ts-expect-error The Information color is spelled out */}
+      <Chip color="info">Tip</Chip>
       <Chip color="success" size="sm" variant="soft">
         <Chip.Label>Ready</Chip.Label>
       </Chip>

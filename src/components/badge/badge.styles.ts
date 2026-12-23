@@ -3,6 +3,7 @@ import { tv } from '../../primitives/native/helpers/external/utils/cn.js';
 const solid = {
   default: { root: 'bg-default', label: 'text-default-foreground' },
   accent: { root: 'bg-accent', label: 'text-accent-foreground' },
+  information: { root: 'bg-information', label: 'text-information-foreground' },
   success: { root: 'bg-success', label: 'text-success-foreground' },
   warning: { root: 'bg-warning', label: 'text-warning-foreground' },
   danger: { root: 'bg-danger', label: 'text-danger-foreground' },
@@ -10,11 +11,12 @@ const solid = {
 const soft = {
   default: { root: 'bg-default-soft', label: 'text-default-soft-foreground' },
   accent: { root: 'bg-accent-soft', label: 'text-accent-soft-foreground' },
+  information: { root: 'bg-information-soft', label: 'text-information-soft-foreground' },
   success: { root: 'bg-success-soft', label: 'text-success-soft-foreground' },
   warning: { root: 'bg-warning-soft', label: 'text-warning-soft-foreground' },
   danger: { root: 'bg-danger-soft', label: 'text-danger-soft-foreground' },
 } as const;
-const colors = ['default', 'accent', 'success', 'warning', 'danger'] as const;
+const colors = ['default', 'accent', 'information', 'success', 'warning', 'danger'] as const;
 
 export const badgeStyles = tv({
   slots: {
@@ -28,7 +30,7 @@ export const badgeStyles = tv({
       lg: { root: 'min-h-8 min-w-8 rounded-2xl', label: 'text-sm leading-[20px]' },
     },
     variant: { primary: '', secondary: '', soft: '' },
-    color: { default: '', accent: '', success: '', warning: '', danger: '' },
+    color: { default: '', accent: '', information: '', success: '', warning: '', danger: '' },
   },
   compoundVariants: colors.flatMap((color) => [
     { variant: 'primary' as const, color, class: solid[color] },

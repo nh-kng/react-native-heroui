@@ -48,7 +48,11 @@
   /* Root - variant x color compounds */
 
   .avatar__root--variant-soft--color-accent {
-    background-color: color-mix(in oklab, var(--color-accent) 15%, transparent);
+    background-color: var(--color-accent-soft);
+  }
+
+  .avatar__root--variant-soft--color-information {
+    background-color: var(--color-information-soft);
   }
 
   .avatar__root--variant-soft--color-default {
@@ -117,6 +121,10 @@
 
   .avatar__fallback-text--color-accent {
     color: var(--color-accent-soft-foreground);
+  }
+
+  .avatar__fallback-text--color-information {
+    color: var(--color-information-soft-foreground);
   }
 
   .avatar__fallback-text--color-success {

@@ -849,11 +849,14 @@ const ToastProvider = <T extends object = ToastContentValue>({
 
   const getDefaultChildren = useCallback(
     (renderProps: {toast: QueuedToast<T>}) => {
-      const {actionProps, description, indicator, isLoading, title, variant} =
+      const {actionProps, description, indicator, isLoading, title, variant: contentVariant} =
         (renderProps.toast.content as ToastContentValue) ?? {};
+      const isInformation = contentVariant === "information";
+      const variant = isInformation ? "accent" : contentVariant;
 
       return (
         <Toast
+          className={isInformation ? "toast--information" : undefined}
           placement={placement}
           scaleFactor={scaleFactor}
           toast={renderProps.toast}

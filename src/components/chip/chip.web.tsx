@@ -3,6 +3,7 @@ import { forwardRef } from 'react';
 
 import type { ChipLabelProps, ChipProps } from './chip.types.js';
 import { Chip as WebChip } from '../../primitives/web/components/chip/index.js';
+import { resolveWebColor } from '../shared/web-color.js';
 export type { ChipLabelProps, ChipNativeProps, ChipProps, ChipWebProps } from './chip.types.js';
 export type ChipRef = ComponentRef<typeof WebChip.Root<'span'>>;
 
@@ -18,12 +19,14 @@ const ChipRoot = forwardRef<ChipRef, ChipProps>(function ChipRoot(
   },
   ref
 ) {
+  const web = resolveWebColor('chip', color, className);
+
   return (
     <WebChip.Root<'span'>
       {...webProps}
       ref={ref}
-      className={className}
-      color={color}
+      className={web.className}
+      color={web.color}
       size={size}
       variant={variant}>
       {children}

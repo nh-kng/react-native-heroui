@@ -46,6 +46,10 @@
     color: var(--color-accent-soft-foreground);
   }
 
+  .alert__title--status-information {
+    color: var(--color-information-soft-foreground);
+  }
+
   .alert__title--status-success {
     color: var(--color-success-soft-foreground);
   }

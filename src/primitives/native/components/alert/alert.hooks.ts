@@ -10,9 +10,10 @@ import type { AlertStatus } from '../../primitives/alert/alert.types.js';
  * Resolves the default icon color based on the current alert status.
  */
 export function useStatusColor(status: AlertStatus): string {
-  const [foreground, accent, success, warning, danger] = useThemeColor([
+  const [foreground, accent, information, success, warning, danger] = useThemeColor([
     'foreground',
     'accent-soft-foreground',
+    'information-soft-foreground',
     'success-soft-foreground',
     'warning-soft-foreground',
     'danger-soft-foreground',
@@ -21,6 +22,8 @@ export function useStatusColor(status: AlertStatus): string {
   switch (status) {
     case 'accent':
       return accent;
+    case 'information':
+      return information;
     case 'success':
       return success;
     case 'warning':

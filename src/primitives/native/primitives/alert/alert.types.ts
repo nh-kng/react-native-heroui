@@ -16,6 +16,7 @@ import type {
 export type AlertStatus =
   | 'default'
   | 'accent'
+  | 'information'
   | 'success'
   | 'warning'
   | 'danger';

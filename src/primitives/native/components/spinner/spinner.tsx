@@ -124,10 +124,11 @@ const SpinnerIndicator = forwardRef<ViewRef, SpinnerIndicatorProps>(
 
     const [
       themeColorAccent,
+      themeColorInformation,
       themeColorSuccess,
       themeColorWarning,
       themeColorDanger,
-    ] = useThemeColor(['accent', 'success', 'warning', 'danger']);
+    ] = useThemeColor(['accent', 'information', 'success', 'warning', 'danger']);
 
     const indicatorClassName = spinnerClassNames.indicator({
       className,
@@ -137,6 +138,7 @@ const SpinnerIndicator = forwardRef<ViewRef, SpinnerIndicatorProps>(
 
     const colorMap: Record<string, string> = {
       default: themeColorAccent,
+      information: themeColorInformation,
       success: themeColorSuccess,
       warning: themeColorWarning,
       danger: themeColorDanger,

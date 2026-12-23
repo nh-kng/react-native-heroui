@@ -446,6 +446,7 @@ const ToastAction = forwardRef<ViewRef, ToastActionProps>((props, ref) => {
       // Themes with default background content (e.g. glass) render a
       // translucent surface, so the hover overlay uses a subtler alpha.
       case 'default':
+      case 'information':
         return hasDefaultThemeBackground
           ? colorKit.setAlpha(themeColorDefaultHover, 0.1).hex()
           : themeColorDefaultHover;

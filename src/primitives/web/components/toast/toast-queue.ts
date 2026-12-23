@@ -432,7 +432,7 @@ export interface ToastContentValue {
   indicator?: ReactNode | undefined;
   title?: ReactNode | undefined;
   description?: ReactNode | undefined;
-  variant?: "default" | "accent" | "success" | "warning" | "danger" | undefined;
+  variant?: "default" | "accent" | "information" | "success" | "warning" | "danger" | undefined;
   actionProps?: ButtonProps | undefined;
   // Shows a spinner in place of the indicator.
   isLoading?: boolean | undefined;

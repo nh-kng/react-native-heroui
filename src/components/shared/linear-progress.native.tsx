@@ -23,7 +23,7 @@ import { EASE_OUT, useNativeMotion } from './use-native-motion.js';
 import { cn, tv } from '../../primitives/native/helpers/external/utils/cn.js';
 import { HeroText } from '../../primitives/native/helpers/internal/components/hero-text.js';
 
-type ProgressColor = 'default' | 'accent' | 'success' | 'warning' | 'danger';
+type ProgressColor = 'default' | 'accent' | 'information' | 'success' | 'warning' | 'danger';
 type ProgressSize = 'sm' | 'md' | 'lg';
 
 interface RootProps extends ProgressInput {
@@ -51,6 +51,7 @@ const styles = tv({
     color: {
       default: { fill: 'bg-default-foreground' },
       accent: { fill: 'bg-accent' },
+      information: { fill: 'bg-information' },
       success: { fill: 'bg-success' },
       warning: { fill: 'bg-warning' },
       danger: { fill: 'bg-danger' },

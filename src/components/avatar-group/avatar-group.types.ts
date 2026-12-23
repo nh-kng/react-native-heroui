@@ -7,7 +7,7 @@ export interface AvatarGroupProps {
   children?: ReactNode;
   className?: string;
   size?: 'sm' | 'md' | 'lg';
-  color?: 'accent' | 'default' | 'success' | 'warning' | 'danger';
+  color?: 'accent' | 'information' | 'default' | 'success' | 'warning' | 'danger';
   /** Wraps avatars with gaps instead of stacking them. */
   isGrid?: boolean;
   /** Number of avatars to show before the overflow count. Omit to show all. */

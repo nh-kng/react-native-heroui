@@ -52,7 +52,7 @@ test('button size and visual semantics remain paired between root and label', ()
 test('chip defaults and compound color variants are consistent for root and label', () => {
   assert.match(chipClassNames.root(), /chip__root--size-md/);
   assert.match(chipClassNames.root(), /chip__root--variant-primary--color-accent/);
-  for (const color of ['accent', 'default', 'success', 'warning', 'danger']) {
+  for (const color of ['accent', 'information', 'default', 'success', 'warning', 'danger']) {
     for (const variant of ['primary', 'soft']) {
       assert.ok(
         chipClassNames
