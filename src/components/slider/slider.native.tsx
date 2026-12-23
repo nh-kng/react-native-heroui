@@ -8,6 +8,7 @@ import type {
   SliderThumbProps,
 } from './slider.types.js';
 import * as N from '../../primitives/native/components/slider/index.js';
+import { wrapNativeText } from '../shared/native-parts.js';
 export type * from './slider.types.js';
 
 export type SliderRootRef = ComponentRef<typeof N.Slider>;
@@ -57,7 +58,7 @@ const SliderOutput = forwardRef<SliderOutputRef, SliderOutputProps>(function Sli
   const Target = N.Slider.Output;
   return (
     <Target {...nativeProps} ref={ref} className={className}>
-      {children}
+      {wrapNativeText(children, 'slider__output-text')}
     </Target>
   );
 });

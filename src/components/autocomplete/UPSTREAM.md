@@ -10,6 +10,7 @@ Derived from HeroUI React 3.2.9 at a546e9e348361a2236dfaa54db6df7d6be714d76 and 
 
 - The native side is authored in this package over the owned SearchField.
 - Case- and accent-insensitive label filtering follows the React Aria filter. The native list tracks its field every frame and flips above it when the keyboard leaves too little room.
+- With multiple selection, web shows the selected labels as a list.
 
 ## Styling
 

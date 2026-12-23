@@ -6,4 +6,6 @@ Shared direct props and compound parts normalize the pinned public APIs; typed p
 
 Shared List marker configures per-tab web selection indicators and a single native list indicator.
 
+On native, plain text inside Tab is wrapped in the upstream Label, which web does not need.
+
 Each platform retains its pinned upstream component CSS; web slot generators retain the original React classes. Rendering, interaction and accessibility remain unverified.

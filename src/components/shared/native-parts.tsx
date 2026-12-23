@@ -1,4 +1,4 @@
-import { forwardRef, type ReactNode } from 'react';
+import { Children, forwardRef, type ReactNode } from 'react';
 import { View, type Text } from 'react-native';
 
 import type { TextOptions, ViewOptions } from './platform-options.js';
@@ -40,11 +40,39 @@ export function nativeTextPart<P extends PartProps<TextOptions>>(name: string, b
   return Part;
 }
 
+/**
+ * Passes each run of bare strings and numbers to `renderText`, because a native View cannot render
+ * them. Children without bare text are returned unchanged.
+ */
+export function mapNativeText(
+  children: ReactNode,
+  renderText: (text: string, key: string) => ReactNode
+): ReactNode {
+  const items = Children.toArray(children);
+  if (!items.some((item) => typeof item === 'string' || typeof item === 'number')) return children;
+  const result: ReactNode[] = [];
+  let text = '';
+  const flush = () => {
+    if (text.trim()) result.push(renderText(text, `text-${result.length}`));
+    text = '';
+  };
+  for (const item of items) {
+    if (typeof item === 'string' || typeof item === 'number') {
+      text += item;
+    } else {
+      flush();
+      result.push(item);
+    }
+  }
+  flush();
+  return result;
+}
+
 /** Wraps bare strings and numbers so they can be rendered inside a native View. */
 export function wrapNativeText(children: ReactNode, className: string): ReactNode {
-  return typeof children === 'string' || typeof children === 'number' ? (
-    <HeroText className={className}>{children}</HeroText>
-  ) : (
-    children
-  );
+  return mapNativeText(children, (text, key) => (
+    <HeroText key={key} className={className}>
+      {text}
+    </HeroText>
+  ));
 }

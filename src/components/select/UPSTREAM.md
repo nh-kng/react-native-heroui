@@ -6,6 +6,8 @@ Shared direct props and compound parts normalize the pinned public APIs; typed p
 
 Controlled empty selections use an internal owned Select controlled-state flag; omitted values retain uncontrolled defaults.
 
+Web joins the labels of multiple selected items as a list. Native spaces the root's children by 4 points, matching the web field gap, and makes the popover at least as wide as its trigger, as the web stylesheet does.
+
 Each platform retains its pinned upstream component CSS; web slot generators retain the original React classes. Rendering, interaction and accessibility remain unverified.
 
 Native bottom-sheet presentation uses TrueSheet. The `nativeProps` for that presentation accept TrueSheet options such as `detents` and `dismissible`.

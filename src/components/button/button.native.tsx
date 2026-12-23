@@ -4,6 +4,7 @@ import { forwardRef, useContext } from 'react';
 import { resolveButtonState } from './button-state.js';
 import type { ButtonBackgroundProps, ButtonLabelProps, ButtonProps } from './button.types.js';
 import { Button as NativeButton } from '../../primitives/native/components/button/index.js';
+import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import {
   ButtonGroupItemContext,
   ButtonGroupSeparatorVariantContext,
@@ -57,7 +58,7 @@ const ButtonRoot: ForwardRefExoticComponent<ButtonProps & RefAttributes<ButtonRe
       className,
       (fullWidth ?? group?.fullWidth)
         ? group?.segment.orientation === 'horizontal'
-          ? 'flex-1'
+          ? cn('flex-1', isIconOnly && 'aspect-auto')
           : 'w-full'
         : undefined,
     ]

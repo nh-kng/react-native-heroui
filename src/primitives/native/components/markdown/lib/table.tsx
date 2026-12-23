@@ -23,6 +23,10 @@ type TableProps = {
 function rows(node: ASTNode): ASTNode[] {
   return node.children.flatMap((child) => (child.type === 'tr' ? [child] : rows(child)));
 }
+/** Inline code is wider than its plain text, so cells that hold it are measured as rendered. */
+function hasNode(node: ASTNode, type: string): boolean {
+  return node.type === type || node.children.some((child) => hasNode(child, type));
+}
 function MeasuredRows({
   node,
   classNames,
@@ -72,9 +76,13 @@ function MeasuredRows({
                     : { key: measurementKey, values: { ...values, [cell.key]: width } };
                 });
               }}>
-              <Typography.Paragraph weight={cell.type === 'th' ? 'semibold' : undefined}>
-                {markdownCellText(cell)}
-              </Typography.Paragraph>
+              {hasNode(cell, 'code_inline') && !hasNode(cell, 'image') ? (
+                renderCell(cell)
+              ) : (
+                <Typography.Paragraph weight={cell.type === 'th' ? 'semibold' : undefined}>
+                  {markdownCellText(cell)}
+                </Typography.Paragraph>
+              )}
             </View>
           ))
         )}

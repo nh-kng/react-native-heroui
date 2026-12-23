@@ -9,6 +9,7 @@ Stage 2 public implementation; source baseline checkpoint: `31dfac3`.
 
 - Shared direct props live in a single types module; platform refs and extension props remain distinct.
 - Web retains the original React slot classes and complete pinned React CSS; native retains Native semantic component styles.
+- Native text labels without a press handler ignore touches, so a press reaches the control that contains them.
 
 ## Upgrade notes
 

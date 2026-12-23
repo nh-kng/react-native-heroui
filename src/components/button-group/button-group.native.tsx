@@ -51,7 +51,8 @@ const ButtonGroupRoot = forwardRef<ButtonGroupRootRef, ButtonGroupProps>(functio
         role="group"
         accessibilityLabel={accessibilityLabel}
         className={cn(
-          'items-center justify-center self-start',
+          'items-center justify-center',
+          toolbar === 'horizontal' ? 'self-center' : 'self-start',
           direction === 'horizontal' ? 'flex-row' : 'flex-col items-stretch',
           fullWidth && 'w-full self-auto',
           className

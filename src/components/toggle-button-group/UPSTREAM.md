@@ -10,6 +10,7 @@ Derived from HeroUI React 3.2.9 at a546e9e348361a2236dfaa54db6df7d6be714d76. Sou
 
 - The native side is authored in this package because HeroUI Native has no counterpart.
 - Native exposes a radiogroup for single selection and a toolbar for multiple selection.
+- Inside a horizontal Toolbar, the native group centers itself vertically.
 
 ## Styling
 

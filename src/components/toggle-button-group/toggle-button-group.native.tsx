@@ -9,7 +9,10 @@ import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { GroupSeparator } from '../shared/group-separator.native.js';
 import { segmentAt, type Orientation } from '../shared/segment.js';
 import { toggleSelection } from '../shared/selection-state.js';
-import { ToggleButtonStyleContext, ToggleGroupItemContext } from '../shared/toggle-group-context.js';
+import {
+  ToggleButtonStyleContext,
+  ToggleGroupItemContext,
+} from '../shared/toggle-group-context.js';
 import { ToolbarOrientationContext } from '../shared/toolbar-context.js';
 import { useControllableValue } from '../shared/use-controllable-value.js';
 
@@ -59,7 +62,8 @@ const ToggleButtonGroupRoot = forwardRef<ToggleButtonGroupRootRef, ToggleButtonG
           accessibilityRole={selectionMode === 'single' ? 'radiogroup' : 'toolbar'}
           accessibilityLabel={accessibilityLabel}
           className={cn(
-            'justify-center self-start',
+            'justify-center',
+            toolbar === 'horizontal' ? 'self-center' : 'self-start',
             direction === 'horizontal' ? 'flex-row items-center' : 'flex-col items-stretch',
             isDetached && 'gap-1',
             fullWidth && 'w-full self-auto',

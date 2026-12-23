@@ -9,6 +9,7 @@ import type {
   AccordionContentProps,
 } from './accordion.types.js';
 import * as N from '../../primitives/native/components/accordion/index.js';
+import { wrapNativeText } from '../shared/native-parts.js';
 import { useControllableValue } from '../shared/use-controllable-value.js';
 export type * from './accordion.types.js';
 
@@ -79,7 +80,7 @@ const AccordionTrigger = forwardRef<AccordionTriggerRef, AccordionTriggerProps>(
     const Target = N.Accordion.Trigger;
     return (
       <Target {...nativeProps} ref={ref} className={className}>
-        {children}
+        {wrapNativeText(children, 'shrink text-base font-medium text-foreground')}
       </Target>
     );
   }
@@ -103,7 +104,7 @@ const AccordionContent = forwardRef<AccordionContentRef, AccordionContentProps>(
     const Target = N.Accordion.Content;
     return (
       <Target {...nativeProps} ref={ref} className={className}>
-        {children}
+        {wrapNativeText(children, 'text-base text-foreground')}
       </Target>
     );
   }

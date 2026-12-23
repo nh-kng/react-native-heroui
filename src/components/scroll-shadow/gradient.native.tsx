@@ -2,6 +2,8 @@ import { useId } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
+import { colorKit } from '../../primitives/native/helpers/external/utils/index.js';
+
 interface GradientProps {
   colors: string[];
   locations?: number[];
@@ -10,6 +12,7 @@ interface GradientProps {
   style?: StyleProp<ViewStyle>;
 }
 
+/** react-native-svg ignores the alpha channel of stopColor, so it is passed as stopOpacity. */
 export function ScrollGradient({
   colors,
   locations,
@@ -27,6 +30,7 @@ export function ScrollGradient({
               key={index}
               offset={locations?.[index] ?? index / Math.max(colors.length - 1, 1)}
               stopColor={color}
+              stopOpacity={colorKit.getAlpha(color)}
             />
           ))}
         </LinearGradient>

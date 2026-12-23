@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Image, Text, View } from 'react-native';
+import { Image, View } from 'react-native';
 
 import { isNativeMarkdownUrl } from '../../../../../components/markdown/markdown-policy.js';
+import { HeroText } from '../../../helpers/internal/components/hero-text.js';
 
 export function MarkdownImage({
   source,
@@ -34,20 +35,20 @@ export function MarkdownImage({
   }, [source]);
   if (!isNativeMarkdownUrl(source, true) || failed === source)
     return (
-      <Text
+      <HeroText
         className={className}
         accessible={!!alt}
         accessibilityRole="image"
         accessibilityLabel={alt}>
         {alt}
-      </Text>
+      </HeroText>
     );
   return (
     <View className={className}>
       {loaded !== source && (
-        <Text className="markdown__image-status" accessibilityLiveRegion="polite">
+        <HeroText className="markdown__image-status" accessibilityLiveRegion="polite">
           Loading image{alt ? `: ${alt}` : ''}
-        </Text>
+        </HeroText>
       )}
       <Image
         source={{ uri: source }}

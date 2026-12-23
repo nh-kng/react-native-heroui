@@ -4,7 +4,7 @@ Derived from HeroUI React 3.2.9 at a546e9e348361a2236dfaa54db6df7d6be714d76. Sou
 
 ## API
 
-- Colors are passed as CSS-style strings or HsbaColor objects and reported as HsbaColor. parseColor and formatColor convert between them. Web converts to React Aria colors at the adapter boundary.
+- Colors are passed as CSS-style strings or HsbaColor objects and reported as HsbaColor. parseColor and formatColor convert between them. Web converts to React Aria colors at the adapter boundary. Item colors are passed in RGB because the upstream Indicator reads the red, green, and blue channels.
 - Item renders Swatch and Indicator by default.
 
 ## Behavior

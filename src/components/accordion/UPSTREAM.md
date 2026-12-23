@@ -4,4 +4,6 @@ Derived from HeroUI React 3.2.9 at a546e9e348361a2236dfaa54db6df7d6be714d76 and 
 
 Shared direct props and compound parts normalize the pinned public APIs; typed platform extensions exclude adapter-owned props and refs.
 
+On native, plain text inside Trigger and Content is wrapped in themed text.
+
 Each platform retains its pinned upstream component CSS; web slot generators retain the original React classes. Rendering, interaction and accessibility remain unverified.

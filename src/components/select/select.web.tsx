@@ -64,7 +64,13 @@ const SelectValue = forwardRef<SelectValueRef, SelectValueProps>(function Select
 ) {
   return (
     <W.Value {...webProps} ref={ref} className={className}>
-      {({ isPlaceholder, defaultChildren }) => (isPlaceholder ? placeholder : defaultChildren)}
+      {({ isPlaceholder, defaultChildren, selectedText, state }) =>
+        isPlaceholder
+          ? placeholder
+          : state.selectionManager.selectionMode === 'multiple'
+            ? selectedText
+            : defaultChildren
+      }
     </W.Value>
   );
 });

@@ -8,7 +8,7 @@ Derived from HeroUI React 3.2.9 at a546e9e348361a2236dfaa54db6df7d6be714d76 and 
 
 ## Behavior
 
-- The native side is authored in this package with flexbox rows. Columns take a fixed width or share the remaining space; they do not size to their content as an HTML table does.
+- The native side is authored in this package with flexbox rows. Columns take a fixed width, or start at their minimum width and share the remaining space; they do not size to their content as an HTML table does.
 - Columns must be direct children of Header, and cells direct children of Row.
 - Column resizing, tree rows, load-more rows, drag and drop, and virtualization are web-only upstream features without a shared API.
 

@@ -1,4 +1,5 @@
 import { use, forwardRef, type ComponentRef } from 'react';
+import { StyleSheet } from 'react-native';
 
 import { SelectItemsContext } from './select-context.js';
 import { findSelectOption, isSelectControlled } from './select-mapping.js';
@@ -33,7 +34,7 @@ const SelectRoot = forwardRef<SelectRootRef, SelectProps>(function SelectRoot(pr
     <N<'single'>
       {...nativeProps}
       ref={ref}
-      className={className}
+      className={cn('gap-1', className)}
       selectionMode="single"
       isValueControlled={isControlled}
       value={findSelectOption(items, value)}
@@ -78,9 +79,11 @@ const SelectContent = forwardRef<SelectContentRef, SelectContentProps>(function 
   { children, className, nativeProps },
   ref
 ) {
-  const { presentation } = useSelect();
-  if (nativeProps?.presentation === 'bottom-sheet' ||
-      (nativeProps?.presentation === undefined && presentation === 'bottom-sheet')) {
+  const { presentation, triggerPosition } = useSelect();
+  if (
+    nativeProps?.presentation === 'bottom-sheet' ||
+    (nativeProps?.presentation === undefined && presentation === 'bottom-sheet')
+  ) {
     return (
       <N.Content
         {...nativeProps}
@@ -98,7 +101,14 @@ const SelectContent = forwardRef<SelectContentRef, SelectContentProps>(function 
   return (
     <N.Portal>
       <N.Overlay />
-      <N.Content {...contentProps} ref={ref} className={className}>
+      <N.Content
+        {...contentProps}
+        ref={ref}
+        className={className}
+        style={StyleSheet.flatten([
+          presentation !== 'dialog' && { minWidth: triggerPosition?.width },
+          contentProps.style,
+        ])}>
         {children}
       </N.Content>
     </N.Portal>

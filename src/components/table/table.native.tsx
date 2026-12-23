@@ -335,10 +335,7 @@ const TableColumn = forwardRef<TableColumnRef, TableColumnProps>(function TableC
   const { sortDescriptor, setColumnStyle, sort } = useTable();
   const { index, count } = useCellIndex();
   useLayoutEffect(() => {
-    setColumnStyle(
-      index,
-      width === undefined ? { flexGrow: 1, flexBasis: 0, minWidth } : { width }
-    );
+    setColumnStyle(index, width === undefined ? { flexGrow: 1, width: minWidth } : { width });
   }, [index, minWidth, setColumnStyle, width]);
   const { columnStyles } = useTable();
   const direction = sortDescriptor?.column === id ? sortDescriptor.direction : undefined;

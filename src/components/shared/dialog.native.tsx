@@ -39,6 +39,7 @@ const JUSTIFY = { top: 'justify-start', center: 'justify-center', bottom: 'justi
 const ICON_SURFACE = {
   default: 'bg-default',
   accent: 'bg-accent-soft',
+  information: 'bg-information-soft',
   success: 'bg-success-soft',
   warning: 'bg-warning-soft',
   danger: 'bg-danger-soft',
@@ -129,39 +130,41 @@ export function createNativeDialog(
           className={variant === 'transparent' ? 'bg-transparent' : undefined}
           isCloseOnPress={isDismissable}
         />
-        <KeyboardAvoidingView
-          behavior="padding"
-          pointerEvents="box-none"
-          className={cn('flex-1', JUSTIFY[resolvedPlacement])}
-          style={{
-            paddingHorizontal: padding,
-            paddingTop: isFull ? 0 : insets.top + padding,
-            paddingBottom: isFull ? 0 : insets.bottom + padding,
-          }}>
-          <Dialog.Content
-            isSwipeable={false}
-            {...nativeProps?.content}
-            ref={ref}
-            role={defaults.isAlert ? 'alertdialog' : 'dialog'}
-            aria-label={accessibilityLabel}
-            isBackDismissDisabled={!isDismissable}
-            className={cn(
-              'w-full self-center p-6',
-              isFull && 'rounded-none shadow-none',
-              className
-            )}
-            style={[
-              {
-                maxWidth: MAX_WIDTH[size],
-                maxHeight,
-                minHeight: isStretched ? maxHeight : undefined,
-                paddingTop: isFull ? insets.top + 24 : undefined,
-                paddingBottom: isFull ? insets.bottom + 24 : undefined,
-              },
-              nativeProps?.content?.style,
-            ]}>
-            {children}
-          </Dialog.Content>
+        {/* KeyboardAvoidingView replaces its own bottom padding, so the inner view holds the margins. */}
+        <KeyboardAvoidingView behavior="padding" pointerEvents="box-none" className="flex-1">
+          <View
+            pointerEvents="box-none"
+            className={cn('flex-1', JUSTIFY[resolvedPlacement])}
+            style={{
+              paddingHorizontal: padding,
+              paddingTop: isFull ? 0 : insets.top + padding,
+              paddingBottom: isFull ? 0 : insets.bottom + padding,
+            }}>
+            <Dialog.Content
+              isSwipeable={false}
+              {...nativeProps?.content}
+              ref={ref}
+              role={defaults.isAlert ? 'alertdialog' : 'dialog'}
+              aria-label={accessibilityLabel}
+              isBackDismissDisabled={!isDismissable}
+              className={cn(
+                'w-full self-center p-6',
+                isFull && 'rounded-none shadow-none',
+                className
+              )}
+              style={[
+                {
+                  maxWidth: MAX_WIDTH[size],
+                  maxHeight,
+                  minHeight: isStretched ? maxHeight : undefined,
+                  paddingTop: isFull ? insets.top + 24 : undefined,
+                  paddingBottom: isFull ? insets.bottom + 24 : undefined,
+                },
+                nativeProps?.content?.style,
+              ]}>
+              {children}
+            </Dialog.Content>
+          </View>
         </KeyboardAvoidingView>
       </Dialog.Portal>
     );

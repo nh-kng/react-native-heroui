@@ -100,7 +100,7 @@ const ToggleButtonRoot = forwardRef<ToggleButtonRootRef, ToggleButtonProps>(func
         className={root({
           className: cn(
             fullWidth && 'w-full',
-            group?.isStretched && 'flex-1',
+            group?.isStretched && 'aspect-auto flex-1',
             group?.segment?.orientation === 'vertical' && 'self-stretch',
             className
           ),

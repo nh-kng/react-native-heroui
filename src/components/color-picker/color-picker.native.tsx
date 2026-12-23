@@ -69,10 +69,7 @@ const ColorPickerContent = forwardRef<ColorPickerContentRef, ColorPickerContentP
           presentation="popover"
           placement={placement}
           align="start"
-          className={cn(
-            'min-w-62 gap-3 rounded-[calc(var(--radius)*2.5)] px-2 pt-2 pb-3',
-            className
-          )}>
+          className={cn('w-62 gap-3 rounded-[calc(var(--radius)*2.5)] px-2 pt-2 pb-3', className)}>
           {/* The portal sits outside the picker's tree, so its color is provided here. */}
           <ColorContext value={color}>{children}</ColorContext>
         </Popover.Content>

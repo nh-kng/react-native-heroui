@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import type { ReactNode } from 'react';
-import { Linking, Pressable, ScrollView, Text, View } from 'react-native';
+import { Linking, Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import type { TextStyle } from 'react-native';
 
 import { MarkdownCopyButton } from './copy-button.js';
@@ -61,6 +61,9 @@ export function CodeBlock({
     </View>
   );
 }
+
+/** Inline views sit above the text baseline; this lines the code up with the text. */
+const inlineCodeShift = [{ translateY: Platform.OS === 'android' ? 5 : 3 }];
 
 const hiddenFromAccessibility = {
   accessibilityElementsHidden: true,
@@ -362,27 +365,29 @@ export function renderMarkdownNative(
         );
       }
       const inline = node.type === 'code_inline' ? (
-        <View
-          key={node.key}
-          collapsable={false}
-          className={slot('inlineCode')}
-          style={{ maxWidth: '100%', overflow: 'hidden' }}>
-          <Typography.Code
+        <Fragment key={node.key}>
+          {Platform.OS === 'ios' && node.index === 0 && '\u200B'}
+          <View
+            collapsable={false}
             className={slot('inlineCode')}
-            nativeProps={{
-              selectable: true,
-              accessibilityLabel: node.content,
-              style: {
-                ...textStyle,
-                backgroundColor: 'transparent',
-                borderRadius: 0,
-                paddingHorizontal: 0,
-                paddingVertical: 0,
-              },
-            }}>
-            {content}
-          </Typography.Code>
-        </View>
+            style={{ maxWidth: '100%', overflow: 'hidden', transform: inlineCodeShift }}>
+            <Typography.Code
+              className={slot('inlineCode')}
+              nativeProps={{
+                selectable: true,
+                accessibilityLabel: node.content,
+                style: {
+                  ...textStyle,
+                  backgroundColor: 'transparent',
+                  borderRadius: 0,
+                  paddingHorizontal: 0,
+                  paddingVertical: 0,
+                },
+              }}>
+              {content}
+            </Typography.Code>
+          </View>
+        </Fragment>
       ) : (
         <Text
           key={node.key}

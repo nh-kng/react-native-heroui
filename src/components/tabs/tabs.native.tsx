@@ -8,6 +8,7 @@ import type {
   TabsPanelProps,
 } from './tabs.types.js';
 import * as N from '../../primitives/native/components/tabs/index.js';
+import { mapNativeText } from '../shared/native-parts.js';
 import { useControllableValue } from '../shared/use-controllable-value.js';
 export type * from './tabs.types.js';
 
@@ -49,7 +50,9 @@ const TabsTab = forwardRef<TabsTabRef, TabsTabProps>(function TabsTab(
   const Target = N.Tabs.Trigger;
   return (
     <Target {...nativeProps} ref={ref} className={className} value={value} isDisabled={isDisabled}>
-      {children}
+      {mapNativeText(children, (text, key) => (
+        <N.Tabs.Label key={key}>{text}</N.Tabs.Label>
+      ))}
     </Target>
   );
 });

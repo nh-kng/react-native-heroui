@@ -106,7 +106,13 @@ const AutocompleteValue = forwardRef<AutocompleteValueRef, AutocompleteValueProp
   ) {
     return (
       <W.Autocomplete.Value {...webProps} ref={ref} className={className}>
-        {({ isPlaceholder, defaultChildren }) => (isPlaceholder ? placeholder : defaultChildren)}
+        {({ isPlaceholder, defaultChildren, selectedText, state }) =>
+          isPlaceholder
+            ? placeholder
+            : state.selectionManager.selectionMode === 'multiple'
+              ? selectedText
+              : defaultChildren
+        }
       </W.Autocomplete.Value>
     );
   }

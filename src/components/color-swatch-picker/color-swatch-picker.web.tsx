@@ -69,7 +69,7 @@ const ColorSwatchPickerItem = forwardRef<ColorSwatchPickerItemRef, ColorSwatchPi
         {...webProps}
         ref={ref}
         className={className}
-        color={toAriaColor(color)}
+        color={toAriaColor(color).toFormat('rgba')}
         isDisabled={isDisabled}
         aria-label={accessibilityLabel}>
         {children ?? (
