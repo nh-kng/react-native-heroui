@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 
 import { useTextInputComponent } from '../../external/hooks/index.js';
+import { cn } from '../../external/utils/cn.js';
 import type { TextInputRef } from '../types/index.js';
 
 /**
@@ -49,11 +50,18 @@ export interface HeroTextInputProps extends RNTextInputProps {}
  */
 export const HeroTextInput = React.forwardRef<TextInputRef, HeroTextInputProps>(
   (props, ref) => {
+    const { className, ...restProps } = props;
     const { textInputProps } = useTextInputComponent();
 
-    const mergedProps = Object.assign({}, textInputProps, props);
+    const mergedProps = Object.assign({}, textInputProps, restProps);
 
-    return <RNTextInput ref={ref} {...mergedProps} />;
+    return (
+      <RNTextInput
+        ref={ref}
+        className={cn('hero-text', className)}
+        {...mergedProps}
+      />
+    );
   }
 );
 

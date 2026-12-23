@@ -341,10 +341,12 @@ test('native composition maps heading, inline typography, separators, tasks and 
   const link = output.find(({ props }) => props.accessibilityRole === 'link');
   assert.equal(link.props.className, 'markdown__link');
   assert.doesNotThrow(() => link.props.onPress());
+  const viewsInText = output
+    .filter(({ type }) => type === 'Text')
+    .flatMap(({ props }) => elements(props.children).filter(({ type }) => type === 'View'));
   assert.ok(
-    output
-      .filter(({ type }) => type === 'Text')
-      .every(({ props }) => !elements(props.children).some(({ type }) => type === 'View'))
+    viewsInText.every(({ props }) => props.className === 'markdown__inline-code bg-surface'),
+    'only the inline code container is nested inside text'
   );
 });
 

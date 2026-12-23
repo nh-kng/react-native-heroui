@@ -1,9 +1,10 @@
 import { useId } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { createChatComponents } from './chat-components.js';
 import { ChatMessageList } from './chat-message-list.native.js';
 import type { CodeBlockProps } from './chat.types.js';
+import { HeroText } from '../../primitives/native/helpers/internal/components/hero-text.js';
 import { CodeBlock as MarkdownCodeBlock } from '../../primitives/native/components/markdown/lib/ast-renderer.js';
 import { Button } from '../button/index.native.js';
 import { Disclosure } from '../disclosure/index.native.js';
@@ -33,9 +34,9 @@ const { ChatConversation: ConversationRoot, ...chatComponents } = createChatComp
     </View>
   ),
   Text: ({ children, className, truncate }) => (
-    <Text className={className} numberOfLines={truncate ? 1 : undefined}>
+    <HeroText className={className} numberOfLines={truncate ? 1 : undefined}>
       {children}
-    </Text>
+    </HeroText>
   ),
   RowCopy: ({ children }) => <View className="flex min-w-0 flex-1 flex-col">{children}</View>,
   PromptField: ({ label, nativeProps, ...props }) => (

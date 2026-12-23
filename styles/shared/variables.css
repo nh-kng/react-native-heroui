@@ -25,6 +25,54 @@
   --theme: default;
 }
 
+/*
+ * Mobile font and text scale. Only native matches these media types, so web keeps Tailwind's sizes.
+ * Source: docs/references/foundations-typography.md.
+ */
+@layer theme {
+  :root {
+    @media ios {
+      --font-sans: 'Mulish';
+      --text-xs: 12px;
+      --text-xs--line-height: calc(16 / 12);
+      --text-sm: 15px;
+      --text-sm--line-height: calc(20 / 15);
+      --text-base: 17px;
+      --text-base--line-height: calc(22 / 17);
+      --text-lg: 18px;
+      --text-lg--line-height: calc(23 / 18);
+      --text-xl: 19px;
+      --text-xl--line-height: calc(24 / 19);
+      --text-2xl: 20px;
+      --text-2xl--line-height: calc(25 / 20);
+      --text-3xl: 22px;
+      --text-3xl--line-height: calc(28 / 22);
+      --text-4xl: 28px;
+      --text-4xl--line-height: calc(34 / 28);
+    }
+
+    @media android {
+      --font-sans: 'Mulish';
+      --text-xs: 11px;
+      --text-xs--line-height: calc(16 / 11);
+      --text-sm: 14px;
+      --text-sm--line-height: calc(20 / 14);
+      --text-base: 16px;
+      --text-base--line-height: calc(24 / 16);
+      --text-lg: 17px;
+      --text-lg--line-height: calc(25 / 17);
+      --text-xl: 18px;
+      --text-xl--line-height: calc(25 / 18);
+      --text-2xl: 19px;
+      --text-2xl--line-height: calc(26 / 19);
+      --text-3xl: 22px;
+      --text-3xl--line-height: calc(28 / 22);
+      --text-4xl: 28px;
+      --text-4xl--line-height: calc(36 / 28);
+    }
+  }
+}
+
 @layer theme {
   :root {
     @variant light {
@@ -59,8 +107,12 @@
       --fill: color-mix(in oklab, var(--foreground) 4.5%, transparent);
       --fill-hover: color-mix(in oklab, var(--foreground) 7%, transparent);
 
-      --accent: oklch(0.6204 0.195 253.83);
-      --accent-foreground: var(--snow);
+      --accent: oklch(0.5405 0.2571 281.34);
+      --accent-foreground: var(--white);
+      --accent-hover: oklch(0.4913 0.2474 280.12);
+      --accent-soft: oklch(0.9178 0.042 288.5);
+      --accent-soft-hover: oklch(0.8734 0.066 288.77);
+      --accent-soft-foreground: oklch(0.4001 0.2098 279.93);
 
       /* Form Fields */
       --field-background: var(--white);
@@ -69,6 +121,21 @@
       --field-border: transparent; /* no border by default on form fields */
 
       /* Status Colors */
+      --information: oklch(0.6204 0.195 253.83);
+      --information-foreground: var(--snow);
+      --information-hover: color-mix(
+        in oklab,
+        var(--information) 90%,
+        var(--information-foreground) 10%
+      );
+      --information-soft: color-mix(in oklab, var(--information) 15%, transparent);
+      --information-soft-hover: color-mix(in oklab, var(--information) 20%, transparent);
+      --information-soft-foreground: color-mix(
+        in oklab,
+        var(--information) 70%,
+        var(--foreground) 30%
+      );
+
       --success: oklch(0.7329 0.1935 150.81);
       --success-foreground: var(--eclipse);
 
@@ -128,8 +195,12 @@
       --fill: color-mix(in oklab, var(--foreground) 9%, transparent);
       --fill-hover: color-mix(in oklab, var(--foreground) 12%, transparent);
 
-      --accent: oklch(0.6204 0.195 253.83);
-      --accent-foreground: var(--snow);
+      --accent: oklch(0.5405 0.2571 281.34);
+      --accent-foreground: var(--white);
+      --accent-hover: oklch(0.4913 0.2474 280.12);
+      --accent-soft: color-mix(in oklab, var(--accent) 12%, transparent);
+      --accent-soft-hover: color-mix(in oklab, var(--accent) 16%, transparent);
+      --accent-soft-foreground: color-mix(in oklab, var(--accent) 73%, var(--foreground) 27%);
 
       /* Form Field Defaults - Colors (only the ones that are different from light theme) */
       --field-background: oklch(0.2103 0.0059 285.89);
@@ -138,6 +209,21 @@
       --field-border: transparent; /* no border by default on form fields */
 
       /* Status Colors */
+      --information: oklch(0.6204 0.195 253.83);
+      --information-foreground: var(--snow);
+      --information-hover: color-mix(
+        in oklab,
+        var(--information) 90%,
+        var(--information-foreground) 10%
+      );
+      --information-soft: color-mix(in oklab, var(--information) 12%, transparent);
+      --information-soft-hover: color-mix(in oklab, var(--information) 16%, transparent);
+      --information-soft-foreground: color-mix(
+        in oklab,
+        var(--information) 73%,
+        var(--foreground) 27%
+      );
+
       --success: oklch(0.7329 0.1935 150.81);
       --success-foreground: var(--eclipse);
 

@@ -48,11 +48,32 @@ test('loading text compiles a glyph gradient, reading-direction reversal, and a 
   assert.ok(css.includes('@keyframes loading-text-pulse'));
 });
 
-test('the compiled stylesheet uses the default blue accent without purple brand overrides', () => {
-  const accents = [...css.matchAll(/--accent:\s*([^;]+);/g)].map((match) => match[1]);
-  assert.ok(accents.length >= 1);
-  for (const accent of accents) {
-    assert.match(accent, /^oklch\((?:0\.6204|62\.04%)\s+0?\.195\s+253\.83\)$/);
+test('the compiled stylesheet overrides the React blue accent with YourAI purple in both themes', () => {
+  const accents = [...css.matchAll(/--accent:\s*([^;}]+)/g)].map((match) => match[1]);
+  assert.ok(accents.length >= 3);
+  for (const accent of accents.slice(-2)) {
+    assert.match(accent, /^oklch\((?:0?\.5405|54\.05%)\s+0?\.2571\s+281\.34\)$/);
+  }
+  const focus = [...css.matchAll(/--focus:\s*([^;}]+)/g)].map((match) => match[1]);
+  assert.ok(focus.length >= 1);
+  assert.ok(focus.every((value) => value === 'var(--accent)'));
+});
+
+test('information recolors every component that has a color variant on web', () => {
+  for (const block of [
+    'alert',
+    'alert-dialog__icon',
+    'avatar',
+    'badge',
+    'chip',
+    'meter',
+    'progress-bar',
+    'progress-circle',
+    'spinner',
+    'toast',
+  ]) {
+    const accent = css.lastIndexOf(`.${block}--accent`);
+    assert.ok(css.lastIndexOf(`.${block}--information`) > accent, `${block} follows the accent rule`);
   }
 });
 
@@ -243,3 +264,97 @@ test('segmented controls compile a shared track, decorative sliding pill, focus,
   assert.match(css, /\.segmented-control__item\[data-focus-visible\]/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.segmented-control__indicator\[data-animate\]\s*\{\s*transition: none/);
 });
+
+test('web embeds Mulish as the default font and keeps weight utilities as weights', () => {
+  const faces = [...css.matchAll(/@font-face\s*\{([^}]*)\}/g)]
+    .map((match) => match[1])
+    .filter((face) => /font-family: ["']?Mulish["']?;/.test(face));
+  for (const style of ['normal', 'italic']) {
+    assert.equal(faces.filter((face) => face.includes(`font-style: ${style};`)).length, 3, style);
+  }
+  for (const face of faces) {
+    assert.match(face, /font-weight: 400 700;/);
+    assert.match(face, /src: url\(["']?data:font\/woff2;base64,/);
+  }
+  assert.match(css, /--font-sans: ["']?Mulish["']?,/);
+  assert.match(css, /--default-font-family: var\(--font-sans\)/);
+  assert.match(css, /\.label\s*\{[^}]*font-weight: var\(--font-weight-medium\)/);
+});
+
+test('native text defaults to the Mulish family without replacing weight utilities', () => {
+  const read = (file) => readFileSync(path.join(root, file), 'utf8');
+  const variables = read('styles/shared/variables.css');
+  for (const platform of ['ios', 'android']) {
+    const block = variables.match(new RegExp(`@media ${platform} \\{([^}]*)\\}`))?.[1];
+    assert.match(block ?? '', /--font-sans: 'Mulish';/, platform);
+  }
+  assert.match(read('styles/shared/base.css'), /\.hero-text\s*\{[^}]*font-family: var\(--font-sans\)/);
+  for (const [file, name] of [['tabs', 'tabs__label'], ['menu', 'menu__label'], ['select', 'select__value']]) {
+    assert.match(
+      read(`styles/shared/components/${file}.css`),
+      new RegExp(`\\.${name}\\s*\\{[^}]*font-family: var\\(--font-sans\\)`),
+      name
+    );
+  }
+  for (const component of ['hero-text', 'hero-text-input']) {
+    assert.match(
+      read(`src/primitives/native/helpers/internal/components/${component}.tsx`),
+      /className=\{cn\('hero-text', className\)\}/,
+      component
+    );
+  }
+  const stylesheets = readdirSync(path.join(root, 'styles'), { recursive: true })
+    .filter((file) => file.endsWith('.css'));
+  for (const file of stylesheets) {
+    assert.doesNotMatch(
+      read(path.join('styles', file)),
+      /--font-(?:normal|medium|semibold|bold)\s*:/,
+      `${file} would turn a weight utility into a font family`
+    );
+  }
+});
+
+test('published Mulish files match the weights and styles the example registers', () => {
+  const directory = path.join(root, 'styles/fonts');
+  const files = readdirSync(directory).filter((file) => file.endsWith('.ttf')).sort();
+  const { expo } = JSON.parse(readFileSync(path.join(root, 'example/app.json'), 'utf8'));
+  const [, { ios, android }] = expo.plugins.find((plugin) => plugin[0] === 'expo-font');
+  const [family] = android.fonts;
+  const prefix = './node_modules/@nh-kng/react-native-heroui/styles/fonts/';
+  const registered = family.fontDefinitions.map((definition) => definition.path);
+
+  assert.equal(family.fontFamily, 'Mulish');
+  assert.deepEqual([...ios.fonts].sort(), files.map((file) => prefix + file));
+  assert.deepEqual([...registered].sort(), files.map((file) => prefix + file));
+  assert.deepEqual(
+    family.fontDefinitions.map(({ weight, style = 'normal' }) => `${weight} ${style}`).sort(),
+    [400, 500, 600, 700].flatMap((weight) => [`${weight} italic`, `${weight} normal`])
+  );
+  for (const { path: file, weight, style } of family.fontDefinitions) {
+    const metadata = readFontMetadata(readFileSync(path.join(directory, path.basename(file))));
+    assert.deepEqual(metadata, { family: 'Mulish', weight, italic: style === 'italic' }, file);
+  }
+  assert.match(readFileSync(path.join(directory, 'OFL.txt'), 'utf8'), /SIL Open Font License/i);
+});
+
+function readFontMetadata(font) {
+  const tables = {};
+  for (let index = 0; index < font.readUInt16BE(4); index += 1) {
+    const record = 12 + index * 16;
+    tables[font.toString('latin1', record, record + 4)] = font.readUInt32BE(record + 8);
+  }
+  const names = {};
+  const strings = tables.name + font.readUInt16BE(tables.name + 4);
+  for (let index = 0; index < font.readUInt16BE(tables.name + 2); index += 1) {
+    const record = tables.name + 6 + index * 12;
+    if (font.readUInt16BE(record) !== 3) continue;
+    const start = strings + font.readUInt16BE(record + 10);
+    const value = Buffer.from(font.subarray(start, start + font.readUInt16BE(record + 8)));
+    names[font.readUInt16BE(record + 6)] = value.swap16().toString('utf16le');
+  }
+  return {
+    family: names[16] ?? names[1],
+    weight: font.readUInt16BE(tables['OS/2'] + 4),
+    italic: (font.readUInt16BE(tables['OS/2'] + 62) & 1) === 1,
+  };
+}

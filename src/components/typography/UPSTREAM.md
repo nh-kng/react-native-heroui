@@ -9,6 +9,8 @@ Stage 2 public implementation; source baseline checkpoint: `31dfac3`.
 
 - Heading and paragraph types map to semantic web elements.
 - Ordinary web typography clears the inherited React Aria TextContext so field description/error contexts do not claim prefix, suffix, or other incidental text; an explicit slot retains the inherited context.
+- `styles/shared/variables.css` sets the `--text-*` variables to the YourAI iOS and Android scale for all native components. Native heading and body types take their size and line height from those variables instead of the upstream Native values. Headings keep the upstream tight letter spacing, although the YourAI mobile scale specifies zero; reconcile both stylesheets with `docs/references/foundations-typography.md` when upgrading.
+- `--font-sans` is Mulish: `styles/mulish.css` sets it and embeds the font for web, and `styles/shared/variables.css` sets the native family name. The `hero-text` base class applies it on native, and native text inputs now use that class too.
 - Web retains the original React slot classes and complete pinned React CSS; native retains Native semantic component styles.
 
 ## Upgrade notes

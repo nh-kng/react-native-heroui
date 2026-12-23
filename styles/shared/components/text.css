@@ -54,17 +54,17 @@
 
   .text__root--type-body {
     font-size: var(--text-base);
-    line-height: calc(var(--spacing) * 7);
+    line-height: var(--text-base--line-height);
   }
 
   .text__root--type-body-sm {
     font-size: var(--text-sm);
-    line-height: calc(var(--spacing) * 6);
+    line-height: var(--text-sm--line-height);
   }
 
   .text__root--type-body-xs {
     font-size: var(--text-xs);
-    line-height: calc(var(--spacing) * 5);
+    line-height: var(--text-xs--line-height);
   }
 
   .text__root--type-code {

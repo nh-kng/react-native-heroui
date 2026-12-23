@@ -159,8 +159,9 @@ const boundaries = {
   'alert.native.js': `export const Alert = Object.assign(function Alert(){}, { Content: 'Alert.Content', Indicator: 'Alert.Indicator', Title: 'Alert.Title' });`,
   'alert.web.js': `export const Alert = Object.assign(function Alert(){}, { Content: 'Alert.Content', Indicator: 'Alert.Indicator', Title: 'Alert.Title' });`,
   'button.native.js': `export const Button = Object.assign(function Button(){}, { Label: 'Button.Label' });`,
-  'typography.native.js': `export const Typography = { Heading: 'Typography.Heading', Paragraph: 'Typography.Paragraph' };`,
+  'typography.native.js': `export const Typography = { Heading: 'Typography.Heading', Paragraph: 'Typography.Paragraph', Code: 'Typography.Code' };`,
   'separator.native.js': `export const Separator = 'Separator';`,
+  './copy-button.js': `export const MarkdownCopyButton = 'MarkdownCopyButton';`,
   './image.js': `export const MarkdownImage = 'MarkdownImage';`,
   './table.js': `export const MarkdownTable = 'MarkdownTable';`,
 };
@@ -262,7 +263,9 @@ test('native renders callouts with ordinary block children and existing code rep
       .every(
         (node) =>
           !elements(node.props.children).some(
-            (child) => child.type === 'View' || child.type === NativeCallout
+            (child) =>
+              child.type === NativeCallout ||
+              (child.type === 'View' && child.props.className !== 'markdown__inline-code')
           )
       )
   );

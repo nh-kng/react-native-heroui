@@ -1,9 +1,16 @@
+@import "./mulish.css";
 @import "./react/index.css";
 @import "./loading-text.css";
 @import "./segmented-control.web.css";
 @import "./shared/components/markdown.css";
 
 @theme inline static {
+  --color-information: var(--information);
+  --color-information-foreground: var(--information-foreground);
+  --color-information-hover: var(--information-hover);
+  --color-information-soft: var(--information-soft);
+  --color-information-soft-hover: var(--information-soft-hover);
+  --color-information-soft-foreground: var(--information-soft-foreground);
   --color-callout-note: var(--callout-note);
   --color-callout-note-soft: var(--callout-note-soft, color-mix(in oklab, var(--callout-note) 12%, transparent));
   --color-callout-note-foreground: var(--callout-note-foreground, color-mix(in oklab, var(--callout-note) 80%, var(--foreground) 20%));
@@ -13,6 +20,49 @@
 }
 
 @layer base {
+  /* YourAI colors. The selectors mirror the React default theme, which stays identical to upstream. */
+  :root,
+  .light,
+  .default,
+  [data-theme="light"],
+  [data-theme="default"],
+  :host(.light),
+  :host(.default),
+  :host([data-theme="light"]),
+  :host([data-theme="default"]) {
+    --accent: oklch(0.5405 0.2571 281.34);
+    --accent-foreground: var(--white);
+    --accent-hover: oklch(0.4913 0.2474 280.12);
+    --accent-soft: oklch(0.9178 0.042 288.5);
+    --accent-soft-hover: oklch(0.8734 0.066 288.77);
+    --accent-soft-foreground: oklch(0.4001 0.2098 279.93);
+    --information: oklch(0.6204 0.195 253.83);
+    --information-foreground: var(--snow);
+    --information-hover: color-mix(in oklab, var(--information) 90%, var(--information-foreground) 10%);
+    --information-soft: color-mix(in oklab, var(--information) 15%, transparent);
+    --information-soft-hover: color-mix(in oklab, var(--information) 20%, transparent);
+    --information-soft-foreground: color-mix(in oklab, var(--information) 70%, var(--foreground) 30%);
+  }
+  .dark,
+  [data-theme="dark"],
+  :host(.dark),
+  :host([data-theme="dark"]) {
+    --accent: oklch(0.5405 0.2571 281.34);
+    --accent-foreground: var(--white);
+    --accent-hover: oklch(0.4913 0.2474 280.12);
+    --accent-soft: color-mix(in oklab, var(--accent) 12%, transparent);
+    --accent-soft-hover: color-mix(in oklab, var(--accent) 16%, transparent);
+    --accent-soft-foreground: color-mix(in oklab, var(--accent) 73%, var(--foreground) 27%);
+    --information: oklch(0.6204 0.195 253.83);
+    --information-foreground: var(--snow);
+    --information-hover: color-mix(in oklab, var(--information) 90%, var(--information-foreground) 10%);
+    --information-soft: color-mix(in oklab, var(--information) 12%, transparent);
+    --information-soft-hover: color-mix(in oklab, var(--information) 16%, transparent);
+    --information-soft-foreground: color-mix(in oklab, var(--information) 73%, var(--foreground) 27%);
+  }
+  [data-vibrant-palette="true"] {
+    --information-soft-foreground: color-mix(in oklab, var(--information) 92%, var(--foreground) 8%);
+  }
   :root, :host {
     --callout-note: oklch(0.6204 0.195 253.83);
     --callout-important: oklch(0.58 0.22 300);
@@ -27,9 +77,24 @@
 }
 
 @layer components {
+  .alert-dialog__icon--information { background-color: var(--information-soft); color: var(--information-soft-foreground); }
+  .avatar--information .avatar__fallback { color: var(--information-soft-foreground); }
+  .avatar--information.avatar--soft .avatar__fallback { background-color: var(--information-soft); }
+  .badge--information { --badge-fg: var(--information-soft-foreground); }
+  .badge--primary.badge--information { --badge-bg: var(--information); --badge-fg: var(--information-foreground); }
+  .chip--information { --chip-fg: var(--information-soft-foreground); }
+  .chip--primary.chip--information { --chip-bg: var(--information); --chip-fg: var(--information-foreground); }
+  .chip--soft.chip--information { --chip-bg: var(--information-soft); --chip-fg: var(--information-soft-foreground); }
+  .badge--soft.badge--information { --badge-bg: var(--information-soft); --badge-fg: var(--information-soft-foreground); }
+  .meter--information { --meter-fill: var(--information); }
+  .progress-bar--information { --progress-bar-fill: var(--information); }
+  .progress-circle--information { --progress-circle-stroke: var(--information); }
+  .spinner--information { color: var(--information); }
   .toast--accent .toast__indicator {
     @apply text-accent-soft-foreground;
   }
+  .alert--information :is(.alert__indicator, .alert__title),
+  .toast--information :is(.toast__indicator, .toast__title) { color: var(--information-soft-foreground); }
   .heroui-scrollbar, .scroll-shadow {
     scrollbar-width: thin;
     scrollbar-color: var(--color-muted) transparent;

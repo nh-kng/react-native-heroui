@@ -24,7 +24,43 @@
         "backgroundColor": "#ffffff"
       }
     },
-    "plugins": ["expo-router"],
+    "plugins": [
+      "expo-router",
+      [
+        "expo-font",
+        {
+          "ios": {
+            "fonts": [
+              "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-Regular.ttf",
+              "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-Italic.ttf",
+              "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-Medium.ttf",
+              "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-MediumItalic.ttf",
+              "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-SemiBold.ttf",
+              "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-SemiBoldItalic.ttf",
+              "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-Bold.ttf",
+              "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-BoldItalic.ttf"
+            ]
+          },
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "Mulish",
+                "fontDefinitions": [
+                  { "path": "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-Regular.ttf", "weight": 400 },
+                  { "path": "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-Italic.ttf", "weight": 400, "style": "italic" },
+                  { "path": "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-Medium.ttf", "weight": 500 },
+                  { "path": "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-MediumItalic.ttf", "weight": 500, "style": "italic" },
+                  { "path": "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-SemiBold.ttf", "weight": 600 },
+                  { "path": "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-SemiBoldItalic.ttf", "weight": 600, "style": "italic" },
+                  { "path": "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-Bold.ttf", "weight": 700 },
+                  { "path": "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-BoldItalic.ttf", "weight": 700, "style": "italic" }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    ],
     "web": {
       "bundler": "metro"
     }

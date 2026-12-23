@@ -42,6 +42,7 @@
   }
 
   .menu__label {
+    font-family: var(--font-sans);
     font-size: var(--text-sm);
     line-height: var(--text-sm--line-height);
     @apply font-medium;

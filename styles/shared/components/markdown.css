@@ -166,6 +166,11 @@
     flex-shrink: 0;
     margin-top: calc(var(--spacing) * 1.5);
     margin-inline-end: calc(var(--spacing) * 2);
+
+    /* Centers the 16px control on the first line of native body text. */
+    @media native {
+      margin-top: calc((var(--text-base) * var(--text-base--line-height) - var(--spacing) * 4) / 2);
+    }
   }
   .markdown__task-marker {
     width: calc(var(--spacing) * 4);

@@ -9,6 +9,7 @@
    * styles (e.g. `@apply font-medium`) and user utilities both override it.
    */
   .hero-text {
+    font-family: var(--font-sans);
     @apply font-normal;
   }
 }

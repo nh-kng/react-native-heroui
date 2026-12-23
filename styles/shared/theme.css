@@ -37,6 +37,9 @@
   --color-default: var(--default);
   --color-default-foreground: var(--default-foreground);
 
+  --color-information: var(--information);
+  --color-information-foreground: var(--information-foreground);
+
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
 
@@ -77,6 +80,7 @@
   /* ------------------------- */
   --color-default-hover: var(--default-hover, color-mix(in oklab, var(--default) 96%, var(--default-foreground) 4%));
   --color-accent-hover: var(--accent-hover, color-mix(in oklab, var(--accent) 90%, var(--accent-foreground) 10%));
+  --color-information-hover: var(--information-hover);
   --color-success-hover: var(--success-hover, color-mix(in oklab, var(--success) 90%, var(--success-foreground) 10%));
   --color-warning-hover: var(--warning-hover, color-mix(in oklab, var(--warning) 90%, var(--warning-foreground) 10%));
   --color-danger-hover: var(--danger-hover, color-mix(in oklab, var(--danger) 90%, var(--danger-foreground) 10%));
@@ -99,6 +103,10 @@
   --color-accent-soft: var(--accent-soft, color-mix(in oklab, var(--accent) 15%, transparent));
   --color-accent-soft-foreground: var(--accent-soft-foreground, color-mix(in oklab, var(--accent) 80%, var(--foreground) 20%));
   --color-accent-soft-hover: var(--accent-soft-hover, color-mix(in oklab, var(--accent) 20%, transparent));
+
+  --color-information-soft: var(--information-soft);
+  --color-information-soft-foreground: var(--information-soft-foreground);
+  --color-information-soft-hover: var(--information-soft-hover);
 
   --color-danger-soft: var(--danger-soft, color-mix(in oklab, var(--danger) 15%, transparent));
   --color-danger-soft-foreground: var(--danger-soft-foreground, color-mix(in oklab, var(--danger) 80%, var(--foreground) 20%));
