@@ -75,7 +75,7 @@ Without `onNavigate`, web keeps ordinary anchor navigation and native opens `hre
 
 ## `Chip`
 
-`Chip` exposes `Root` and `Label`, with automatic label wrapping for string children. Both platforms default to `size="md"`, `variant="primary"`, and `color="accent"`. Sizes are `sm`, `md`, and `lg`; variants are `primary`, `secondary`, `tertiary`, and `soft`; colors are `accent`, `default`, `success`, `warning`, and `danger`. Native press, animation, and background options stay in `nativeProps`; the browser root is a noninteractive span. Refs target the platform's own root or label.
+`Chip` exposes `Root` and `Label`, with automatic label wrapping for string children. Both platforms default to `size="md"`, `variant="primary"`, and `color="accent"`. Sizes are `sm`, `md`, and `lg`; variants are `primary`, `secondary`, `tertiary`, and `soft`; colors are `accent`, `default`, `information`, `success`, `warning`, and `danger`. Native press, animation, and background options stay in `nativeProps`; the browser root is a noninteractive span. Refs target the platform's own root or label.
 
 ```tsx
 <Chip color="success" variant="soft">
@@ -83,9 +83,82 @@ Without `onNavigate`, web keeps ordinary anchor navigation and native opens `hre
 </Chip>
 ```
 
+## Status colors
+
+Alert, AlertDialog.Icon, Avatar, AvatarGroup, Badge, Chip, Meter, ProgressBar, ProgressCircle, Spinner, and Toast accept `information` as a `color`, `status`, or `variant`, next to the HeroUI values. Use it for tips, notices, and guidance, and keep `accent` for the brand color. Neither HeroUI library has this value; the package adds it on every platform. The matching utilities are `bg-information`, `bg-information-hover`, and `bg-information-soft`, with `text-information-foreground` and `text-information-soft-foreground`. See the [Color Palette](../references/foundations-color-palette.md) for the values.
+
+```tsx
+<Alert status="information">
+  <Alert.Indicator />
+  <Alert.Content>
+    <Alert.Title>Scheduled maintenance</Alert.Title>
+  </Alert.Content>
+</Alert>
+```
+
 ## `Typography`
 
 `Typography` exposes `Root`, `Heading`, `Paragraph`, and `Code`. `Typography.Heading` uses `type="h1"` through `"h6"`; these map to HeroUI React heading levels and HeroUI Native heading types. `Typography.Paragraph` accepts `body`, `body-sm`, and `body-xs`, which map to the upstream web sizes and native types. `Typography.Code` delegates to the upstream code component.
+
+The same types have different sizes on each platform. Web uses HeroUI's scale; iOS and Android use the [YourAI mobile scale](../references/foundations-typography.md). Values are size/line height.
+
+| `type` | Web | iOS | Android |
+| --- | --- | --- | --- |
+| `h1` | 36/40 | 28/34 | 28/36 |
+| `h2` | 30/36 | 22/28 | 22/28 |
+| `h3` | 24/32 | 20/25 | 19/26 |
+| `h4` | 20/28 | 19/24 | 18/25 |
+| `h5` | 18/28 | 18/23 | 17/25 |
+| `h6` | 16/24 | 17/22 | 16/24 |
+| `body` | 16/28 | 17/22 | 16/24 |
+| `body-sm` | 14/24 | 15/20 | 14/20 |
+| `body-xs` | 12/20 | 12/16 | 11/16 |
+
+Headings are SemiBold and body types are Regular. An explicit `weight`, or size utilities in `className`, override these defaults. Native Markdown uses these types, so its headings and body text follow the same scale.
+
+The native sizes are the values of Tailwind's `--text-*` variables, which the package sets for iOS and Android. Other native components and the `text-*` utilities use the same variables, so they follow the mobile scale too: `text-base`, for example, is 17/22 on iOS, 16/24 on Android, and 16/24 on web. To change a native size, override its variable for each platform after the package import. A plain `:root` or `@theme` override of these variables has no effect on native.
+
+```css
+@layer theme {
+  :root {
+    @media ios {
+      --text-base: 18px;
+      --text-base--line-height: calc(24 / 18);
+    }
+    @media android {
+      --text-base: 17px;
+      --text-base--line-height: calc(26 / 17);
+    }
+  }
+}
+```
+
+Mulish is the default font on every platform, in weights 400 to 700 with italics. Web needs no setup: the stylesheet embeds the font for Latin and Vietnamese text, and other scripts use the system font. Native apps must [add the font files to the app build](../getting-started/installation.md#mulish-on-ios-and-android).
+
+React Native text does not inherit a font. Package components set it themselves; add the `font-sans` class to your own `Text`. Weight utilities such as `font-medium` only change the weight.
+
+To use another font, load it in your app, then override `--font-sans` in `global.css` after the package import. On native, use the exact family name, without fallbacks:
+
+```css
+@theme {
+  --font-sans: 'Inter', sans-serif;
+}
+
+@layer theme {
+  :root {
+    @media ios {
+      --font-sans: 'Inter';
+    }
+    @media android {
+      --font-sans: 'Inter';
+    }
+  }
+}
+```
+
+Do not set `--font-normal`, `--font-medium`, `--font-semibold`, or `--font-bold` in `@theme`. Tailwind would then make those utilities set a font family instead of a weight, on web too.
+
+The compiled native sizes and font family have been checked statically. Rendering and system font scaling have not been verified on a device or simulator.
 
 ## Fields and validation
 
@@ -103,12 +176,12 @@ All the families below are exported from the root and their kebab-case subpaths.
 | --- | --- | --- |
 | `Surface` | `variant`: default, secondary, tertiary, transparent | Root |
 | `Separator` | `orientation`: horizontal or vertical | Root |
-| `Spinner` | `size`: sm, md, lg; `color`: accent, success, warning, danger; `isLoading` | Root |
+| `Spinner` | `size`: sm, md, lg; `color`: accent, information, success, warning, danger; `isLoading` | Root |
 | `LoadingText` | `text`; `variant`: shimmer, pulse, none; `size`: sm, md, lg | Root |
 | `Skeleton` | `isLoading`, default true; children appear when false | Root |
 | `SkeletonGroup` | `isLoading`, default true; `isSkeletonOnly`, default false | Root, Item |
-| `Avatar` | `size`: sm, md, lg; `color`: default, accent, success, warning, danger | Root, Image, Fallback |
-| `Alert` | `status`: default, accent, success, warning, danger | Root, Indicator, Content, Title, Description |
+| `Avatar` | `size`: sm, md, lg; `color`: default, accent, information, success, warning, danger | Root, Image, Fallback |
+| `Alert` | `status`: default, accent, information, success, warning, danger | Root, Indicator, Content, Title, Description |
 | `CloseButton` | `isDisabled`, `onPress` | Root |
 
 Avatar defaults to medium/accent; Image requires a `src` URI and `alt` text, mapped to native `source` and `accessibilityLabel`. Use Fallback for initials or an image failure. Spinner's accent maps to the native upstream default color. Spinner defaults to medium/accent and returns no content when `isLoading={false}`. Skeleton has no native ref because the pinned native implementation does not forward one. Platform animation and additional upstream visual options remain in the typed platform props.
@@ -226,7 +299,7 @@ toast.dismiss(id);
 toast.dismissAll();
 ```
 
-`show` returns a string ID. Variant values are default, accent, success, warning, and danger. Duration is in milliseconds, defaults to 4000, and zero keeps a notification open until dismissal. Native maps that zero to its upstream persistent duration. Web creates a queue for each provider instead of using the upstream singleton; unmounting the host releases queue timers and subscriptions. Native reuses the existing provider's host. The hook throws outside an enabled HeroUIProvider; a disabled native toast configuration retains its existing behavior.
+`show` returns a string ID. Variant values are default, accent, information, success, warning, and danger. Duration is in milliseconds, defaults to 4000, and zero keeps a notification open until dismissal. Native maps that zero to its upstream persistent duration. Web creates a queue for each provider instead of using the upstream singleton; unmounting the host releases queue timers and subscriptions. Native reuses the existing provider's host. The hook throws outside an enabled HeroUIProvider; a disabled native toast configuration retains its existing behavior.
 
 Toast also exposes Root, Title, Description, Action, and Close for platform custom renderers. These parts retain upstream lifecycle contexts and actual refs. Root requires the lifecycle object supplied through `nativeProps` or `webProps` by the respective platform toast renderer; it is not an independently mounted notification. Use `useToast().show` for shared application code. Web maps Action/Close to ActionButton/CloseButton. Queue mechanics, stack geometry, swipe behavior, and animation timing remain platform-specific.
 

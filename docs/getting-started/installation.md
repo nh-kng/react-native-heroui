@@ -22,6 +22,67 @@ Markdown's native Copy button uses the optional `expo-clipboard` peer. Install i
 pnpm exec expo install expo-clipboard
 ```
 
+### Mulish on iOS and Android
+
+The package includes Mulish and uses it by default. Web loads it from the package stylesheet. Native apps must embed the font files at build time, because the package adds no native code. In an Expo app, install `expo-font`:
+
+```sh
+pnpm exec expo install expo-font
+```
+
+Then add its config plugin to `app.json`:
+
+```json
+{
+  "expo": {
+    "plugins": [
+      [
+        "expo-font",
+        {
+          "ios": {
+            "fonts": [
+              "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-Regular.ttf",
+              "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-Italic.ttf",
+              "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-Medium.ttf",
+              "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-MediumItalic.ttf",
+              "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-SemiBold.ttf",
+              "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-SemiBoldItalic.ttf",
+              "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-Bold.ttf",
+              "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-BoldItalic.ttf"
+            ]
+          },
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "Mulish",
+                "fontDefinitions": [
+                  { "path": "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-Regular.ttf", "weight": 400 },
+                  { "path": "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-Italic.ttf", "weight": 400, "style": "italic" },
+                  { "path": "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-Medium.ttf", "weight": 500 },
+                  { "path": "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-MediumItalic.ttf", "weight": 500, "style": "italic" },
+                  { "path": "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-SemiBold.ttf", "weight": 600 },
+                  { "path": "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-SemiBoldItalic.ttf", "weight": 600, "style": "italic" },
+                  { "path": "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-Bold.ttf", "weight": 700 },
+                  { "path": "./node_modules/@nh-kng/react-native-heroui/styles/fonts/Mulish-BoldItalic.ttf", "weight": 700, "style": "italic" }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    ]
+  }
+}
+```
+
+Config plugins only run during prebuild. If the app already has a generated `ios/` or `android/` folder, regenerate it, then rebuild. Prebuild can overwrite manual changes in those folders; if you maintain them by hand, add the fonts there instead.
+
+```sh
+pnpm exec expo prebuild
+```
+
+Expo Go cannot use fonts embedded this way; use a development build. Until the app is rebuilt with the fonts, Mulish is unavailable on native. Do not load the files with `useFonts` instead: on Android, fonts loaded at runtime under one family name do not keep separate Medium and SemiBold weights. To use a different font, see [Typography](../api/components.md#typography).
+
 Uniwind's Metro integration compiles the shared global CSS for native and web. No separate Tailwind PostCSS plugin is required for this setup; see [quick start](quick-start.md).
 
 The package peer list and SDK 57 example versions are summarized in [requirements](requirements.md).
@@ -37,7 +98,7 @@ pnpm --filter heroui-example exec expo config --json
 
 The example uses the root package through `workspace:*`; do not install again from `example/`.
 
-The package contains only JavaScript and TypeScript adapters. Native apps use the host React Native build as usual and do not need a package-specific native module or development client. See [quick start](quick-start.md) for the required styling and root-provider setup.
+The package contains only JavaScript and TypeScript adapters. Native apps use the host React Native build as usual and do not need a package-specific native module, but the [Mulish font files](#mulish-on-ios-and-android) must be part of that build. See [quick start](quick-start.md) for the required styling and root-provider setup.
 
 ## Related documentation
 

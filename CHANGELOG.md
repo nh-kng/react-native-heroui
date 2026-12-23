@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Added an Information color on web, iOS, and Android: `information` as a color, status, or variant on Alert, AlertDialog.Icon, Avatar, AvatarGroup, Badge, Chip, Meter, ProgressBar, ProgressCircle, Spinner, and Toast, plus `--information` theme variables and matching utilities.
 - Added original AI chat components for web, iOS, and Android, with a conversation layout, scrollable history, composer, response cards, model selection, approval controls, and standalone CodeBlock using the existing Markdown renderer. Added web-only audio playback, microphone selection and recording, waveform and voice status components, plus a local Expo chat preview.
 
 - Added gallery Anatomy outlines, platform-aware global styling guidance, and shipped styling references on catalog-backed component pages. Every gallery component page has API tables for its public parts. API tables scroll horizontally at narrow widths, while styling references stack into labeled fields. Subordinate reference headings stay out of page navigation, and generated data and non-rendering coverage assertions keep the references aligned with the package.
@@ -32,6 +33,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- The default accent is now the YourAI purple (`#6242FC`) instead of HeroUI blue on every platform, including focus rings. Its hover and soft colors have their own values, so apps that override only `--accent` must now also override `--accent-hover`, `--accent-soft`, `--accent-soft-hover`, and `--accent-soft-foreground`. Use `information` for components that relied on the blue accent.
+- Mulish is now the default font on every platform, and the package includes its files from Google Fonts. Web loads it from the package stylesheet, which adds about 190 kB. Native apps must add the font files with the `expo-font` config plugin, run prebuild again if native folders already exist, and rebuild. Replace earlier `--font-normal` to `--font-bold` overrides with `--font-sans`; those names replace the font weight on web.
+- Corrected the brand color guide to override colors in `@layer base`; overrides in `@layer theme` had no effect on web.
+- The `--text-xs` to `--text-4xl` variables now hold the YourAI mobile text scale on iOS and Android, so Typography, the other native components, and `text-*` utilities use its sizes and line heights. Native layouts will shift. To override these variables on native, set them inside `@media ios` and `@media android`. Type names and web styles are unchanged.
 - Moved the Expo gallery to an Expo Router stack and responsive Drawer. Added component-name filters to the sidebar and All Components page, a header search for documentation content, history-based Back on compact detail pages, and secondary previous and next buttons. Native catalog previews render in a windowed list, and syntax highlighting runs during JavaScript idle time.
 - Split the Expo gallery’s Markdown showcase into separate pages for basic syntax, code blocks, LaTeX, Mermaid, streaming, and customization.
 - Branded the Expo gallery with the HeroUI mark, including iOS light, dark, and tinted icons, Android adaptive and themed icons, and a light/dark web favicon with a content-hashed URL.
@@ -67,6 +72,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- Fixed native text children that rendered invisibly or disappeared: plain text in Tabs.Tab, Slider.Output, Accordion.Trigger, and Accordion.Content, and text mixed with elements in parts such as Disclosure.Trigger.
+- Fixed icon-only Button and ToggleButton in full-width native groups, which grew into tall squares instead of filling the row.
+- Fixed native ButtonGroup and ToggleButtonGroup sitting at the top of a horizontal Toolbar instead of its center.
+- Fixed vertical native Slider tracks overflowing a container with a set height, and the missing gap between a native Select and its Label.
+- Fixed native Table columns losing alignment between the header and rows when cell content had different widths.
+- Fixed native ScrollShadow drawing a solid block at the scroll edge instead of a fade.
+- Fixed native Modal and AlertDialog losing their bottom margin and safe area, which put bottom-placed dialogs under the Android navigation bar.
+- Fixed the native Select list being narrower than its trigger. It is now at least as wide, as on web.
+- Fixed native text Labels swallowing presses meant for the control around them, such as a ColorPicker trigger.
+- Fixed the native ColorPicker panel stretching across the screen instead of using its web width.
+- Fixed native Spinner ignoring a `text-*` color class.
+- Fixed native Markdown inline code sitting off the text line, and table columns that were too narrow for the inline code inside them.
+- Fixed Autocomplete and Select on web running labels together when several options are selected; labels are now separated as a list.
+- Fixed ColorSwatchPicker crashing on web when a swatch color was not in RGB.
 - Fixed the native Table gallery's Empty State example expanding to fill the screen. The preview keeps the empty message visible beneath the header on phones.
 - Improved native ButtonGroup and ToggleButtonGroup divider contrast in light and dark themes. Dividers use the foreground color of the containing button's variant or selection state and stay centered along the full edge of padded buttons.
 - Aligned the edges of attached vertical ToggleButtonGroups on native when button labels have different widths.

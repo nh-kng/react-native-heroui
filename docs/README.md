@@ -35,3 +35,7 @@ This index covers package setup, the owned public components, styling, platform 
 ## Research and proposals
 
 - [Remaining components](references/remaining-components-api-implementation.md) — sibling atom comparison and proposed APIs, implementation boundaries, and validation for the remaining catalog mappings; not a released API reference.
+- [Foundations: Color Palette](references/foundations-color-palette.md) — YourAI color roles in light and dark, and how they compare with the package themes.
+- [Foundations: Typography](references/foundations-typography.md) — text styles in Mulish with web, iOS, and Android sizes, and how the package supports them.
+- [Foundations: Radius](references/foundations-radius.md) — corner radius scale and matching package tokens.
+- [Foundations: Effect Styles](references/foundations-effect-styles.md) — shadows, blur, and focus rings in light and dark.
