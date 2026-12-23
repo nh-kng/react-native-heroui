@@ -8,7 +8,8 @@ import {
   Surface,
 } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../text';
 
 const users = [
   {
@@ -48,7 +49,7 @@ function UserDetails({ user }: { user: (typeof users)[number] }) {
 
 export function ListBoxDefault() {
   return (
-    <ListBox accessibilityLabel="Users" className="w-[220px]" selectionMode="single">
+    <ListBox accessibilityLabel="Users" className="w-[256px]" selectionMode="single">
       {users.map((user) => (
         <ListBox.Item key={user.id} id={user.id} textValue={user.name}>
           <UserDetails user={user} />
@@ -63,7 +64,7 @@ function FileActions({ disabledKeys }: { disabledKeys?: ReadonlySet<string> }) {
   const [lastAction, setLastAction] = useState<string | null>(null);
   return (
     <View className="gap-3">
-      <Surface className="w-[256px] rounded-3xl shadow-surface">
+      <Surface className="w-[272px] rounded-3xl shadow-surface">
         <ListBox
           accessibilityLabel="File actions"
           className="w-full p-2"
@@ -136,7 +137,7 @@ export function ListBoxWithSections() {
 
 export function ListBoxMultiSelect() {
   return (
-    <Surface className="w-[256px] rounded-3xl shadow-surface">
+    <Surface className="w-[272px] rounded-3xl shadow-surface">
       <ListBox accessibilityLabel="Users" selectionMode="multiple">
         {users.map((user) => (
           <ListBox.Item key={user.id} id={user.id} textValue={user.name}>
@@ -154,7 +155,7 @@ export function ListBoxControlled() {
   const selectedItems = Array.from(selected);
   return (
     <View className="gap-4">
-      <Surface className="w-[256px] rounded-3xl shadow-surface">
+      <Surface className="w-[272px] rounded-3xl shadow-surface">
         <ListBox
           accessibilityLabel="Users"
           selectedKeys={selected}
@@ -179,7 +180,7 @@ export function ListBoxControlled() {
 
 export function ListBoxCustomCheckIcon() {
   return (
-    <Surface className="w-[256px] rounded-3xl shadow-surface">
+    <Surface className="w-[272px] rounded-3xl shadow-surface">
       <ListBox accessibilityLabel="Users" selectionMode="multiple">
         {users.map((user) => (
           <ListBox.Item key={user.id} id={user.id} textValue={user.name}>

@@ -9,7 +9,8 @@ import {
   Typography,
 } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../text';
 
 export function DrawerBasic() {
   return (
@@ -59,11 +60,11 @@ export function DrawerPlacements() {
                 <Drawer.Title>{`${name} Drawer`}</Drawer.Title>
               </Drawer.Header>
               <Drawer.Body>
-                <Typography.Paragraph>
+                <Text className="text-base text-foreground">
                   This drawer slides in from the{' '}
                   <Text className="font-semibold text-foreground">{placement}</Text> edge of the
                   screen.
-                </Typography.Paragraph>
+                </Text>
               </Drawer.Body>
               <Drawer.Footer>
                 <Drawer.Close>
@@ -153,12 +154,12 @@ export function DrawerControlled() {
         <Typography.Code>onOpenChange</Typography.Code> for simple state management.
       </Typography.Paragraph>
       <View className="items-start gap-3 rounded-2xl bg-surface p-4 shadow-sm">
-        <Typography.Paragraph type="body-xs" color="muted">
+        <Text className="text-xs text-muted">
           Status:{' '}
           <Text className="font-mono font-medium text-foreground">
             {isOpen ? 'open' : 'closed'}
           </Text>
-        </Typography.Paragraph>
+        </Text>
         <View className="flex-row gap-2">
           <Button size="sm" variant="secondary" onPress={() => setIsOpen(true)}>
             Open Drawer
@@ -209,8 +210,11 @@ export function DrawerWithForm() {
         <Drawer.Header>
           <Drawer.Title>Edit Profile</Drawer.Title>
         </Drawer.Header>
-        <Form accessibilityLabel="Profile" onSubmit={() => setIsOpen(false)} className="flex-1">
-          <Drawer.Body className="gap-4">
+        <Form
+          accessibilityLabel="Profile"
+          onSubmit={() => setIsOpen(false)}
+          className="flex flex-1 flex-col">
+          <Drawer.Body className="flex flex-col gap-4 pt-3">
             {profileFields.map(({ label, placeholder, keyboardType }) => (
               <TextField key={label} className="w-full">
                 <Label>{label}</Label>
@@ -255,7 +259,7 @@ export function DrawerNavigation() {
         <Drawer.Header>
           <Drawer.Title>Navigation</Drawer.Title>
         </Drawer.Header>
-        <Drawer.Body className="gap-1">
+        <Drawer.Body className="flex flex-col gap-1">
           {navItems.map((item) => (
             <Drawer.Close key={item.label}>
               <PressableFeedback className="flex-row items-center gap-3 rounded-xl px-3 py-2.5">

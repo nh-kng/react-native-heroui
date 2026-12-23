@@ -1,6 +1,7 @@
 import { Avatar, Badge, Separator } from '@nh-kng/react-native-heroui';
 import { Fragment } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../text';
 
 const GREEN_AVATAR_URL = 'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg';
 const ORANGE_AVATAR_URL =

@@ -12,7 +12,8 @@ import {
   Typography,
 } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../text';
 
 function profileErrors(profile: { name: string; email: string; bio: string }) {
   return {
@@ -74,7 +75,7 @@ export function FieldsetBasic() {
             <FieldError>{show('bio')}</FieldError>
           </TextField>
         </Fieldset.Group>
-        <Fieldset.Actions>
+        <Fieldset.Actions className="flex-wrap">
           <Form.Submit>
             <Button>
               <Text className="text-sm text-accent-foreground">💾</Text>
@@ -170,7 +171,7 @@ export function FieldsetOnSurface() {
                 <FieldError>{show('bio')}</FieldError>
               </TextField>
             </Fieldset.Group>
-            <Fieldset.Actions>
+            <Fieldset.Actions className="flex-wrap">
               <Form.Submit>
                 <Button>
                   <Text className="text-sm text-accent-foreground">💾</Text>
@@ -232,7 +233,7 @@ export function FieldsetCustomStyles() {
         setSaved(!Object.values(errors).some(Boolean));
       }}>
       <Fieldset className={fieldsetShell}>
-        <Fieldset.Legend className="font-medium text-neutral-800 dark:text-neutral-100">
+        <Fieldset.Legend className="font-medium text-neutral-800 dark:text-neutral-100 web:float-left">
           Profile Settings
         </Fieldset.Legend>
         <Description className="text-neutral-600 dark:text-neutral-400">
@@ -272,7 +273,7 @@ export function FieldsetCustomStyles() {
             <FieldError>{show('bio')}</FieldError>
           </TextField>
         </Fieldset.Group>
-        <Fieldset.Actions>
+        <Fieldset.Actions className="flex-wrap">
           <Form.Submit>
             <Button>
               <Text className="text-sm text-accent-foreground">💾</Text>

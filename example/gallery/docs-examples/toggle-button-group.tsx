@@ -1,6 +1,7 @@
 import { ToggleButton, ToggleButtonGroup } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../text';
 
 const formats = [
   { id: 'bold', label: 'Bold', glyph: 'B', className: 'font-bold' },
@@ -56,7 +57,10 @@ function Caption({ children }: { children: string }) {
 
 export function ToggleButtonGroupBasic() {
   return (
-    <ToggleButtonGroup accessibilityLabel="Text formatting" selectionMode="multiple">
+    <ToggleButtonGroup
+      className="self-center"
+      accessibilityLabel="Text formatting"
+      selectionMode="multiple">
       {formatButtons()}
     </ToggleButtonGroup>
   );
@@ -143,7 +147,10 @@ export function ToggleButtonGroupDisabled() {
 
 export function ToggleButtonGroupWithoutSeparator() {
   return (
-    <ToggleButtonGroup accessibilityLabel="Text formatting" selectionMode="multiple">
+    <ToggleButtonGroup
+      className="self-center"
+      accessibilityLabel="Text formatting"
+      selectionMode="multiple">
       {formatButtons({ separators: false })}
     </ToggleButtonGroup>
   );
@@ -220,7 +227,7 @@ export function ToggleButtonGroupCustomStyles() {
     <ToggleButtonGroup
       isDetached
       accessibilityLabel="Text formatting"
-      className="gap-1 rounded-xl border border-border/80 bg-surface p-1 shadow-sm"
+      className="self-center gap-1 rounded-xl border border-border/80 bg-surface p-1 shadow-sm"
       selectedKeys={selectedKeys}
       selectionMode="multiple"
       onSelectionChange={setSelectedKeys}>

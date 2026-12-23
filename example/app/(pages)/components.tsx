@@ -34,7 +34,7 @@ export default function ComponentsRoute() {
               page.kind === 'component' && matchesComponentName(page, filter)
           );
           if (!pages.length) return [];
-          const groupRows: DirectoryRow[] = [{ key: group.title, heading: group.title }];
+          const groupRows: DirectoryRow[] = [{ key: `group-${group.title}`, heading: group.title }];
           for (let index = 0; index < pages.length; index += columns) {
             groupRows.push({ key: pages[index].id, pages: pages.slice(index, index + columns) });
           }
@@ -52,7 +52,7 @@ export default function ComponentsRoute() {
         <Typography.Paragraph color="muted">
           Browse the components available in the React Native adapter.
         </Typography.Paragraph>
-        <View className="w-full max-w-xs self-end pt-2">
+        <View className="w-full self-end pt-2 md:max-w-xs">
           <GallerySearchField label="Filter components" value={query} onChangeText={setQuery} />
         </View>
       </View>
@@ -96,7 +96,7 @@ export default function ComponentsRoute() {
                 </PressableFeedback>
               ))}
               {Array.from({ length: columns - item.pages.length }, (_, index) => (
-                <View key={index} className="flex-1" />
+                <View key={index} className="flex-1 border border-transparent p-4" />
               ))}
             </View>
           )

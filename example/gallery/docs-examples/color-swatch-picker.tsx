@@ -1,6 +1,7 @@
 import { ColorSwatchPicker, formatColor, parseColor } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../text';
 
 const colors = ['#F43F5E', '#D946EF', '#8B5CF6', '#3B82F6', '#06B6D4', '#10B981', '#84CC16'];
 
@@ -50,11 +51,11 @@ const sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 
 export function ColorSwatchPickerSizes() {
   return (
-    <View className="gap-6">
+    <View className="w-full gap-6">
       {sizes.map((size) => (
-        <View key={size} className="flex-row items-center gap-4">
-          <Text className="w-8 text-sm text-muted">{size}</Text>
-          <ColorSwatchPicker size={size}>
+        <View key={size} className="flex-row items-center gap-3">
+          <Text className="w-6 text-sm text-muted">{size}</Text>
+          <ColorSwatchPicker className="shrink" size={size}>
             {colors.map((color) => (
               <ColorSwatchPicker.Item key={color} color={color}>
                 <ColorSwatchPicker.Swatch />

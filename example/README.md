@@ -25,7 +25,7 @@ pnpm --filter heroui-example ios
 pnpm --filter heroui-example android
 ```
 
-For JavaScript and TypeScript changes, use `pnpm --filter heroui-example start` or VS Code's `Example: start + watch` task with the native app already installed. Press `i` or `a` in Metro to open the installed iOS or Android build. Rebuild an existing development client after this upgrade to include the Expo Router dependencies. See [Expo's local app development guide](https://docs.expo.dev/guides/local-app-development/).
+For JavaScript and TypeScript changes, use `pnpm --filter heroui-example start` or VS Code's `Example: start + watch` task with the native app already installed. Press `i` or `a` in Metro to open the installed iOS or Android build. Rebuild an existing development client after this upgrade to include the Expo Router dependencies and the Mulish font files. If `ios/` or `android/` already exists, run `pnpm --filter heroui-example exec expo prebuild` first so the font plugin is applied. See [Expo's local app development guide](https://docs.expo.dev/guides/local-app-development/).
 
 For the web gallery, run `pnpm --filter heroui-example web` or use VS Code's `Example: web + watch` task.
 

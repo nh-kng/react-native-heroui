@@ -58,11 +58,11 @@ const sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 
 export function ColorSwatchPickerSizes() {
   return (
-    <View className="gap-6">
+    <View className="w-full gap-6">
       {sizes.map((size) => (
-        <View key={size} className="flex-row items-center gap-4">
-          <Text className="w-8 text-sm text-muted">{size}</Text>
-          <ColorSwatchPicker size={size}>
+        <View key={size} className="flex-row items-center gap-3">
+          <Text className="w-6 text-sm text-muted">{size}</Text>
+          <ColorSwatchPicker className="shrink" size={size}>
             {colors.map((color) => (
               <ColorSwatchPicker.Item key={color} color={color}>
                 <ColorSwatchPicker.Swatch />

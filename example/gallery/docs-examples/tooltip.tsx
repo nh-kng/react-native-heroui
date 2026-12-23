@@ -6,7 +6,8 @@ import {
   Tooltip,
   Typography,
 } from '@nh-kng/react-native-heroui';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../text';
 
 export function TooltipBasic() {
   return (
@@ -137,12 +138,12 @@ export function TooltipCustomTrigger() {
             webProps={{ 'aria-label': 'Status chip' }}
             nativeProps={{ accessibilityLabel: 'Status chip' }}>
             <Chip color="success">
-              <Text className="text-xs text-success">●</Text>
+              <Text className="text-xs text-success-foreground">●</Text>
               <Chip.Label>Active</Chip.Label>
             </Chip>
           </PressableFeedback>
         </Tooltip.Trigger>
-        <Tooltip.Content className="flex-row items-center gap-1.5">
+        <Tooltip.Content className="flex flex-row items-center gap-1.5">
           <View className="size-2 rounded-full bg-success" />
           <Typography.Paragraph type="body-sm">Jane is currently online</Typography.Paragraph>
         </Tooltip.Content>
@@ -150,7 +151,7 @@ export function TooltipCustomTrigger() {
       <Tooltip delay={0}>
         <Tooltip.Trigger>
           <PressableFeedback
-            className="rounded-full bg-accent-soft p-2"
+            className="size-9 items-center justify-center rounded-full bg-accent-soft web:flex"
             webProps={{ 'aria-label': 'Info icon' }}
             nativeProps={{ accessibilityLabel: 'Info icon' }}>
             <Text className="text-base text-accent">?</Text>

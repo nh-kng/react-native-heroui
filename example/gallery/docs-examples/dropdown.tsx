@@ -1,6 +1,7 @@
 import { Avatar, Button, Description, Dropdown, Kbd } from '@nh-kng/react-native-heroui';
 import { useState, type ReactNode } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../text';
 
 export function DropdownDefault() {
   return (

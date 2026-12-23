@@ -190,6 +190,7 @@ export const stylingReference: Record<DocsComponentName, StylingReference> = {
       "alert__title--status-accent",
       "alert__title--status-danger",
       "alert__title--status-default",
+      "alert__title--status-information",
       "alert__title--status-success",
       "alert__title--status-warning"
     ],
@@ -737,6 +738,7 @@ export const stylingReference: Record<DocsComponentName, StylingReference> = {
       "avatar__fallback-text--color-accent",
       "avatar__fallback-text--color-danger",
       "avatar__fallback-text--color-default",
+      "avatar__fallback-text--color-information",
       "avatar__fallback-text--color-success",
       "avatar__fallback-text--color-warning",
       "avatar__fallback-text--size-lg",
@@ -840,6 +842,7 @@ export const stylingReference: Record<DocsComponentName, StylingReference> = {
       "avatar__fallback-text--color-accent",
       "avatar__fallback-text--color-danger",
       "avatar__fallback-text--color-default",
+      "avatar__fallback-text--color-information",
       "avatar__fallback-text--color-success",
       "avatar__fallback-text--color-warning",
       "avatar__fallback-text--size-lg",
@@ -6794,6 +6797,7 @@ export const stylingReference: Record<DocsComponentName, StylingReference> = {
       "toast__label--variant-accent",
       "toast__label--variant-danger",
       "toast__label--variant-default",
+      "toast__label--variant-information",
       "toast__label--variant-success",
       "toast__label--variant-warning"
     ],

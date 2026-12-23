@@ -115,7 +115,7 @@ function SizePagination({ size }: { size: 'sm' | 'md' | 'lg' }) {
   const totalPages = 3;
   return (
     <View className="gap-2">
-      <Text className="text-xs font-medium capitalize text-muted">{size}</Text>
+      <Text className="text-center text-xs font-medium capitalize text-muted">{size}</Text>
       <Pagination className="justify-center" size={size}>
         <Pagination.Content>
           <Pagination.Item>
@@ -533,6 +533,7 @@ export function PaginationCustomIcons() {
 }`,
   'pagination-custom-styles': `import { Pagination } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
+import { Text } from 'react-native';
 
 const linkClass = 'text-muted hover:bg-surface hover:text-foreground';
 
@@ -558,7 +559,9 @@ export function PaginationCustomStyles() {
               className={p === page ? activeClass : linkClass}
               isActive={p === page}
               onPress={() => setPage(p)}>
-              {String(p)}
+              <Text className={p === page ? 'text-sm text-accent-foreground' : 'text-sm text-muted'}>
+                {p}
+              </Text>
             </Pagination.Link>
           </Pagination.Item>
         ))}

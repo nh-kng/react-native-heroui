@@ -1,12 +1,19 @@
 import type { ComponentType, ReactNode } from 'react';
-import { Platform, ScrollView, Text, View } from 'react-native';
+import { Platform, ScrollView, View } from 'react-native';
+import { Text } from '../text';
 
 export function Row({ children }: { children: ReactNode }) {
   return <View className="flex-row flex-wrap items-center justify-center gap-3">{children}</View>;
 }
 
-export function Glyph({ children }: { children: ReactNode }) {
-  return <Text className="text-base text-foreground">{children}</Text>;
+export function Glyph({
+  children,
+  className = 'text-foreground',
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return <Text className={`text-base ${className}`}>{children}</Text>;
 }
 
 export const colors = ['default', 'accent', 'success', 'warning', 'danger'] as const;

@@ -1,8 +1,8 @@
 import { SegmentedControl, Typography } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text } from 'react-native';
 
 import { PreviewSection } from '../preview-section';
+import { Text } from '../text';
 
 const reports = ['Overview', 'Analytics', 'Reports'] as const;
 
@@ -53,7 +53,11 @@ export function UncontrolledWithIcons() {
       <SegmentedControl.List>
         {topics.map((item) => (
           <SegmentedControl.Item key={item.value} value={item.value} textValue={item.label}>
-            <Text accessibilityElementsHidden importantForAccessibility="no" aria-hidden>
+            <Text
+              className="text-foreground"
+              accessibilityElementsHidden
+              importantForAccessibility="no"
+              aria-hidden>
               {item.icon}
             </Text>
             <SegmentedControl.Label>{item.label}</SegmentedControl.Label>
@@ -138,7 +142,7 @@ export function SegmentedControlExamples() {
               { value: 'gaming', label: 'Gaming', icon: '♧' },
             ].map((item) => (
               <SegmentedControl.Item key={item.value} value={item.value} textValue={item.label}>
-                <Text accessibilityElementsHidden importantForAccessibility="no" aria-hidden>{item.icon}</Text>
+                <Text className="text-foreground" accessibilityElementsHidden importantForAccessibility="no" aria-hidden>{item.icon}</Text>
                 <SegmentedControl.Label>{item.label}</SegmentedControl.Label>
               </SegmentedControl.Item>
             ))}

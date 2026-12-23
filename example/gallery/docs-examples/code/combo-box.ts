@@ -93,7 +93,7 @@ export function ComboBoxRequired() {
   return (
     <Form
       accessibilityLabel="Favorite animal"
-      className="w-[256px] gap-4"
+      className="flex flex-col w-[256px] gap-4"
       onSubmit={() => {
         setSubmitted(true);
         setMessage(value ? 'Form submitted successfully!' : null);
@@ -569,7 +569,7 @@ export function ComboBoxFormValue() {
   return (
     <Form
       accessibilityLabel="Animals"
-      className="w-[256px] gap-4"
+      className="flex flex-col w-[256px] gap-4"
       onSubmit={() => setMessage(\`Key: \${key ?? ''}. Text: \${textLabel ?? ''}.\`)}>
       <ComboBox
         isRequired
@@ -645,7 +645,7 @@ function ValidationForm({
   return (
     <Form
       accessibilityLabel={label}
-      className="w-[256px] gap-4"
+      className="flex flex-col w-[256px] gap-4"
       onSubmit={() => setMessage(submittedMessage)}>
       <ComboBox
         isRequired
@@ -714,7 +714,7 @@ export function ComboBoxCustomValidation() {
   return (
     <Form
       accessibilityLabel="Favorite animal"
-      className="w-[256px] gap-4"
+      className="flex flex-col w-[256px] gap-4"
       onSubmit={() => {
         setSubmitted(true);
         setMessage(error ? null : 'Form submitted successfully!');
@@ -809,7 +809,7 @@ export function ComboBoxOnSurface() {
     <Surface className="w-[320px] max-w-full rounded-3xl p-6">
       <Form
         accessibilityLabel="Favorite animal"
-        className="w-full gap-4"
+        className="flex flex-col w-full gap-4"
         onSubmit={() => {
           setSubmitted(true);
           setMessage(value ? 'Form submitted successfully!' : null);

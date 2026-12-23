@@ -284,11 +284,11 @@ export function ColorPickerWithFields() {
               key={channel}
               accessibilityLabel={channel}
               channel={channel}
-              className="flex-1"
+              className="min-w-0 flex-1"
               colorSpace={colorSpace}
               variant="secondary">
               <ColorField.Group>
-                <ColorField.Input />
+                <ColorField.Input className="web:w-full web:min-w-0" />
               </ColorField.Group>
             </ColorField>
           ))}

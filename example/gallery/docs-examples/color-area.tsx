@@ -10,7 +10,8 @@ import {
   type HsbaColor,
 } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../text';
 
 export function ColorAreaBasic() {
   return (
@@ -98,7 +99,7 @@ export function ColorAreaSpaceAndChannels() {
           </Select.Content>
         </Select>
         <Select
-          className="w-36 gap-1"
+          className="w-40 gap-1"
           items={xChannelOptions}
           value={xChannel}
           onValueChange={(next) => pickChannel(next, setXChannel)}>
@@ -113,7 +114,7 @@ export function ColorAreaSpaceAndChannels() {
           </Select.Content>
         </Select>
         <Select
-          className="w-36 gap-1"
+          className="w-40 gap-1"
           items={yChannelOptions}
           value={yChannel}
           onValueChange={(next) => pickChannel(next, setYChannel)}>

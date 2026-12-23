@@ -19,16 +19,41 @@ import {
 } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
 import { Platform, ScrollView, View } from 'react-native';
+import { useCSSVariable } from 'uniwind';
 
 import { Glyph, NativeHorizontalScroller, Row, type DemoProps } from './shared';
 
 const questions = [
-  ['item-1', 'How do I place an order?', "Browse our products, add items to your cart, and proceed to checkout. You'll need to provide shipping and payment information to complete your purchase."],
-  ['item-2', 'Can I modify or cancel my order?', "Yes, you can modify or cancel your order before it's shipped. Once your order is processed, you can't make changes."],
-  ['item-3', 'What payment methods do you accept?', 'We accept all major credit cards, including Visa, Mastercard, and American Express.'],
-  ['item-4', 'How much does shipping cost?', 'Shipping costs vary based on your location and the size of your order. We offer free shipping for orders over $50.'],
-  ['item-5', 'Do you ship internationally?', 'Yes, we ship to most countries. Please check our shipping rates and policies for more information.'],
-  ['item-6', 'How do I request a refund?', "If you're not satisfied with your purchase, you can request a refund within 30 days of purchase. Please contact our customer support team for assistance."],
+  [
+    'item-1',
+    'How do I place an order?',
+    "Browse our products, add items to your cart, and proceed to checkout. You'll need to provide shipping and payment information to complete your purchase.",
+  ],
+  [
+    'item-2',
+    'Can I modify or cancel my order?',
+    "Yes, you can modify or cancel your order before it's shipped. Once your order is processed, you can't make changes.",
+  ],
+  [
+    'item-3',
+    'What payment methods do you accept?',
+    'We accept all major credit cards, including Visa, Mastercard, and American Express.',
+  ],
+  [
+    'item-4',
+    'How much does shipping cost?',
+    'Shipping costs vary based on your location and the size of your order. We offer free shipping for orders over $50.',
+  ],
+  [
+    'item-5',
+    'Do you ship internationally?',
+    'Yes, we ship to most countries. Please check our shipping rates and policies for more information.',
+  ],
+  [
+    'item-6',
+    'How do I request a refund?',
+    "If you're not satisfied with your purchase, you can request a refund within 30 days of purchase. Please contact our customer support team for assistance.",
+  ],
 ] as const;
 
 export function AccordionDemo({ id }: DemoProps) {
@@ -49,7 +74,7 @@ export function AccordionDemo({ id }: DemoProps) {
           isDisabled={id === 'accordion-disabled' && index === 1}
           className={id === 'accordion-without-separator' ? 'border-0' : undefined}>
           <Accordion.Trigger>
-            <Typography.Paragraph weight="medium">
+            <Typography.Paragraph className="shrink" weight="medium">
               {id === 'accordion-faq' ? `${index + 1}. ${title}` : title}
             </Typography.Paragraph>
             {id === 'accordion-custom-indicator' ? (
@@ -113,12 +138,13 @@ export function PopoverDemo({ id }: DemoProps) {
               {(id === 'popover-with-arrow' || id === 'popover-placement') && <Popover.Arrow />}
               <Typography.Heading type="h3">Popover content</Typography.Heading>
               {id === 'popover-interactive' ? (
-                <>
+                <View className="mt-2 gap-3">
                   <TextField>
                     <Label>Name</Label>
                     <Input value={name} onChangeText={setName} placeholder="Jane Doe" />
                   </TextField>
                   <Button
+                    className="self-start"
                     isDisabled={!name.trim()}
                     onPress={() => {
                       setSaved(name.trim());
@@ -126,7 +152,7 @@ export function PopoverDemo({ id }: DemoProps) {
                     }}>
                     <Button.Label>Save</Button.Label>
                   </Button>
-                </>
+                </View>
               ) : (
                 <Typography.Paragraph>This is the content of the popover.</Typography.Paragraph>
               )}
@@ -175,7 +201,9 @@ export function SelectDemo({ id, variant }: DemoProps & { variant?: 'primary' | 
       nativeProps={{ accessibilityLabel: 'State' }}>
       <Label>State</Label>
       <Select.Trigger
-        className={id === 'select-custom-styles' ? 'rounded-full border-purple-500' : undefined}>
+        className={
+          id === 'select-custom-styles' ? 'rounded-full border border-purple-500' : undefined
+        }>
         <Select.Value placeholder={loading ? 'Loading…' : 'Select one'} />
       </Select.Trigger>
       <Select.Content>
@@ -330,7 +358,12 @@ export function TagGroupErrorMessageDemo() {
 
 const tagSelectionModes = [
   { mode: 'none', label: 'No selection', description: 'Browse categories', selected: [] },
-  { mode: 'single', label: 'Single selection', description: 'Choose one category', selected: ['news'] },
+  {
+    mode: 'single',
+    label: 'Single selection',
+    description: 'Choose one category',
+    selected: ['news'],
+  },
   {
     mode: 'multiple',
     label: 'Multiple selection',
@@ -388,7 +421,7 @@ export function TagGroupDemo({ id }: DemoProps) {
               id={tag}
               textValue={tag}
               className={
-                id === 'tag-group-custom-styles' ? 'rounded-md border-purple-500' : undefined
+                id === 'tag-group-custom-styles' ? 'rounded-md border border-purple-500' : undefined
               }>
               {id === 'tag-group-with-prefix' && <Glyph>♯</Glyph>}
               <TagGroup.Label>{tag}</TagGroup.Label>
@@ -425,6 +458,7 @@ function ScrollShadowExample({
   orientation = 'vertical',
 }: DemoProps & { orientation?: (typeof scrollOrientations)[number]['orientation'] }) {
   const [visible, setVisible] = useState(true);
+  const surface = useCSSVariable('--color-surface');
   const horizontal = orientation === 'horizontal';
   const content = (
     <View
@@ -441,8 +475,13 @@ function ScrollShadowExample({
       size={id === 'scroll-shadow-size' ? 80 : 40}
       className={
         id === 'scroll-shadow-custom-styles'
-          ? 'h-48 w-full rounded-xl border border-purple-500'
+          ? 'h-48 w-full overflow-hidden rounded-xl border border-purple-500'
           : 'h-48 w-full'
+      }
+      nativeProps={
+        id === 'scroll-shadow-with-card' && typeof surface === 'string'
+          ? { color: surface }
+          : undefined
       }
       webProps={{
         hideScrollBar: id === 'scroll-shadow-hide-scroll-bar',

@@ -188,12 +188,10 @@ export function ModalControlled() {
         <Typography.Code>onOpenChange</Typography.Code> for simple state management.
       </Typography.Paragraph>
       <View className="items-start gap-3 rounded-2xl bg-surface p-4 shadow-sm">
-        <Typography.Paragraph type="body-xs" color="muted">
+        <Text className="text-xs text-muted">
           Status:{' '}
-          <Text className="font-mono font-medium text-foreground">
-            {isOpen ? 'open' : 'closed'}
-          </Text>
-        </Typography.Paragraph>
+          <Text className="font-mono font-medium text-foreground">{isOpen ? 'open' : 'closed'}</Text>
+        </Text>
         <View className="flex-row gap-2">
           <Button size="sm" variant="secondary" onPress={() => setIsOpen(true)}>
             Open Modal
@@ -264,7 +262,7 @@ export function ModalWithForm() {
         </Modal.Header>
         <Form accessibilityLabel="Contact form" onSubmit={() => setIsOpen(false)}>
           <Modal.Body className="p-6">
-            <Surface variant="default" className="gap-4">
+            <Surface variant="default" className="flex flex-col gap-4">
               {contactFields.map(({ label, placeholder, keyboardType }) => (
                 <TextField key={label} className="w-full">
                   <Label>{label}</Label>

@@ -20,7 +20,10 @@ import { Glyph, type DemoProps } from './shared';
 import { copyCode } from '../copy-code';
 import { Icon } from '../icons';
 
-export function TextDemo({ id, variant }: DemoProps & { variant?: 'primary' | 'secondary' }) {
+export function TextDemo({
+  id,
+  variant = id.endsWith('-on-surface') ? 'secondary' : undefined,
+}: DemoProps & { variant?: 'primary' | 'secondary' }) {
   const [value, setValue] = useState(
     id.startsWith('field-error-') || id === 'textfield-with-error' ? 'jr' : ''
   );
@@ -64,7 +67,7 @@ export function TextDemo({ id, variant }: DemoProps & { variant?: 'primary' | 's
           value={value}
           onChangeText={setValue}
           placeholder="Share a quick project update..."
-          className={custom ? 'min-h-32 rounded-xl border-purple-500' : 'min-h-24'}
+          className={custom ? 'min-h-32 rounded-xl border border-purple-500' : 'min-h-24'}
           webProps={{
             variant,
             ...(id === 'textarea-rows' ? { rows: 5, style: { resize: 'vertical' as const } } : {}),
@@ -73,6 +76,7 @@ export function TextDemo({ id, variant }: DemoProps & { variant?: 'primary' | 's
         />
       ) : (
         <Input
+          variant={variant}
           value={value}
           onChangeText={setValue}
           isDisabled={disabled}
@@ -92,7 +96,7 @@ export function TextDemo({ id, variant }: DemoProps & { variant?: 'primary' | 's
                 ? 'Enter your name'
                 : 'Enter your email'
           }
-          className={custom ? 'rounded-xl border-purple-500' : undefined}
+          className={custom ? 'rounded-xl border border-purple-500' : undefined}
         />
       )}
       {(id.includes('description') || id.startsWith('description-')) && (
@@ -205,7 +209,10 @@ function CopySuffixDemo({ id }: DemoProps) {
   );
 }
 
-export function InputGroupDemo({ id, variant }: DemoProps & { variant?: 'primary' | 'secondary' }) {
+export function InputGroupDemo({
+  id,
+  variant = id.endsWith('-on-surface') ? 'secondary' : undefined,
+}: DemoProps & { variant?: 'primary' | 'secondary' }) {
   const [value, setValue] = useState('');
   const [visible, setVisible] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -292,7 +299,10 @@ export function InputGroupDemo({ id, variant }: DemoProps & { variant?: 'primary
   );
 }
 
-export function OTPDemo({ id, variant }: DemoProps & { variant?: 'primary' | 'secondary' }) {
+export function OTPDemo({
+  id,
+  variant = id.endsWith('-on-surface') ? 'secondary' : undefined,
+}: DemoProps & { variant?: 'primary' | 'secondary' }) {
   const statusId = useId();
   const [value, setValue] = useState('');
   const [complete, setComplete] = useState('');
@@ -322,15 +332,25 @@ export function OTPDemo({ id, variant }: DemoProps & { variant?: 'primary' | 'se
       isDisabled={id === 'input-otp-disabled'}
       isInvalid={invalid}
       webProps={{ 'aria-label': 'Verification code', 'aria-describedby': statusId, variant }}
-      className={id === 'input-otp-custom-styles' ? 'gap-3' : undefined}>
-      <InputOTP.Group>
+      className={
+        id === 'input-otp-custom-styles'
+          ? 'gap-3'
+          : id === 'input-otp-on-surface'
+            ? 'native:w-full'
+            : undefined
+      }>
+      <InputOTP.Group className={id === 'input-otp-on-surface' ? 'native:flex-1' : undefined}>
         {Array.from({ length: count }, (_, index) => (
           <InputOTP.Slot
             key={index}
             index={index}
             nativeProps={{ variant }}
             className={
-              id === 'input-otp-custom-styles' ? 'rounded-xl border-purple-500' : undefined
+              id === 'input-otp-custom-styles'
+                ? 'rounded-xl border border-purple-500'
+                : id === 'input-otp-on-surface'
+                  ? 'native:w-auto native:flex-1'
+                  : undefined
             }
           />
         ))}
@@ -371,7 +391,10 @@ export function OTPDemo({ id, variant }: DemoProps & { variant?: 'primary' | 'se
   );
 }
 
-export function SearchDemo({ id, variant }: DemoProps & { variant?: 'primary' | 'secondary' }) {
+export function SearchDemo({
+  id,
+  variant = id.endsWith('-on-surface') ? 'secondary' : undefined,
+}: DemoProps & { variant?: 'primary' | 'secondary' }) {
   const [value, setValue] = useState('');
   const [submitted, setSubmitted] = useState(false);
   if (id === 'search-field-variants' && !variant)
@@ -400,7 +423,9 @@ export function SearchDemo({ id, variant }: DemoProps & { variant?: 'primary' | 
       <Label>Search</Label>
       <SearchField.Group
         className={
-          id === 'search-field-custom-styles' ? 'rounded-full border border-purple-500' : undefined
+          id === 'search-field-custom-styles'
+            ? 'overflow-hidden rounded-full border border-purple-500'
+            : undefined
         }>
         <SearchField.SearchIcon>
           {id === 'search-field-custom-icons' ? <Glyph>⌕</Glyph> : undefined}

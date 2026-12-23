@@ -7,6 +7,9 @@ export type GuideId =
   | 'all-components'
   | 'platform-support'
   | 'colors'
+  | 'text-styles'
+  | 'effect-styles'
+  | 'radius'
   | 'theming'
   | 'dark-mode'
   | 'chat';
@@ -67,6 +70,9 @@ export const guideTitles: Record<GuideId, string> = {
   'all-components': 'All Components',
   'platform-support': 'Platform Support',
   colors: 'Colors',
+  'text-styles': 'Text Styles',
+  'effect-styles': 'Effect Styles',
+  radius: 'Radius',
   theming: 'Theming',
   'dark-mode': 'Dark Mode',
   chat: 'AI Chat',
@@ -154,7 +160,8 @@ export const sidebar: readonly SidebarSection[] = [
     title: 'Getting Started',
     groups: [
       { title: 'Overview', pages: (['introduction', 'quick-start', 'all-components', 'platform-support'] as const).map(guide) },
-      { title: 'Handbook', pages: (['colors', 'theming', 'dark-mode'] as const).map(guide) },
+      { title: 'Foundations', pages: (['colors', 'text-styles', 'effect-styles', 'radius'] as const).map(guide) },
+      { title: 'Handbook', pages: (['theming', 'dark-mode'] as const).map(guide) },
       { title: 'Examples', pages: [guide('chat')] },
     ],
   },

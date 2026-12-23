@@ -1,4 +1,10 @@
-import { Button, PressableFeedback, SearchField, Typography } from '@nh-kng/react-native-heroui';
+import {
+  Button,
+  Chip,
+  PressableFeedback,
+  SearchField,
+  Typography,
+} from '@nh-kng/react-native-heroui';
 import { usePathname, useRouter } from 'expo-router';
 import type { DrawerContentComponentProps, DrawerHeaderProps } from 'expo-router/drawer';
 import { useDeferredValue, useMemo, useState } from 'react';
@@ -27,11 +33,9 @@ function Wordmark({ compact = false }: { compact?: boolean }) {
       <Icon name="brand" size={24} />
       <Typography.Paragraph weight="semibold">HeroUI</Typography.Paragraph>
       {!compact && (
-        <View className="rounded-full bg-background-secondary px-2 py-0.5">
-          <Typography.Paragraph type="body-xs" color="muted">
-            React Native adapter
-          </Typography.Paragraph>
-        </View>
+        <Chip color="accent" variant="soft" size="sm" className="self-center">
+          React Native adapter
+        </Chip>
       )}
     </View>
   );

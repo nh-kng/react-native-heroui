@@ -5,6 +5,16 @@ import { View } from 'react-native';
 import { AppearanceControl } from './appearance-control';
 import { DocsHeading } from './docs-page';
 import { ChatDemo } from './examples/chat';
+import {
+  Blurs,
+  FieldPalette,
+  FocusRings,
+  Radii,
+  RolePalette,
+  ScalePalette,
+  Shadows,
+  TextStyles,
+} from './foundations';
 import { renderHighlightedCodeBlock } from './highlighted-code';
 import type { ThemeControlsProps } from './navigation';
 import { PreviewFrame } from './preview-section';
@@ -39,62 +49,6 @@ function Sections({ sections, ...theme }: { sections: Section[] } & ThemeControl
         </View>
       ))}
     </>
-  );
-}
-
-const swatchGroups = [
-  {
-    title: 'Base colors',
-    swatches: [
-      { token: 'background', className: 'bg-background' },
-      { token: 'foreground', className: 'bg-foreground' },
-      { token: 'surface', className: 'bg-surface' },
-      { token: 'overlay', className: 'bg-overlay' },
-      { token: 'muted', className: 'bg-muted' },
-      { token: 'border', className: 'bg-border' },
-      { token: 'separator', className: 'bg-separator' },
-      { token: 'focus', className: 'bg-focus' },
-    ],
-  },
-  {
-    title: 'Status colors',
-    swatches: [
-      { token: 'default', className: 'bg-default' },
-      { token: 'accent', className: 'bg-accent' },
-      { token: 'success', className: 'bg-success' },
-      { token: 'warning', className: 'bg-warning' },
-      { token: 'danger', className: 'bg-danger' },
-      { token: 'accent-soft', className: 'bg-accent-soft' },
-      { token: 'success-soft', className: 'bg-success-soft' },
-      { token: 'warning-soft', className: 'bg-warning-soft' },
-      { token: 'danger-soft', className: 'bg-danger-soft' },
-    ],
-  },
-  {
-    title: 'Form fields',
-    swatches: [
-      { token: 'field', className: 'bg-field' },
-      { token: 'field-border', className: 'bg-field-border' },
-      { token: 'field-placeholder', className: 'bg-field-placeholder' },
-      { token: 'link', className: 'bg-link' },
-    ],
-  },
-] as const;
-
-function Swatches({ group }: { group: (typeof swatchGroups)[number] }) {
-  return (
-    <PreviewFrame>
-      <View className="flex-row flex-wrap justify-center gap-4">
-        {group.swatches.map(({ token, className }) => (
-          <View key={token} className="w-24 gap-2">
-            <View className={`h-14 w-full rounded-xl border border-border ${className}`} />
-            <Typography.Paragraph type="body-xs" color="muted">
-              {`--${token}`}
-            </Typography.Paragraph>
-          </View>
-        ))}
-      </View>
-    </PreviewFrame>
   );
 }
 
@@ -301,14 +255,153 @@ The package is checked with builds, native and web TypeScript consumers, stylesh
     ],
   },
   colors: {
-    description: 'Semantic color tokens shared by every component on every platform.',
+    description: 'Semantic color roles from the YourAI design system, in light and dark.',
     intro: `
-Components never reference raw palette values. They use semantic tokens such as \`accent\`, \`surface\`, and \`danger\`, exposed as Tailwind utilities like \`bg-accent\` and \`text-danger\`. The swatches below render live from the current theme; switch the appearance to compare light and dark values.
+The color system is built around semantic intent, not visual abundance. Instead of exposing large raw palettes, it defines a small, meaningful set of color roles that cover most interface needs.
+
+Most colors are derived from a limited number of base values. This keeps contrast, hierarchy, and theming consistent while the system stays easy to reason about and modify.
+
+Colors should communicate purpose and state first. Visual variation comes from scale, emphasis, and context.
+
+The swatches show the design values for both appearances. Components use the matching tokens through utilities such as \`bg-accent\` and \`text-danger\`; a few package tokens, such as the native separator and backdrop, still differ from the design.
 `,
-    sections: swatchGroups.map((group) => ({
-      title: group.title,
-      Extra: () => <Swatches group={group} />,
-    })),
+    sections: [
+      {
+        title: 'Accent',
+        body: `
+Accent is the primary brand color for key actions, selected states, focus, and moments of emphasis. Use \`#6242FC\` for solid Accent, with \`#5334E6\` for hover, \`#4525C9\` for pressed, and white content. Light soft backgrounds use \`#E2E0FF\`, \`#D3CFFF\` on hover, with \`#3D21B3\` content. Dark soft backgrounds use \`#6242FC\` at 12%, 16% on hover, with \`#837FFF\` content. Reserve blue Information for neutral feedback.
+`,
+        Extra: () => <RolePalette role="accent" />,
+      },
+      {
+        title: 'Default (neutrals)',
+        body: `
+Default colors form the neutral backbone of the system. They are used for most non-emphasized UI elements.
+`,
+        Extra: () => <RolePalette role="default" />,
+      },
+      {
+        title: 'Information',
+        body: `
+Information colors communicate neutral, helpful feedback: tips, notices, contextual guidance, and informational status. Use the blue palette for messages that do not imply success, warning, or danger. Information is separate from the purple brand accent. Use a strong foreground on soft information backgrounds and reserve solid blue for emphasis within informational messages.
+`,
+        Extra: () => <RolePalette role="information" />,
+      },
+      {
+        title: 'Success',
+        body: `
+Success colors communicate positive outcomes, confirmations, and completed states. They are typically used in feedback components, status indicators, and validation states.
+`,
+        Extra: () => <RolePalette role="success" />,
+      },
+      {
+        title: 'Warning',
+        body: `
+Warning colors indicate caution, risk, or actions that require attention but are not destructive. They are commonly used for alerts, messages, and transitional states where the user should pause or review information.
+`,
+        Extra: () => <RolePalette role="warning" />,
+      },
+      {
+        title: 'Danger',
+        body: `
+Danger colors represent destructive, irreversible, or critical actions and states. They should be immediately recognizable and used consistently for errors, destructive buttons, and critical alerts.
+`,
+        Extra: () => <RolePalette role="danger" />,
+      },
+      {
+        title: 'Foreground',
+        body: `
+Foreground colors are used for primary content such as text and icons. These colors are optimized for readability and accessibility and adapt automatically to background and surface contexts. Foreground colors should never be hard-coded at the component level.
+`,
+        Extra: () => <ScalePalette scale="foreground" />,
+      },
+      {
+        title: 'Background',
+        body: `
+Background colors define the base canvas of the interface. They establish overall contrast and mood while staying visually quiet.
+`,
+        Extra: () => <ScalePalette scale="background" />,
+      },
+      {
+        title: 'Surface',
+        body: `
+Surface colors sit on top of backgrounds and are used for containers such as cards, panels, modals, and dropdowns. Surfaces help create visual separation and hierarchy through elevation, contrast, and layering rather than strong color shifts.
+`,
+        Extra: () => <ScalePalette scale="surface" />,
+      },
+      {
+        title: 'Form field',
+        body: `
+Form field colors are specialized tokens used for inputs, controls, and interactive fields. They account for multiple states such as default, focus, and hover. Isolating them ensures form elements have a distinct visual language from buttons and the rest of the UI. Borders are transparent by default.
+`,
+        Extra: FieldPalette,
+      },
+      {
+        title: 'Separator',
+        body: `
+Separator colors are used for dividers, outlines, and subtle boundaries. They exist to structure content and guide the eye without adding noise. Separator colors should remain low contrast and unobtrusive.
+`,
+        Extra: () => <ScalePalette scale="separator" />,
+      },
+      {
+        title: 'Other',
+        body: `
+Shared values for borders, modal backdrops, floating overlays, and segmented controls.
+`,
+        Extra: () => <ScalePalette scale="other" />,
+      },
+    ],
+  },
+  'text-styles': {
+    description: 'The Mulish text styles for iOS and Android.',
+    intro: `
+Mulish is the typeface for YourAI. Measurements show font size and line height: pt on iOS, sp on Android. Sizes marked Provisional are calculated from the defined styles and need review.
+
+Use semantic text styles. Support Dynamic Type and Bold Text on iOS, and system font scaling up to 200% on Android. Allow text containers to wrap and grow.
+
+The Android specimens for Body sm and Body xs follow the package: Regular with a Medium variant, where the design uses Medium and SemiBold. Package headings also use slightly tight letter spacing, which the specimens leave out.
+`,
+    sections: [
+      { title: 'Headings', Extra: () => <TextStyles group="headings" /> },
+      { title: 'Body', Extra: () => <TextStyles group="body" /> },
+      { title: 'Controls', Extra: () => <TextStyles group="controls" /> },
+    ],
+  },
+  'effect-styles': {
+    description: 'The shadows, blur, and focus rings that express depth, separation, and focus.',
+    intro: `
+Effect styles are system-level styles, applied consistently across the interface to communicate hierarchy without relying on color alone. They are part of the system's shared infrastructure and should not be modified at the component level. Switch the appearance to compare light and dark.
+`,
+    sections: [
+      {
+        title: 'Shadows',
+        body: `
+Shadows are used to represent elevation and layering. They help distinguish surfaces, floating elements, and interactive components while remaining intentionally subtle.
+`,
+        Extra: Shadows,
+      },
+      {
+        title: 'Blur',
+        body: `
+Blur is used selectively to create focus and separation in specific contexts such as overlays, backgrounds, or temporary states.
+`,
+        Extra: Blurs,
+      },
+      {
+        title: 'Focus Rings',
+        body: `
+Focus rings define how focus and keyboard navigation are communicated. They provide a clear, consistent visual indicator for interactive elements when they are focused, supporting accessibility and usability across the system. Focus rings use the purple Accent, \`#6242FC\`.
+`,
+        Extra: FocusRings,
+      },
+    ],
+  },
+  radius: {
+    description: 'The corner radius scale behind the overall shape language.',
+    intro: `
+Radius is a system-level variable rather than a per-component style. The scale is based on Tailwind's base radius values. Changing the base radius proportionally updates the entire interface, so the UI can feel sharper or softer without redesigning individual components.
+`,
+    sections: [{ title: 'Scale', Extra: Radii }],
   },
   theming: {
     description: 'Customize the brand palette by overriding tokens in your global stylesheet.',
@@ -316,26 +409,32 @@ Components never reference raw palette values. They use semantic tokens such as 
       {
         title: 'Override tokens',
         body: `
-Add overrides after the package import in the same \`global.css\`. Put theme variables inside \`@layer theme\` and \`:root\` so Uniwind extracts them for native as well as web, and use the same variable names in both variants:
+Add overrides after the package import in the same \`global.css\`. Put theme variables inside \`@layer base\` and \`:root\`, which overrides the package colors on web and native, and use the same variable names in both variants:
 
 ~~~css
-@layer theme {
+@layer base {
   :root {
     @variant light {
-      --accent: oklch(0.59 0.2 279);
-      --accent-foreground: oklch(0.99 0.01 280);
-      --focus: var(--accent);
+      --accent: oklch(0.5 0.12 165);
+      --accent-foreground: oklch(0.99 0.01 165);
+      --accent-hover: color-mix(in oklab, var(--accent) 90%, var(--accent-foreground) 10%);
+      --accent-soft: color-mix(in oklab, var(--accent) 15%, transparent);
+      --accent-soft-hover: color-mix(in oklab, var(--accent) 20%, transparent);
+      --accent-soft-foreground: color-mix(in oklab, var(--accent) 70%, var(--foreground) 30%);
     }
     @variant dark {
-      --accent: oklch(0.72 0.16 279);
-      --accent-foreground: oklch(0.18 0.03 280);
-      --focus: var(--accent);
+      --accent: oklch(0.75 0.14 165);
+      --accent-foreground: oklch(0.2 0.03 165);
+      --accent-hover: color-mix(in oklab, var(--accent) 90%, var(--accent-foreground) 10%);
+      --accent-soft: color-mix(in oklab, var(--accent) 12%, transparent);
+      --accent-soft-hover: color-mix(in oklab, var(--accent) 16%, transparent);
+      --accent-soft-foreground: color-mix(in oklab, var(--accent) 73%, var(--foreground) 27%);
     }
   }
 }
 ~~~
 
-This example opts into a purple brand palette; the package uses HeroUI's default blue accent unless you add overrides. Utilities such as \`bg-accent\` and component styles resolve the same semantic tokens.
+This example replaces the package's purple accent with green. Override the whole accent group: the hover and soft colors have their own values, so changing only \`--accent\` leaves them purple. Focus rings follow \`--accent\`. Utilities such as \`bg-accent\` and component styles resolve the same semantic tokens.
 `,
       },
       {

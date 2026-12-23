@@ -7,21 +7,23 @@ export function ToastExamples() {
   return (
     <>
       <PreviewSection title="Toast variants">
-        {(['default', 'accent', 'success', 'warning', 'danger'] as const).map((variant) => (
-          <Button
-            key={variant}
-            onPress={() =>
-              setLastId(
-                toast.show({
-                  title: `${variant} notification`,
-                  description: 'Your project has been updated.',
-                  variant,
-                })
-              )
-            }>
-            <Button.Label>Show {variant}</Button.Label>
-          </Button>
-        ))}
+        {(['default', 'accent', 'information', 'success', 'warning', 'danger'] as const).map(
+          (variant) => (
+            <Button
+              key={variant}
+              onPress={() =>
+                setLastId(
+                  toast.show({
+                    title: `${variant} notification`,
+                    description: 'Your project has been updated.',
+                    variant,
+                  })
+                )
+              }>
+              <Button.Label>Show {variant}</Button.Label>
+            </Button>
+          )
+        )}
       </PreviewSection>
       <PreviewSection title="Duration and dismissal">
         <Button

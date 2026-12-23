@@ -1,6 +1,7 @@
 import { AlertDialog, Button, PressableFeedback, Typography } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../text';
 
 export function AlertDialogDefault() {
   return (
@@ -15,11 +16,11 @@ export function AlertDialogDefault() {
           <AlertDialog.Title>Delete project permanently?</AlertDialog.Title>
         </AlertDialog.Header>
         <AlertDialog.Body>
-          <Typography.Paragraph>
+          <Text className="text-base text-foreground">
             This will permanently delete{' '}
             <Text className="font-semibold text-foreground">My Awesome Project</Text> and all of its
             data. This action cannot be undone.
-          </Typography.Paragraph>
+          </Text>
         </AlertDialog.Body>
         <AlertDialog.Footer>
           <AlertDialog.Close>
@@ -201,12 +202,12 @@ export function AlertDialogControlled() {
         <Typography.Code>onOpenChange</Typography.Code> for simple state management.
       </Typography.Paragraph>
       <View className="items-start gap-3 rounded-2xl bg-surface p-4 shadow-sm">
-        <Typography.Paragraph type="body-xs" color="muted">
+        <Text className="text-xs text-muted">
           Status:{' '}
           <Text className="font-mono font-medium text-foreground">
             {isOpen ? 'open' : 'closed'}
           </Text>
-        </Typography.Paragraph>
+        </Text>
         <View className="flex-row gap-2">
           <Button size="sm" variant="secondary" onPress={() => setIsOpen(true)}>
             Open Dialog
@@ -600,11 +601,11 @@ export function AlertDialogCustomStyles() {
           <AlertDialog.Title>Sign out of your account?</AlertDialog.Title>
         </AlertDialog.Header>
         <AlertDialog.Body className="relative">
-          <Typography.Paragraph color="muted">
+          <Text className="text-base text-muted">
             You will be signed out on this device. Unsaved work in{' '}
             <Text className="font-semibold text-foreground">Acme Workspace</Text> may be lost unless
             it was saved to the cloud.
-          </Typography.Paragraph>
+          </Text>
         </AlertDialog.Body>
         <AlertDialog.Footer>
           <AlertDialog.Close>

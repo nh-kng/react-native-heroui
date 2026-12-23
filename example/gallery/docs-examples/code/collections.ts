@@ -41,7 +41,7 @@ export function Basic() {
       {questions.map((item) => (
         <Accordion.Item key={item.value} value={item.value}>
           <Accordion.Trigger>
-            <Typography.Paragraph weight="medium">{item.title}</Typography.Paragraph>
+            <Typography.Paragraph className="shrink" weight="medium">{item.title}</Typography.Paragraph>
             <Accordion.Indicator />
           </Accordion.Trigger>
           <Accordion.Content>
@@ -94,7 +94,7 @@ export function OnSurface() {
         {questions.map((item) => (
           <Accordion.Item key={item.value} value={item.value}>
             <Accordion.Trigger>
-              <Typography.Paragraph weight="medium">{item.title}</Typography.Paragraph>
+              <Typography.Paragraph className="shrink" weight="medium">{item.title}</Typography.Paragraph>
               <Accordion.Indicator />
             </Accordion.Trigger>
             <Accordion.Content>
@@ -147,7 +147,7 @@ export function WithoutSeparator() {
       {questions.map((item) => (
         <Accordion.Item key={item.value} value={item.value} className="border-0">
           <Accordion.Trigger>
-            <Typography.Paragraph weight="medium">{item.title}</Typography.Paragraph>
+            <Typography.Paragraph className="shrink" weight="medium">{item.title}</Typography.Paragraph>
             <Accordion.Indicator />
           </Accordion.Trigger>
           <Accordion.Content>
@@ -199,7 +199,7 @@ export function Multiple() {
       {questions.map((item) => (
         <Accordion.Item key={item.value} value={item.value}>
           <Accordion.Trigger>
-            <Typography.Paragraph weight="medium">{item.title}</Typography.Paragraph>
+            <Typography.Paragraph className="shrink" weight="medium">{item.title}</Typography.Paragraph>
             <Accordion.Indicator />
           </Accordion.Trigger>
           <Accordion.Content>
@@ -251,7 +251,7 @@ export function Disabled() {
       {questions.map((item, index) => (
         <Accordion.Item key={item.value} value={item.value} isDisabled={index === 1}>
           <Accordion.Trigger>
-            <Typography.Paragraph weight="medium">{item.title}</Typography.Paragraph>
+            <Typography.Paragraph className="shrink" weight="medium">{item.title}</Typography.Paragraph>
             <Accordion.Indicator />
           </Accordion.Trigger>
           <Accordion.Content>
@@ -307,7 +307,7 @@ export function Controlled() {
         {questions.map((item) => (
           <Accordion.Item key={item.value} value={item.value}>
             <Accordion.Trigger>
-              <Typography.Paragraph weight="medium">{item.title}</Typography.Paragraph>
+              <Typography.Paragraph className="shrink" weight="medium">{item.title}</Typography.Paragraph>
               <Accordion.Indicator />
             </Accordion.Trigger>
             <Accordion.Content>
@@ -365,7 +365,7 @@ export function CustomIndicator() {
       {questions.map((item) => (
         <Accordion.Item key={item.value} value={item.value}>
           <Accordion.Trigger>
-            <Typography.Paragraph weight="medium">{item.title}</Typography.Paragraph>
+            <Typography.Paragraph className="shrink" weight="medium">{item.title}</Typography.Paragraph>
             <Text className="text-base text-foreground">{keys.has(item.value) ? '−' : '+'}</Text>
           </Accordion.Trigger>
           <Accordion.Content>
@@ -417,7 +417,7 @@ export function FAQ() {
       {questions.map((item, index) => (
         <Accordion.Item key={item.value} value={item.value}>
           <Accordion.Trigger>
-            <Typography.Paragraph weight="medium">{\`\${index + 1}. \${item.title}\`}</Typography.Paragraph>
+            <Typography.Paragraph className="shrink" weight="medium">{\`\${index + 1}. \${item.title}\`}</Typography.Paragraph>
             <Accordion.Indicator />
           </Accordion.Trigger>
           <Accordion.Content>
@@ -471,7 +471,7 @@ export function CustomStyles() {
       {questions.map((item) => (
         <Accordion.Item key={item.value} value={item.value}>
           <Accordion.Trigger>
-            <Typography.Paragraph weight="medium">{item.title}</Typography.Paragraph>
+            <Typography.Paragraph className="shrink" weight="medium">{item.title}</Typography.Paragraph>
             <Accordion.Indicator />
           </Accordion.Trigger>
           <Accordion.Content>
@@ -533,6 +533,7 @@ export function WithArrow() {
   Typography,
 } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
+import { View } from 'react-native';
 
 export function Interactive() {
   const [open, setOpen] = useState(false);
@@ -552,18 +553,21 @@ export function Interactive() {
           webProps={{ placement: 'bottom' }}
           nativeProps={{ presentation: 'popover', placement: 'bottom' }}>
           <Typography.Heading type="h3">Popover content</Typography.Heading>
-          <TextField>
-            <Label>Name</Label>
-            <Input value={name} onChangeText={setName} placeholder="Jane Doe" />
-          </TextField>
-          <Button
-            isDisabled={!name.trim()}
-            onPress={() => {
-              setSaved(name.trim());
-              setOpen(false);
-            }}>
-            <Button.Label>Save</Button.Label>
-          </Button>
+          <View className="mt-2 gap-3">
+            <TextField>
+              <Label>Name</Label>
+              <Input value={name} onChangeText={setName} placeholder="Jane Doe" />
+            </TextField>
+            <Button
+              className="self-start"
+              isDisabled={!name.trim()}
+              onPress={() => {
+                setSaved(name.trim());
+                setOpen(false);
+              }}>
+              <Button.Label>Save</Button.Label>
+            </Button>
+          </View>
         </Popover.Content>
       </Popover>
       {saved && <Description>Saved name: {saved}</Description>}
@@ -695,8 +699,10 @@ export function Size() {
 }`,
   'scroll-shadow-with-card': `import { Card, ScrollShadow, Typography } from '@nh-kng/react-native-heroui';
 import { Platform, ScrollView, View } from 'react-native';
+import { useCSSVariable } from 'uniwind';
 
 export function WithCard() {
+  const surface = useCSSVariable('--color-surface');
   const content = (
     <View className="gap-4 p-4">
       {Array.from({ length: 15 }, (_, index) => (
@@ -711,7 +717,9 @@ export function WithCard() {
         <Card.Title>Scrollable card</Card.Title>
       </Card.Header>
       <Card.Body>
-        <ScrollShadow className="h-48 w-full">
+        <ScrollShadow
+          className="h-48 w-full"
+          nativeProps={typeof surface === 'string' ? { color: surface } : undefined}>
           {Platform.OS === 'web' ? (
             content
           ) : (
@@ -792,7 +800,7 @@ export function CustomStyles() {
   );
 
   return (
-    <ScrollShadow className="h-48 w-full rounded-xl border border-purple-500">
+    <ScrollShadow className="h-48 w-full overflow-hidden rounded-xl border border-purple-500">
       {Platform.OS === 'web' ? content : <ScrollView style={{ height: 192 }}>{content}</ScrollView>}
     </ScrollShadow>
   );
@@ -1255,7 +1263,7 @@ export function CustomStyles() {
       webProps={{ 'aria-label': 'State' }}
       nativeProps={{ accessibilityLabel: 'State' }}>
       <Label>State</Label>
-      <Select.Trigger className="rounded-full border-purple-500">
+      <Select.Trigger className="rounded-full border border-purple-500">
         <Select.Value placeholder="Select one" />
       </Select.Trigger>
       <Select.Content>
@@ -1768,7 +1776,7 @@ export function CustomStyles() {
             key={tag}
             id={tag}
             textValue={tag}
-            className="rounded-md border-purple-500">
+            className="rounded-md border border-purple-500">
             <TagGroup.Label>{tag}</TagGroup.Label>
           </TagGroup.Item>
         ))}

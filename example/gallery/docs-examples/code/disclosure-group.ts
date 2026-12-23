@@ -7,7 +7,7 @@ import { Image, Text, View } from 'react-native';
 const qrCode = 'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/images/qr-code-native.png';
 
 function triggerClass(isExpanded: boolean) {
-  return \`h-10 w-full gap-2 rounded-full px-4 \${isExpanded ? 'bg-default' : 'bg-transparent'}\`;
+  return \`flex h-10 w-full flex-row items-center gap-2 rounded-full px-4 \${isExpanded ? 'bg-default' : 'bg-transparent'}\`;
 }
 
 function NativeDisclosures({
@@ -36,7 +36,7 @@ function NativeDisclosures({
           </Disclosure.Trigger>
         </Disclosure.Heading>
         <Disclosure.Content>
-          <Disclosure.Body className="mx-2 items-center gap-2 p-4">
+          <Disclosure.Body className="mx-2 flex flex-col items-center gap-2 p-4">
             <Text className="text-center text-sm text-muted">
               Scan this QR code with your camera app to preview the HeroUI native components.
             </Text>
@@ -69,7 +69,7 @@ function NativeDisclosures({
           </Disclosure.Trigger>
         </Disclosure.Heading>
         <Disclosure.Content>
-          <Disclosure.Body className="mx-2 items-center gap-2 p-4">
+          <Disclosure.Body className="mx-2 flex flex-col items-center gap-2 p-4">
             <Text className="text-center text-sm text-muted">{downloadText}</Text>
             <Image
               accessibilityLabel="App Store QR Code"
@@ -110,7 +110,7 @@ import { Image, Text, View } from 'react-native';
 const qrCode = 'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/images/qr-code-native.png';
 
 function triggerClass(isExpanded: boolean) {
-  return \`h-10 w-full gap-2 rounded-full px-4 \${isExpanded ? 'bg-default' : 'bg-transparent'}\`;
+  return \`flex h-10 w-full flex-row items-center gap-2 rounded-full px-4 \${isExpanded ? 'bg-default' : 'bg-transparent'}\`;
 }
 
 function NativeDisclosures({
@@ -139,7 +139,7 @@ function NativeDisclosures({
           </Disclosure.Trigger>
         </Disclosure.Heading>
         <Disclosure.Content>
-          <Disclosure.Body className="mx-2 items-center gap-2 p-4">
+          <Disclosure.Body className="mx-2 flex flex-col items-center gap-2 p-4">
             <Text className="text-center text-sm text-muted">
               Scan this QR code with your camera app to preview the HeroUI native components.
             </Text>
@@ -172,7 +172,7 @@ function NativeDisclosures({
           </Disclosure.Trigger>
         </Disclosure.Heading>
         <Disclosure.Content>
-          <Disclosure.Body className="mx-2 items-center gap-2 p-4">
+          <Disclosure.Body className="mx-2 flex flex-col items-center gap-2 p-4">
             <Text className="text-center text-sm text-muted">{downloadText}</Text>
             <Image
               accessibilityLabel="App Store QR Code"
@@ -257,7 +257,7 @@ export function DisclosureGroupCustomStyles() {
           {index > 0 && <Separator className="my-1" />}
           <Disclosure id={section.id}>
             <Disclosure.Heading>
-              <Disclosure.Trigger className="h-10 w-full justify-between rounded-full px-4">
+              <Disclosure.Trigger className="flex h-10 w-full flex-row items-center justify-between rounded-full px-4">
                 {section.title}
                 <Disclosure.Indicator className="text-muted" />
               </Disclosure.Trigger>

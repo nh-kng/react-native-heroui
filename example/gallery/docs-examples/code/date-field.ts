@@ -110,7 +110,7 @@ function CalendarIcon() {
 
 export function DateFieldOnSurface() {
   return (
-    <Surface className="w-full max-w-sm gap-4 rounded-3xl p-6">
+    <Surface className="flex flex-col w-full max-w-sm gap-4 rounded-3xl p-6">
       <DateField fullWidth variant="secondary">
         <Label>Date</Label>
         <DateField.Group>
@@ -400,7 +400,7 @@ export function DateFieldFormExample() {
   return (
     <Form
       accessibilityLabel="Appointment"
-      className="w-[280px] max-w-full gap-4"
+      className="flex flex-col w-[280px] max-w-full gap-4"
       onSubmit={() => {
         if (!value || isInvalid) return;
         setIsSubmitting(true);

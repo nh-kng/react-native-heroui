@@ -42,7 +42,7 @@ function MergeOptions({ itemClassName }: { itemClassName?: string }) {
 export function ButtonGroupBasic() {
   return (
     <View className="items-start gap-6">
-      <ButtonGroup>
+      <ButtonGroup className="self-center">
         <Button>Merge pull request</Button>
         <Dropdown>
           <Dropdown.Trigger>
@@ -57,11 +57,11 @@ export function ButtonGroupBasic() {
         </Dropdown>
       </ButtonGroup>
       <View className="flex-row flex-wrap gap-x-2 gap-y-4">
-        <ButtonGroup variant="tertiary">
+        <ButtonGroup className="self-center" variant="tertiary">
           <Button>
             <Button.Label>⑂</Button.Label>
             <Button.Label>Fork</Button.Label>
-            <Chip color="accent" size="sm" variant="soft">
+            <Chip className="self-center" color="accent" size="sm" variant="soft">
               24
             </Chip>
           </Button>
@@ -70,7 +70,7 @@ export function ButtonGroupBasic() {
             <Button.Label>⌄</Button.Label>
           </Button>
         </ButtonGroup>
-        <ButtonGroup variant="tertiary">
+        <ButtonGroup className="self-center" variant="tertiary">
           <Button isIconOnly {...a11y('Show QR code')}>
             <Button.Label>▦</Button.Label>
           </Button>
@@ -79,7 +79,7 @@ export function ButtonGroupBasic() {
             <Button.Label>Scan to pay</Button.Label>
           </Button>
         </ButtonGroup>
-        <ButtonGroup variant="tertiary">
+        <ButtonGroup className="self-center" variant="tertiary">
           <Button>
             <Button.Label>👍</Button.Label>
             <Button.Label className="text-xs font-semibold">2.4K</Button.Label>
@@ -89,19 +89,19 @@ export function ButtonGroupBasic() {
             <Button.Label>👎</Button.Label>
           </Button>
         </ButtonGroup>
-        <ButtonGroup variant="tertiary">
+        <ButtonGroup className="self-center" variant="tertiary">
           <Button>
             <Button.Label>☆</Button.Label>
             <Button.Label>Star</Button.Label>
           </Button>
           <Button className="px-2">
             <ButtonGroup.Separator />
-            <Chip color="accent" size="sm" variant="soft">
+            <Chip className="self-center" color="accent" size="sm" variant="soft">
               104
             </Chip>
           </Button>
         </ButtonGroup>
-        <ButtonGroup variant="tertiary">
+        <ButtonGroup className="self-center" variant="tertiary">
           <Button>
             <Button.Label>📌</Button.Label>
             <Button.Label>Pinned</Button.Label>
@@ -112,7 +112,7 @@ export function ButtonGroupBasic() {
           </Button>
         </ButtonGroup>
       </View>
-      <ButtonGroup variant="tertiary">
+      <ButtonGroup className="self-center" variant="tertiary">
         <Button>
           <Button.Label>‹</Button.Label>
           <Button.Label>Previous</Button.Label>
@@ -123,7 +123,7 @@ export function ButtonGroupBasic() {
           <Button.Label>›</Button.Label>
         </Button>
       </ButtonGroup>
-      <ButtonGroup variant="tertiary">
+      <ButtonGroup className="self-center" variant="tertiary">
         <Button>
           <Button.Label>🖼</Button.Label>
           <Button.Label>Photos</Button.Label>
@@ -138,7 +138,7 @@ export function ButtonGroupBasic() {
           <Button.Label>⋯</Button.Label>
         </Button>
       </ButtonGroup>
-      <ButtonGroup variant="tertiary">
+      <ButtonGroup className="self-center" variant="tertiary">
         <Button>Left</Button>
         <Button>
           <ButtonGroup.Separator />
@@ -149,24 +149,30 @@ export function ButtonGroupBasic() {
           <Button.Label>Right</Button.Label>
         </Button>
       </ButtonGroup>
-      <AlignmentGroup justify variant="tertiary" />
+      <AlignmentGroup justify className="self-center" variant="tertiary" />
     </View>
   );
 }
 
 function AlignmentGroup({
+  className,
   orientation,
   variant,
   fullWidth,
   justify = false,
 }: {
+  className?: string;
   orientation?: 'horizontal' | 'vertical';
   variant?: 'tertiary';
   fullWidth?: boolean;
   justify?: boolean;
 }) {
   return (
-    <ButtonGroup fullWidth={fullWidth} orientation={orientation} variant={variant}>
+    <ButtonGroup
+      className={className}
+      fullWidth={fullWidth}
+      orientation={orientation}
+      variant={variant}>
       <Button isIconOnly {...a11y('Align left')}>
         <Button.Label>⇤</Button.Label>
       </Button>
@@ -566,7 +572,7 @@ export function ButtonGroupDisabled() {
 
 export function ButtonGroupWithoutSeparator() {
   return (
-    <ButtonGroup>
+    <ButtonGroup className="self-center">
       <Button>First</Button>
       <Button>Second</Button>
       <Button>Third</Button>
@@ -613,7 +619,7 @@ function MergeOptions({ itemClassName }: { itemClassName?: string }) {
 
 export function ButtonGroupCustomStyles() {
   return (
-    <ButtonGroup>
+    <ButtonGroup className="self-center">
       <Button className="rounded-none bg-[#08872B] data-hovered:bg-[#0FBF3E]">
         Merge pull request
       </Button>

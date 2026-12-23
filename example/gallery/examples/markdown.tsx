@@ -1,6 +1,6 @@
 import { Button, Markdown, Typography, type MarkdownProps } from '@nh-kng/react-native-heroui';
 import { useState, type ComponentType } from 'react';
-import { Platform, Text, View } from 'react-native';
+import { Platform, View } from 'react-native';
 
 import { DocsHeading } from '../docs-page';
 import { renderHighlightedCodeBlock } from '../highlighted-code';
@@ -18,6 +18,7 @@ import {
   markdownStreaming,
   type MarkdownShowcaseSection,
 } from './markdown-showcase';
+import { Text } from '../text';
 
 const callouts = `
 > [!NOTE] Authentication

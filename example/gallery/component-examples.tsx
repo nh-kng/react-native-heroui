@@ -250,7 +250,7 @@ function ChipExamples() {
     <>
       <PreviewSection title="Colors">
         <Row>
-          {(['default', 'accent', 'success', 'warning', 'danger'] as const).map((color) => (
+          {(['default', 'accent', 'information', 'success', 'warning', 'danger'] as const).map((color) => (
             <Chip key={color} color={color}>
               <Chip.Label>{color}</Chip.Label>
             </Chip>

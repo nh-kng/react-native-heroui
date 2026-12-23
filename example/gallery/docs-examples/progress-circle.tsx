@@ -30,7 +30,11 @@ function Circle({
 }
 
 export function ProgressCircleBasic() {
-  return <Circle label="Loading" />;
+  return (
+    <View className="self-center">
+      <Circle label="Loading" />
+    </View>
+  );
 }
 
 export function ProgressCircleSizes() {
@@ -62,7 +66,11 @@ export function ProgressCircleColors() {
 }
 
 export function ProgressCircleIndeterminate() {
-  return <Circle isIndeterminate label="Loading" />;
+  return (
+    <View className="self-center">
+      <Circle isIndeterminate label="Loading" />
+    </View>
+  );
 }
 
 export function ProgressCircleWithLabel() {
@@ -110,7 +118,7 @@ export function ProgressCircleCustomStyles() {
   return (
     <ProgressCircle
       accessibilityLabel="Sync progress"
-      className="size-14 text-neutral-700 dark:text-neutral-300"
+      className="size-14 self-center text-neutral-700 dark:text-neutral-300"
       value={68}>
       <ProgressCircle.Track className="size-14">
         <ProgressCircle.TrackCircle className="stroke-neutral-200 dark:stroke-neutral-800" />

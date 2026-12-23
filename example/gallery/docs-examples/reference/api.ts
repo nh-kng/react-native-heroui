@@ -281,7 +281,7 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
         },
         {
           "name": "status",
-          "type": "'default' | 'accent' | 'success' | 'warning' | 'danger'",
+          "type": "'default' | 'accent' | 'danger' | 'success' | 'warning' | 'information'",
           "default": "",
           "description": "The visual status of the alert",
           "required": false,
@@ -753,7 +753,7 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
         },
         {
           "name": "status",
-          "type": "'default' | 'accent' | 'success' | 'warning' | 'danger'",
+          "type": "'default' | 'accent' | 'danger' | 'success' | 'warning' | 'information'",
           "default": "",
           "description": "Status color variant",
           "required": false,
@@ -1547,7 +1547,7 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
         },
         {
           "name": "color",
-          "type": "'default' | 'accent' | 'success' | 'warning' | 'danger'",
+          "type": "'default' | 'accent' | 'danger' | 'success' | 'warning' | 'information'",
           "default": "",
           "description": "Fallback color theme",
           "required": false,
@@ -1693,7 +1693,7 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
         },
         {
           "name": "color",
-          "type": "'default' | 'accent' | 'success' | 'warning' | 'danger'",
+          "type": "'default' | 'accent' | 'danger' | 'success' | 'warning' | 'information'",
           "default": "",
           "description": "Color applied to child Avatars (and the overflow count) when they omit `color`",
           "required": false,
@@ -1777,7 +1777,7 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
         },
         {
           "name": "color",
-          "type": "'default' | 'accent' | 'success' | 'warning' | 'danger'",
+          "type": "'default' | 'accent' | 'danger' | 'success' | 'warning' | 'information'",
           "default": "",
           "description": "Override color from the group",
           "required": false,
@@ -1825,7 +1825,7 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
         },
         {
           "name": "color",
-          "type": "'default' | 'accent' | 'success' | 'warning' | 'danger'",
+          "type": "'default' | 'accent' | 'danger' | 'success' | 'warning' | 'information'",
           "default": "",
           "description": "Color variant of the badge",
           "required": false,
@@ -3501,7 +3501,7 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
         },
         {
           "name": "color",
-          "type": "'default' | 'accent' | 'success' | 'warning' | 'danger'",
+          "type": "'default' | 'accent' | 'danger' | 'success' | 'warning' | 'information'",
           "default": "",
           "description": "Color variant of the chip",
           "required": false,
@@ -9569,7 +9569,7 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
         },
         {
           "name": "color",
-          "type": "'default' | 'accent' | 'success' | 'warning' | 'danger'",
+          "type": "'default' | 'accent' | 'danger' | 'success' | 'warning' | 'information'",
           "default": "",
           "description": "Color of the fill bar",
           "required": false,
@@ -11213,7 +11213,7 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
         },
         {
           "name": "color",
-          "type": "'default' | 'accent' | 'success' | 'warning' | 'danger'",
+          "type": "'default' | 'accent' | 'danger' | 'success' | 'warning' | 'information'",
           "default": "",
           "description": "Color of the fill bar",
           "required": false,
@@ -11437,7 +11437,7 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
         },
         {
           "name": "color",
-          "type": "'default' | 'accent' | 'success' | 'warning' | 'danger'",
+          "type": "'default' | 'accent' | 'danger' | 'success' | 'warning' | 'information'",
           "default": "",
           "description": "Color of the progress arc",
           "required": false,
@@ -13675,7 +13675,7 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
         },
         {
           "name": "color",
-          "type": "'accent' | 'danger' | 'success' | 'warning'",
+          "type": "'accent' | 'danger' | 'success' | 'warning' | 'information'",
           "default": "",
           "description": "Color variant of the spinner",
           "required": false,

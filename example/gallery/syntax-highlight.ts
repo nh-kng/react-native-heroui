@@ -177,6 +177,8 @@ export function tokenizeCode(
     return instance.codeToTokensBase(code, {
       lang: language.toLowerCase(),
       theme: themes[scheme].name ?? scheme,
+      // The first pass compiles the grammar, which can exceed the default 500 ms per-line limit on native.
+      tokenizeTimeLimit: 0,
     });
   } catch {
     return undefined;

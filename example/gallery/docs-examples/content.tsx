@@ -84,7 +84,15 @@ export function AvatarDemo({ id }: DemoProps) {
             key={variant}
             webProps={{ variant }}
             className={variant === 'default' ? 'bg-accent' : 'bg-accent/10'}>
-            <Avatar.Fallback>JD</Avatar.Fallback>
+            <Avatar.Fallback
+              className={variant === 'default' ? 'web:text-accent-foreground' : undefined}
+              nativeProps={
+                variant === 'default'
+                  ? { textProps: { className: 'text-accent-foreground' } }
+                  : undefined
+              }>
+              JD
+            </Avatar.Fallback>
           </Avatar>
         ))}
       </Row>
@@ -137,7 +145,7 @@ export function ChipDemo({ id }: DemoProps) {
           className={
             id === 'chip-custom-styles' ? 'rounded-md border border-purple-500' : undefined
           }>
-          {id === 'chip-with-icon' && <Glyph>✓</Glyph>}
+          {id === 'chip-with-icon' && <Glyph className="text-accent-foreground">✓</Glyph>}
           <Chip.Label>{id === 'chip-statuses' ? color : 'New'}</Chip.Label>
         </Chip>
       ))}
@@ -167,9 +175,11 @@ export function CardDemo({ id }: DemoProps) {
           }>
           {id === 'card-with-images' && (
             <Image
-              source={{ uri: 'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/cherries.jpeg' }}
+              source={{
+                uri: 'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/cherries.jpeg',
+              }}
               accessibilityLabel="Cherries"
-              style={{ width: '100%', height: 180, borderRadius: 12 }}
+              className="h-45 rounded-xl"
             />
           )}
           <Card.Header>
@@ -331,19 +341,25 @@ export function SkeletonDemo({ id }: DemoProps) {
                   <Skeleton
                     isLoading={loading}
                     className={
-                      id === 'skeleton-custom-styles'
-                        ? 'h-24 w-full rounded-2xl bg-purple-200'
-                        : 'h-24 w-full rounded-xl'
+                      !loading
+                        ? 'w-full'
+                        : id === 'skeleton-custom-styles'
+                          ? 'h-24 w-full rounded-2xl bg-purple-200'
+                          : 'h-24 w-full rounded-xl'
                     }>
                     <Typography.Paragraph>Content loaded</Typography.Paragraph>
                   </Skeleton>
                 )}
-                <Skeleton isLoading={loading} className="h-4 w-3/4 rounded-md">
+                <Skeleton
+                  isLoading={loading}
+                  className={loading ? 'h-4 w-3/4 rounded-md' : 'w-full'}>
                   <Typography.Paragraph>
                     {profile ? 'Jane Doe' : 'Your content is ready'}
                   </Typography.Paragraph>
                 </Skeleton>
-                <Skeleton isLoading={loading} className="h-4 w-1/2 rounded-md">
+                <Skeleton
+                  isLoading={loading}
+                  className={loading ? 'h-4 w-1/2 rounded-md' : 'w-full'}>
                   <Typography.Paragraph>More details</Typography.Paragraph>
                 </Skeleton>
               </View>
@@ -424,7 +440,9 @@ export function SurfaceDemo({ id }: DemoProps) {
               <Description>Form controls inside a surface.</Description>
             </TextField>
           ) : (
-            <Typography.Paragraph>{variant === 'default' ? 'Surface Content' : `${variant} surface`}</Typography.Paragraph>
+            <Typography.Paragraph>
+              {variant === 'default' ? 'Surface Content' : `${variant} surface`}
+            </Typography.Paragraph>
           )}
         </Surface>
       ))}
@@ -438,7 +456,16 @@ export function TypographyDemo({ id }: DemoProps) {
       <>
         {(['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as const).map((type) => (
           <Typography.Heading key={type} type={type}>
-            {({ h1: 'Build better interfaces', h2: 'Built for the intelligence age', h3: 'Pricing on your terms', h4: 'Apply to the startup program', h5: 'Card titles', h6: 'Smaller feature headers' })[type]}
+            {
+              {
+                h1: 'Build better interfaces',
+                h2: 'Built for the intelligence age',
+                h3: 'Pricing on your terms',
+                h4: 'Apply to the startup program',
+                h5: 'Card titles',
+                h6: 'Smaller feature headers',
+              }[type]
+            }
           </Typography.Heading>
         ))}
         {(['body', 'body-sm', 'body-xs'] as const).map((type) => (
@@ -453,7 +480,8 @@ export function TypographyDemo({ id }: DemoProps) {
       <>
         <Typography.Heading type="h3">Dashboard</Typography.Heading>
         <Typography.Paragraph>
-          Convenience primitives are thin wrappers over Typography. Compose a paragraph with <Typography.Code>inline code</Typography.Code>.
+          Convenience primitives are thin wrappers over Typography. Compose a paragraph with{' '}
+          <Typography.Code>inline code</Typography.Code>.
         </Typography.Paragraph>
         <Typography.Paragraph weight="bold">Bold text</Typography.Paragraph>
         <Typography.Paragraph color="muted">Muted supporting text.</Typography.Paragraph>

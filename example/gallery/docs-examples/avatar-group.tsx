@@ -1,5 +1,6 @@
 import { Avatar, AvatarGroup } from '@nh-kng/react-native-heroui';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../text';
 
 const users = [
   {

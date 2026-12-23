@@ -297,7 +297,7 @@ export function ColorFieldFormExample() {
   return (
     <Form
       accessibilityLabel="Brand color"
-      className="w-[280px] max-w-full gap-4"
+      className="flex flex-col w-[280px] max-w-full gap-4"
       onSubmit={() => {
         if (!value) return;
         setIsSubmitting(true);

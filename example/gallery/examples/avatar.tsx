@@ -17,11 +17,13 @@ export function AvatarExamples() {
       </PreviewSection>
       <PreviewSection title="Colors">
         <View className="flex-row flex-wrap gap-4">
-          {(['accent', 'default', 'success', 'warning', 'danger'] as const).map((color) => (
-            <Avatar key={color} color={color}>
-              <Avatar.Fallback>UI</Avatar.Fallback>
-            </Avatar>
-          ))}
+          {(['accent', 'information', 'default', 'success', 'warning', 'danger'] as const).map(
+            (color) => (
+              <Avatar key={color} color={color}>
+                <Avatar.Fallback>UI</Avatar.Fallback>
+              </Avatar>
+            )
+          )}
         </View>
       </PreviewSection>
       <PreviewSection title="Local image and fallback">

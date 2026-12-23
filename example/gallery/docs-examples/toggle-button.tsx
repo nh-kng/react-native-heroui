@@ -1,10 +1,11 @@
 import { ToggleButton } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../text';
 
 export function ToggleButtonBasic() {
   return (
-    <ToggleButton>
+    <ToggleButton className="self-center">
       <ToggleButton.Label>♡</ToggleButton.Label>
       <ToggleButton.Label>Like</ToggleButton.Label>
     </ToggleButton>
@@ -106,7 +107,7 @@ export function ToggleButtonCustomStyles() {
   const [isSelected, setIsSelected] = useState(false);
   return (
     <ToggleButton
-      className={`gap-2 rounded-full border px-4 shadow-sm ${
+      className={`gap-2 self-center rounded-full border px-4 shadow-sm ${
         isSelected ? 'border-accent/30 bg-accent/10' : 'border-border/80 bg-surface'
       }`}
       isSelected={isSelected}

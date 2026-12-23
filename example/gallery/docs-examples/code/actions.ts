@@ -56,9 +56,9 @@ import { Text } from 'react-native';
 export function WithIcons() {
   return (
     <Button>
-      <Text className="text-base text-foreground">＋</Text>
+      <Text className="text-base text-accent-foreground">＋</Text>
       <Button.Label>Add item</Button.Label>
-      <Text className="text-base text-foreground">→</Text>
+      <Text className="text-base text-accent-foreground">→</Text>
     </Button>
   );
 }`,
@@ -79,7 +79,7 @@ export function IconOnly() {
           onPress={() => setCount(count + 1)}
           webProps={{ 'aria-label': 'Add item' }}
           nativeProps={{ accessibilityLabel: 'Add item' }}>
-          <Text className="text-base text-foreground">＋</Text>
+          <Text className="text-base text-accent-foreground">＋</Text>
         </Button>
       ))}
       <Typography.Paragraph>Items: {count}</Typography.Paragraph>
@@ -91,7 +91,7 @@ export function IconOnly() {
 export function Loading() {
   return (
     <Button isLoading>
-      <Spinner size="sm" />
+      <Spinner size="sm" className="text-accent-foreground" />
       <Button.Label>Uploading…</Button.Label>
     </Button>
   );
@@ -112,7 +112,7 @@ export function LoadingState() {
 
   return (
     <Button isLoading={pending} onPress={() => setPending(true)}>
-      {pending ? <Spinner size="sm" /> : <Text className="text-base text-foreground">📎</Text>}
+      {pending ? <Spinner size="sm" className="text-accent-foreground" /> : <Text className="text-base text-foreground">📎</Text>}
       <Button.Label>{pending ? 'Uploading…' : 'Upload file'}</Button.Label>
     </Button>
   );
@@ -526,7 +526,7 @@ export function CustomStyles() {
         <Checkbox
           isSelected={selected}
           onSelectedChange={setSelected}
-          className="border-purple-500"
+          className="border border-purple-500"
           webProps={{ 'aria-label': 'Accept terms and conditions', id }}
           nativeProps={{ accessibilityLabel: 'Accept terms and conditions' }}>
           <Checkbox.Indicator />
@@ -692,10 +692,10 @@ export function OnSurface() {
       <RadioGroup
         value={value}
         onValueChange={setValue}
-        webProps={{ 'aria-label': 'Delivery method' }}
+        webProps={{ 'aria-label': 'Delivery method', variant: 'secondary' }}
         nativeProps={{ accessibilityLabel: 'Delivery method' }}>
         {options.map(([key, label]) => (
-          <RadioGroup.Item key={key} value={key}>
+          <RadioGroup.Item key={key} value={key} nativeProps={{ variant: 'secondary' }}>
             {label}
           </RadioGroup.Item>
         ))}
@@ -928,7 +928,7 @@ export function Vertical() {
         orientation="vertical"
         className="h-48"
         webProps={{ 'aria-label': 'Volume' }}>
-        <Label>Volume</Label>
+        <Label className="web:justify-self-center">Volume</Label>
         <Slider.Output>{String(value)}</Slider.Output>
         <Slider.Track>
           <Slider.Fill />
@@ -1049,7 +1049,7 @@ export function CustomStyles() {
         webProps={{ 'aria-label': 'Volume' }}>
         <Label>Volume</Label>
         <Slider.Output>{String(value)}</Slider.Output>
-        <Slider.Track>
+        <Slider.Track className="web:border-s-purple-500">
           <Slider.Fill className="bg-purple-500" />
           <Slider.Thumb index={0} nativeProps={{ accessibilityLabel: 'Volume' }} />
         </Slider.Track>
@@ -1301,7 +1301,7 @@ function NotificationSwitch({ label }: { label: string }) {
 
 export function Group() {
   return (
-    <View className="gap-4">
+    <View className="items-start gap-4 self-center">
       <NotificationSwitch label="Email notifications" />
       <NotificationSwitch label="Push notifications" />
       <NotificationSwitch label="SMS notifications" />
@@ -1382,7 +1382,7 @@ export function Form() {
 
   return (
     <>
-      <View className="gap-4">
+      <View className="items-start gap-4">
         {Object.entries(preferences).map(([label, selected]) => (
           <PreferenceSwitch
             key={label}

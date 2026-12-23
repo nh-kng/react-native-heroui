@@ -13,7 +13,8 @@ import {
   type DateRange,
 } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../text';
 
 function TripCalendar({ label = 'Trip dates' }: { label?: string }) {
   return (
@@ -189,20 +190,24 @@ export function DateRangePickerFormatOptions() {
           start: parseZonedDateTime(`2026-02-03T08:45:00[${getLocalTimeZone()}]`),
         };
   return (
-    <View className="gap-4">
+    <View className="max-w-full gap-4">
       <DateRangePicker
         key={granularity}
-        className="min-w-72"
+        className="min-w-72 max-w-full"
         defaultValue={defaultValue}
         granularity={granularity}
         hourCycle={hourCycle}
         shouldForceLeadingZeros={shouldForceLeadingZeros}
         webProps={{ hideTimeZone }}>
         <Label>Date range</Label>
-        <DateRangePicker.Group>
+        <DateRangePicker.Group className="native:h-auto native:flex-wrap native:py-2 web:max-w-full web:overflow-x-auto">
           <DateRangePicker.Input part="start" />
           <DateRangePicker.RangeSeparator />
-          <DateRangePicker.Input part="end" />
+          <DateRangePicker.Input
+            className="flex-none web:flex-1"
+            nativeProps={{ style: { paddingStart: 12 } }}
+            part="end"
+          />
           <DateRangePicker.Trigger />
         </DateRangePicker.Group>
         <DateRangePicker.Content>
@@ -231,7 +236,7 @@ export function DateRangePickerFormatOptions() {
           </Select.Content>
         </Select>
         <Select
-          className="w-[120px] gap-1"
+          className="w-[132px] gap-1"
           items={hourCycleOptions}
           value={String(hourCycle)}
           onValueChange={(next) => setHourCycle(next === '24' ? 24 : 12)}
@@ -247,7 +252,7 @@ export function DateRangePickerFormatOptions() {
           </Select.Content>
         </Select>
       </View>
-      <View className="min-w-80 gap-2">
+      <View className="min-w-72 gap-2">
         <OptionSwitch
           isSelected={hideTimeZone}
           label="Hide timezone"
@@ -272,7 +277,7 @@ export function DateRangePickerFormExample() {
   return (
     <Form
       accessibilityLabel="Trip"
-      className="w-80 gap-3"
+      className="flex flex-col w-80 gap-3"
       onSubmit={() => {
         if (!value || isInvalid) return;
         setIsSubmitting(true);

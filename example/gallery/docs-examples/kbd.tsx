@@ -1,6 +1,7 @@
 import { Kbd } from '@nh-kng/react-native-heroui';
 import type { ReactNode } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../text';
 
 function Sentence({ children }: { children: ReactNode }) {
   return <View className="flex-row flex-wrap items-center gap-1">{children}</View>;

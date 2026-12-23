@@ -10,7 +10,8 @@ import {
   Typography,
 } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../text';
 
 const interestOptions = [
   { value: 'coding', label: 'Coding', description: 'Love building software' },
@@ -83,14 +84,19 @@ export function CheckboxGroupIndeterminate() {
   const [selected, setSelected] = useState(['coding']);
   return (
     <View className="gap-2">
-      <Checkbox
-        isSelected={selected.length === allSkills.length}
-        onSelectedChange={(isSelected) => setSelected(isSelected ? allSkills : [])}
-        webProps={{
-          isIndeterminate: selected.length > 0 && selected.length < allSkills.length,
-        }}>
-        Select all
-      </Checkbox>
+      <View className="flex-row items-center gap-3">
+        <Checkbox
+          isSelected={selected.length === allSkills.length}
+          onSelectedChange={(isSelected) => setSelected(isSelected ? allSkills : [])}
+          webProps={{
+            'aria-label': 'Select all',
+            isIndeterminate: selected.length > 0 && selected.length < allSkills.length,
+          }}
+          nativeProps={{ accessibilityLabel: 'Select all' }}>
+          <Checkbox.Indicator />
+        </Checkbox>
+        <Label>Select all</Label>
+      </View>
       <View className="ms-6">
         <CheckboxGroup value={selected} onValueChange={setSelected} accessibilityLabel="Skills">
           <CheckboxGroup.Item value="coding">Coding</CheckboxGroup.Item>
@@ -125,7 +131,7 @@ export function CheckboxGroupValidation() {
   return (
     <Form
       accessibilityLabel="Preferences"
-      className="gap-4 px-4"
+      className="flex flex-col gap-4 px-4"
       onSubmit={() => {
         setTouched(true);
         setSubmitted(preferences.length ? preferences.join(', ') : null);
@@ -189,7 +195,7 @@ export function CheckboxGroupFeaturesAndAddons() {
                   selected.includes(addon.value) ? 'bg-accent/10' : 'bg-surface'
                 }`}>
                 <View className="flex-1 flex-row items-start gap-4">
-                  <Text className="text-base text-accent">{addon.icon}</Text>
+                  <Text className="w-6 text-center text-base text-accent">{addon.icon}</Text>
                   <View className="flex-1 gap-1">
                     <Text className="text-sm font-medium text-foreground">{addon.title}</Text>
                     <Description>{addon.description}</Description>

@@ -33,7 +33,7 @@ export function CustomStyles() {
         onChangeText={setValue}
         keyboardType="email-address"
         placeholder="Enter your email"
-        className="rounded-xl border-purple-500"
+        className="rounded-xl border border-purple-500"
       />
       <Description className="text-purple-600">
         We'll never share your email with anyone else.
@@ -76,7 +76,7 @@ export function CustomStyles() {
         onChangeText={setValue}
         isInvalid={invalid}
         placeholder="Enter username"
-        className="rounded-xl border-purple-500"
+        className="rounded-xl border border-purple-500"
       />
       {invalid && (
         <FieldError className="font-semibold">Username must be at least 3 characters</FieldError>
@@ -112,6 +112,7 @@ export function OnSurface() {
           onChangeText={setValue}
           keyboardType="email-address"
           placeholder="Enter your email"
+          variant="secondary"
         />
       </TextField>
     </Surface>
@@ -170,7 +171,7 @@ export function CustomStyles() {
         onChangeText={setValue}
         keyboardType="email-address"
         placeholder="Enter your email"
-        className="rounded-xl border-purple-500"
+        className="rounded-xl border border-purple-500"
       />
     </TextField>
   );
@@ -201,7 +202,7 @@ export function CustomStyles() {
         value={value}
         onChangeText={setValue}
         placeholder="Enter your name"
-        className="rounded-xl border-purple-500"
+        className="rounded-xl border border-purple-500"
       />
     </TextField>
   );
@@ -268,6 +269,8 @@ export function OnSurface() {
           onChangeText={setValue}
           placeholder="Share a quick project update..."
           className="min-h-24"
+          webProps={{ variant: 'secondary' }}
+          nativeProps={{ variant: 'secondary' }}
         />
       </TextField>
     </Surface>
@@ -345,7 +348,7 @@ export function CustomStyles() {
         value={value}
         onChangeText={setValue}
         placeholder="Share a quick project update..."
-        className="min-h-32 rounded-xl border-purple-500"
+        className="min-h-32 rounded-xl border border-purple-500"
       />
     </TextField>
   );
@@ -383,6 +386,7 @@ export function OnSurface() {
           onChangeText={setValue}
           keyboardType="email-address"
           placeholder="Enter your email"
+          variant="secondary"
         />
       </TextField>
     </Surface>
@@ -584,7 +588,7 @@ export function CustomStyles() {
         onChangeText={setValue}
         keyboardType="email-address"
         placeholder="Enter your email"
-        className="rounded-xl border-purple-500"
+        className="rounded-xl border border-purple-500"
       />
     </TextField>
   );
@@ -720,8 +724,13 @@ export function OnSurface() {
     <Surface className="rounded-xl p-6">
       <TextField>
         <Label>Amount</Label>
-        <InputGroup className="w-full">
-          <InputGroup.Input value={value} onChangeText={setValue} placeholder="Enter a value" />
+        <InputGroup webProps={{ variant: 'secondary' }} className="w-full">
+          <InputGroup.Input
+            value={value}
+            onChangeText={setValue}
+            placeholder="Enter a value"
+            nativeProps={{ variant: 'secondary' }}
+          />
         </InputGroup>
       </TextField>
     </Surface>
@@ -1232,10 +1241,20 @@ export function OnSurface() {
           value={value}
           onChangeText={setValue}
           pattern="^[0-9]+$"
-          webProps={{ 'aria-label': 'Verification code', 'aria-describedby': statusId }}>
-          <InputOTP.Group>
+          webProps={{
+            'aria-label': 'Verification code',
+            'aria-describedby': statusId,
+            variant: 'secondary',
+          }}
+          className="native:w-full">
+          <InputOTP.Group className="native:flex-1">
             {Array.from({ length: 6 }, (_, index) => (
-              <InputOTP.Slot key={index} index={index} />
+              <InputOTP.Slot
+                key={index}
+                index={index}
+                nativeProps={{ variant: 'secondary' }}
+                className="native:w-auto native:flex-1"
+              />
             ))}
           </InputOTP.Group>
         </InputOTP>
@@ -1471,7 +1490,7 @@ export function CustomStyles() {
         className="gap-3">
         <InputOTP.Group>
           {Array.from({ length: 6 }, (_, index) => (
-            <InputOTP.Slot key={index} index={index} className="rounded-xl border-purple-500" />
+            <InputOTP.Slot key={index} index={index} className="rounded-xl border border-purple-500" />
           ))}
         </InputOTP.Group>
       </InputOTP>
@@ -1530,11 +1549,15 @@ export function OnSurface() {
 
   return (
     <Surface className="rounded-xl p-6">
-      <SearchField value={value} onChangeText={setValue} className="w-full">
+      <SearchField
+        value={value}
+        onChangeText={setValue}
+        className="w-full"
+        webProps={{ variant: 'secondary' }}>
         <Label>Search</Label>
         <SearchField.Group>
           <SearchField.SearchIcon />
-          <SearchField.Input placeholder="Search fruit…" />
+          <SearchField.Input placeholder="Search fruit…" nativeProps={{ variant: 'secondary' }} />
           <SearchField.ClearButton />
         </SearchField.Group>
       </SearchField>
@@ -1787,7 +1810,7 @@ export function CustomStyles() {
   return (
     <SearchField value={value} onChangeText={setValue} className="w-full">
       <Label>Search</Label>
-      <SearchField.Group className="rounded-full border border-purple-500">
+      <SearchField.Group className="overflow-hidden rounded-full border border-purple-500">
         <SearchField.SearchIcon />
         <SearchField.Input placeholder="Search fruit…" />
         <SearchField.ClearButton />

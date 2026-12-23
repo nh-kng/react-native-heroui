@@ -9,7 +9,8 @@ import {
   Typography,
 } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../text';
 
 function passwordError(value: string) {
   if (value.length < 8) return 'Password must be at least 8 characters';
@@ -30,7 +31,7 @@ export function FormBasic() {
   return (
     <Form
       accessibilityLabel="Sign in"
-      className="w-96 max-w-full gap-4"
+      className="flex flex-col w-96 max-w-full gap-4"
       onSubmit={() => {
         setSubmitted(true);
         setResult(
@@ -92,7 +93,7 @@ export function FormCustomStyles() {
   return (
     <Form
       accessibilityLabel="Work email"
-      className="w-80 max-w-full gap-3 rounded-xl border border-border/80 bg-surface p-4 shadow-sm"
+      className="flex flex-col w-80 max-w-full gap-3 rounded-xl border border-border/80 bg-surface p-4 shadow-sm"
       onSubmit={() => setSubmitted(true)}>
       <TextField isRequired isInvalid={isInvalid}>
         <Label>Work email</Label>

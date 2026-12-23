@@ -32,7 +32,7 @@ export function SheetBasic() {
     </Sheet>
   );
 }`,
-  'sheet-placements': `import { Button, Sheet, Typography } from '@nh-kng/react-native-heroui';
+  'sheet-placements': `import { Button, Sheet } from '@nh-kng/react-native-heroui';
 import { Text, View } from 'react-native';
 
 const sheetPlacements = ['bottom', 'top', 'left', 'right'] as const;
@@ -56,11 +56,11 @@ export function SheetPlacements() {
                 <Sheet.Title>{\`\${name} Sheet\`}</Sheet.Title>
               </Sheet.Header>
               <Sheet.Body>
-                <Typography.Paragraph type="body-sm" color="muted">
+                <Text className="text-sm text-muted">
                   This sheet slides in from the{' '}
-                  <Text className="font-semibold text-foreground">{p}</Text> edge of the screen with
-                  a smooth spring-like animation.
-                </Typography.Paragraph>
+                  <Text className="font-semibold text-foreground">{p}</Text>{' '}
+                  edge of the screen with a smooth spring-like animation.
+                </Text>
               </Sheet.Body>
               <Sheet.Footer>
                 <Sheet.Close>
@@ -93,7 +93,7 @@ export function SheetSnapPoints() {
         <Sheet.Header>
           <Sheet.Title>Snap Points</Sheet.Title>
         </Sheet.Header>
-        <Sheet.Body className="gap-4">
+        <Sheet.Body className="flex flex-col gap-4">
           <Typography.Paragraph type="body-sm" color="muted">
             This sheet opens at 148px and snaps again at 355px. Dragging past the last detent
             reveals the full sheet, and the backdrop fades in after that point.
@@ -282,8 +282,8 @@ export function SheetWithForm() {
         <Sheet.Header>
           <Sheet.Title>Edit Profile</Sheet.Title>
         </Sheet.Header>
-        <Form accessibilityLabel="Profile" onSubmit={() => setIsOpen(false)} className="flex-1">
-          <Sheet.Body className="gap-4">
+        <Form accessibilityLabel="Profile" onSubmit={() => setIsOpen(false)} className="flex flex-1 flex-col">
+          <Sheet.Body className="flex flex-col gap-4">
             {sheetProfileFields.map(({ label, placeholder, keyboardType }) => (
               <TextField key={label} className="w-full">
                 <Label>{label}</Label>
@@ -322,7 +322,7 @@ export function SheetDetached() {
               p === 'left' || p === 'right' ? 'h-full w-[310px]' : 'mx-auto max-w-[420px]'
             }>
             {p === 'bottom' && <Sheet.Handle />}
-            <Sheet.Body className="gap-4 py-5">
+            <Sheet.Body className="flex flex-col gap-4 py-5">
               <Sheet.Title>{\`Detached \${p}\`}</Sheet.Title>
               <Typography.Paragraph type="body-sm" color="muted">
                 The sheet floats away from the viewport edge with rounded corners on all sides.
@@ -351,9 +351,10 @@ export function SheetControlled() {
           Toggle Sheet
         </Button>
       </View>
-      <Typography.Paragraph type="body-xs" color="muted">
-        Sheet is <Text className="font-medium text-foreground">{isOpen ? 'open' : 'closed'}</Text>
-      </Typography.Paragraph>
+      <Text className="text-xs text-muted">
+        Sheet is{' '}
+        <Text className="font-medium text-foreground">{isOpen ? 'open' : 'closed'}</Text>
+      </Text>
       <Sheet isOpen={isOpen} onOpenChange={setIsOpen}>
         <Sheet.Content className="mx-auto max-w-[420px]">
           <Sheet.Handle />
@@ -553,9 +554,10 @@ export function SheetProfessionsPicker() {
           </Sheet.Body>
         </Sheet.Content>
       </Sheet>
-      <Typography.Paragraph type="body-sm" color="muted">
-        Selected: <Text className="font-medium text-foreground">{selected}</Text>
-      </Typography.Paragraph>
+      <Text className="text-sm text-muted">
+        Selected:{' '}
+        <Text className="font-medium text-foreground">{selected}</Text>
+      </Text>
     </View>
   );
 }`,

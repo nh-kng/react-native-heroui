@@ -12,7 +12,8 @@ import {
   TagGroup,
 } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../text';
 
 const states = [
   { value: 'florida', label: 'Florida' },
@@ -161,7 +162,7 @@ export function AutocompleteVariants() {
 export function AutocompleteFullWidth() {
   const [selectedKey, setSelectedKey] = useState<string | undefined>();
   return (
-    <Surface className="w-[380px] max-w-full gap-4 rounded-3xl p-6">
+    <Surface className="flex flex-col w-[380px] max-w-full gap-4 rounded-3xl p-6">
       <Autocomplete fullWidth items={states} value={selectedKey} onValueChange={setSelectedKey}>
         <Label>State</Label>
         <Autocomplete.Trigger>
@@ -218,7 +219,7 @@ export function AutocompleteRequired() {
   return (
     <Form
       accessibilityLabel="Location"
-      className="w-[256px] gap-4"
+      className="flex flex-col w-[256px] gap-4"
       onSubmit={() => {
         setSubmitted(true);
         setMessage(state && country ? 'Form submitted successfully!' : null);

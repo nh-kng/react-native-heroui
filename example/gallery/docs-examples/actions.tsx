@@ -30,7 +30,7 @@ function ButtonLoadingState() {
 
   return (
     <Button isLoading={pending} onPress={() => setPending(true)}>
-      {pending ? <Spinner size="sm" /> : <Glyph>📎</Glyph>}
+      {pending ? <Spinner size="sm" className="text-accent-foreground" /> : <Glyph>📎</Glyph>}
       <Button.Label>{pending ? 'Uploading…' : 'Upload file'}</Button.Label>
     </Button>
   );
@@ -71,7 +71,7 @@ export function ButtonDemo({ id }: DemoProps) {
             onPress={() => setCount(count + 1)}
             webProps={{ 'aria-label': 'Add item' }}
             nativeProps={{ accessibilityLabel: 'Add item' }}>
-            <Glyph>＋</Glyph>
+            <Glyph className="text-accent-foreground">＋</Glyph>
           </Button>
         ))}
         <Typography.Paragraph>Items: {count}</Typography.Paragraph>
@@ -81,7 +81,7 @@ export function ButtonDemo({ id }: DemoProps) {
   if (id === 'button-loading')
     return (
       <Button isLoading>
-        <Spinner size="sm" />
+        <Spinner size="sm" className="text-accent-foreground" />
         <Button.Label>Uploading…</Button.Label>
       </Button>
     );
@@ -118,11 +118,11 @@ export function ButtonDemo({ id }: DemoProps) {
             : undefined
       }
       onPress={() => setCount(count + 1)}>
-      {id === 'button-with-icons' && <Glyph>＋</Glyph>}
+      {id === 'button-with-icons' && <Glyph className="text-accent-foreground">＋</Glyph>}
       <Button.Label>
         {id === 'button-with-icons' ? 'Add item' : count ? `Pressed ${count} times` : 'Click me'}
       </Button.Label>
-      {id === 'button-with-icons' && <Glyph>→</Glyph>}
+      {id === 'button-with-icons' && <Glyph className="text-accent-foreground">→</Glyph>}
     </Button>
   );
 }
@@ -169,7 +169,7 @@ export function CheckboxDemo({ id, variant }: DemoProps & { variant?: 'primary' 
         id === 'checkbox-full-rounded'
           ? 'rounded-full [&_[data-slot=checkbox-control]]:rounded-full'
           : id === 'checkbox-custom-styles'
-            ? 'border-purple-500'
+            ? 'border border-purple-500'
             : undefined
       }
       webProps={{
@@ -217,19 +217,19 @@ export function CheckboxDemo({ id, variant }: DemoProps & { variant?: 'primary' 
         </Label>
       </Row>
       {id === 'checkbox-with-description' && (
-        <Description webProps={{ id: `${controlId}-description` }}>
+        <Description className="self-center" webProps={{ id: `${controlId}-description` }}>
           You agree to our terms of service and privacy policy.
         </Description>
       )}
       {id === 'checkbox-controlled' && (
-        <Description>Selected: {selected ? 'true' : 'false'}</Description>
+        <Description className="self-center">Selected: {selected ? 'true' : 'false'}</Description>
       )}
       {id === 'checkbox-form' && (
         <>
           <Button onPress={() => setSubmitted(true)}>
             <Button.Label>Submit</Button.Label>
           </Button>
-          <Typography.Paragraph>
+          <Typography.Paragraph className="self-center">
             {submitted
               ? selected
                 ? 'Terms accepted.'
@@ -239,7 +239,9 @@ export function CheckboxDemo({ id, variant }: DemoProps & { variant?: 'primary' 
         </>
       )}
       {invalid && (
-        <Typography.Paragraph className="text-danger" webProps={{ id: `${controlId}-error` }}>
+        <Typography.Paragraph
+          className="self-center text-danger"
+          webProps={{ id: `${controlId}-error` }}>
           You must accept the terms.
         </Typography.Paragraph>
       )}
@@ -324,7 +326,16 @@ export function SwitchDemo({ id }: DemoProps) {
   const grouped = id === 'switch-group' || id === 'switch-group-horizontal';
   return (
     <>
-      <View className={id === 'switch-group-horizontal' ? 'flex-row flex-wrap gap-4' : 'gap-4'}>
+      <View
+        className={
+          id === 'switch-group-horizontal'
+            ? 'flex-row flex-wrap gap-4'
+            : id === 'switch-group'
+              ? 'items-start gap-4 self-center'
+              : id === 'switch-form'
+                ? 'items-start gap-4'
+                : 'gap-4'
+        }>
         {(id === 'switch-form'
           ? Object.keys(preferences)
           : grouped
@@ -359,7 +370,10 @@ export function SwitchDemo({ id }: DemoProps) {
   );
 }
 
-export function RadioGroupDemo({ id, variant }: DemoProps & { variant?: 'primary' | 'secondary' }) {
+export function RadioGroupDemo({
+  id,
+  variant = id === 'radio-group-on-surface' ? 'secondary' : undefined,
+}: DemoProps & { variant?: 'primary' | 'secondary' }) {
   const [value, setValue] = useState('standard');
   const [submitted, setSubmitted] = useState(false);
   if (id === 'radio-group-variants' && !variant)
@@ -472,7 +486,9 @@ export function SliderDemo({ id }: DemoProps) {
         }
         webProps={{ 'aria-label': label, formatOptions }}
         nativeProps={{ formatOptions }}>
-        <Label>{label}</Label>
+        <Label className={id === 'slider-vertical' ? 'web:justify-self-center' : undefined}>
+          {label}
+        </Label>
         {isFormatted || isControlled ? (
           <Slider.Output />
         ) : isCustomOutput ? (
@@ -482,18 +498,25 @@ export function SliderDemo({ id }: DemoProps) {
         ) : (
           <Slider.Output>{String(value)}</Slider.Output>
         )}
-        <Slider.Track>
+        <Slider.Track
+          className={id === 'slider-custom-styles' ? 'web:border-s-purple-500' : undefined}>
           <Slider.Fill className={id === 'slider-custom-styles' ? 'bg-purple-500' : undefined} />
           <Slider.Thumb
             index={0}
             nativeProps={{
-              accessibilityLabel: isCustomOutput ? 'Minimum value' : isRange ? 'Minimum price' : label,
+              accessibilityLabel: isCustomOutput
+                ? 'Minimum value'
+                : isRange
+                  ? 'Minimum price'
+                  : label,
             }}
           />
           {isRange && (
             <Slider.Thumb
               index={1}
-              nativeProps={{ accessibilityLabel: isCustomOutput ? 'Maximum value' : 'Maximum price' }}
+              nativeProps={{
+                accessibilityLabel: isCustomOutput ? 'Maximum value' : 'Maximum price',
+              }}
             />
           )}
         </Slider.Track>

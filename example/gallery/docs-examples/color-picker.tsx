@@ -14,7 +14,8 @@ import {
   type ColorSpace,
 } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../text';
 
 export function ColorPickerBasic() {
   return (
@@ -245,11 +246,11 @@ export function ColorPickerWithFields() {
               key={channel}
               accessibilityLabel={channel}
               channel={channel}
-              className="flex-1"
+              className="min-w-0 flex-1"
               colorSpace={colorSpace}
               variant="secondary">
               <ColorField.Group>
-                <ColorField.Input />
+                <ColorField.Input className="web:w-full web:min-w-0" />
               </ColorField.Group>
             </ColorField>
           ))}

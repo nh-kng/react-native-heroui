@@ -37,7 +37,7 @@ function formatButtons({
 
 export function ToggleButtonGroupBasic() {
   return (
-    <ToggleButtonGroup accessibilityLabel="Text formatting" selectionMode="multiple">
+    <ToggleButtonGroup className="self-center" accessibilityLabel="Text formatting" selectionMode="multiple">
       {formatButtons()}
     </ToggleButtonGroup>
   );
@@ -322,7 +322,7 @@ function formatButtons({
 
 export function ToggleButtonGroupWithoutSeparator() {
   return (
-    <ToggleButtonGroup accessibilityLabel="Text formatting" selectionMode="multiple">
+    <ToggleButtonGroup className="self-center" accessibilityLabel="Text formatting" selectionMode="multiple">
       {formatButtons({ separators: false })}
     </ToggleButtonGroup>
   );
@@ -561,7 +561,7 @@ export function ToggleButtonGroupCustomStyles() {
     <ToggleButtonGroup
       isDetached
       accessibilityLabel="Text formatting"
-      className="gap-1 rounded-xl border border-border/80 bg-surface p-1 shadow-sm"
+      className="self-center gap-1 rounded-xl border border-border/80 bg-surface p-1 shadow-sm"
       selectedKeys={selectedKeys}
       selectionMode="multiple"
       onSelectionChange={setSelectedKeys}>

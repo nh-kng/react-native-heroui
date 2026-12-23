@@ -278,7 +278,7 @@ export function DatePickerFormatOptions() {
           </Select.Content>
         </Select>
         <Select
-          className="w-[120px] gap-1"
+          className="w-[132px] gap-1"
           items={hourCycleOptions}
           value={String(hourCycle)}
           onValueChange={(next) => setHourCycle(next === '24' ? 24 : 12)}
@@ -344,7 +344,7 @@ export function DatePickerFormExample() {
   return (
     <Form
       accessibilityLabel="Appointment"
-      className="w-72 gap-3"
+      className="flex flex-col w-72 gap-3"
       onSubmit={() => {
         if (!value || isInvalid) return;
         setIsSubmitting(true);

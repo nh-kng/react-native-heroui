@@ -16,7 +16,8 @@ import {
   type DateValue,
 } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../text';
 
 export function CalendarBasic() {
   return (

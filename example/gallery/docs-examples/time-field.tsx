@@ -10,7 +10,8 @@ import {
   type TimeValue,
 } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../text';
 
 function ClockIcon() {
   return <Text className="text-sm text-muted">🕘</Text>;
@@ -84,7 +85,7 @@ export function TimeFieldWithPrefixAndSuffix() {
 
 export function TimeFieldOnSurface() {
   return (
-    <Surface className="w-full max-w-sm gap-4 rounded-3xl p-6">
+    <Surface className="flex flex-col w-full max-w-sm gap-4 rounded-3xl p-6">
       <TimeField fullWidth variant="secondary">
         <Label>Time</Label>
         <TimeField.Group>
@@ -257,7 +258,7 @@ export function TimeFieldFormExample() {
   return (
     <Form
       accessibilityLabel="Appointment"
-      className="w-[280px] max-w-full gap-4"
+      className="flex flex-col w-[280px] max-w-full gap-4"
       onSubmit={() => {
         if (!value || isInvalid) return;
         setIsSubmitting(true);

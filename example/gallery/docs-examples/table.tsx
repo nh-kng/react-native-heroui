@@ -9,7 +9,8 @@ import {
   type TableSortDescriptor,
 } from '@nh-kng/react-native-heroui';
 import { useMemo, useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../text';
 
 const members = [
   { id: 'kate', name: 'Kate Moore', role: 'CEO', status: 'Active', email: 'kate@acme.com' },
@@ -35,7 +36,9 @@ export function TableBasic() {
             </Table.Column>
             <Table.Column id="role">Role</Table.Column>
             <Table.Column id="status">Status</Table.Column>
-            <Table.Column id="email">Email</Table.Column>
+            <Table.Column id="email" minWidth={140}>
+              Email
+            </Table.Column>
           </Table.Header>
           <Table.Body>
             {members.map((member) => (
@@ -64,7 +67,9 @@ export function TableSecondaryVariant() {
             </Table.Column>
             <Table.Column id="role">Role</Table.Column>
             <Table.Column id="status">Status</Table.Column>
-            <Table.Column id="email">Email</Table.Column>
+            <Table.Column id="email" minWidth={140}>
+              Email
+            </Table.Column>
           </Table.Header>
           <Table.Body>
             {members.map((member) => (
@@ -130,7 +135,7 @@ export function TableSorting() {
             <Table.Column allowsSorting id="status">
               Status
             </Table.Column>
-            <Table.Column allowsSorting id="email">
+            <Table.Column allowsSorting id="email" minWidth={140}>
               Email
             </Table.Column>
           </Table.Header>
@@ -171,7 +176,9 @@ export function TableSelection() {
               </Table.Column>
               <Table.Column id="role">Role</Table.Column>
               <Table.Column id="status">Status</Table.Column>
-              <Table.Column id="email">Email</Table.Column>
+              <Table.Column id="email" minWidth={140}>
+                Email
+              </Table.Column>
             </Table.Header>
             <Table.Body>
               {members.map((member) => (
@@ -247,7 +254,9 @@ export function TablePagination() {
             </Table.Column>
             <Table.Column id="role">Role</Table.Column>
             <Table.Column id="status">Status</Table.Column>
-            <Table.Column id="email">Email</Table.Column>
+            <Table.Column id="email" minWidth={140}>
+              Email
+            </Table.Column>
           </Table.Header>
           <Table.Body>
             {pageMembers.map((member) => (
@@ -308,11 +317,13 @@ export function TableEmptyState() {
             </Table.Column>
             <Table.Column id="role">Role</Table.Column>
             <Table.Column id="status">Status</Table.Column>
-            <Table.Column id="email">Email</Table.Column>
+            <Table.Column id="email" minWidth={140}>
+              Email
+            </Table.Column>
           </Table.Header>
           <Table.Body
             emptyState={
-              <EmptyState className="w-full items-center justify-center gap-4 native:min-h-36 web:h-full">
+              <EmptyState className="flex w-full flex-col items-center justify-center gap-4 native:min-h-36 web:h-full">
                 <Text className="text-2xl text-muted">📥</Text>
                 <Text className="text-sm text-muted">No results found</Text>
               </EmptyState>

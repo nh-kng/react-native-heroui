@@ -13,7 +13,7 @@ export function SpinnerExamples() {
           ))}
         </View>
         <View className="flex-row gap-5">
-          {(['accent', 'success', 'warning', 'danger'] as const).map((color) => (
+          {(['accent', 'information', 'success', 'warning', 'danger'] as const).map((color) => (
             <Spinner key={color} color={color} />
           ))}
         </View>

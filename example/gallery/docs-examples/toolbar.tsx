@@ -7,6 +7,7 @@ import {
   Toolbar,
 } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
+import { ScrollView } from 'react-native';
 
 function a11y(label: string) {
   return { nativeProps: { accessibilityLabel: label }, webProps: { 'aria-label': label } };
@@ -86,29 +87,31 @@ export function ToolbarAttached() {
 
 export function ToolbarWithButtonGroup() {
   return (
-    <Toolbar accessibilityLabel="Editor toolbar">
-      <ButtonGroup variant="tertiary">
-        <Button>
-          <Button.Label>↶</Button.Label>
-          <Button.Label>Undo</Button.Label>
-        </Button>
-        <Button>
-          <ButtonGroup.Separator />
-          <Button.Label>↷</Button.Label>
-          <Button.Label>Redo</Button.Label>
-        </Button>
-      </ButtonGroup>
-      <Separator />
-      <TextStyle />
-      <Separator />
-      <IconButtons
-        items={[
-          ['Align left', '⇤'],
-          ['Align center', '↔'],
-          ['Align right', '⇥'],
-        ]}
-      />
-    </Toolbar>
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} className="max-w-full grow-0">
+      <Toolbar accessibilityLabel="Editor toolbar">
+        <ButtonGroup variant="tertiary">
+          <Button>
+            <Button.Label>↶</Button.Label>
+            <Button.Label>Undo</Button.Label>
+          </Button>
+          <Button>
+            <ButtonGroup.Separator />
+            <Button.Label>↷</Button.Label>
+            <Button.Label>Redo</Button.Label>
+          </Button>
+        </ButtonGroup>
+        <Separator />
+        <TextStyle />
+        <Separator />
+        <IconButtons
+          items={[
+            ['Align left', '⇤'],
+            ['Align center', '↔'],
+            ['Align right', '⇥'],
+          ]}
+        />
+      </Toolbar>
+    </ScrollView>
   );
 }
 

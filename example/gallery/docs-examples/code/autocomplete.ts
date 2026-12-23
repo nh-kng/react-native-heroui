@@ -215,7 +215,7 @@ const options = [
 export function AutocompleteFullWidth() {
   const [selectedKey, setSelectedKey] = useState<string | undefined>();
   return (
-    <Surface className="w-[380px] max-w-full gap-4 rounded-3xl p-6">
+    <Surface className="flex flex-col w-[380px] max-w-full gap-4 rounded-3xl p-6">
       <Autocomplete fullWidth items={states} value={selectedKey} onValueChange={setSelectedKey}>
         <Label>State</Label>
         <Autocomplete.Trigger>
@@ -316,7 +316,7 @@ export function AutocompleteRequired() {
   return (
     <Form
       accessibilityLabel="Location"
-      className="w-[256px] gap-4"
+      className="flex flex-col w-[256px] gap-4"
       onSubmit={() => {
         setSubmitted(true);
         setMessage(state && country ? 'Form submitted successfully!' : null);

@@ -12,7 +12,8 @@ import {
   type HsbaColor,
 } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../text';
 
 export function ColorFieldBasic() {
   const [color, setColor] = useState<HsbaColor | null>(parseColor('#0485F7'));
@@ -256,7 +257,7 @@ export function ColorFieldFormExample() {
   return (
     <Form
       accessibilityLabel="Brand color"
-      className="w-[280px] max-w-full gap-4"
+      className="flex flex-col w-[280px] max-w-full gap-4"
       onSubmit={() => {
         if (!value) return;
         setIsSubmitting(true);

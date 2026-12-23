@@ -42,28 +42,43 @@ export function ListGroupUsage() {
   );
 }`,
   SwitchGroupUsage: `import { Label, Switch, SwitchGroup } from '@nh-kng/react-native-heroui';
+import { View } from 'react-native';
 
 export function SwitchGroupUsage() {
   return (
     <SwitchGroup accessibilityLabel="Notifications">
-      <Switch defaultSelected>
+      <View className="flex-row items-center gap-3">
+        <Switch
+          defaultSelected
+          webProps={{ 'aria-label': 'Email' }}
+          nativeProps={{ accessibilityLabel: 'Email' }}>
+          <Switch.Thumb />
+        </Switch>
         <Label>Email</Label>
-      </Switch>
-      <Switch>
+      </View>
+      <View className="flex-row items-center gap-3">
+        <Switch
+          webProps={{ 'aria-label': 'Push' }}
+          nativeProps={{ accessibilityLabel: 'Push' }}>
+          <Switch.Thumb />
+        </Switch>
         <Label>Push</Label>
-      </Switch>
+      </View>
     </SwitchGroup>
   );
 }`,
   ControlFieldUsage: `import { ControlField, Description, Label } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
+import { View } from 'react-native';
 
 export function ControlFieldUsage() {
   const [isSelected, setSelected] = useState(true);
   return (
     <ControlField control="switch" isSelected={isSelected} onSelectedChange={setSelected}>
-      <Label>Weekly summary</Label>
-      <Description>Sent every Monday morning.</Description>
+      <View className="shrink gap-0.5">
+        <Label>Weekly summary</Label>
+        <Description>Sent every Monday morning.</Description>
+      </View>
       <ControlField.Indicator />
     </ControlField>
   );

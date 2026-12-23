@@ -163,7 +163,11 @@ export function Variants() {
         <Avatar.Fallback>JD</Avatar.Fallback>
       </Avatar>
       <Avatar webProps={{ variant: 'default' }} className="bg-accent">
-        <Avatar.Fallback>JD</Avatar.Fallback>
+        <Avatar.Fallback
+          className="web:text-accent-foreground"
+          nativeProps={{ textProps: { className: 'text-accent-foreground' } }}>
+          JD
+        </Avatar.Fallback>
       </Avatar>
     </View>
   );
@@ -333,7 +337,7 @@ export function WithImages() {
       <Image
         source={{ uri: 'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/cherries.jpeg' }}
         accessibilityLabel="Cherries"
-        style={{ width: '100%', height: 180, borderRadius: 12 }}
+        className="h-45 rounded-xl"
       />
       <Card.Header>
         <Card.Title>Become an Acme Creator!</Card.Title>
@@ -465,7 +469,7 @@ import { Text } from 'react-native';
 export function WithIcon() {
   return (
     <Chip color="accent">
-      <Text className="text-base text-foreground">✓</Text>
+      <Text className="text-base text-accent-foreground">✓</Text>
       <Chip.Label>New</Chip.Label>
     </Chip>
   );
@@ -581,13 +585,13 @@ export function Basic() {
           <Typography.Paragraph weight="semibold">
             {loading ? 'Loading' : 'Loaded'}
           </Typography.Paragraph>
-          <Skeleton isLoading={loading} className="h-24 w-full rounded-xl">
+          <Skeleton isLoading={loading} className={loading ? 'h-24 w-full rounded-xl' : 'w-full'}>
             <Typography.Paragraph>Content loaded</Typography.Paragraph>
           </Skeleton>
-          <Skeleton isLoading={loading} className="h-4 w-3/4 rounded-md">
+          <Skeleton isLoading={loading} className={loading ? 'h-4 w-3/4 rounded-md' : 'w-full'}>
             <Typography.Paragraph>Your content is ready</Typography.Paragraph>
           </Skeleton>
-          <Skeleton isLoading={loading} className="h-4 w-1/2 rounded-md">
+          <Skeleton isLoading={loading} className={loading ? 'h-4 w-1/2 rounded-md' : 'w-full'}>
             <Typography.Paragraph>More details</Typography.Paragraph>
           </Skeleton>
         </View>
@@ -606,10 +610,10 @@ export function TextContent() {
           <Typography.Paragraph weight="semibold">
             {loading ? 'Loading' : 'Loaded'}
           </Typography.Paragraph>
-          <Skeleton isLoading={loading} className="h-4 w-3/4 rounded-md">
+          <Skeleton isLoading={loading} className={loading ? 'h-4 w-3/4 rounded-md' : 'w-full'}>
             <Typography.Paragraph>Your content is ready</Typography.Paragraph>
           </Skeleton>
-          <Skeleton isLoading={loading} className="h-4 w-1/2 rounded-md">
+          <Skeleton isLoading={loading} className={loading ? 'h-4 w-1/2 rounded-md' : 'w-full'}>
             <Typography.Paragraph>More details</Typography.Paragraph>
           </Skeleton>
         </View>
@@ -633,13 +637,13 @@ export function UserProfile() {
               <Avatar.Fallback>JD</Avatar.Fallback>
             </Avatar>
           </Skeleton>
-          <Skeleton isLoading={loading} className="h-24 w-full rounded-xl">
+          <Skeleton isLoading={loading} className={loading ? 'h-24 w-full rounded-xl' : 'w-full'}>
             <Typography.Paragraph>Content loaded</Typography.Paragraph>
           </Skeleton>
-          <Skeleton isLoading={loading} className="h-4 w-3/4 rounded-md">
+          <Skeleton isLoading={loading} className={loading ? 'h-4 w-3/4 rounded-md' : 'w-full'}>
             <Typography.Paragraph>Jane Doe</Typography.Paragraph>
           </Skeleton>
-          <Skeleton isLoading={loading} className="h-4 w-1/2 rounded-md">
+          <Skeleton isLoading={loading} className={loading ? 'h-4 w-1/2 rounded-md' : 'w-full'}>
             <Typography.Paragraph>More details</Typography.Paragraph>
           </Skeleton>
         </View>
@@ -661,13 +665,13 @@ export function List() {
           <View className="gap-4">
             {[1, 2, 3].map((item) => (
               <View key={item} className="w-full gap-3">
-                <Skeleton isLoading={loading} className="h-24 w-full rounded-xl">
+                <Skeleton isLoading={loading} className={loading ? 'h-24 w-full rounded-xl' : 'w-full'}>
                   <Typography.Paragraph>Content loaded</Typography.Paragraph>
                 </Skeleton>
-                <Skeleton isLoading={loading} className="h-4 w-3/4 rounded-md">
+                <Skeleton isLoading={loading} className={loading ? 'h-4 w-3/4 rounded-md' : 'w-full'}>
                   <Typography.Paragraph>Your content is ready</Typography.Paragraph>
                 </Skeleton>
-                <Skeleton isLoading={loading} className="h-4 w-1/2 rounded-md">
+                <Skeleton isLoading={loading} className={loading ? 'h-4 w-1/2 rounded-md' : 'w-full'}>
                   <Typography.Paragraph>More details</Typography.Paragraph>
                 </Skeleton>
               </View>
@@ -692,13 +696,13 @@ export function Grid() {
           <View className="flex-row flex-wrap gap-4">
             {[1, 2, 3].map((item) => (
               <View key={item} className="min-w-28 flex-1 gap-3">
-                <Skeleton isLoading={loading} className="h-24 w-full rounded-xl">
+                <Skeleton isLoading={loading} className={loading ? 'h-24 w-full rounded-xl' : 'w-full'}>
                   <Typography.Paragraph>Content loaded</Typography.Paragraph>
                 </Skeleton>
-                <Skeleton isLoading={loading} className="h-4 w-3/4 rounded-md">
+                <Skeleton isLoading={loading} className={loading ? 'h-4 w-3/4 rounded-md' : 'w-full'}>
                   <Typography.Paragraph>Your content is ready</Typography.Paragraph>
                 </Skeleton>
-                <Skeleton isLoading={loading} className="h-4 w-1/2 rounded-md">
+                <Skeleton isLoading={loading} className={loading ? 'h-4 w-1/2 rounded-md' : 'w-full'}>
                   <Typography.Paragraph>More details</Typography.Paragraph>
                 </Skeleton>
               </View>
@@ -749,13 +753,13 @@ export function CustomStyles() {
           <Typography.Paragraph weight="semibold">
             {loading ? 'Loading' : 'Loaded'}
           </Typography.Paragraph>
-          <Skeleton isLoading={loading} className="h-24 w-full rounded-2xl bg-purple-200">
+          <Skeleton isLoading={loading} className={loading ? 'h-24 w-full rounded-2xl bg-purple-200' : 'w-full'}>
             <Typography.Paragraph>Content loaded</Typography.Paragraph>
           </Skeleton>
-          <Skeleton isLoading={loading} className="h-4 w-3/4 rounded-md">
+          <Skeleton isLoading={loading} className={loading ? 'h-4 w-3/4 rounded-md' : 'w-full'}>
             <Typography.Paragraph>Your content is ready</Typography.Paragraph>
           </Skeleton>
-          <Skeleton isLoading={loading} className="h-4 w-1/2 rounded-md">
+          <Skeleton isLoading={loading} className={loading ? 'h-4 w-1/2 rounded-md' : 'w-full'}>
             <Typography.Paragraph>More details</Typography.Paragraph>
           </Skeleton>
         </View>

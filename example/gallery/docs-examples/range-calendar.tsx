@@ -16,7 +16,8 @@ import {
   type DateRange,
 } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../text';
 
 export function RangeCalendarBasic() {
   return (
@@ -84,7 +85,7 @@ export function RangeCalendarControlled() {
   const [focusedDate, setFocusedDate] = useState<CalendarDate>(parseDate('2025-12-25'));
   return (
     <View className="items-center gap-4">
-      <ButtonGroup variant="tertiary">
+      <ButtonGroup size="sm" variant="tertiary">
         <Button onPress={() => setFocusedDate(today(getLocalTimeZone()))}>This week</Button>
         <Button
           onPress={() =>

@@ -1,6 +1,7 @@
 /** Source for previews in progress-circle.tsx, keyed by upstream preview ID. Generated from the renderer module so each snippet repeats the code its preview runs. */
 export const progressCircleCode: Partial<Record<string, string>> = {
   'progress-circle-basic': `import { ProgressCircle } from '@nh-kng/react-native-heroui';
+import { View } from 'react-native';
 
 function Circle({
   label,
@@ -31,7 +32,11 @@ function Circle({
 }
 
 export function ProgressCircleBasic() {
-  return <Circle label="Loading" />;
+  return (
+    <View className="self-center">
+      <Circle label="Loading" />
+    </View>
+  );
 }`,
   'progress-circle-sizes': `import { ProgressCircle } from '@nh-kng/react-native-heroui';
 import { View } from 'react-native';
@@ -122,6 +127,7 @@ export function ProgressCircleColors() {
   );
 }`,
   'progress-circle-indeterminate': `import { ProgressCircle } from '@nh-kng/react-native-heroui';
+import { View } from 'react-native';
 
 function Circle({
   label,
@@ -152,7 +158,11 @@ function Circle({
 }
 
 export function ProgressCircleIndeterminate() {
-  return <Circle isIndeterminate label="Loading" />;
+  return (
+    <View className="self-center">
+      <Circle isIndeterminate label="Loading" />
+    </View>
+  );
 }`,
   'progress-circle-with-label': `import { Label, ProgressCircle } from '@nh-kng/react-native-heroui';
 import { View } from 'react-native';
@@ -261,7 +271,7 @@ export function ProgressCircleCustomStyles() {
   return (
     <ProgressCircle
       accessibilityLabel="Sync progress"
-      className="size-14 text-neutral-700 dark:text-neutral-300"
+      className="size-14 self-center text-neutral-700 dark:text-neutral-300"
       value={68}>
       <ProgressCircle.Track className="size-14">
         <ProgressCircle.TrackCircle className="stroke-neutral-200 dark:stroke-neutral-800" />

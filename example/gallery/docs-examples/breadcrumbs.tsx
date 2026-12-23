@@ -1,5 +1,5 @@
 import { Breadcrumbs } from '@nh-kng/react-native-heroui';
-import { Text } from 'react-native';
+import { Text } from '../text';
 
 const stayInGallery = () => undefined;
 

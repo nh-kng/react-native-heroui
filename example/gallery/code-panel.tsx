@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { copyCode } from './copy-code';
 import { CodeTokenSpans, monospace, useCodeTokens } from './highlighted-code';
 import { Icon } from './icons';
+import { Text } from './text';
 
 const collapsedOpacity = [1, 0.75, 0.4, 0.15];
 
@@ -50,7 +51,10 @@ export function CodePanel({ code, language = 'tsx' }: { code: string; language?:
             </Text>
           ))}
         </View>
-        <ScrollView horizontal className="markdown__code-scroll flex-1" contentContainerStyle={styles.code}>
+        <ScrollView
+          horizontal
+          className="markdown__code-scroll flex-1 ios:mr-8 android:mr-8"
+          contentContainerStyle={styles.code}>
           <View>
             {visible.map((line, index) => (
               <Text

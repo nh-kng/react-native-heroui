@@ -8,7 +8,8 @@ import {
   Surface,
 } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../text';
 
 export function NumberFieldBasic() {
   return (
@@ -48,7 +49,7 @@ export function NumberFieldVariants() {
 
 export function NumberFieldOnSurface() {
   return (
-    <Surface className="w-full max-w-[280px] gap-4 rounded-3xl p-6">
+    <Surface className="flex flex-col w-full max-w-[280px] gap-4 rounded-3xl p-6">
       <NumberField defaultValue={1024} minValue={0} variant="secondary">
         <Label>Width</Label>
         <NumberField.Group>
@@ -337,7 +338,7 @@ export function NumberFieldFormExample() {
   return (
     <Form
       accessibilityLabel="Order"
-      className="w-[280px] max-w-full gap-4"
+      className="flex flex-col w-[280px] max-w-full gap-4"
       onSubmit={() => {
         if (!isValid) return;
         setIsSubmitting(true);
@@ -435,7 +436,7 @@ export function NumberFieldWithChevrons() {
       minValue={0}
       formatOptions={{ currency: 'EUR', currencySign: 'accounting', style: 'currency' }}>
       <Label>Number field with chevrons</Label>
-      <NumberField.Group className="flex-row">
+      <NumberField.Group className="flex flex-row">
         <NumberField.Input className="flex-1" />
         <View className="h-full border-s border-field-placeholder/15">
           <NumberField.IncrementButton className="h-1/2 w-6 items-center justify-center rounded-none border-0 pt-0.5">

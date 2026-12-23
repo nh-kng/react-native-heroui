@@ -90,7 +90,7 @@ export function RangeCalendarControlled() {
   const [focusedDate, setFocusedDate] = useState<CalendarDate>(parseDate('2025-12-25'));
   return (
     <View className="items-center gap-4">
-      <ButtonGroup variant="tertiary">
+      <ButtonGroup size="sm" variant="tertiary">
         <Button onPress={() => setFocusedDate(today(getLocalTimeZone()))}>This week</Button>
         <Button
           onPress={() =>

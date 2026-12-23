@@ -25,8 +25,7 @@ const docsRoot = new URL('upstream/heroui-react/apps/docs/content/docs/en/react/
 const files = await readdir(docsRoot, { recursive: true });
 
 test('every implemented React component accounts for all official previews in page order', async () => {
-  const navigation = await readFile(new URL('example/gallery/navigation.tsx', root), 'utf8');
-  const names = [...navigation.matchAll(/^  '([^']+)',$/gm)].map((match) => match[1]);
+  const { components: names } = await loadTypeScript('example/gallery/component-names.ts');
   assert.deepEqual(
     Object.keys(docsExamples).sort(),
     names.filter((name) => !['PressableFeedback', 'Markdown', 'LoadingText', 'SegmentedControl'].includes(name)).sort()
