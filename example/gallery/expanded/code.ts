@@ -57,9 +57,7 @@ export function SwitchGroupUsage() {
         <Label>Email</Label>
       </View>
       <View className="flex-row items-center gap-3">
-        <Switch
-          webProps={{ 'aria-label': 'Push' }}
-          nativeProps={{ accessibilityLabel: 'Push' }}>
+        <Switch webProps={{ 'aria-label': 'Push' }} nativeProps={{ accessibilityLabel: 'Push' }}>
           <Switch.Thumb />
         </Switch>
         <Label>Push</Label>
