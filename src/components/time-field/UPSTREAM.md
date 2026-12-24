@@ -18,3 +18,5 @@ Derived from HeroUI React 3.2.9 at a546e9e348361a2236dfaa54db6df7d6be714d76. Sou
 - The native field matches Input height.
 
 Rendering, interaction, and accessibility are statically checked only and remain unverified at runtime.
+
+Each native segment draws its highlight on a wrapper, because Android restores its default input padding when an input's background changes.

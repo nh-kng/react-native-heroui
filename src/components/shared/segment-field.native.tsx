@@ -383,38 +383,44 @@ function Segment({
     );
   }
   return (
-    <HeroTextInput
-      {...accessibility}
-      ref={attach}
-      accessibilityRole="adjustable"
-      editable={isEditable}
-      keyboardType="number-pad"
-      selectTextOnFocus
-      caretHidden
-      placeholder={SEGMENT_PLACEHOLDERS[type]}
-      placeholderTextColor={placeholderColor}
-      value={typing ?? shown}
-      onFocus={() => {
-        setTyping(null);
-        onFocus();
-      }}
-      onBlur={() => {
-        setTyping(null);
-        onBlur();
-      }}
-      onKeyPress={({ nativeEvent }) => {
-        if (nativeEvent.key === 'Backspace' && (typing ?? shown) === '') onBack();
-      }}
-      onChangeText={(text) => {
-        // Text added beside the old value, when the platform did not select it, replaces it too.
-        const isAppended = typing === null && text.length > shown.length && text.startsWith(shown);
-        const digits = isAppended ? text.slice(shown.length) : text;
-        const result = readDigits(type, digits, isTwelveHour);
-        setTyping(digits);
-        onChange(result.value);
-        if (result.isFinished) onFinish();
-      }}
-      className={cn('rounded-md px-0.5 py-0 text-center text-base tabular-nums', color, highlight)}
-    />
+    // Android restores its default input padding when an input's background changes, which hides the
+    // text, so the wrapper carries the highlight.
+    <View collapsable={false} className={cn('rounded-md px-0.5', highlight || 'bg-transparent')}>
+      <HeroTextInput
+        {...accessibility}
+        ref={attach}
+        accessibilityRole="adjustable"
+        editable={isEditable}
+        keyboardType="number-pad"
+        // Android selects again when the box first resizes, so the second digit would replace the first.
+        selectTextOnFocus={!isFocused}
+        caretHidden
+        placeholder={SEGMENT_PLACEHOLDERS[type]}
+        placeholderTextColor={placeholderColor}
+        value={typing ?? shown}
+        onFocus={() => {
+          setTyping(null);
+          onFocus();
+        }}
+        onBlur={() => {
+          setTyping(null);
+          onBlur();
+        }}
+        onKeyPress={({ nativeEvent }) => {
+          if (nativeEvent.key === 'Backspace' && (typing ?? shown) === '') onBack();
+        }}
+        onChangeText={(text) => {
+          // Text added beside the old value, when the platform did not select it, replaces it too.
+          const isAppended =
+            typing === null && text.length > shown.length && text.startsWith(shown);
+          const digits = isAppended ? text.slice(shown.length) : text;
+          const result = readDigits(type, digits, isTwelveHour);
+          setTyping(digits);
+          onChange(result.value);
+          if (result.isFinished) onFinish();
+        }}
+        className={cn('p-0 text-center text-base tabular-nums', color)}
+      />
+    </View>
   );
 }

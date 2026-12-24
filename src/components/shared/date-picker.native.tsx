@@ -1,5 +1,5 @@
 import { createContext, useContext, useLayoutEffect, useRef, type ReactNode } from 'react';
-import { Pressable, useWindowDimensions, View } from 'react-native';
+import { Keyboard, Pressable, useWindowDimensions, View } from 'react-native';
 import { Path, Svg } from 'react-native-svg';
 
 import { fieldClasses } from './field-classes.js';
@@ -116,7 +116,10 @@ export function PickerTrigger({
       accessibilityLabel={accessibilityLabel}
       accessibilityState={{ disabled: isDisabled, expanded: isOpen }}
       disabled={isDisabled}
-      onPress={() => setOpen(!isOpen)}
+      onPress={() => {
+        if (!isOpen) Keyboard.dismiss();
+        setOpen(!isOpen);
+      }}
       className={cn(
         'me-3 ms-auto shrink-0 items-center justify-center rounded-field p-1 active:opacity-70',
         className
