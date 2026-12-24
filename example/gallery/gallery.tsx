@@ -191,19 +191,21 @@ export default function DocsPage({
         <View style={{ width: TOC_WIDTH }} className="pe-5 ps-4 pt-10">
           {sorted.length > 0 && (
             <ScrollView className="heroui-scrollbar" style={styles.fill}>
-              <View className="gap-1 pb-8">
-                <Typography.Paragraph type="body-sm" color="muted">
+              <View className="pb-8">
+                <Typography.Paragraph
+                  color="muted"
+                  className="mb-3 text-[13px] leading-[18px]">
                   On this page
                 </Typography.Paragraph>
                 {sorted.map((entry) => (
                   <PressableFeedback
                     key={entry.id}
                     onPress={() => scrollTo(entry)}
-                    className={`justify-center rounded-md py-1 ${entry.level === 3 ? 'ps-3' : ''}`}>
+                    className={`justify-center rounded-md py-0.5 ${entry.level === 3 ? 'ps-3' : ''}`}>
                     <Typography.Paragraph
-                      type="body-sm"
+                      className="text-[13px] leading-5"
                       color={entry.id === activeId ? 'default' : 'muted'}
-                      weight="normal">
+                      weight={entry.id === activeId ? 'medium' : 'normal'}>
                       {entry.title}
                     </Typography.Paragraph>
                   </PressableFeedback>

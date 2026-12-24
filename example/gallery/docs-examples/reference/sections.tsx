@@ -80,7 +80,7 @@ function ReferenceDescription({ children }: { children: string }) {
 function SourceCode({ code, language = 'tsx' }: { code: string; language?: string }) {
   return (
     <View className="min-w-0 rounded-xl bg-background-secondary">
-      <CodePanel code={code} language={language} />
+      <CodePanel code={code} language={language} isCollapsible={false} />
     </View>
   );
 }

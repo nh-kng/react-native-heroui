@@ -1041,64 +1041,60 @@ pie title Markdown Feature Coverage
 export const markdownStreaming: MarkdownShowcaseSection[] = [
   {
     title: 'Streaming Markdown Edge Cases',
-    description: 'Streaming Markdown renderers may receive incomplete syntax while content is being generated.',
+    description:
+      'Markdown can receive incomplete syntax while text is still being generated. Start each example to watch it arrive.',
     subsections: [
       {
         title: 'Partial Bold',
         body: `
-The following characters might arrive incrementally:
-
-\`\`\`text
-**
-**Hello
-**Hello world
-**Hello world**
-\`\`\`
+Bold text can arrive **one piece at a time**, so the opening marks show up **before the closing ones**. The words turn bold as soon as the pair is complete.
 `,
       },
       {
         title: 'Partial Code Fence',
         body: `
-\`\`\`text
-\`
-\`\`
+Here is a small helper:
+
 \`\`\`ts
+export function greet(name: string) {
+  const message = \`Hello, \${name}!\`;
+  return message;
+}
 \`\`\`
 
-A streaming renderer should avoid unstable layout while the message is incomplete.
+Text after the closing fence continues as a normal paragraph.
 `,
       },
       {
         title: 'Partial Table',
         body: `
-\`\`\`text
-| Name
-| Name | Status
-| Name | Status |
-|---|---|
-| Alice | Ready |
-\`\`\`
+Here is the current status:
+
+| Name | Role | Status |
+| --- | --- | --- |
+| Alice | Design | Ready |
+| Bob | Engineering | In review |
+| Carol | Research | Planned |
+
+Rows are added to the table as they arrive.
 `,
       },
       {
         title: 'Partial Mathematics',
         body: `
-\`\`\`text
-\\(
-\\(x^2
-\\(x^2 + y^2\\)
-\`\`\`
+The Pythagorean theorem says \\(x^2 + y^2 = z^2\\) for every right triangle.
+
+\\[
+z = \\sqrt{x^2 + y^2}
+\\]
+
+Formulas are typeset once the closing delimiter arrives.
 `,
       },
       {
         title: 'Partial Link',
         body: `
-\`\`\`text
-[Open
-[OpenAI]
-[OpenAI](https://
-[OpenAI](https://openai.com)
-\`\`\`
+Read the [SearchField documentation](https://heroui.com/en/docs/native/components/search-field) for its parts, or browse the [composition guide](https://heroui.com/en/docs/native/getting-started/composition) first.
 `,
       },
     ],

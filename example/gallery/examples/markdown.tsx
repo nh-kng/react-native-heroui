@@ -1,4 +1,4 @@
-import { Button, Markdown, Typography, type MarkdownProps } from '@nh-kng/react-native-heroui';
+import { Markdown, Typography, type MarkdownProps } from '@nh-kng/react-native-heroui';
 import { useState, type ComponentType } from 'react';
 import { Platform, View } from 'react-native';
 
@@ -18,6 +18,7 @@ import {
   markdownStreaming,
   type MarkdownShowcaseSection,
 } from './markdown-showcase';
+import { StreamingMarkdown, streamingMarkdownCode } from './streaming-markdown';
 import { Text } from '../text';
 
 const callouts = `
@@ -50,7 +51,24 @@ const callouts = `
 > [!UNKNOWN]
 > Unrecognized markers render as a gray default callout titled after the marker.
 `;
-const streamed = '```ts\nconst message = "Still arriving";\n```';
+const streamed = `## Getting started
+
+Install the package, then wrap your app in the **provider**:
+
+1. Add the dependency.
+2. Import the stylesheet.
+3. Render your first component.
+
+\`\`\`tsx
+import { Button } from '@nh-kng/react-native-heroui';
+
+export function Save() {
+  return <Button onPress={() => console.log('Saved')}>Save</Button>;
+}
+\`\`\`
+
+> The copy button stays disabled until the code block is complete.
+`;
 const codeOptionsSource =
   '```ts\nexport async function loadProfile(id: string) {\n  const response = await fetch(`https://api.example.com/profiles/${id}?include=preferences,notifications,security`);\n  return response.json();\n}\n```';
 
@@ -79,7 +97,8 @@ const slotOptions = [
     label: 'Custom slots',
     classNames: {
       heading: 'text-accent',
-      quote: 'bg-accent-soft border-accent',
+      quote: 'rounded-lg bg-accent-soft py-2 pe-3',
+      quoteBar: 'bg-accent',
       inlineCode: 'bg-accent-soft',
     },
   },
@@ -123,38 +142,6 @@ export function SlotCustomization() {
   );
 }`;
 
-const streamingCode = `import { Button, Markdown, Typography, type MarkdownProps } from '@nh-kng/react-native-heroui';
-import { useState, type ComponentType } from 'react';
-import { Platform } from 'react-native';
-
-const streamed = '\`\`\`ts\\nconst message = "Still arriving";\\n\`\`\`';
-
-export function StreamingAndCopy() {
-  const [end, setEnd] = useState(18);
-  const [copied, setCopied] = useState('');
-  const done = end >= streamed.length;
-
-  return (
-    <>
-      <Button
-        variant="secondary"
-        onPress={() => setEnd(done ? 18 : Math.min(streamed.length, end + 8))}>
-        <Button.Label>{done ? 'Restart stream' : 'Append source'}</Button.Label>
-      </Button>
-      <Markdown
-        isStreaming
-        onCopyCode={Platform.OS === 'web' ? undefined : ({ source }) => setCopied(source)}
-        onCopySuccess={() => {
-          if (Platform.OS === 'web') setCopied('Browser clipboard updated');
-        }}
-        onCopyError={() => setCopied('Clipboard unavailable')}>
-        {streamed.slice(0, end)}
-      </Markdown>
-      {!!copied && <Typography.Paragraph>{copied}</Typography.Paragraph>}
-    </>
-  );
-}`;
-
 const hooksCode = `import { Markdown, Typography } from '@nh-kng/react-native-heroui';
 import { Platform, Text, View } from 'react-native';
 
@@ -190,8 +177,13 @@ function ShowcaseMarkdown({ children, ...renderers }: ShowcaseRenderers & { chil
 
 function MarkdownShowcase({
   sections,
+  isStreamed = false,
   ...renderers
-}: ShowcaseRenderers & { sections: readonly MarkdownShowcaseSection[] }) {
+}: ShowcaseRenderers & {
+  sections: readonly MarkdownShowcaseSection[];
+  /** Adds a Start streaming button to each subsection and reveals its text gradually. */
+  isStreamed?: boolean;
+}) {
   return sections.map((section) =>
     section.subsections ? (
       <View key={section.title} className="gap-6">
@@ -206,8 +198,18 @@ function MarkdownShowcase({
             key={subsection.title}
             title={subsection.title}
             level={3}
-            code={markdownCode(subsection.body)}>
-            <ShowcaseMarkdown {...renderers}>{subsection.body}</ShowcaseMarkdown>
+            code={
+              isStreamed
+                ? streamingMarkdownCode(subsection.body.trim())
+                : markdownCode(subsection.body)
+            }>
+            {isStreamed ? (
+              <StreamingMarkdown {...renderers} renderCodeBlock={renderHighlightedCodeBlock}>
+                {subsection.body.trim()}
+              </StreamingMarkdown>
+            ) : (
+              <ShowcaseMarkdown {...renderers}>{subsection.body}</ShowcaseMarkdown>
+            )}
           </PreviewSection>
         ))}
       </View>
@@ -277,25 +279,18 @@ function MarkdownMermaidExamples() {
 }
 
 function MarkdownStreamingExamples() {
-  const [end, setEnd] = useState(18);
   const [copied, setCopied] = useState('');
   return (
     <>
-      <PreviewSection title="Streaming and copy service" code={streamingCode}>
-        <Button
-          variant="secondary"
-          onPress={() => setEnd(end >= streamed.length ? 18 : Math.min(streamed.length, end + 8))}>
-          <Button.Label>{end >= streamed.length ? 'Restart stream' : 'Append source'}</Button.Label>
-        </Button>
-        <Markdown
-          isStreaming
+      <PreviewSection title="Streaming and copy service" code={streamingMarkdownCode(streamed)}>
+        <StreamingMarkdown
           onCopyCode={Platform.OS === 'web' ? undefined : ({ source }) => setCopied(source)}
           onCopySuccess={() => {
             if (Platform.OS === 'web') setCopied('Browser clipboard updated');
           }}
           onCopyError={() => setCopied('Clipboard unavailable')}>
-          {streamed.slice(0, end)}
-        </Markdown>
+          {streamed}
+        </StreamingMarkdown>
         <Typography.Paragraph type="body-sm" color="muted">
           {Platform.OS === 'web'
             ? 'Copy uses the browser clipboard when available.'
@@ -303,7 +298,7 @@ function MarkdownStreamingExamples() {
         </Typography.Paragraph>
         {!!copied && <Typography.Paragraph>{copied}</Typography.Paragraph>}
       </PreviewSection>
-      <MarkdownShowcase sections={markdownStreaming} />
+      <MarkdownShowcase sections={markdownStreaming} renderMath={renderTypesetMath} isStreamed />
     </>
   );
 }

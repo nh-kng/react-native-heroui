@@ -50,7 +50,7 @@ export default function ComponentsRoute() {
       <View className="w-full max-w-[892px] gap-3 self-center px-4 pb-4 pt-6 md:px-10 md:pt-10">
         <Typography.Heading type="h1">All Components</Typography.Heading>
         <Typography.Paragraph color="muted">
-          Browse the components available in the React Native adapter.
+          Browse the components available for React Native.
         </Typography.Paragraph>
         <View className="w-full self-end pt-2 md:max-w-xs">
           <GallerySearchField label="Filter components" value={query} onChangeText={setQuery} />

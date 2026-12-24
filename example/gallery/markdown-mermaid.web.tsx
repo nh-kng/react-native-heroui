@@ -122,7 +122,7 @@ function MermaidDiagram({
           paddingRight={svg === undefined ? undefined : 88}
         />
       )}
-      <View className="markdown__code-copy" style={{ flexDirection: 'row' }}>
+      <View className="markdown__code-copy" style={{ flexDirection: 'row', gap: 4 }}>
         {svg !== undefined && (
           <CodeActionButton
             icon={showDiagram ? 'code' : 'diagram'}

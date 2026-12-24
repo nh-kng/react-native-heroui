@@ -9,7 +9,16 @@ import { Text } from './text';
 const collapsedOpacity = [1, 0.75, 0.4, 0.15];
 
 /** Mirrors the HeroUI docs code block: a faded excerpt with "View code", expanding to numbered source. */
-export function CodePanel({ code, language = 'tsx' }: { code: string; language?: string }) {
+export function CodePanel({
+  code,
+  language = 'tsx',
+  isCollapsible = true,
+}: {
+  code: string;
+  language?: string;
+  /** Pass false where the code stands alone, without a preview above it, to always show all of it. */
+  isCollapsible?: boolean;
+}) {
   const [expanded, setExpanded] = useState(false);
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
   const [hovered, setHovered] = useState(false);
@@ -17,7 +26,7 @@ export function CodePanel({ code, language = 'tsx' }: { code: string; language?:
   const source = code.replace(/^\n+|\s+$/g, '');
   const lines = source.split('\n');
   const tokens = useCodeTokens(source, language);
-  const collapsible = lines.length > collapsedOpacity.length;
+  const collapsible = isCollapsible && lines.length > collapsedOpacity.length;
   const visible = expanded || !collapsible ? lines : lines.slice(0, collapsedOpacity.length);
   const opacity = (index: number) =>
     expanded || !collapsible ? 1 : (collapsedOpacity[index] ?? 1);
@@ -36,7 +45,7 @@ export function CodePanel({ code, language = 'tsx' }: { code: string; language?:
       focusable={false}
       onHoverIn={() => setHovered(true)}
       onHoverOut={() => setHovered(false)}
-      className="px-3 pb-3 pt-4">
+      className={`px-3 pt-4 ${collapsible ? 'pb-2' : 'pb-3'}`}>
       <View className="flex-row">
         <View style={{ width: gutterWidth }}>
           {visible.map((_, index) => (
@@ -85,7 +94,7 @@ export function CodePanel({ code, language = 'tsx' }: { code: string; language?:
         }}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
-        className="absolute right-3 top-3 rounded-lg p-1.5"
+        className="absolute right-3 top-3 rounded-full p-1.5 active:bg-default web:hover:bg-default"
         style={{ opacity: copyVisible ? 1 : 0 }}
         hitSlop={6}>
         <Icon name={copyState === 'copied' ? 'check' : 'copy'} size={16} tone="muted" />
@@ -114,6 +123,6 @@ export function CodePanel({ code, language = 'tsx' }: { code: string; language?:
 const styles = StyleSheet.create({
   line: { fontFamily: monospace, fontSize: 13, lineHeight: 24 },
   code: { paddingLeft: 16, paddingRight: 40 },
-  toggleOver: { marginTop: -52, paddingBottom: 8 },
-  toggleBelow: { marginTop: 12 },
+  toggleOver: { marginTop: -40 },
+  toggleBelow: { marginTop: 4 },
 });

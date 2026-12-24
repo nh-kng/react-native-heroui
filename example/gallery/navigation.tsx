@@ -15,6 +15,7 @@ import { withUniwind } from 'uniwind';
 import { AppearanceControl } from './appearance-control';
 import { Icon } from './icons';
 import { pageAtPath, pagePath } from './routes';
+import { SearchDialog } from './search-dialog';
 import { isSamePage, pageKey, pageTitle, sidebar, type PageId } from './sidebar';
 import { useGalleryTheme } from './theme';
 
@@ -34,7 +35,7 @@ function Wordmark({ compact = false }: { compact?: boolean }) {
       <Typography.Paragraph weight="semibold">HeroUI</Typography.Paragraph>
       {!compact && (
         <Chip color="accent" variant="soft" size="sm" className="self-center">
-          React Native adapter
+          React Native
         </Chip>
       )}
     </View>
@@ -46,7 +47,7 @@ export function IconButton({
   label,
   onPress,
 }: {
-  icon: 'menu' | 'close' | 'arrow-left' | 'search';
+  icon: 'menu' | 'close' | 'arrow-left';
   label: string;
   onPress: () => void;
 }) {
@@ -68,8 +69,7 @@ export function GalleryHeader({ navigation }: DrawerHeaderProps) {
   const router = useRouter();
   const pathname = usePathname();
   const compact = width < SIDEBAR_BREAKPOINT;
-  const searching = pathname === '/search';
-  const showBack = searching || (compact && pathname !== '/' && pathname !== '/components');
+  const showBack = compact && pathname !== '/' && pathname !== '/components';
   const goBack = () => {
     if (router.canGoBack()) router.back();
     else router.navigate('/components');
@@ -91,13 +91,7 @@ export function GalleryHeader({ navigation }: DrawerHeaderProps) {
           )
         )}
         <Wordmark compact={width < 400} />
-        {!searching && (
-          <IconButton
-            icon="search"
-            label="Search documentation"
-            onPress={() => router.push({ pathname: '/search', params: { from: pathname } })}
-          />
-        )}
+        <SearchDialog />
       </View>
     </StyledSafeAreaView>
   );
@@ -113,20 +107,9 @@ export function GalleryDrawer({ navigation }: DrawerContentComponentProps) {
 
   return (
     <StyledSafeAreaView className="flex-1 bg-background" edges={['top']}>
-      <View className="h-14 flex-row items-center gap-2 border-b border-border/60 px-5 md:h-16">
-        <Typography.Paragraph weight="medium" color="muted" className="flex-1">
-          Browse
-        </Typography.Paragraph>
-        {compact && (
-          <IconButton
-            icon="close"
-            label="Close navigation"
-            onPress={() => navigation.closeDrawer()}
-          />
-        )}
-      </View>
       <Navigation
         selected={selected}
+        onClose={compact ? () => navigation.closeDrawer() : undefined}
         onSelect={(page) => {
           if (compact) navigation.closeDrawer();
           if (pagePath(page) !== pathname) router.push(pagePath(page));
@@ -143,12 +126,10 @@ export function GallerySearchField({
   value,
   onChangeText,
   label,
-  autoFocus,
 }: {
   value: string;
   onChangeText: (value: string) => void;
   label: string;
-  autoFocus?: boolean;
 }) {
   return (
     <SearchField value={value} onChangeText={onChangeText} className="w-full">
@@ -156,8 +137,8 @@ export function GallerySearchField({
         <SearchField.SearchIcon />
         <SearchField.Input
           placeholder={label}
-          webProps={{ 'aria-label': label, autoFocus }}
-          nativeProps={{ accessibilityLabel: label, autoFocus }}
+          webProps={{ 'aria-label': label }}
+          nativeProps={{ accessibilityLabel: label }}
         />
         <SearchField.ClearButton />
       </SearchField.Group>
@@ -179,9 +160,12 @@ type NavigationRow =
 function Navigation({
   selected,
   onSelect,
+  onClose,
 }: {
   selected?: PageId;
   onSelect: (page: PageId) => void;
+  /** Shows a close button beside the filter when the sidebar is a drawer. */
+  onClose?: () => void;
 }) {
   const [query, setQuery] = useState('');
   const filter = useDeferredValue(query.trim());
@@ -208,8 +192,11 @@ function Navigation({
 
   return (
     <View className="min-h-0 flex-1">
-      <View className="p-3">
-        <GallerySearchField label="Filter components" value={query} onChangeText={setQuery} />
+      <View className="h-14 flex-row items-center gap-2 border-b border-border/60 px-3 md:h-16">
+        <View className="min-w-0 flex-1">
+          <GallerySearchField label="Filter components" value={query} onChangeText={setQuery} />
+        </View>
+        {onClose && <IconButton icon="close" label="Close navigation" onPress={onClose} />}
       </View>
       <FlatList
         style={{ flex: 1, minHeight: 0 }}

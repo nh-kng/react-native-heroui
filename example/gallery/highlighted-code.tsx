@@ -79,7 +79,7 @@ export function CodeActionButton({
     <Button
       isIconOnly
       size="sm"
-      variant="ghost"
+      variant="tertiary"
       className="markdown__copy-button"
       webProps={{ 'aria-label': label }}
       nativeProps={{ accessibilityLabel: label, hitSlop: 6 }}
@@ -172,7 +172,7 @@ export function CodeBody({
   ];
   const lineContent = (index: number) =>
     tokens?.[index]?.length ? <CodeTokenSpans tokens={tokens[index]} /> : lines[index] || ' ';
-  const gutterWidth = String(lines.length).length * 9 + 12;
+  const gutterWidth = String(lines.length).length * 8 + 16;
 
   if (presentation.wrapCodeLines && presentation.showLineNumbers) {
     return (
@@ -246,8 +246,8 @@ const styles = StyleSheet.create({
   code: { fontFamily: monospace },
   fill: { flex: 1, minWidth: 0 },
   row: { flexDirection: 'row', alignItems: 'flex-start' },
-  gutter: { paddingVertical: 12, paddingLeft: 12 },
-  wrappedLines: { paddingVertical: 12 },
-  wrappedNumber: { paddingLeft: 12 },
+  gutter: { paddingVertical: 14, paddingLeft: 16 },
+  wrappedLines: { paddingVertical: 14 },
+  wrappedNumber: { paddingLeft: 16 },
   wrappedLine: { flex: 1, minWidth: 0, paddingVertical: 0 },
 });

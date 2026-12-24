@@ -24,7 +24,7 @@ const markdownSections = {
 function searchableContent(page: PageId): string[] {
   if (page.kind === 'guide') {
     if (page.id === 'all-components')
-      return ['Browse the React Native adapter component directory.'];
+      return ['Browse the React Native component directory.'];
     const guide = guides[page.id];
     return [
       guide.description,
