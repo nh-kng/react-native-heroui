@@ -82,6 +82,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Fixed the native Select list being narrower than its trigger. It is now at least as wide, as on web.
 - Fixed native text Labels swallowing presses meant for the control around them, such as a ColorPicker trigger.
 - Fixed the native ColorPicker panel stretching across the screen instead of using its web width.
+- Fixed native Drawers and edge-placed Sheets opening without a visible backdrop.
+- Fixed native bottom Sheets staying on screen after the page that opened them unmounts.
+- Fixed typed digits being invisible, and a second digit replacing the first, in Android DateField, TimeField, DatePicker, and DateRangePicker inputs.
+- Fixed the on-screen keyboard covering the calendar when a native DatePicker or DateRangePicker opens while a date is being typed, on screens that keep the keyboard open when tapped.
+- Fixed native Autocomplete and ComboBox lists opening behind the on-screen keyboard when the field is low on the screen.
+- Fixed disabled options in native Selects looking the same as available ones.
+- Fixed native bottom Sheets with snap points opening without their title and body, and tall bottom Sheets running past the bottom of the screen and cutting off their footer.
+- Fixed close buttons overlapping the status bar in full-size native Modals and in Drawers and Sheets that reach the top of the screen.
+- Fixed detached native Sheets sitting under the status bar and losing their side margins when `mx-auto` was set.
+- Fixed ListBox, ComboBox, and Autocomplete items on native dropping plain text placed next to an indicator or another element.
+- Fixed tall native Autocomplete, ComboBox, and picker panels extending under the status bar or home indicator.
 - Fixed native Spinner ignoring a `text-*` color class.
 - Fixed native Markdown inline code sitting off the text line, and table columns that were too narrow for the inline code inside them.
 - Fixed Autocomplete and Select on web running labels together when several options are selected; labels are now separated as a list.
@@ -106,6 +117,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Restored HeroUI's default accent palette across all stylesheet entries and restored web Button hover/press feedback with disabled-state guards and reduced-motion support.
 - Fixed brand token declarations so Uniwind extracts the same light and dark accent colors on native and web.
 - Excluded `editable` and `readOnly` from `Input.nativeProps` so native escape hatches cannot override the shared disabled state.
+- Fixed native soft Badges showing the avatar or button behind them in dark mode.
+- Fixed disabled native radios dimming their label but not their circle.
+- Fixed native Markdown cutting off the top of inline math taller than its line.
 
 ### Security
 
