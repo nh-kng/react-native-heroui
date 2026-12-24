@@ -1,4 +1,10 @@
-import { forwardRef, type ComponentProps, type ComponentRef, type ReactNode } from 'react';
+import {
+  forwardRef,
+  useContext,
+  type ComponentProps,
+  type ComponentRef,
+  type ReactNode,
+} from 'react';
 import {
   KeyboardAvoidingView,
   ScrollView,
@@ -9,6 +15,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { nativeViewPart } from './native-parts.js';
+import { CloseInsetContext } from './panel-layout.native.js';
 import type { PlatformOptions, TextOptions, ViewOptions } from './platform-options.js';
 import { withPressHandler, type PressableElement } from './press-handler.js';
 import { StatusIcon, type IconStatus } from './status-icon.native.js';
@@ -162,7 +169,7 @@ export function createNativeDialog(
                 },
                 nativeProps?.content?.style,
               ]}>
-              {children}
+              <CloseInsetContext value={isFull ? insets.top : 0}>{children}</CloseInsetContext>
             </Dialog.Content>
           </View>
         </KeyboardAvoidingView>
@@ -261,11 +268,13 @@ export function createNativeDialog(
       nativeProps?: PlatformOptions<ComponentProps<typeof Dialog.Close>, 'onPress'>;
     }
   >(function NativeDialogCloseTrigger({ children, className, nativeProps }, ref) {
+    const marginTop = useContext(CloseInsetContext);
     return (
       <Dialog.Close
         {...nativeProps}
         ref={ref}
-        className={cn('absolute end-4 top-4 z-10', className)}>
+        className={cn('absolute end-4 top-4 z-10', className)}
+        style={[{ marginTop }, nativeProps?.style]}>
         {children}
       </Dialog.Close>
     );

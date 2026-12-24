@@ -16,5 +16,6 @@ Derived from HeroUI React 3.2.9 at a546e9e348361a2236dfaa54db6df7d6be714d76 and 
 
 - Web uses the pinned React component CSS and slot classes.
 - Native uses the React width, height, padding, and corner values plus safe-area insets.
+- The `blur` backdrop blurs on web, and on iOS when `expo-blur` is installed. Android shows the dimmed backdrop.
 
 Rendering, interaction, and accessibility are statically checked only and remain unverified at runtime.

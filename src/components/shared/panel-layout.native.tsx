@@ -22,6 +22,8 @@ interface PanelClasses {
 }
 
 export const PanelCloseContext = createContext<(() => void) | null>(null);
+/** Status bar height a surface extends under, which its close button has to clear. */
+export const CloseInsetContext = createContext(0);
 
 function useClosePanel(name: string) {
   const close = useContext(PanelCloseContext);
@@ -73,8 +75,9 @@ export function createPanelParts(name: string, classes: PanelClasses) {
   const CloseTrigger = forwardRef<View, PanelPartProps<PressableOptions>>(
     function PanelCloseTrigger({ children, className, nativeProps }, ref) {
       const close = useClosePanel(`${name}.CloseTrigger`);
+      const marginTop = useContext(CloseInsetContext);
       return (
-        <View className={cn('absolute z-10', classes.closeTrigger)}>
+        <View className={cn('absolute z-10', classes.closeTrigger)} style={{ marginTop }}>
           <CloseButton {...nativeProps} ref={ref} className={className} onPress={close}>
             {children}
           </CloseButton>

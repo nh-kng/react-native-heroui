@@ -16,5 +16,6 @@ Derived from HeroUI React 3.2.9 at a546e9e348361a2236dfaa54db6df7d6be714d76 and 
 ## Styling
 
 - Web uses the pinned React component CSS. Native keeps the pinned Dialog surface and overlay while using the web widths, 24px padding, text sizes, spacing, and narrow-screen bottom placement.
+- The `blur` backdrop blurs on web, and on iOS when `expo-blur` is installed. Android shows the dimmed backdrop.
 
 Rendering, interaction, and accessibility are statically checked only and remain unverified at runtime.

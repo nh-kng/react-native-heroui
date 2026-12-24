@@ -238,6 +238,12 @@ test('anchored panels flip above the field when the keyboard covers the space be
   const above = placePanel(anchor, container, 500);
   assert.equal(above.bottom, 408);
   assert.equal(above.maxHeight, 380);
+  const covered = placePanel(anchor, container, 300);
+  assert.equal(covered.bottom, 508);
+  assert.equal(covered.maxHeight, 280);
+  const insets = { top: 60, bottom: 34 };
+  assert.equal(placePanel(anchor, container, 500, insets).maxHeight, 320);
+  assert.equal(placePanel(anchor, container, 800, insets).maxHeight, 306);
 });
 
 test('a month is shown as whole weeks from the requested first day', () => {

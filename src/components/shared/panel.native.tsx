@@ -1,4 +1,4 @@
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, type ReactNode } from 'react';
 import { I18nManager, useWindowDimensions, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
@@ -13,12 +13,13 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { panelDirection, shouldDismissPanel } from './panel-drag.js';
-import { PanelCloseContext } from './panel-layout.native.js';
+import { CloseInsetContext, PanelCloseContext } from './panel-layout.native.js';
 import type { BackdropVariant, PanelPlacement } from './panel-types.js';
 import type { ViewOptions } from './platform-options.js';
 import type { PressableElement } from './press-handler.js';
 import { useControllableValue } from './use-controllable-value.js';
 import { useNativeMotion } from './use-native-motion.js';
+import { useDialogAnimation } from '../../primitives/native/components/dialog/dialog.animation.js';
 import { Dialog, useDialog } from '../../primitives/native/components/dialog/index.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { PortalGestureRoot } from '../../primitives/native/helpers/internal/components/portal-gesture-root.js';
@@ -79,7 +80,12 @@ const EDGE = {
 } as const;
 
 export function PanelContent(props: PanelContentProps) {
-  const { onOpenChange } = useDialog();
+  const { isOpen, onOpenChange } = useDialog();
+  const { progress } = useDialogAnimation();
+  // Dialog.Content normally drives this value, and the overlay stays invisible until it is set.
+  useEffect(() => {
+    if (isOpen) progress.set(1);
+  }, [isOpen, progress]);
   const { placement, variant = 'opaque', isDismissable = true } = props;
   return (
     <Dialog.Portal className="p-0">
@@ -166,8 +172,15 @@ function PanelSurface({
           animations: { transform: [{ translateX: withTiming(distance, EXIT) }] },
         };
   };
-  const gap = isDetached ? 8 : 0;
   const padding = 24;
+  // A detached panel floats inside the safe area; an attached one extends under it.
+  const gap = isDetached ? 8 : 0;
+  const edges = {
+    paddingHorizontal: gap,
+    paddingTop: isDetached && placement !== 'bottom' ? Math.max(gap, insets.top) : gap,
+    paddingBottom: isDetached && placement !== 'top' ? Math.max(gap, insets.bottom) : gap,
+  };
+  const topInset = placement === 'bottom' || isDetached ? 0 : insets.top;
 
   return (
     <PanelContext value={{ placement, handleGesture }}>
@@ -180,7 +193,7 @@ function PanelSurface({
           onLayout={({ nativeEvent: { layout } }) =>
             size.set(isVertical ? layout.height : layout.width)
           }>
-          <Animated.View style={dragStyle} pointerEvents="box-none">
+          <Animated.View style={[edges, dragStyle]} pointerEvents="box-none">
             <DialogPrimitives.Content
               {...nativeProps}
               ref={forwardedRef}
@@ -196,8 +209,7 @@ function PanelSurface({
               )}
               style={[
                 {
-                  margin: gap,
-                  paddingTop: placement === 'bottom' || isDetached ? padding : padding + insets.top,
+                  paddingTop: padding + topInset,
                   paddingBottom:
                     placement === 'top' || isDetached ? padding : padding + insets.bottom,
                   paddingHorizontal: padding,
@@ -205,12 +217,12 @@ function PanelSurface({
                 isVertical
                   ? { maxHeight: window.height * 0.85 }
                   : {
-                      height: window.height - gap * 2,
+                      height: window.height - edges.paddingTop - edges.paddingBottom,
                       width: Math.min(window.width >= 640 ? 384 : 320, window.width * 0.85),
                     },
                 nativeProps?.style,
               ]}>
-              {children}
+              <CloseInsetContext value={topInset}>{children}</CloseInsetContext>
             </DialogPrimitives.Content>
           </Animated.View>
         </Animated.View>

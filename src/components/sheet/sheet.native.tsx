@@ -1,5 +1,5 @@
 import { createContext, forwardRef, useCallback, useContext, useRef, type ComponentRef } from 'react';
-import { ScrollView, useWindowDimensions, View, type Text } from 'react-native';
+import { Platform, ScrollView, useWindowDimensions, View, type Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type {
@@ -14,7 +14,7 @@ import { PopupSheetContent } from '../../primitives/native/helpers/internal/comp
 import { Pressable as SlotPressable } from '../../primitives/native/primitives/slot/index.js';
 import { assignRef } from '../shared/assign-ref.js';
 import { wrapNativeText } from '../shared/native-parts.js';
-import { createPanelParts, PanelCloseContext } from '../shared/panel-layout.native.js';
+import { CloseInsetContext, createPanelParts, PanelCloseContext } from '../shared/panel-layout.native.js';
 import type { PanelPlacement, SnapPoint } from '../shared/panel-types.js';
 import {
   PanelContent,
@@ -150,6 +150,13 @@ const SheetContent = forwardRef<SheetContentRef, SheetContentProps>(function She
       dimOpacity={variant === 'transparent' ? 0 : undefined}
       grabber={false}
       scrollableRef={scrollableRef}
+      // The native content view wraps its children unless it is told to fill the detent.
+      // Android counts the navigation bar inside the sheet's maximum height.
+      style={
+        hasSnapPoints
+          ? { flex: 1 }
+          : { maxHeight: maxContentHeight - (Platform.OS === 'android' ? insets.bottom : 0) }
+      }
       contentRef={ref}
       contentProps={{
         'aria-labelledby': undefined,
@@ -157,8 +164,10 @@ const SheetContent = forwardRef<SheetContentRef, SheetContentProps>(function She
         accessibilityLabel,
         accessibilityViewIsModal: true,
       }}
-      contentContainerClassName={cn('p-0', hasSnapPoints && 'flex-1', className)}>
-      <SheetScrollContext value={scrollableRef}>{content}</SheetScrollContext>
+      contentContainerClassName={cn('p-0', hasSnapPoints ? 'flex-1' : 'shrink', className)}>
+      <CloseInsetContext value={0}>
+        <SheetScrollContext value={scrollableRef}>{content}</SheetScrollContext>
+      </CloseInsetContext>
     </PopupSheetContent>
   );
 });

@@ -25,6 +25,7 @@ import { useThemeColor } from '../../primitives/native/helpers/external/hooks/us
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { HeroText } from '../../primitives/native/helpers/internal/components/hero-text.js';
 import { ListContext } from '../shared/list-context.js';
+import { mapNativeText } from '../shared/native-parts.js';
 import { toggleSelection } from '../shared/selection-state.js';
 import { useControllableValue } from '../shared/use-controllable-value.js';
 import { useNativeMotion } from '../shared/use-native-motion.js';
@@ -146,7 +147,9 @@ const ListBoxItem = forwardRef<ListBoxItemRef, ListBoxItemProps>(function ListBo
           disabled && 'opacity-disabled',
           className
         )}>
-        {isText(children) ? <ListBoxItemTitle>{children}</ListBoxItemTitle> : children}
+        {mapNativeText(children, (text, key) => (
+          <ListBoxItemTitle key={key}>{text}</ListBoxItemTitle>
+        ))}
       </Pressable>
     </ItemContext>
   );

@@ -99,5 +99,6 @@ export const bottomSheetStyleSheet = StyleSheet.create({
    */
   gestureRoot: {
     flexGrow: 1,
+    flexShrink: 1,
   },
 });

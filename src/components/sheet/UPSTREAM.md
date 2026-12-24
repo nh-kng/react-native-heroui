@@ -11,6 +11,9 @@ Derived from HeroUI React 3.2.9 at a546e9e348361a2236dfaa54db6df7d6be714d76 and 
 - The native bottom placement uses TrueSheet and reserves one of its three detents for full height. Other native placements use the authored edge panel, which ignores `snapPoints`.
 - Handle, Body, Close, and CloseTrigger retain the sheet settings and close action inside the native portal on every edge.
 - Nested sheet scaling is web only.
+- Unmounting an open native bottom sheet dismisses it, because React Native recycles the TrueSheet view instead of releasing it.
+- A detached edge panel keeps an 8-point gap and stays inside the safe area. A detached bottom Sheet stays attached to the edge on Android because TrueSheet only detaches on web.
+- On Android, a tall bottom Sheet leaves room for the navigation bar below its content.
 
 ## Styling
 

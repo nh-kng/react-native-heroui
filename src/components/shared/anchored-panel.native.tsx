@@ -9,6 +9,7 @@ import Animated, {
   withTiming,
   type AnimatedRef,
 } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { placePanel, type PanelFrame } from './panel-position.js';
 import { EASE_OUT, useNativeMotion } from './use-native-motion.js';
@@ -57,6 +58,7 @@ export function AnchoredPanel(props: AnchoredPanelProps) {
 
 function PanelLayer({ children, className, anchor, onDismiss, hasBackdrop }: AnchoredPanelProps) {
   const hasMotion = useNativeMotion();
+  const { top, bottom } = useSafeAreaInsets();
   const host = useAnimatedRef<View>();
   const keyboardTop = useSharedValue(Infinity);
   const frame = useSharedValue<PanelFrame | null>(null);
@@ -86,7 +88,7 @@ function PanelLayer({ children, className, anchor, onDismiss, hasBackdrop }: Anc
     const target = measure(anchor);
     const container = measure(host);
     if (!target || !container) return;
-    const next = placePanel(target, container, keyboardTop.get());
+    const next = placePanel(target, container, keyboardTop.get(), { top, bottom });
     const current = frame.get();
     if (
       !current ||
@@ -103,10 +105,10 @@ function PanelLayer({ children, className, anchor, onDismiss, hasBackdrop }: Anc
   const style = useAnimatedStyle(() => {
     const position = frame.get();
     if (!position) return { opacity: 0 };
-    const { left, width, maxHeight, top, bottom } = position;
-    return top === undefined
-      ? { opacity: 1, left, width, maxHeight, bottom, top: 'auto' }
-      : { opacity: 1, left, width, maxHeight, top, bottom: 'auto' };
+    const { left, width, maxHeight } = position;
+    return position.top === undefined
+      ? { opacity: 1, left, width, maxHeight, bottom: position.bottom, top: 'auto' }
+      : { opacity: 1, left, width, maxHeight, top: position.top, bottom: 'auto' };
   });
 
   return (

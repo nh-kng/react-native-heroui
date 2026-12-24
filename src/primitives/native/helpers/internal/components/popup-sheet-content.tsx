@@ -3,7 +3,7 @@
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
-import { forwardRef, useEffect, useMemo, useRef, type Ref } from 'react';
+import { forwardRef, useEffect, useLayoutEffect, useMemo, useRef, type Ref } from 'react';
 import type { View } from 'react-native';
 
 import BottomSheet from '../../../components/bottom-sheet/bottom-sheet.js';
@@ -68,6 +68,19 @@ export const PopupSheetContent = forwardRef<
       });
       return () => { cancelled = true; };
     }, [isOpen]);
+
+    /**
+     * React Native recycles the native view on unmount instead of releasing it,
+     * so a presented sheet would stay on screen after its owner is gone.
+     */
+    useLayoutEffect(
+      () => () => {
+        if (!isPresentedRef.current) return;
+        isPresentedRef.current = false;
+        sheetRef.current?.dismiss(false).catch(() => {});
+      },
+      []
+    );
 
     /**
      * TrueSheet reads this handler when the sheet dismisses, so `isOpen` is

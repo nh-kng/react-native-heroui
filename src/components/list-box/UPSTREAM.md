@@ -13,6 +13,6 @@ Derived from HeroUI React 3.2.9 at a546e9e348361a2236dfaa54db6df7d6be714d76. Sou
 ## Styling
 
 - Web uses the pinned React component CSS and slot classes.
-- Native uses the React spacing, radius, and type values.
+- Native uses the React spacing, radius, and type values. Bare text inside an Item renders as an ItemTitle.
 
 Rendering, interaction, and accessibility are statically checked only and remain unverified at runtime.
