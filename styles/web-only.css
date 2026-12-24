@@ -33,6 +33,7 @@
     --accent: oklch(0.5405 0.2571 281.34);
     --accent-foreground: var(--white);
     --accent-hover: oklch(0.4913 0.2474 280.12);
+    --link: var(--accent);
     --accent-soft: oklch(0.9178 0.042 288.5);
     --accent-soft-hover: oklch(0.8734 0.066 288.77);
     --accent-soft-foreground: oklch(0.4001 0.2098 279.93);
@@ -50,6 +51,7 @@
     --accent: oklch(0.5405 0.2571 281.34);
     --accent-foreground: var(--white);
     --accent-hover: oklch(0.4913 0.2474 280.12);
+    --link: var(--accent);
     --accent-soft: color-mix(in oklab, var(--accent) 12%, transparent);
     --accent-soft-hover: color-mix(in oklab, var(--accent) 16%, transparent);
     --accent-soft-foreground: color-mix(in oklab, var(--accent) 73%, var(--foreground) 27%);
@@ -228,6 +230,7 @@
   .markdown__math mtd { padding: 0.5ex 0.4em; }
   .markdown__math mfrac { padding-inline: 0.12em; }
   pre.markdown__math { overflow-x: auto; white-space: pre; padding: calc(var(--spacing) * 3); }
+  .breadcrumbs .breadcrumbs__link[data-current="true"] { color: var(--color-foreground); }
   .markdown__quote,
   .markdown__quote .markdown__paragraph { @apply font-medium; }
   .markdown__quote > .markdown__paragraph:first-of-type::before { content: '\201C'; }

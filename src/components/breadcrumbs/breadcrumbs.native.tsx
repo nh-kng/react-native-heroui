@@ -112,7 +112,7 @@ function BreadcrumbsItem({
           <HeroText
             className={cn(
               'text-sm leading-5 font-medium text-muted',
-              isCurrent && 'text-link',
+              isCurrent && 'text-foreground',
               pressed && 'underline',
               isDisabled && 'opacity-disabled'
             )}>

@@ -34,6 +34,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Links now use the accent color by default in Link, Markdown, and Typography prose. Override `--link` to choose another color, such as `var(--foreground)` for the earlier look.
 - Markdown now renders supported HTML tags by default. The shared `allowRawHtml` prop replaces `webProps.allowRawHtml`; set it to `false` to show tags as text.
 - Restyled Markdown lists, blockquotes, tables, and code blocks to follow the HeroUI documentation pages on web and native. Bullets are smaller and muted, and bullets, numbers, and checkboxes share one indent. Blockquotes lose their background and gain quotation marks and a rounded bar, colored through the new `quoteBar` class-name slot instead of a border class on `quote`; tables have horizontal rules only, and code blocks use a borderless soft fill with a round copy button that shows the standard button hover and press feedback.
 - Markdown callouts no longer have an inline-start border, and their body aligns with the title.

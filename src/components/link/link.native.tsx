@@ -4,6 +4,7 @@ import { Linking } from 'react-native';
 import { navigateLink } from './link-navigation.js';
 import type { LinkProps } from './link.types.js';
 import { LinkButton } from '../../primitives/native/components/link-button/index.js';
+import { childrenToString } from '../../primitives/native/helpers/internal/utils/index.js';
 
 export type * from './link.types.js';
 export type LinkRef = ComponentRef<typeof LinkButton>;
@@ -26,6 +27,7 @@ const LinkRoot = forwardRef<LinkRef, LinkProps>(function Link(
   },
   ref
 ) {
+  const label = childrenToString(children);
   return (
     <LinkButton
       {...nativeProps}
@@ -43,7 +45,7 @@ const LinkRoot = forwardRef<LinkRef, LinkProps>(function Link(
           reportNavigationError
         )
       }>
-      {children}
+      {label ? <LinkButton.Label className="text-link">{label}</LinkButton.Label> : children}
     </LinkButton>
   );
 });

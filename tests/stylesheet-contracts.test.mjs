@@ -57,6 +57,8 @@ test('the compiled stylesheet overrides the React blue accent with YourAI purple
   const focus = [...css.matchAll(/--focus:\s*([^;}]+)/g)].map((match) => match[1]);
   assert.ok(focus.length >= 1);
   assert.ok(focus.every((value) => value === 'var(--accent)'));
+  const links = [...css.matchAll(/--link:\s*([^;}]+)/g)].map((match) => match[1]);
+  assert.deepEqual(links.slice(-2), ['var(--accent)', 'var(--accent)']);
 });
 
 test('information recolors every component that has a color variant on web', () => {
