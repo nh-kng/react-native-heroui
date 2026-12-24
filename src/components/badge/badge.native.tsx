@@ -1,7 +1,7 @@
 import { createContext, forwardRef, useContext } from 'react';
 import { I18nManager, View, type Text } from 'react-native';
 
-import { badgeOffset, badgeStyles } from './badge.styles.js';
+import { badgeOffset, badgeStyles, hasSoftBase } from './badge.styles.js';
 import type { BadgeAnchorProps, BadgeLabelProps, BadgeProps } from './badge.types.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { HeroText } from '../../primitives/native/helpers/internal/components/hero-text.js';
@@ -19,6 +19,7 @@ const BadgeRoot = forwardRef<BadgeRootRef, BadgeProps>(function Badge(
   ref
 ) {
   const styles = badgeStyles({ color, size, variant });
+  const root = styles.root({ className });
   const label = styles.label();
   const isMirrored = I18nManager.isRTL && I18nManager.doLeftAndRightSwapInRTL;
   return (
@@ -26,8 +27,11 @@ const BadgeRoot = forwardRef<BadgeRootRef, BadgeProps>(function Badge(
       <View
         {...nativeProps}
         ref={ref}
-        className={styles.root({ className })}
+        className={root}
         style={[badgeOffset(placement, isMirrored), nativeProps?.style]}>
+        {variant === 'soft' && hasSoftBase(root) ? (
+          <View className={styles.tint()} pointerEvents="none" />
+        ) : null}
         {wrapNativeText(children, label)}
       </View>
     </BadgeContext>

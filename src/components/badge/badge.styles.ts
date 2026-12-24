@@ -9,19 +9,25 @@ const solid = {
   danger: { root: 'bg-danger', label: 'text-danger-foreground' },
 } as const;
 const soft = {
-  default: { root: 'bg-default-soft', label: 'text-default-soft-foreground' },
-  accent: { root: 'bg-accent-soft', label: 'text-accent-soft-foreground' },
-  information: { root: 'bg-information-soft', label: 'text-information-soft-foreground' },
-  success: { root: 'bg-success-soft', label: 'text-success-soft-foreground' },
-  warning: { root: 'bg-warning-soft', label: 'text-warning-soft-foreground' },
-  danger: { root: 'bg-danger-soft', label: 'text-danger-soft-foreground' },
+  default: { tint: 'bg-default-soft', label: 'text-default-soft-foreground' },
+  accent: { tint: 'bg-accent-soft', label: 'text-accent-soft-foreground' },
+  information: { tint: 'bg-information-soft', label: 'text-information-soft-foreground' },
+  success: { tint: 'bg-success-soft', label: 'text-success-soft-foreground' },
+  warning: { tint: 'bg-warning-soft', label: 'text-warning-soft-foreground' },
+  danger: { tint: 'bg-danger-soft', label: 'text-danger-soft-foreground' },
 } as const;
+/**
+ * Soft colors are translucent in dark mode, so the badge fills with the page background and draws its
+ * soft color in a layer above it. Otherwise the anchor shows through behind the label.
+ */
+const softBase = 'overflow-hidden bg-background';
 const colors = ['default', 'accent', 'information', 'success', 'warning', 'danger'] as const;
 
 export const badgeStyles = tv({
   slots: {
     root: 'absolute shrink-0 flex-row items-center justify-center gap-0.5 border border-background',
     label: 'px-0.5 font-medium',
+    tint: 'absolute inset-0',
   },
   variants: {
     size: {
@@ -34,7 +40,11 @@ export const badgeStyles = tv({
   },
   compoundVariants: colors.flatMap((color) => [
     { variant: 'primary' as const, color, class: solid[color] },
-    { variant: 'soft' as const, color, class: soft[color] },
+    {
+      variant: 'soft' as const,
+      color,
+      class: { root: softBase, label: soft[color].label, tint: soft[color].tint },
+    },
     {
       variant: 'secondary' as const,
       color,
@@ -46,6 +56,11 @@ export const badgeStyles = tv({
   ]),
   defaultVariants: { size: 'md', variant: 'primary', color: 'default' },
 });
+
+/** Whether the soft fill is still in place, so a `className` background replaces it as on web. */
+export function hasSoftBase(rootClassName: string): boolean {
+  return rootClassName.split(' ').includes('bg-background');
+}
 
 export interface BadgeOffset {
   top?: 0;

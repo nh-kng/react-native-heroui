@@ -29,6 +29,10 @@ const indicator = tv({
       true: 'radio__indicator--is-invalid',
       false: '',
     },
+    isDisabled: {
+      true: 'radio__indicator--is-disabled',
+      false: '',
+    },
   },
   compoundVariants: [
     {
@@ -41,6 +45,7 @@ const indicator = tv({
     variant: 'primary',
     isSelected: false,
     isInvalid: false,
+    isDisabled: false,
   },
 });
 

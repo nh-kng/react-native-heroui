@@ -785,7 +785,7 @@ const SelectItem = forwardRef<SelectPrimitivesTypes.ItemRef, SelectItemProps>(
       : value?.value === itemValue;
     const isDisabled = disabled ?? false;
 
-    const itemClassName = selectClassNames.item({ className });
+    const itemClassName = selectClassNames.item({ isDisabled, className });
 
     const renderProps: SelectItemRenderProps = {
       isSelected,

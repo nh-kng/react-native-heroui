@@ -168,13 +168,14 @@ const RadioIndicator = forwardRef<Animated.View, RadioIndicatorProps>(
   (props, ref) => {
     const { children, className, style, background, ...restProps } = props;
 
-    const { isSelected, isInvalid, variant } = useRadio();
+    const { isSelected, isDisabled, isInvalid, variant } = useRadio();
     const hasDefaultThemeBackground = useHasDefaultThemeBackground();
 
     const indicatorClassName = radioClassNames.indicator({
       variant,
       isSelected,
       isInvalid,
+      isDisabled,
       className,
     });
 

@@ -137,6 +137,11 @@ const listLabel = tv({
 
 const item = tv({
   base: 'select__item',
+  variants: {
+    isDisabled: {
+      true: 'select__item--is-disabled',
+    },
+  },
 });
 
 const itemLabel = tv({

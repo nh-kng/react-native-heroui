@@ -166,6 +166,8 @@ export function renderMarkdownNative(
     const nodeSlot = (name: MarkdownSlot) =>
       markdownClass(name, options.classNames, spacingClass);
     const textStyle = {
+      // React Native text clips by default, cutting inline math taller than its line.
+      overflow: 'visible' as const,
       ...inherited,
       ...(node.type === 'strong'
         ? markdownStructure.strong

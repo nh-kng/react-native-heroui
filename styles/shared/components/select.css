@@ -111,6 +111,10 @@
     padding-block: calc(var(--spacing) * 3);
   }
 
+  .select__item--is-disabled {
+    opacity: var(--opacity-disabled);
+  }
+
   .select__item-label {
     flex-shrink: 1;
     font-size: var(--text-base);

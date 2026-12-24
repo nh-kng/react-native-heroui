@@ -11,3 +11,5 @@ Web joins the labels of multiple selected items as a list. Native spaces the roo
 Each platform retains its pinned upstream component CSS; web slot generators retain the original React classes. Rendering, interaction and accessibility remain unverified.
 
 Native bottom-sheet presentation uses TrueSheet. The `nativeProps` for that presentation accept TrueSheet options such as `detents` and `dismissible`.
+
+Native dims disabled options, as the web stylesheet does.

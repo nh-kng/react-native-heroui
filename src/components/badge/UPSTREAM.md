@@ -16,5 +16,6 @@ Derived from HeroUI React 3.2.9 at a546e9e348361a2236dfaa54db6df7d6be714d76. Sou
 
 - Web uses the pinned React component CSS and slot classes.
 - Native translates the pinned React sizes, radii, colors, and states to the shared semantic tokens.
+- Native soft badges fill with the page background and draw the translucent dark mode soft color above it, so the anchor does not show through behind the label. A `className` background replaces both layers. Web keeps the pinned translucent fill.
 
 Rendering, interaction, and accessibility are statically checked only and remain unverified at runtime.
