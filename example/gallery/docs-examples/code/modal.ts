@@ -260,7 +260,10 @@ export function ModalWithForm() {
             the keyboard appears on mobile.
           </Modal.Description>
         </Modal.Header>
-        <Form accessibilityLabel="Contact form" onSubmit={() => setIsOpen(false)}>
+        <Form
+          accessibilityLabel="Contact form"
+          className="shrink"
+          onSubmit={() => setIsOpen(false)}>
           <Modal.Body className="p-6">
             <Surface variant="default" className="flex flex-col gap-4">
               {contactFields.map(({ label, placeholder, keyboardType }) => (
@@ -595,7 +598,7 @@ export function ModalCustomStyles() {
       </Modal.Trigger>
       <Modal.Content
         variant="blur"
-        className="relative overflow-hidden border border-border/80 bg-surface/90 shadow-2xl sm:max-w-[340px]">
+        className="relative overflow-hidden border border-border/80 bg-surface/90 shadow-2xl android:bg-surface sm:max-w-[340px]">
         <View
           pointerEvents="none"
           className="absolute inset-x-0 top-0 h-20 bg-neutral-500/5"
