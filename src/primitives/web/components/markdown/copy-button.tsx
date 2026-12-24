@@ -37,7 +37,7 @@ export function MarkdownCopyButton({
       <Button
         isIconOnly
         size="sm"
-        variant="ghost"
+        variant="tertiary"
         className={className}
         isDisabled={!context.isComplete}
         onPress={copy}

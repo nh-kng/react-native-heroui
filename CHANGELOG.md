@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Added sanitized HTML tags to Markdown on web and native, including `details`, `kbd`, `sub`, `sup`, `mark`, lists, and tables. Unknown tags stay visible as text.
 - Added an Information color on web, iOS, and Android: `information` as a color, status, or variant on Alert, AlertDialog.Icon, Avatar, AvatarGroup, Badge, Chip, Meter, ProgressBar, ProgressCircle, Spinner, and Toast, plus `--information` theme variables and matching utilities.
 - Added original AI chat components for web, iOS, and Android, with a conversation layout, scrollable history, composer, response cards, model selection, approval controls, and standalone CodeBlock using the existing Markdown renderer. Added web-only audio playback, microphone selection and recording, waveform and voice status components, plus a local Expo chat preview.
 
@@ -33,6 +34,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Markdown now renders supported HTML tags by default. The shared `allowRawHtml` prop replaces `webProps.allowRawHtml`; set it to `false` to show tags as text.
+- Restyled Markdown lists, blockquotes, tables, and code blocks to follow the HeroUI documentation pages on web and native. Bullets are smaller and muted, and bullets, numbers, and checkboxes share one indent. Blockquotes lose their background and gain quotation marks and a rounded bar, colored through the new `quoteBar` class-name slot instead of a border class on `quote`; tables have horizontal rules only, and code blocks use a borderless soft fill with a round copy button that shows the standard button hover and press feedback.
+- Markdown callouts no longer have an inline-start border, and their body aligns with the title.
 - The default accent is now the YourAI purple (`#6242FC`) instead of HeroUI blue on every platform, including focus rings. Its hover and soft colors have their own values, so apps that override only `--accent` must now also override `--accent-hover`, `--accent-soft`, `--accent-soft-hover`, and `--accent-soft-foreground`. Use `information` for components that relied on the blue accent.
 - Mulish is now the default font on every platform, and the package includes its files from Google Fonts. Web loads it from the package stylesheet, which adds about 190 kB. Native apps must add the font files with the `expo-font` config plugin, run prebuild again if native folders already exist, and rebuild. Replace earlier `--font-normal` to `--font-bold` overrides with `--font-sans`; those names replace the font weight on web.
 - Corrected the brand color guide to override colors in `@layer base`; overrides in `@layer theme` had no effect on web.
@@ -48,13 +52,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The Markdown `table` class-name slot now styles the outer container on web, matching native, instead of the `<table>` element.
 - Default Markdown code blocks now show line numbers. Pass `showLineNumbers={false}` to restore the previous gutterless layout; copied code is unchanged.
 - Unrecognized uppercase Markdown callout markers such as `[!UNKNOWN]` now render a gray `default` callout with an info icon, titled after the marker, instead of an ordinary blockquote. `CalloutType` and `Callout` accept the new `default` type. Lowercase and malformed markers remain ordinary blockquotes.
-- Restyled Markdown callouts to match blockquotes by default on web and native: a 3px inline-start semantic border instead of a full outline, the large radius instead of `--radius-3xl`, and blockquote padding, keeping the semantic background, icon, and title colors. Override the `callout` class-name slot to restore a different shape.
 - Restyled the Expo gallery after the HeroUI React documentation layout: a grouped 264px sidebar with Getting Started guides and upstream component categories, a mobile top bar and drawer, an "On this page" column from 1280px, breadcrumbs, descriptions, upstream links, previous/next navigation, framed previews, and Usage, Examples, and Customization sections on component pages.
 - Synced the owned HeroUI sources to React 3.2.9 and Native 1.1.2, refreshing the pinned submodules, baselines, and provenance. Web picks up the 3.2.7–3.2.9 behavior and style fixes, including the shared overlay motion and Sheet styles, Avatar loading without Radix, Slider marks support in the primitives, and ring-shadow edges and the translucent fill token. Native picks up the rebuilt Toast with `maxToasts`, ScrollShadow's native gradient, theme ring and fill tokens, field variants that no longer switch inside surfaces, and Switch, CloseButton, Dialog, Spinner, and web popup fixes.
 - Updated the Slider gallery to the 3.2.9 preview inventory, adding controlled value, USD formatting, and app-controlled custom range output examples, with explicit limitations for the five step-indicator and mark previews.
 - Raised the web peers to `react-aria-components` `^1.23.0`, `react-aria` `^3.54.0`, and `tailwind-variants` `^4.1.0`, and removed the unused `@radix-ui/react-avatar` and `@react-aria/ssr` peers. The example now pins the same versions.
-- Aligned Markdown blockquote and table corners with the large radius used by code blocks on web and native.
-- Enlarged Markdown list bullets and refined read-only task markers with HeroUI field surfaces, rounded corners, and accent checkmarks on web and native.
 - Refined web TagGroup remove buttons with a compact circular shape, matching vertical and trailing spacing, and subtle hover feedback that follows the selected tag's foreground color.
 - Updated the example's TypeScript development dependency to Expo SDK 57's recommended `~6.0.3`.
 - Normalized compound parts, controlled/default selection, string collection identities, field changes, and browser slot styles while retaining pinned source ownership. Added the existing Radix Avatar version as a declared peer for the web implementation. No dependency versions were upgraded.

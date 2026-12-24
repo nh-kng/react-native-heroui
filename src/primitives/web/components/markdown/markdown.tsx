@@ -44,12 +44,26 @@ function useSlot(slot: MarkdownSlot, className?: string) {
 }
 
 function element(
-  tag: 'blockquote' | 'ul' | 'ol' | 'li' | 'tr' | 'th' | 'td',
+  tag: 'ul' | 'ol' | 'li' | 'tr' | 'th' | 'td',
   slot: MarkdownSlot
 ) {
   return function MarkdownElement({ node: _node, className, ...props }: ElementProps) {
     return createElement(tag, { ...props, className: useSlot(slot, className) });
   };
+}
+/** HTML-only elements have package styles but no public class-name slot. */
+function htmlElement(tag: 'details' | 'summary' | 'kbd' | 'mark' | 'small') {
+  return function MarkdownHtmlElement({ node: _node, className: _className, ...props }: ElementProps) {
+    return createElement(tag, { ...props, className: `markdown__${tag}` });
+  };
+}
+function MarkdownQuote({ node: _node, className, children, ...props }: ElementProps) {
+  return (
+    <blockquote {...props} className={useSlot('quote', className)}>
+      <span className={useSlot('quoteBar')} aria-hidden="true" />
+      {children}
+    </blockquote>
+  );
 }
 function heading(type: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') {
   return function MarkdownHeading({ node: _node, className, ...props }: ElementProps) {
@@ -162,10 +176,7 @@ function MarkdownListItem({ node, className, children, ...props }: ElementProps)
   const marker = list?.ordered
     ? `${list.start + Math.max(0, node ? list.items.indexOf(node) : 0)}.`
     : '\u2022';
-  const markerClass = useSlot(
-    'listMarker',
-    list?.ordered ? undefined : 'markdown__list-marker--bullet'
-  );
+  const markerClass = useSlot('listMarker');
   return (
     <li {...props} className={useSlot('listItem', className)}>
       {!hasTask(node) && (
@@ -296,7 +307,7 @@ export const markdownWebComponents = {
   code: MarkdownCode,
   img: MarkdownImage,
   hr: MarkdownSeparator,
-  blockquote: element('blockquote', 'quote'),
+  blockquote: MarkdownQuote,
   ul: list('ul'),
   ol: list('ol'),
   li: MarkdownListItem,
@@ -313,11 +324,15 @@ export const markdownWebComponents = {
   th: element('th', 'tableHeader'),
   td: element('td', 'tableCell'),
   input: MarkdownTask,
+  details: htmlElement('details'),
+  summary: htmlElement('summary'),
+  kbd: htmlElement('kbd'),
+  mark: htmlElement('mark'),
+  small: htmlElement('small'),
 };
 
 export function Markdown(props: MarkdownProps) {
-  const { children, className, isStreaming = false, webProps } = props;
-  const { allowRawHtml = false, ...rootProps } = webProps ?? {};
+  const { children, className, isStreaming = false, allowRawHtml = true, webProps } = props;
   const processor = useMemo(() => createMarkdownProcessor(allowRawHtml), [allowRawHtml]);
   const document = useMemo(
     () => parseMarkdownWeb(children, isStreaming, processor),
@@ -333,7 +348,7 @@ export function Markdown(props: MarkdownProps) {
     ignoreInvalidStyle: true,
   });
   return (
-    <div {...rootProps} className={markdownClass('root', props.classNames, className)}>
+    <div {...webProps} className={markdownClass('root', props.classNames, className)}>
       <renderingContext.Provider value={{ document, options: props }}>
         {output}
       </renderingContext.Provider>

@@ -58,14 +58,17 @@ function MeasuredRows({
         importantForAccessibility="no-hide-descendants"
         style={{ position: 'absolute', opacity: 0, alignItems: 'flex-start', width: 100000 }}>
         {tableRows.flatMap((row) =>
-          row.children.map((cell) => (
+          row.children.map((cell, column) => (
             <View
               key={cell.key}
               className={markdownClass(
                 cell.type === 'th' ? 'tableHeader' : 'tableCell',
                 classNames
               )}
-              style={{ alignSelf: 'flex-start' }}
+              style={[
+                { alignSelf: 'flex-start' },
+                column === row.children.length - 1 && { paddingEnd: 0 },
+              ]}
               onLayout={({ nativeEvent: { layout } }) => {
                 const width = Math.ceil(layout.width);
                 setMeasurements((current) => {
@@ -76,10 +79,10 @@ function MeasuredRows({
                     : { key: measurementKey, values: { ...values, [cell.key]: width } };
                 });
               }}>
-              {hasNode(cell, 'code_inline') && !hasNode(cell, 'image') ? (
+              {(hasNode(cell, 'code_inline') || hasNode(cell, 'kbd')) && !hasNode(cell, 'image') ? (
                 renderCell(cell)
               ) : (
-                <Typography.Paragraph weight={cell.type === 'th' ? 'semibold' : undefined}>
+                <Typography.Paragraph weight={cell.type === 'th' ? 'medium' : undefined}>
                   {markdownCellText(cell)}
                 </Typography.Paragraph>
               )}
@@ -87,7 +90,7 @@ function MeasuredRows({
           ))
         )}
       </View>
-      {tableRows.map((row, rowIndex) => (
+      {tableRows.map((row) => (
         <View
           key={row.key}
           className={markdownClass('tableRow', classNames)}
@@ -101,7 +104,7 @@ function MeasuredRows({
               )}
               style={[
                 { width: widths[column], flexShrink: 0 },
-                rowIndex === tableRows.length - 1 && { borderBottomWidth: 0 },
+                column === row.children.length - 1 && { paddingEnd: 0 },
               ]}>
               {renderCell(cell)}
             </View>

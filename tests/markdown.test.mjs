@@ -37,12 +37,12 @@ test('web parsing preserves CommonMark and GFM structures', () => {
   assert.equal(nodes.find(({ tagName }) => tagName === 'input').properties.disabled, true);
 });
 
-test('raw HTML is literal by default and opt-in HTML is parsed then sanitized', () => {
+test('HTML is parsed then sanitized by default and stays literal when turned off', () => {
   const html = '<div id="safe" class="arbitrary" onclick="evil()"><script>evil()</script><a href="javascript:evil()">x</a><img src="data:image/svg+xml,evil" onerror="evil()"><span style="color:red">ok</span></div>\n\n<a href="#safe">jump</a>';
-  const literal = parseMarkdownWeb(html);
+  const literal = parseMarkdownWeb(html, false, createMarkdownProcessor(false));
   assert.ok(flatten(literal.tree.children).some((node) => node.type === 'text' && node.value.includes('<div')));
   assert.ok(!elements(literal).some(({ tagName }) => tagName === 'div'));
-  const nodes = elements(parseMarkdownWeb(html, false, createMarkdownProcessor(true)));
+  const nodes = elements(parseMarkdownWeb(html));
   assert.ok(nodes.some(({ tagName }) => tagName === 'div'));
   assert.ok(!nodes.some(({ tagName }) => tagName === 'script'));
   for (const node of nodes) {
@@ -71,6 +71,28 @@ test('sanitization preserves generated GFM associations and only required math c
   assert.equal(nodes.filter((node) => document.elements.has(node) && node.tagName === 'pre').length, 1);
 });
 
+test('unknown tags stay visible as text on both platforms', () => {
+  const source = 'Use Array<string> here';
+  assert.ok(!elements(parseMarkdownWeb(source)).some(({ tagName }) => tagName === 'string'));
+  assert.ok(flatten(parseMarkdownWeb(source).tree.children).some(({ type, value }) => type === 'text' && value.includes('<string>')));
+  assert.ok(flatten(parseMarkdownNative(source)).some(({ content }) => content === '<string>'));
+});
+
+test('native maps supported HTML tags to balanced Markdown nodes', () => {
+  const nodes = flatten(parseMarkdownNative('<details open>\n<summary>More</summary>\n\nBody\n\n- one\n\n</details>\n\n<kbd>C</kbd> H<sub>2</sub>O x<sup>2</sup> <mark>**hot**</mark> <a href="javascript:evil()">x</a>'));
+  for (const type of ['details', 'summary', 'bullet_list', 'kbd', 'sub', 'sup', 'mark', 'strong']) assert.ok(nodes.some((node) => node.type === type), type);
+  for (const node of nodes) assert.notEqual(nativeMarkdownRule(node.type, node.block), 'unknown', node.type);
+  const details = nodes.find(({ type }) => type === 'details');
+  assert.equal(details.attributes.open, 'true');
+  assert.deepEqual(details.children.map(({ type }) => type), ['summary', 'paragraph', 'bullet_list']);
+  assert.equal(nodes.find(({ type }) => type === 'link').attributes.href, '');
+  const cells = flatten(parseMarkdownNative('<table><tr><th>A<th align="right">B<tr><td>1<td>2</table>'));
+  assert.equal(cells.filter(({ type }) => type === 'tr').length, 2);
+  assert.equal(cells.filter(({ type }) => type === 'th')[1].attributes.style, 'text-align:right');
+  assert.equal(parseMarkdownNative('<pre><code>a &lt; b</code></pre>')[0].content, 'a < b');
+  for (const source of ['<details>\n<summary>S', '<b>open', '</div>', '> <div>\n> hi\n\n</div>', '<ul><li>a<ul><li>b']) assert.doesNotThrow(() => parseMarkdownNative(source, true));
+});
+
 test('shared URL policy rejects unsafe schemes before link interception', () => {
   for (const url of ['https://example.com', 'http://example.com', 'mailto:a@example.com', '/relative', '#anchor', '?q=x', '//example.com/a']) assert.equal(safeMarkdownUrl(url), url);
   for (const url of ['javascript:evil()', 'data:text/html,x', 'file:///tmp/x', 'java\nscript:evil()', ' javascript:evil()', '\\evil.com']) assert.equal(safeMarkdownUrl(url), '');
@@ -97,8 +119,8 @@ test('native parsing preserves nested lists, numeric starts, tables and safe tex
   assert.ok(nodes.some(({ type, content }) => type === 'text' && content.includes(' tail')));
 });
 
-test('native preserves literal HTML, parses task states, has no footnote semantics and rejects relative images', () => {
-  const nodes = flatten(parseMarkdownNative('<b>literal</b>\n\n- [x] task\n\na[^x]\n\n[^x]: note\n\n![alt](/relative.png)'));
+test('native can keep HTML literal, parses task states, has no footnote semantics and rejects relative images', () => {
+  const nodes = flatten(parseMarkdownNative('<b>literal</b>\n\n- [x] task\n\na[^x]\n\n[^x]: note\n\n![alt](/relative.png)', false, createNativeMarkdownParser(false)));
   assert.ok(nodes.some(({ content }) => content.includes('<b>literal</b>')));
   assert.equal(nodes.find(({ type }) => type === 'list_item').attributes['data-task-checked'], 'true');
   assert.ok(nodes.some(({ content }) => content === 'task'));
@@ -155,7 +177,6 @@ test('structural identities distinguish duplicates and survive append/edits whil
   assert.deepEqual(parseMarkdownNative(`${source}\n\nafter`, true).slice(0, 2).map(({ key }) => key), native.map(({ key }) => key));
   const tables = '| A |\n| - |\n| x |';
   assert.notEqual(parseMarkdownNative(tables)[0].revision, parseMarkdownNative(tables.replace('x', 'y'))[0].revision);
-  assert.equal(createNativeMarkdownParser().options.html, false);
 });
 
 test('renderer selection preserves contexts, fallback and intentional null; incomplete blocks skip engines', () => {

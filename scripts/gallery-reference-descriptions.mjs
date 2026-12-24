@@ -91,6 +91,7 @@ export const byPart = {
   'LoadingText.size': 'Size of the loading text.',
   'Markdown.children': 'Markdown source to render.',
   'Markdown.classNames': 'Additional classes for individual Markdown slots.',
+  'Markdown.allowRawHtml': 'Whether to render a sanitized set of HTML tags instead of showing them as text.',
   'Markdown.isStreaming': 'Whether more source is expected, so custom renderers can handle incomplete blocks.',
   'Markdown.onLinkPress': 'Handler called before opening a safe link. Return false to prevent opening it.',
   'Markdown.showLineNumbers': 'Whether fenced code blocks show line numbers.',

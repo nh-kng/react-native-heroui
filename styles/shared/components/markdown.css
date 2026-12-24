@@ -21,34 +21,31 @@
     font-size: var(--text-sm);
   }
   .markdown__code-block {
-    margin-block: calc(var(--spacing) * 3);
-    background-color: var(--color-surface);
-    border-width: 1px;
-    border-color: var(--color-border);
-    border-radius: var(--radius-lg);
+    margin-block: calc(var(--spacing) * 4);
+    background-color: var(--color-default-soft);
+    border-radius: var(--radius-2xl);
     overflow: hidden;
   }
   .markdown__code-copy {
     position: absolute;
     top: calc(var(--spacing) * 1.5);
     right: calc(var(--spacing) * 1.5);
-    background-color: var(--color-surface);
-    border-radius: var(--radius-lg);
   }
   .markdown__copy-button {
     color: var(--color-muted);
   }
   .markdown__code-text {
     color: var(--color-foreground);
-    font-size: var(--text-sm);
-    line-height: calc(var(--spacing) * 6);
-    padding: calc(var(--spacing) * 3);
+    font-size: 13px;
+    line-height: 23px;
+    padding-block: calc(var(--spacing) * 3.5);
+    padding-left: calc(var(--spacing) * 4);
     padding-right: calc(var(--spacing) * 12);
   }
   .markdown__code-line-number {
     color: var(--color-border-tertiary);
-    font-size: var(--text-sm);
-    line-height: calc(var(--spacing) * 6);
+    font-size: 13px;
+    line-height: 23px;
     text-align: right;
   }
   .markdown__link {
@@ -56,21 +53,24 @@
     text-decoration-line: underline;
   }
   .markdown__quote {
-    border-inline-start-width: 3px;
-    border-color: var(--color-border);
-    background-color: var(--color-surface);
-    padding-inline: calc(var(--spacing) * 3);
-    padding-block: calc(var(--spacing) * 2);
-    margin-block: calc(var(--spacing) * 3);
-    border-radius: var(--radius-lg);
+    position: relative;
+    padding-inline-start: calc(var(--spacing) * 5);
+    margin-block: calc(var(--spacing) * 6);
+  }
+  .markdown__quote-bar {
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    border-radius: 9999px;
+    background-color: var(--color-border);
   }
   .markdown__callout {
     margin-block: calc(var(--spacing) * 3);
-    padding-inline: calc(var(--spacing) * 3);
-    padding-block: calc(var(--spacing) * 2);
+    padding-inline: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 3);
     border-width: 0;
-    border-inline-start-width: 3px;
-    border-style: solid;
     border-radius: var(--radius-lg);
     box-shadow: none;
     min-width: 0;
@@ -97,49 +97,45 @@
     @apply font-medium;
   }
   .markdown__callout-body {
-    margin-top: calc(var(--spacing) * 2);
+    margin-top: calc(var(--spacing) * 1);
+
+    /* Lines the body up with the title: the 20px icon plus the header gap. */
+    padding-inline-start: calc(var(--spacing) * 7);
     min-width: 0;
   }
   .markdown__callout--note {
     background-color: var(--color-callout-note-soft);
-    border-color: var(--color-callout-note);
   }
   .markdown__callout--tip {
     background-color: var(--color-success-soft);
-    border-color: var(--color-success);
   }
   .markdown__callout--important {
     background-color: var(--color-callout-important-soft);
-    border-color: var(--color-callout-important);
   }
   .markdown__callout--warning {
     background-color: var(--color-warning-soft);
-    border-color: var(--color-warning);
   }
   .markdown__callout--caution {
     background-color: var(--color-danger-soft);
-    border-color: var(--color-danger);
   }
   .markdown__callout--default {
     background-color: var(--color-default-soft);
-    border-color: var(--color-muted);
   }
   .markdown__list {
     margin-block: calc(var(--spacing) * 2);
-    padding-inline-start: calc(var(--spacing) * 4);
   }
   .markdown__list-item {
     margin-block: 0;
   }
   .markdown__list--native {
-    row-gap: 0;
+    row-gap: calc(var(--spacing) * 2);
   }
   .markdown__list--loose {
     margin-block: calc(var(--spacing) * 3);
-    row-gap: 0;
   }
   .markdown__list--nested {
-    margin-block: 0;
+    margin-top: calc(var(--spacing) * 2);
+    margin-bottom: 0;
   }
   .markdown__list-item--native {
     margin-block: 0;
@@ -154,12 +150,15 @@
     color: var(--color-muted);
     font-size: var(--text-base);
     line-height: calc(var(--spacing) * 7);
+
+    /* Bullets, numbers, and checkboxes share this width, so item text and nested markers line up. */
     min-width: calc(var(--spacing) * 6);
-    padding-inline-end: calc(var(--spacing) * 2);
-  }
-  .markdown__list-marker--bullet {
-    color: var(--color-foreground);
-    font-size: var(--text-2xl);
+    padding-inline-end: calc(var(--spacing) * 0.5);
+
+    /* Matches the line height of native body text. */
+    @media native {
+      line-height: var(--text-base--line-height);
+    }
   }
   .markdown__task-control {
     position: relative;
@@ -197,21 +196,47 @@
     transform: rotate(45deg);
   }
   .markdown__table {
-    margin-block: calc(var(--spacing) * 3);
-    border-width: 1px;
-    border-color: var(--color-border);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-  }
-  .markdown__table-header {
-    background-color: var(--color-surface);
+    margin-block: calc(var(--spacing) * 6);
   }
   .markdown__table-header,
   .markdown__table-cell {
-    padding-inline: calc(var(--spacing) * 3);
-    padding-block: calc(var(--spacing) * 2);
+    padding-inline-end: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 3);
     border-bottom-width: 1px;
-    border-color: var(--color-border);
+    border-color: color-mix(in oklab, var(--color-border) 60%, transparent);
+  }
+  .markdown__table-header {
+    padding-block: calc(var(--spacing) * 2.5);
+  }
+  .markdown__kbd {
+    color: var(--color-foreground);
+    background-color: var(--color-default);
+    border-radius: var(--radius-sm);
+    padding-inline: calc(var(--spacing) * 1.5);
+    font-size: var(--text-sm);
+  }
+  .markdown__mark {
+    color: var(--color-warning-soft-foreground);
+    background-color: var(--color-warning-soft);
+  }
+  .markdown__small {
+    font-size: var(--text-sm);
+  }
+  .markdown__script {
+    color: var(--color-foreground);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+  }
+  .markdown__details {
+    margin-block: calc(var(--spacing) * 3);
+  }
+  .markdown__summary {
+    color: var(--color-foreground);
+    @apply font-medium;
+  }
+  .markdown__details-body {
+    margin-top: calc(var(--spacing) * 2);
+    padding-inline-start: calc(var(--spacing) * 5);
   }
   .markdown__image {
     color: var(--color-foreground);

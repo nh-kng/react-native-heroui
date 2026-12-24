@@ -3,8 +3,22 @@ import { defaultSchema, sanitize } from 'hast-util-sanitize';
 import type { Schema } from 'hast-util-sanitize';
 import { visit } from 'unist-util-visit';
 
+/** GitHub's safe tags plus a few presentational ones. */
+export const htmlTagNames = [
+  ...(defaultSchema.tagNames ?? []),
+  'abbr',
+  'cite',
+  'figcaption',
+  'figure',
+  'mark',
+  'small',
+  'u',
+];
+
 const schema: Schema = {
   ...defaultSchema,
+  tagNames: htmlTagNames,
+  strip: ['script', 'style'],
   attributes: {
     ...defaultSchema.attributes,
     code: [

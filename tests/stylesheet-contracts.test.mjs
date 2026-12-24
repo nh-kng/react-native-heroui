@@ -208,9 +208,10 @@ test('Markdown defaults compile into the web stylesheet with scoped slots and se
   assert.match(css, /\.markdown__code-text--numbered\.markdown__code-text--wrap > code\s*\{[^}]*display: grid/);
   assert.match(css, /\.markdown__code-line-number\s*\{[^}]*user-select: none/);
   assert.match(css, /\.markdown__code-line-number\s*\{[^}]*color: var\(--color-border-tertiary\)/);
-  assert.match(css, /\.markdown__quote\s*\{[^}]*border-inline-start-width: 3px/);
+  assert.match(css, /\.markdown__quote-bar\s*\{[^}]*border-radius: 9999px/);
+  assert.match(css, /\.markdown__quote-bar\s*\{[^}]*[^-]width: 4px/);
   assert.match(css, /\.markdown__table-scroll\s*\{[^}]*overflow-x: auto/);
-  assert.match(css, /\.markdown__table\s*\{[^}]*border-radius: var\(--radius-lg\);[^}]*overflow: hidden/);
+  assert.match(css, /\.markdown__code-block\s*\{[^}]*border-radius: var\(--radius-2xl\);[^}]*overflow: hidden/);
   assert.match(css, /\.markdown__table-content\s*\{[^}]*width: max-content;[^}]*min-width: 100%/);
   const scrollRegions = String.raw`:is\(\.markdown__code-text, \.markdown__code-scroll, \.markdown__table-scroll\)`;
   assert.match(css, new RegExp(String.raw`${scrollRegions}\s*\{[^}]*scrollbar-color: auto`));

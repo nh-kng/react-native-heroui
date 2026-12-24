@@ -11,7 +11,8 @@ export const valid: MarkdownProps = {
   onCopyError: (error, { source }) => { void error; void source; },
   children: '# source', className: 'custom', isStreaming: true,
   onLinkPress: (url) => url.startsWith('https:'), renderCodeBlock: code, renderMermaid: code, renderMath: (context, presentation) => `${math(context)}:${presentation.theme.foreground}:${presentation.className}`,
-  webProps: { allowRawHtml: true, id: 'markdown', style: { maxWidth: 500 } },
+  allowRawHtml: true,
+  webProps: { id: 'markdown', style: { maxWidth: 500 } },
   nativeProps: { testID: 'markdown', style: { padding: 8 }, accessibilityLabel: 'Article' },
 };
 export const consumers = <><Markdown {...valid} /><SubpathMarkdown>**source**</SubpathMarkdown></>;

@@ -201,6 +201,22 @@
       ]
     },
     {
+      "local": "src/primitives/native/components/markdown/lib/details.tsx",
+      "kind": "authored",
+      "sources": [],
+      "transformations": [
+        "Locally authored disclosure for HTML details elements."
+      ]
+    },
+    {
+      "local": "src/primitives/native/components/markdown/lib/html.ts",
+      "kind": "authored",
+      "sources": [],
+      "transformations": [
+        "Locally authored conversion of allowlisted HTML tokens to Markdown tokens."
+      ]
+    },
+    {
       "local": "src/primitives/native/components/markdown/lib/math.ts",
       "kind": "authored",
       "sources": [],

@@ -7,15 +7,17 @@ export const markdownStructure = {
   emphasis: { fontStyle: 'italic' as const },
   strong: { fontWeight: 'bold' as const },
   strike: { textDecorationLine: 'line-through' as const },
+  underline: { textDecorationLine: 'underline' as const },
 };
 
-/** Approximate advance of one monospace digit at the code block's 14px size, used to size the line-number gutter. */
-export const markdownCodeDigitWidth = 9;
-/** Matches the code text's 12px padding so numbers and code share the same inset. */
-export const codeGutterInset = 12;
+/** Approximate advance of one monospace digit at the code block's 13px size, used to size the line-number gutter. */
+export const markdownCodeDigitWidth = 8;
+/** Match the code text's padding so numbers and code share the same inset. */
+export const codeGutterInset = 16;
+const codeBlockInset = 14;
 export const codeStyles = {
-  gutter: { paddingVertical: codeGutterInset, paddingLeft: codeGutterInset },
-  wrappedLines: { paddingVertical: codeGutterInset },
+  gutter: { paddingVertical: codeBlockInset, paddingLeft: codeGutterInset },
+  wrappedLines: { paddingVertical: codeBlockInset },
   wrappedNumber: { paddingLeft: codeGutterInset },
   wrappedLine: { flex: 1, minWidth: 0, paddingVertical: 0 },
 };

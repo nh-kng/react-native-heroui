@@ -13,18 +13,18 @@ import type { CalloutMetadata } from '../../../../components/markdown/callout.ty
 import remarkDelimiters, { normalizeBracketMath } from './plugins/delimiters.js';
 import remarkGfm from './plugins/gfm.js';
 import remarkMath from './plugins/math.js';
-import rehypeRaw from './plugins/raw.js';
+import rehypeRaw, { rehypeLiteralTags } from './plugins/raw.js';
 import rehypeSanitize from './plugins/sanitize.js';
 import { isClosedMarkdownBlock, markdownContext, safeMarkdownUrl } from '../../../../components/markdown/markdown-policy.js';
 
-export function createMarkdownProcessor(allowRawHtml = false) {
+export function createMarkdownProcessor(allowRawHtml = true) {
   const processor = unified()
     .use(remarkParse)
     .use(remarkGfm)
     .use(remarkMath, { singleDollarTextMath: false })
     .use(remarkDelimiters)
     .use(remarkRehype, { allowDangerousHtml: true, handlers: { callout: calloutHandler } });
-  if (allowRawHtml) processor.use(rehypeRaw).use(rehypeSanitize);
+  if (allowRawHtml) processor.use(rehypeLiteralTags).use(rehypeRaw).use(rehypeSanitize);
   return processor.freeze();
 }
 

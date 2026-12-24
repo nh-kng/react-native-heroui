@@ -14,6 +14,7 @@ function margins(node: ASTNode | undefined, nested: boolean): [number, number] {
   if (!node) return [0, 0];
   if (/^heading[1-6]$/.test(node.type)) return [5, 2];
   if (node.type === 'paragraph') return [0, 3];
+  if (node.type === 'blockquote' || node.type === 'table') return [6, 6];
   if (isList(node)) {
     const spacing = nested ? 0 : isLooseList(node) ? 3 : 2;
     return [spacing, spacing];
@@ -40,6 +41,12 @@ export function nativeMarkdownSpacing(
   if (node.type === 'list_item') classes.push('markdown__list-item--native');
   if (top > 0 && previousBottom >= top) classes.push('markdown__block--trim-top');
   if (bottom > 0 && nextTop > bottom) classes.push('markdown__block--trim-bottom');
+  if (parents[0]?.type === 'blockquote' && index === 0) classes.push('markdown__block--trim-top');
+  if (
+    ['blockquote', 'callout', 'details'].includes(parents[0]?.type) &&
+    index === nodes.length - 1
+  )
+    classes.push('markdown__block--trim-bottom');
   if (
     parents[0]?.type === 'list_item' &&
     bottom > 0 &&

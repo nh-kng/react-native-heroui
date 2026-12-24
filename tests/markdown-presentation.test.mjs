@@ -273,6 +273,7 @@ const boundaryModules = {
   'separator.native.js': `export const Separator = 'Separator';`,
   'callout.native.js': `export const MarkdownCallout = 'MarkdownCallout';`,
   './copy-button.js': `export const MarkdownCopyButton = 'MarkdownCopyButton';`,
+  './details.js': `export const MarkdownDetails = 'MarkdownDetails';`,
   './image.js': `export const MarkdownImage = 'MarkdownImage';`,
   './table.js': `export const MarkdownTable = 'MarkdownTable';`,
 };

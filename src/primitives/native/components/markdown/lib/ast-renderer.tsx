@@ -4,6 +4,7 @@ import { Linking, Platform, Pressable, ScrollView, Text, View } from 'react-nati
 import type { TextStyle } from 'react-native';
 
 import { MarkdownCopyButton } from './copy-button.js';
+import { MarkdownDetails } from './details.js';
 import { MarkdownImage } from './image.js';
 import { nativeMarkdownRule } from './render-rules.js';
 import { nativeMarkdownSpacing } from './spacing.js';
@@ -14,6 +15,7 @@ import {
   markdownMonospace,
   markdownStructure,
 } from './styles.js';
+import { markdownCellText } from './table-layout.js';
 import { MarkdownTable } from './table.js';
 import { MarkdownCallout } from '../../../../../components/markdown/callout.native.js';
 import {
@@ -64,6 +66,12 @@ export function CodeBlock({
 
 /** Inline views sit above the text baseline; this lines the code up with the text. */
 const inlineCodeShift = [{ translateY: Platform.OS === 'android' ? 5 : 3 }];
+
+/** React Native has no sub or superscript baseline, so inline views are moved from the text baseline. */
+const scriptShift = {
+  sub: [{ translateY: Platform.OS === 'android' ? 8 : 6 }],
+  sup: [{ translateY: Platform.OS === 'android' ? -3 : -5 }],
+};
 
 const hiddenFromAccessibility = {
   accessibilityElementsHidden: true,
@@ -175,6 +183,8 @@ export function renderMarkdownNative(
           ? markdownStructure.emphasis
           : node.type === 's'
             ? markdownStructure.strike
+            : node.type === 'u'
+              ? markdownStructure.underline
             : {}),
     };
     const children = (inside = false) =>
@@ -189,6 +199,33 @@ export function renderMarkdownNative(
       );
     if (node.type === 'callout' && node.callout)
       return <MarkdownCallout key={node.key} {...node.callout} classNames={options.classNames}>{node.children.length ? children() : null}</MarkdownCallout>;
+    if (node.type === 'details') {
+      const summary = node.children.find((child) => child.type === 'summary');
+      return (
+        <MarkdownDetails
+          key={node.key}
+          defaultOpen={node.attributes.open === 'true'}
+          summary={
+            summary ? (
+              render(summary, [node, ...parents], false, textStyle)
+            ) : (
+              <Typography.Paragraph className="markdown__summary">Details</Typography.Paragraph>
+            )
+          }>
+          {node.children.map((child, index) =>
+            child === summary
+              ? null
+              : render(
+                  child,
+                  [node, ...parents],
+                  false,
+                  textStyle,
+                  nativeMarkdownSpacing(node.children, index, [node, ...parents])
+                )
+          )}
+        </MarkdownDetails>
+      );
+    }
     if (node.type === 'image')
       return (
         <MarkdownImage
@@ -281,11 +318,7 @@ export function renderMarkdownNative(
           {task === undefined ? (
             <Typography.Paragraph
               nativeProps={{ style: { includeFontPadding: false, flexShrink: 0 } }}
-              className={markdownClass(
-                'listMarker',
-                options.classNames,
-                list?.type === 'ordered_list' ? undefined : 'markdown__list-marker--bullet'
-              )}>
+              className={slot('listMarker')}>
               {marker}
             </Typography.Paragraph>
           ) : (
@@ -322,12 +355,17 @@ export function renderMarkdownNative(
       );
     }
     if (node.type === 'paragraph' && node.children.every((child) => !child.block)) {
+      const quote = parents[0]?.type === 'blockquote' ? parents[0] : undefined;
+      const quoted = quote?.children.filter((child) => child.type === 'paragraph') ?? [];
       return (
         <Typography.Paragraph
           key={node.key}
           className={nodeSlot('paragraph')}
+          weight={quote ? 'medium' : undefined}
           nativeProps={{ style: textStyle }}>
+          {quoted[0] === node && '\u201C'}
           {children(true)}
+          {quoted.at(-1) === node && '\u201D'}
         </Typography.Paragraph>
       );
     }
@@ -359,25 +397,36 @@ export function renderMarkdownNative(
         ) : (
           <Typography.Paragraph
             key={node.key}
-            className="markdown__body"
+            className={
+              parents.some((parent) => parent.type === 'summary')
+                ? 'markdown__summary'
+                : 'markdown__body'
+            }
             nativeProps={{ style: textStyle }}
-            weight={parents.some((parent) => parent.type === 'th') ? 'semibold' : undefined}>
+            weight={parents.some((parent) => parent.type === 'th') ? 'medium' : undefined}>
             {content}
           </Typography.Paragraph>
         );
       }
-      const inline = node.type === 'code_inline' ? (
+      const boxClass =
+        node.type === 'code_inline'
+          ? slot('inlineCode')
+          : node.type === 'kbd'
+            ? 'markdown__kbd'
+            : undefined;
+      const boxText = node.type === 'kbd' ? markdownCellText(node) : node.content;
+      const inline = boxClass ? (
         <Fragment key={node.key}>
           {Platform.OS === 'ios' && node.index === 0 && '\u200B'}
           <View
             collapsable={false}
-            className={slot('inlineCode')}
+            className={boxClass}
             style={{ maxWidth: '100%', overflow: 'hidden', transform: inlineCodeShift }}>
             <Typography.Code
-              className={slot('inlineCode')}
+              className={boxClass}
               nativeProps={{
                 selectable: true,
-                accessibilityLabel: node.content,
+                accessibilityLabel: boxText,
                 style: {
                   ...textStyle,
                   backgroundColor: 'transparent',
@@ -386,15 +435,30 @@ export function renderMarkdownNative(
                   paddingVertical: 0,
                 },
               }}>
-              {content}
+              {boxText}
             </Typography.Code>
+          </View>
+        </Fragment>
+      ) : node.type === 'sub' || node.type === 'sup' ? (
+        <Fragment key={node.key}>
+          {Platform.OS === 'ios' && node.index === 0 && '\u200B'}
+          <View collapsable={false} style={{ transform: scriptShift[node.type] }}>
+            <Text selectable className="markdown__script" style={textStyle}>
+              {content}
+            </Text>
           </View>
         </Fragment>
       ) : (
         <Text
           key={node.key}
           selectable
-          className={node.type === 'link' ? slot('link') : undefined}
+          className={
+            node.type === 'link'
+              ? slot('link')
+              : node.type === 'mark' || node.type === 'small'
+                ? `markdown__${node.type}`
+                : undefined
+          }
           style={textStyle}
           accessibilityRole={node.type === 'link' ? 'link' : undefined}
           onPress={node.type === 'link' ? () => openLink(node.attributes.href ?? '') : undefined}>
@@ -424,7 +488,7 @@ export function renderMarkdownNative(
     if (nativeMarkdownRule(node.type) === 'unknown') return null;
     const className =
       node.type === 'blockquote'
-        ? slot('quote')
+        ? nodeSlot('quote')
         : node.type.endsWith('_list')
           ? nodeSlot('list')
           : node.type === 'paragraph'
@@ -434,6 +498,7 @@ export function renderMarkdownNative(
               : undefined;
     return (
       <View key={node.key} className={className} accessibilityRole={heading ? 'header' : undefined}>
+        {node.type === 'blockquote' && <View className={slot('quoteBar')} />}
         {children()}
       </View>
     );

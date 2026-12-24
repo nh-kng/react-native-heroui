@@ -29,7 +29,8 @@ export const valid: MarkdownProps = {
   renderMermaid: code,
   renderMath: (context, presentation) =>
     `${math(context)}:${presentation.theme.foreground}:${presentation.className}`,
-  webProps: { allowRawHtml: true, id: 'markdown', style: { maxWidth: 500 } },
+  allowRawHtml: true,
+  webProps: { id: 'markdown', style: { maxWidth: 500 } },
   nativeProps: { testID: 'markdown', style: { padding: 8 }, accessibilityLabel: 'Article' },
 };
 export const consumers = (

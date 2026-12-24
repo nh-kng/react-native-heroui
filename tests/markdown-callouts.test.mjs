@@ -162,6 +162,7 @@ const boundaries = {
   'typography.native.js': `export const Typography = { Heading: 'Typography.Heading', Paragraph: 'Typography.Paragraph', Code: 'Typography.Code' };`,
   'separator.native.js': `export const Separator = 'Separator';`,
   './copy-button.js': `export const MarkdownCopyButton = 'MarkdownCopyButton';`,
+  './details.js': `export const MarkdownDetails = 'MarkdownDetails';`,
   './image.js': `export const MarkdownImage = 'MarkdownImage';`,
   './table.js': `export const MarkdownTable = 'MarkdownTable';`,
 };

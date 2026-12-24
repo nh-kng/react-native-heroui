@@ -29,6 +29,7 @@ export type MarkdownSlot =
   | 'copyButton'
   | 'link'
   | 'quote'
+  | 'quoteBar'
   | 'callout'
   | 'calloutHeader'
   | 'calloutIcon'
@@ -71,7 +72,7 @@ export interface MarkdownCodeBlockPresentation extends MarkdownPresentation {
 export type MarkdownWebProps = Omit<
   HTMLAttributes<HTMLDivElement>,
   'children' | 'className' | 'dangerouslySetInnerHTML' | 'ref'
-> & { allowRawHtml?: boolean };
+>;
 
 export type MarkdownNativeProps = Omit<ViewProps, 'children' | 'className' | 'ref'>;
 
@@ -80,6 +81,8 @@ export interface MarkdownProps {
   className?: string;
   classNames?: MarkdownClassNames;
   isStreaming?: boolean;
+  /** Renders a sanitized set of HTML tags. Set to false to show tags as text. Defaults to true. */
+  allowRawHtml?: boolean;
   onLinkPress?: (url: string) => boolean | void;
   showLineNumbers?: boolean;
   wrapCodeLines?: boolean;

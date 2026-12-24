@@ -17540,6 +17540,14 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
           "platforms": "both"
         },
         {
+          "name": "allowRawHtml",
+          "type": "boolean",
+          "default": "",
+          "description": "Renders a sanitized set of HTML tags. Set to false to show tags as text. Defaults to true.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
           "name": "onLinkPress",
           "type": "((url: string) => boolean | void)",
           "default": "",

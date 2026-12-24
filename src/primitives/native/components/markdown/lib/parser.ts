@@ -4,6 +4,7 @@ import type { CalloutMetadata } from '../../../../../components/markdown/callout
 import { maskCalloutMarkers, transformCalloutParagraph } from '../../../../../components/markdown/markdown-callouts.js';
 import { isClosedMarkdownBlock, isNativeMarkdownUrl, markdownRevision, safeMarkdownUrl } from '../../../../../components/markdown/markdown-policy.js';
 import type { ASTNode, MarkdownToken } from '../markdown.types.js';
+import { expandHtmlTokens } from './html.js';
 import { mathPlugin } from './math.js';
 import { nativeMarkdownTextRules } from './render-rules.js';
 import { taskPlugin } from './tasks.js';
@@ -12,12 +13,19 @@ import getTokenTypeByToken from './util/getTokenTypeByToken.js';
 import groupTextTokens from './util/groupTextTokens.js';
 import omitListItemParagraph from './util/omitListItemParagraph.js';
 
-export function createNativeMarkdownParser() {
-  const parser = new MarkdownIt({ html: false, typographer: false, linkify: false });
+export function createNativeMarkdownParser(allowRawHtml = true) {
+  const parser = new MarkdownIt({ html: allowRawHtml, typographer: false, linkify: false });
   parser.validateLink = (url) => safeMarkdownUrl(url) !== '';
   parser.use(mathPlugin);
   parser.use(taskPlugin);
   return parser;
+}
+
+const { unescapeAll } = new MarkdownIt().utils;
+
+/** Decodes HTML entities; doubling backslashes keeps them out of Markdown escape handling. */
+function decodeEntities(text: string): string {
+  return unescapeAll(text.replace(/\\/g, '\\\\'));
 }
 
 export function tokensToAST(tokens: MarkdownToken[] | null, callouts = new WeakMap<MarkdownToken, CalloutMetadata>()): ASTNode[] {
@@ -112,7 +120,9 @@ export function parseMarkdownNative(source: string, isStreaming = false, parser 
   for (const token of parsed) {
     if (token.type === 'paragraph_open' && token.hidden) token.attrSet('data-tight', 'true');
   }
-  const tokens = omitListItemParagraph(groupTextTokens(cleanupTokens(parsed)));
+  const tokens = omitListItemParagraph(groupTextTokens(cleanupTokens(
+    parser.options.html ? expandHtmlTokens(parsed, decodeEntities) : parsed
+  )));
   const tree = tokensToAST(tokens, callouts);
   function identify(nodes: ASTNode[], path: string) {
     const counts = new Map<string, number>();

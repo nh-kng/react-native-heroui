@@ -21,6 +21,7 @@ The root import also exports `Markdown` and its types. Follow the normal [styles
 | `children: string` | Required source; replace the string as content arrives. |
 | `className?: string` | Container class only. |
 | `classNames?: MarkdownClassNames` | Typed classes for owned element slots. |
+| `allowRawHtml?: boolean` | Defaults to `true`, which renders a sanitized set of HTML tags; `false` shows tags as text. |
 | `isStreaming?: boolean` | Defaults to `false`; unfinished fences/display math remain readable without invoking expensive replacement hooks. |
 | `onLinkPress?: (url: string) => boolean \| void` | Runs after URL validation; returning `false` cancels default navigation on either platform. |
 | `showLineNumbers?: boolean` | Defaults to `true`; shows a line-number gutter in default code blocks. |
@@ -30,22 +31,22 @@ The root import also exports `Markdown` and its types. Follow the normal [styles
 | `onCopySuccess?` | Receives the context after the clipboard service completes. |
 | `onCopyError?` | Receives `(error: unknown, context)` when copying fails. |
 | `renderCodeBlock?`, `renderMath?`, `renderMermaid?` | Synchronous replacement hooks receiving `(context, presentation)`. |
-| `webProps?` | Typed `div` attributes/styles plus `allowRawHtml?: boolean`, default `false`. |
+| `webProps?` | Typed `div` attributes/styles. |
 | `nativeProps?` | Typed React Native `View` attributes/styles. |
 
 Platform props are ignored on the inactive platform. Children, root class names, refs, renderer maps, parser instances, plugins, and unsanitized HTML replacement are excluded from escape hatches. No component ref or size/tone variants are exposed.
 
 ### Customization and precedence
 
-`MarkdownSlot` contains `root`, `heading`, `paragraph`, `inlineCode`, `codeBlock`, `codeText`, `codeLineNumber`, `copyButton`, `link`, `quote`, `list`, `listItem`, `listMarker`, `taskMarker`, `table`, `tableRow`, `tableHeader`, `tableCell`, `image`, `separator`, `math`, and `mermaid`. `classNames` is a partial map from these names to strings. Defaults use existing foreground, muted, surface, border, accent, link, radius, and typography tokens. There is no second Markdown palette.
+`MarkdownSlot` contains `root`, `heading`, `paragraph`, `inlineCode`, `codeBlock`, `codeText`, `codeLineNumber`, `copyButton`, `link`, `quote`, `quoteBar`, `list`, `listItem`, `listMarker`, `taskMarker`, `table`, `tableRow`, `tableHeader`, `tableCell`, `image`, `separator`, `math`, and `mermaid`. `classNames` is a partial map from these names to strings. Defaults use existing foreground, muted, surface, border, accent, link, radius, and typography tokens. There is no second Markdown palette.
 
 Package slot classes precede explicit slot classes, merged with the package's Tailwind class convention. Root `className` follows `classNames.root`; platform root styles override root styling. Root overrides do not recursively restyle all child slots. Custom renderer output owns its internal presentation; use the supplied presentation class intentionally. Table header and cell slots style cell containers; native text weight is supplied by Typography. Inline slots must preserve text flow.
 
-Blockquotes, callouts, and tables use the same large radius token (`--radius-lg`) as code blocks on web and native. Override `classNames.quote`, `classNames.callout`, or `classNames.table` to customize their corners.
+Lists, blockquotes, tables, and code blocks follow the HeroUI documentation pages. Blockquotes have a 4px bar with rounded ends, styled by the `quoteBar` slot, medium-weight text, and quotation marks, with no background. Code blocks use a borderless soft fill with the `--radius-2xl` radius. Tables have horizontal rules only, with medium headers and regular cells. Callouts keep their semantic background and title color, have no border, and align their body with the title. Override the matching `classNames` slot to customize each one.
 
 ```tsx
 <Markdown
-  classNames={{ heading: 'text-accent', quote: 'bg-accent-soft border-accent' }}
+  classNames={{ heading: 'text-accent', quote: 'rounded-lg bg-accent-soft py-2 pe-3', quoteBar: 'bg-accent' }}
   onLinkPress={(url) => !url.startsWith('https://blocked.example/')}
   webProps={{ id: 'article' }}
   nativeProps={{ testID: 'article', style: { padding: 8 } }}
@@ -94,27 +95,27 @@ Return `undefined` for the package fallback or `null` to omit output. Mermaid fi
 | Nested lists, ordered starts, tight/loose spacing | Semantic lists with owned visual markers | Separate markers and content containers |
 | Task lists | Disabled GFM checkboxes | Read-only checked/unchecked markers with accessibility state |
 | Footnotes and bare-URL autolinking | GFM | No footnote semantics; bare URLs remain text; explicit links/autolinks work |
-| Tables | Semantic table in a scrolling, rounded container | Measured columns, distinguished header, horizontal scrolling |
+| Tables | Semantic table in a scrolling container | Measured columns, distinguished header, horizontal scrolling |
 | Images | HTTP(S)/relative references, intrinsic dimensions, lazy loading and alt fallback | HTTP(S), bounded width, intrinsic aspect ratio, loading label and alt fallback |
 | Inline/fenced/indented code | Owned monospace presentation and optional Copy | Same presentation; copying uses the optional `expo-clipboard` peer or a host callback |
 | Math | Double-dollar syntax, `\(...\)` inline, standalone `\[...\]` display | Same syntax; display delimiters may occupy their own lines |
 | Mermaid | Fenced source or configured hook | Fenced source or configured hook |
-| Raw HTML | Literal by default; sanitized opt-in | Literal; no HTML interpretation |
+| HTML tags | Sanitized elements | Common tags mapped to native Markdown elements |
 | Streaming | String updates, structural IDs, completion metadata | Structural keys and separate measurement invalidation |
 
 Single-dollar math remains disabled so currency stays literal. Escaped delimiters and content inside inline/fenced code stay literal. Inline parenthesis math does not cross lines. Unclosed custom expressions remain readable; web may retain their literal delimiters until parsing completes. Math parsing does not imply typesetting. KaTeX and Mermaid engines remain consumer-supplied.
 
 On web, put `presentation.className` on the element wrapping MathML returned from `renderMath` to get the package's math styling. It uses an installed math font (STIX Two Math, Cambria Math, Latin Modern Math, or Noto Sans Math), because browsers can only enlarge display operators and stretch brackets with a font that has math layout data. macOS and Windows normally include one; on systems without any, such as some Linux and Android devices, operators and brackets stay text-sized unless the app loads a math font. Display MathML is 1.21 times the surrounding text size, and the table-cell and fraction padding that Tailwind's reset removes is restored so matrix cells and neighboring fractions stay separated.
 
-Native headings, paragraphs, list markers, and inline code use the package Typography components. Lists on both platforms have no extra gaps between items or around nested lists; separate paragraphs within one item retain paragraph spacing. Native avoids adding adjacent paragraph, heading, and list margins together. Android font padding is disabled inside Markdown so markers and text use the typography line heights. Native inline code uses a rounded, clipped inline container with real horizontal padding; its text remains selectable and its accessibility label retains the original code. Each code span is an inline attachment that can move to the next line as a unit, and its text is selected separately from surrounding paragraph text. Code-block copy buttons still copy exact source.
+Native headings, paragraphs, list markers, and inline code use the package Typography components. Lists on both platforms have an 8px gap between items; separate paragraphs within one item retain paragraph spacing. Native avoids adding adjacent paragraph, heading, and list margins together. Android font padding is disabled inside Markdown so markers and text use the typography line heights. Native inline code uses a rounded, clipped inline container with real horizontal padding; its text remains selectable and its accessibility label retains the original code. Each code span is an inline attachment that can move to the next line as a unit, and its text is selected separately from surrounding paragraph text. Code-block copy buttons still copy exact source.
 
 Display math has no background or rounded corners by default. Its spacing and horizontal overflow behavior remain unchanged, including custom renderers that apply `presentation.className`.
 
-Unordered lists use enlarged foreground bullets at every nesting level. Read-only task markers use HeroUI field backgrounds, rounded corners, and field shadows, with an accent fill and contrasting checkmark for completed tasks. Their checked state comes from the Markdown source; they do not toggle on press.
+Bullets, numbers, and checkboxes start at the paragraph edge and share one 24px indent, so item text lines up across list types and nested markers line up with their parent item's text. Bullets and numbers use body size and the muted color. Longer numbers grow outward on web and widen their item's indent on native. Read-only task markers use HeroUI field backgrounds, rounded corners, and field shadows, with an accent fill and contrasting checkmark for completed tasks. Their checked state comes from the Markdown source; they do not toggle on press.
 
 ### Table scrolling
 
-Tables scroll horizontally within the available width on web and native. The `table` slot styles the outer container, which owns the border, large radius, and clipping, so the corners stay in place while the content scrolls. The last row has no bottom border of its own.
+Tables scroll horizontally within the available width on web and native. The `table` slot styles the outer container. Every row, including the last, has a bottom rule, and the first and last columns sit flush with the surrounding text.
 
 On web, tables and code blocks share one thin scrollbar in the muted color. It appears while the pointer is over the block or the scrolling region has keyboard focus, stays visible on devices without hover, and reserves its space so content does not shift. Chromium and Safari draw a package-styled bar, so it appears even when the operating system hides scrollbars until scrolling. Browsers without `::-webkit-scrollbar` support, such as Firefox, color their standard scrollbar instead and follow the operating system's visibility setting. The table region is focusable, and scrolling uses the browser's own wheel, trackpad, touch, and arrow-key behavior, including right-to-left direction. On native, tables and code blocks use the platform's horizontal scroll indicator.
 
@@ -126,7 +127,11 @@ Native columns measure text-source previews without mounting duplicate custom en
 
 Links allow HTTP(S), mailto, and relative references. Images allow HTTP(S), with relative images supported only on web. Data, file, JavaScript, control-character, and backslash URL forms are rejected. Native calls the callback for valid relative links but delegates only absolute supported URLs to `Linking.openURL`; the host can handle relative navigation and return `false`. Native navigation failures are contained. Web retains normal browser navigation and modifier-key behavior.
 
-`webProps.allowRawHtml` opts into raw parsing followed by the fixed sanitizer schema. Script/event/style attributes and unsafe URLs are removed; only required language/math and standard GFM classes survive. IDs are prefixed against DOM clobbering; fragment links and footnote associations follow the sanitized targets. Consumers cannot replace this pipeline or inject `dangerouslySetInnerHTML`.
+HTML tags render by default on both platforms. Set `allowRawHtml={false}` to show them as text. Tags outside the supported set, such as `<T>` in prose, always stay visible as text, and `script` and `style` content inside a supported block is removed.
+
+Native maps these tags to its Markdown elements: `a`, `b`, `blockquote`, `br`, `cite`, `code`, `del`, `details`, `em`, `h1` to `h6`, `hr`, `i`, `img`, `ins`, `kbd`, `li`, `mark`, `ol`, `p`, `pre`, `s`, `samp`, `small`, `strike`, `strong`, `sub`, `summary`, `sup`, `table` and its parts, `tt`, `u`, `ul`, and `var`. Other supported containers, such as `div` and `figure`, only separate their content. Native reads `href`, `src`, `alt`, `start`, `open`, and table-cell `align`, and ignores other attributes, column spans, and row spans. `details` is a pressable disclosure on native.
+
+On web, raw parsing is followed by the fixed sanitizer schema. Script/event/style attributes and unsafe URLs are removed; only required language/math and standard GFM classes survive. IDs are prefixed against DOM clobbering; fragment links and footnote associations follow the sanitized targets. Consumers cannot replace this pipeline or inject `dangerouslySetInnerHTML`.
 
 ## Streaming and verification limits
 
@@ -143,7 +148,7 @@ Static builds, typing, parser/rule contracts, clipboard service boundaries, URL/
 3. Return `false` from `onLinkPress` when the host handles or rejects navigation. Cancellation now works on web as well as native.
 4. Install the optional `expo-clipboard` peer for native copying, supply `onCopyCode` to use a host clipboard service, or set `showCopyButton={false}`. Move toast/notice behavior into success/error callbacks.
 5. Supply existing Math/Mermaid engines through typed hooks, adapt presentation colors for each engine, and keep inline output text-safe. Remove engine and app service imports from the core renderer.
-6. Explicitly enable sanitized web raw HTML only where needed. The reference application's raw HTML default and arbitrary styling are not retained.
+6. Sanitized HTML is on by default; pass `allowRawHtml={false}` where tags must stay literal. The reference application's arbitrary HTML styling is not retained.
 7. Review the documented native footnote/autolink limitations and custom math syntax; single-dollar math remains literal.
 8. Run host runtime accessibility, clipboard, table/image layout, RTL, and streaming checks separately before claiming application parity.
 
