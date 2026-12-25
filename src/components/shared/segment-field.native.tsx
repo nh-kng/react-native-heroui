@@ -20,6 +20,7 @@ import {
   type SegmentType,
 } from './date-segments.js';
 import { fieldClasses } from './field-classes.js';
+import type { FieldVariant } from './field-variant.js';
 import { wrapNativeText } from './native-parts.js';
 import type { ViewOptions } from './platform-options.js';
 import { useControllableValue } from './use-controllable-value.js';
@@ -29,10 +30,13 @@ import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { HeroTextInput } from '../../primitives/native/helpers/internal/components/hero-text-input.js';
 import { HeroText } from '../../primitives/native/helpers/internal/components/hero-text.js';
 import { FormFieldProvider } from '../../primitives/native/helpers/internal/contexts/index.js';
-import type { TextInputRef as RNTextInputRef, ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
+import type {
+  TextInputRef as RNTextInputRef,
+  ViewRef as RNViewRef,
+} from '../../primitives/native/helpers/internal/types/index.js';
 
 interface FieldStyle {
-  variant: 'primary' | 'secondary';
+  variant: FieldVariant;
   isDisabled: boolean;
   isInvalid: boolean;
 }
@@ -61,7 +65,7 @@ interface SegmentProviderProps extends Omit<SegmentInputState, 'value'> {
   maxValue?: FieldValue;
   isRequired?: boolean;
   fullWidth?: boolean;
-  variant?: 'primary' | 'secondary';
+  variant?: FieldVariant;
   nativeProps?: ViewOptions<'accessibilityLabel' | 'aria-label'>;
   forwardedRef: React.Ref<RNViewRef>;
 }

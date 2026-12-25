@@ -42,6 +42,8 @@ const input = tv({
       primary:
         'input__input--variant-primary ios:shadow-field android:[elevation:1]',
       secondary: 'input__input--variant-secondary',
+      ghost:
+        'input__input--variant-ghost ios:focus:outline-transparent android:focus:border-transparent',
     },
     isInvalid: {
       true: 'ios:outline-danger ios:focus:outline-danger android:border-danger android:focus:border-danger',

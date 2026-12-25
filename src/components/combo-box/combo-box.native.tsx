@@ -23,13 +23,17 @@ import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { HeroTextInput } from '../../primitives/native/helpers/internal/components/hero-text-input.js';
 import { HeroText } from '../../primitives/native/helpers/internal/components/hero-text.js';
 import { FormFieldProvider } from '../../primitives/native/helpers/internal/contexts/index.js';
-import type { TextInputRef as RNTextInputRef, ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
+import type {
+  TextInputRef as RNTextInputRef,
+  ViewRef as RNViewRef,
+} from '../../primitives/native/helpers/internal/types/index.js';
 import { ListBox } from '../list-box/list-box.native.js';
 import { assignRef } from '../shared/assign-ref.js';
 import { Chevron } from '../shared/chevron.native.js';
 import { choiceLabels, useChoiceSelection, type ChoiceOption } from '../shared/choice-selection.js';
 import { defaultItems } from '../shared/default-items.js';
 import { fieldClasses } from '../shared/field-classes.js';
+import type { FieldVariant } from '../shared/field-variant.js';
 import { containsText } from '../shared/filter-options.js';
 import { ListPanel } from '../shared/list-panel.native.js';
 import { toggleSelection } from '../shared/selection-state.js';
@@ -57,7 +61,7 @@ interface ComboBoxState {
   isDisabled: boolean;
   isInvalid: boolean;
   isReadOnly: boolean;
-  variant: 'primary' | 'secondary';
+  variant: FieldVariant;
   accessibilityLabel?: string;
   attachInput: (node: RNTextInputRef | null) => void;
   anchor: AnimatedRef<RNViewRef>;

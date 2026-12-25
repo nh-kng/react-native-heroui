@@ -58,7 +58,7 @@ test('the compiled stylesheet overrides the React blue accent with YourAI purple
   assert.ok(focus.length >= 1);
   assert.ok(focus.every((value) => value === 'var(--accent)'));
   const links = [...css.matchAll(/--link:\s*([^;}]+)/g)].map((match) => match[1]);
-  assert.deepEqual(links.slice(-2), ['var(--accent)', 'var(--accent)']);
+  assert.deepEqual(links.slice(-2), ['var(--accent)', 'var(--accent-soft-foreground)']);
 });
 
 test('information recolors every component that has a color variant on web', () => {
@@ -77,6 +77,21 @@ test('information recolors every component that has a color variant on web', () 
     const accent = css.lastIndexOf(`.${block}--accent`);
     assert.ok(css.lastIndexOf(`.${block}--information`) > accent, `${block} follows the accent rule`);
   }
+});
+
+test('selected text in the focused field uses the soft accent on web', () => {
+  const rules = [...css.matchAll(/([^{}]*)::selection\s*\{([^{}]*)\}/g)].filter(([, selector, body]) => selector.includes(':focus') && body.includes('--accent-soft'));
+  for (const field of ['input', 'textarea', 'input-group__input', 'search-field__input', 'number-field__input', 'color-input-group__input'])
+    assert.ok(rules.some(([, selector]) => new RegExp(`\\.${field}(?![\\w-])`).test(selector)), field);
+});
+
+test('ghost fields clear every upstream field box on web', () => {
+  const start = css.indexOf('.field--ghost');
+  assert.ok(start > css.lastIndexOf('.textarea--secondary'), 'ghost follows the upstream variants');
+  const rules = css.slice(start);
+  for (const shell of ['input', 'textarea', 'input-group', 'date-input-group', 'color-input-group', 'search-field__group', 'number-field__group', 'autocomplete__trigger'])
+    assert.match(rules, new RegExp(`\\.${shell}\\b`), shell);
+  assert.match(rules, /--field-background: (?:transparent|#0000)/);
 });
 
 test('web variant generators retain the pinned React classes and utilities', () => {
@@ -266,6 +281,14 @@ test('segmented controls compile a shared track, decorative sliding pill, focus,
   assert.match(css, /\.segmented-control__indicator\[data-animate\]\s*\{[^}]*transition: transform/);
   assert.match(css, /\.segmented-control__item\[data-focus-visible\]/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.segmented-control__indicator\[data-animate\]\s*\{\s*transition: none/);
+});
+
+test('segmented control items match the Button heights', () => {
+  assert.match(css, /\.segmented-control__list\s*\{[^}]*padding: calc\(var\(--spacing\) \* 1\)|\.segmented-control__list\s*\{[^}]*padding: var\(--spacing\)/);
+  for (const [size, base, wide] of [['sm', 9, 8], ['md', 10, 9], ['lg', 11, 10]]) {
+    const heights = [...css.matchAll(new RegExp(`\\.segmented-control--${size} \\.segmented-control__item\\s*\\{[^}]*?height: calc\\(var\\(--spacing\\) \\* (\\d+)\\)`, 'g'))];
+    assert.deepEqual(heights.map((match) => Number(match[1])), [base, wide], size);
+  }
 });
 
 test('web embeds Mulish as the default font and keeps weight utilities as weights', () => {

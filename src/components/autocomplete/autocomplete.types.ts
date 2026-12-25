@@ -2,6 +2,7 @@ import type { ComponentProps, ReactNode } from 'react';
 
 import type * as W from '../../primitives/web/components/autocomplete/index.js';
 import type { ChoiceOption, ChoiceSelection } from '../shared/choice-selection.js';
+import type { FieldVariant } from '../shared/field-variant.js';
 import type {
   PlatformOptions,
   PressableOptions,
@@ -54,7 +55,7 @@ interface AutocompleteBaseProps {
   isInvalid?: boolean;
   isRequired?: boolean;
   fullWidth?: boolean;
-  variant?: 'primary' | 'secondary';
+  variant?: FieldVariant;
   accessibilityLabel?: string;
   webProps?: PlatformOptions<ComponentProps<typeof W.Autocomplete>, OwnedProps>;
   nativeProps?: ViewOptions<'accessibilityLabel' | 'aria-label'>;

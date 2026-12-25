@@ -30,6 +30,7 @@
   :host(.default),
   :host([data-theme="light"]),
   :host([data-theme="default"]) {
+    --muted: oklch(0.525 0.0138 285.94);
     --accent: oklch(0.5405 0.2571 281.34);
     --accent-foreground: var(--white);
     --accent-hover: oklch(0.4913 0.2474 280.12);
@@ -48,10 +49,11 @@
   [data-theme="dark"],
   :host(.dark),
   :host([data-theme="dark"]) {
+    --muted: oklch(70.5% 0.015 286.067);
     --accent: oklch(0.5405 0.2571 281.34);
     --accent-foreground: var(--white);
     --accent-hover: oklch(0.4913 0.2474 280.12);
-    --link: var(--accent);
+    --link: var(--accent-soft-foreground);
     --accent-soft: color-mix(in oklab, var(--accent) 12%, transparent);
     --accent-soft-hover: color-mix(in oklab, var(--accent) 16%, transparent);
     --accent-soft-foreground: color-mix(in oklab, var(--accent) 73%, var(--foreground) 27%);
@@ -355,6 +357,43 @@
   .markdown__table-cell { text-align: start; vertical-align: top; }
   img.markdown__image { height: auto; }
   .markdown__copy-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+@layer components {
+  /* Selected text in the focused field, instead of the browser's default blue. `:focus` stops matching
+     in an inactive window, which leaves the browser's grey there. */
+  :is(.input, .textarea, .input-group__input, .search-field__input, .number-field__input, .color-input-group__input):focus::selection {
+    background-color: var(--accent-soft);
+    color: var(--accent-soft-foreground);
+  }
+  :is(.input, .textarea, .input-group__input, .search-field__input, .number-field__input, .color-input-group__input):focus:is([data-invalid="true"], [aria-invalid="true"])::selection {
+    background-color: var(--danger-soft);
+    color: var(--danger-soft-foreground);
+  }
+}
+
+@layer components {
+  /* Ghost fields: text only, for composing inside a container that draws the box. */
+  .field--ghost:is(.input, .textarea, .input-group, .date-input-group, .color-input-group),
+  .field--ghost :is(.search-field__group, .number-field__group, .autocomplete__trigger),
+  .combo-box.field--ghost .input {
+    --color-field: transparent;
+    --color-field-hover: transparent;
+    --field-background: transparent;
+    --field-hover: transparent;
+    --field-focus: transparent;
+    --field-border: transparent;
+    --field-border-hover: transparent;
+    --field-border-focus: transparent;
+    --field-shadow: 0 0 #0000;
+  }
+  /* The caret or active segment shows focus; Autocomplete's trigger has neither and keeps its ring.
+     The unused id only raises specificity above the upstream focus rules. */
+  .field--ghost:is(.input, .textarea, .input-group, .date-input-group, .color-input-group):not([data-invalid="true"], [aria-invalid="true"], #field--ghost),
+  .field--ghost :is(.search-field__group, .number-field__group):not([data-invalid="true"], #field--ghost),
+  .combo-box.field--ghost .input:not([data-invalid="true"], [aria-invalid="true"], #field--ghost) {
+    --tw-ring-shadow: 0 0 #0000;
+  }
 }
 
 /* Utilities outrank the component layer, where Button and others size every svg they contain. */

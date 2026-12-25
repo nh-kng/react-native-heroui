@@ -14,6 +14,7 @@ const TextAreaRoot = forwardRef<TextAreaRootRef, TextAreaProps>(function TextAre
     placeholder,
     isDisabled,
     isInvalid,
+    variant,
     webProps,
     nativeProps,
   },
@@ -31,6 +32,7 @@ const TextAreaRoot = forwardRef<TextAreaRootRef, TextAreaProps>(function TextAre
       placeholder={placeholder}
       isDisabled={isDisabled}
       isInvalid={isInvalid}
+      variant={variant}
     />
   );
 });

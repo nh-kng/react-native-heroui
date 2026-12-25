@@ -13,10 +13,14 @@ import { useThemeColor } from '../../primitives/native/helpers/external/hooks/us
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { HeroTextInput } from '../../primitives/native/helpers/internal/components/hero-text-input.js';
 import { FormFieldProvider } from '../../primitives/native/helpers/internal/contexts/index.js';
-import type { TextInputRef as RNTextInputRef, ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
+import type {
+  TextInputRef as RNTextInputRef,
+  ViewRef as RNViewRef,
+} from '../../primitives/native/helpers/internal/types/index.js';
 import { ColorContext } from '../shared/color-context.js';
 import { channelSpace, parseColor, type HsbaColor } from '../shared/color.js';
 import { fieldClasses } from '../shared/field-classes.js';
+import type { FieldVariant } from '../shared/field-variant.js';
 import { wrapNativeText } from '../shared/native-parts.js';
 import { useControllableValue } from '../shared/use-controllable-value.js';
 
@@ -33,7 +37,7 @@ interface FieldState {
   isDisabled: boolean;
   isInvalid: boolean;
   isReadOnly: boolean;
-  variant: 'primary' | 'secondary';
+  variant: FieldVariant;
   accessibilityLabel?: string;
   edit: (text: string) => void;
   commit: () => void;

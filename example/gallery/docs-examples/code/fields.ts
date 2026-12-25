@@ -239,8 +239,7 @@ function VariantTextArea({ variant }: { variant: 'primary' | 'secondary' }) {
         onChangeText={setValue}
         placeholder="Share a quick project update..."
         className="min-h-24"
-        webProps={{ variant }}
-        nativeProps={{ variant }}
+        variant={variant}
       />
     </TextField>
   );
@@ -269,8 +268,7 @@ export function OnSurface() {
           onChangeText={setValue}
           placeholder="Share a quick project update..."
           className="min-h-24"
-          webProps={{ variant: 'secondary' }}
-          nativeProps={{ variant: 'secondary' }}
+          variant="secondary"
         />
       </TextField>
     </Surface>
@@ -694,12 +692,11 @@ function VariantGroup({ variant }: { variant: 'primary' | 'secondary' }) {
   return (
     <TextField>
       <Label>Amount</Label>
-      <InputGroup webProps={{ variant }} className="w-full">
+      <InputGroup variant={variant} className="w-full">
         <InputGroup.Input
           value={value}
           onChangeText={setValue}
           placeholder="Enter a value"
-          nativeProps={{ variant }}
         />
       </InputGroup>
     </TextField>
@@ -724,12 +721,11 @@ export function OnSurface() {
     <Surface className="rounded-xl p-6">
       <TextField>
         <Label>Amount</Label>
-        <InputGroup webProps={{ variant: 'secondary' }} className="w-full">
+        <InputGroup variant="secondary" className="w-full">
           <InputGroup.Input
             value={value}
             onChangeText={setValue}
             placeholder="Enter a value"
-            nativeProps={{ variant: 'secondary' }}
           />
         </InputGroup>
       </TextField>
@@ -1465,11 +1461,11 @@ function VariantSearch({ variant }: { variant: 'primary' | 'secondary' }) {
   const [value, setValue] = useState('');
 
   return (
-    <SearchField value={value} onChangeText={setValue} className="w-full" webProps={{ variant }}>
+    <SearchField value={value} onChangeText={setValue} className="w-full" variant={variant}>
       <Label>Search</Label>
       <SearchField.Group>
         <SearchField.SearchIcon />
-        <SearchField.Input placeholder="Search fruit…" nativeProps={{ variant }} />
+        <SearchField.Input placeholder="Search fruit…" />
         <SearchField.ClearButton />
       </SearchField.Group>
     </SearchField>
@@ -1496,11 +1492,11 @@ export function OnSurface() {
         value={value}
         onChangeText={setValue}
         className="w-full"
-        webProps={{ variant: 'secondary' }}>
+        variant="secondary">
         <Label>Search</Label>
         <SearchField.Group>
           <SearchField.SearchIcon />
-          <SearchField.Input placeholder="Search fruit…" nativeProps={{ variant: 'secondary' }} />
+          <SearchField.Input placeholder="Search fruit…" />
           <SearchField.ClearButton />
         </SearchField.Group>
       </SearchField>

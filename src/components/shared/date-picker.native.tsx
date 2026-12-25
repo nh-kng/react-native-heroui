@@ -3,6 +3,7 @@ import { Keyboard, Pressable, useWindowDimensions, View } from 'react-native';
 import { Path, Svg } from 'react-native-svg';
 
 import { fieldClasses } from './field-classes.js';
+import type { FieldVariant } from './field-variant.js';
 import type { PressableOptions, ViewOptions } from './platform-options.js';
 import { Popover, usePopover } from '../../primitives/native/components/popover/index.js';
 import { useThemeColor } from '../../primitives/native/helpers/external/hooks/use-theme-color.js';
@@ -14,7 +15,7 @@ interface PickerState {
   isOpen: boolean;
   isReadOnly: boolean;
   setOpen: (isOpen: boolean) => void;
-  fieldStyle: { variant: 'primary' | 'secondary'; isDisabled: boolean; isInvalid: boolean };
+  fieldStyle: { variant: FieldVariant; isDisabled: boolean; isInvalid: boolean };
 }
 const PickerContext = createContext<PickerState | null>(null);
 

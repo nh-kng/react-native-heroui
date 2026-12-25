@@ -161,8 +161,7 @@ export function FieldsetOnSurface() {
               <TextField isRequired isInvalid={!!show('bio')}>
                 <Label>Bio</Label>
                 <TextArea
-                  webProps={{ variant: 'secondary' }}
-                  nativeProps={{ variant: 'secondary' }}
+                  variant="secondary"
                   value={profile.bio}
                   onChangeText={update('bio')}
                   placeholder="Tell us about yourself..."

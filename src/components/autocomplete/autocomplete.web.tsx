@@ -16,6 +16,7 @@ import { SearchField } from '../../primitives/web/components/search-field/index.
 import { ListBox } from '../list-box/list-box.web.js';
 import { useChoiceSelection } from '../shared/choice-selection.js';
 import { defaultItems } from '../shared/default-items.js';
+import { resolveWebField } from '../shared/field-variant.js';
 
 export type * from './autocomplete.types.js';
 export type {
@@ -49,7 +50,7 @@ const AutocompleteRoot = forwardRef<AutocompleteRootRef, AutocompleteProps>(
     const shared = {
       ...webProps,
       ref,
-      className,
+      ...resolveWebField(variant, className),
       isOpen,
       defaultOpen,
       onOpenChange,
@@ -59,7 +60,6 @@ const AutocompleteRoot = forwardRef<AutocompleteRootRef, AutocompleteProps>(
       isInvalid,
       isRequired,
       fullWidth,
-      variant,
       'aria-label': accessibilityLabel,
     };
     return (

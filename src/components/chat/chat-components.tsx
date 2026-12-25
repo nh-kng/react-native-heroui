@@ -19,13 +19,14 @@ import type {
   PromptSuggestionProps,
   ReasoningProps,
 } from './chat.types.js';
-import type { ButtonProps } from '../button/button.types.js';
 import type {
-  DisclosureContentProps,
-  DisclosureHeadingProps,
-  DisclosureProps,
-  DisclosureTriggerProps,
-} from '../disclosure/disclosure.types.js';
+  AccordionContentProps,
+  AccordionIndicatorProps,
+  AccordionItemProps,
+  AccordionProps,
+  AccordionTriggerProps,
+} from '../accordion/accordion.types.js';
+import type { ButtonProps } from '../button/button.types.js';
 import type { LinkProps } from '../link/link.types.js';
 import { isNativeMarkdownUrl } from '../markdown/markdown-policy.js';
 import type {
@@ -46,16 +47,17 @@ type BlockProps = ChatContentProps & { announce?: boolean };
 type PromptFieldProps = TextAreaProps & { label: string; submit: () => void };
 
 interface ChatPrimitives {
+  Accordion: ComponentType<AccordionProps> & {
+    Item: ComponentType<AccordionItemProps>;
+    Trigger: ComponentType<AccordionTriggerProps>;
+    Indicator: ComponentType<AccordionIndicatorProps>;
+    Content: ComponentType<AccordionContentProps>;
+  };
   Block: ComponentType<BlockProps>;
   Text: ComponentType<{ children: ReactNode; className?: string; truncate?: boolean }>;
   RowCopy: ComponentType<{ children: ReactNode }>;
   PromptField: ComponentType<PromptFieldProps>;
   Button: ComponentType<ButtonProps>;
-  Disclosure: ComponentType<DisclosureProps> & {
-    Heading: ComponentType<DisclosureHeadingProps>;
-    Trigger: ComponentType<DisclosureTriggerProps>;
-    Content: ComponentType<DisclosureContentProps>;
-  };
   Link: ComponentType<LinkProps>;
   PressableFeedback: ComponentType<PressableFeedbackProps> & {
     Highlight: ComponentType<PressableFeedbackHighlightProps>;
@@ -80,14 +82,15 @@ const row = 'flex flex-row flex-wrap items-center gap-2';
 const panel = 'flex flex-col gap-2 rounded-xl border border-border bg-surface p-3';
 const heading = 'text-sm font-semibold text-foreground';
 const muted = 'text-sm text-muted';
+const reasoningKey = 'reasoning';
 
 export function createChatComponents({
+  Accordion,
   Block,
   Text,
   RowCopy,
   PromptField,
   Button,
-  Disclosure,
   Link,
   PressableFeedback,
   Select,
@@ -359,18 +362,23 @@ export function createChatComponents({
     ...props
   }: ReasoningProps) {
     return (
-      <Block {...props} className={twMerge(panel, className)}>
-        <Disclosure
-          isExpanded={isExpanded}
-          defaultExpanded={defaultExpanded}
-          onExpandedChange={onExpandedChange}>
-          <Disclosure.Heading>
-            <Disclosure.Trigger>
+      <Block
+        {...props}
+        className={twMerge('flex flex-col overflow-hidden rounded-2xl bg-surface', className)}>
+        <Accordion
+          expandedKeys={
+            isExpanded === undefined ? undefined : new Set(isExpanded ? [reasoningKey] : [])
+          }
+          defaultExpandedKeys={defaultExpanded ? new Set([reasoningKey]) : undefined}
+          onExpandedChange={(keys) => onExpandedChange?.(keys.has(reasoningKey))}>
+          <Accordion.Item value={reasoningKey}>
+            <Accordion.Trigger>
               <Text className={heading}>{title}</Text>
-            </Disclosure.Trigger>
-          </Disclosure.Heading>
-          <Disclosure.Content>{children}</Disclosure.Content>
-        </Disclosure>
+              <Accordion.Indicator />
+            </Accordion.Trigger>
+            <Accordion.Content>{children}</Accordion.Content>
+          </Accordion.Item>
+        </Accordion>
       </Block>
     );
   }

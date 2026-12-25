@@ -81,12 +81,12 @@ const InputRoot: TextInputComponent<InputProps> = forwardRef<
    *   default background content; the fallback color follows the variant
    *   (primary → field token, secondary → default token)
    * - custom node: replaces the default layer
-   * - `null`: removes the layer (bare text input)
+   * - `null`, or the ghost variant: no layer (bare text input)
    */
   const backgroundElement =
     background !== undefined ? (
       background
-    ) : hasDefaultThemeBackground ? (
+    ) : hasDefaultThemeBackground && finalVariant !== 'ghost' ? (
       <InputBackground
         fallbackColor={finalVariant === 'secondary' ? 'default' : 'field'}
       />

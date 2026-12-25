@@ -5,8 +5,8 @@ import { createChatComponents } from './chat-components.js';
 import { ChatMessageList } from './chat-message-list.web.js';
 import type { CodeBlockProps } from './chat.types.js';
 import { CodeBlock as MarkdownCodeBlock } from '../../primitives/web/components/markdown/markdown.js';
+import { Accordion } from '../accordion/index.web.js';
 import { Button } from '../button/index.web.js';
-import { Disclosure } from '../disclosure/index.web.js';
 import { Link } from '../link/index.web.js';
 import { markdownContext } from '../markdown/markdown-policy.js';
 import { PressableFeedback } from '../pressable-feedback/index.web.js';
@@ -18,8 +18,8 @@ export type * from './chat.types.js';
 export { Markdown } from '../markdown/index.web.js';
 
 const { ChatConversation: ConversationRoot, ...chatComponents } = createChatComponents({
+  Accordion,
   Button,
-  Disclosure,
   Link,
   PressableFeedback,
   Select,

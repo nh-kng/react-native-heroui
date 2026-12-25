@@ -10,6 +10,7 @@ import type {
 import * as W from '../../primitives/web/components/color-field/index.js';
 import { fromAriaColor, toAriaColor } from '../shared/color-web.js';
 import { channelSpace } from '../shared/color.js';
+import { resolveWebField } from '../shared/field-variant.js';
 
 export type * from './color-field.types.js';
 
@@ -63,9 +64,13 @@ const ColorFieldRoot = forwardRef<ColorFieldRootRef, ColorFieldProps>(function C
 export type ColorFieldGroupRef = ComponentRef<typeof W.ColorField.Group>;
 const ColorFieldGroup = forwardRef<ColorFieldGroupRef, ColorFieldGroupProps>(
   function ColorFieldGroup({ children, className, webProps, nativeProps: _nativeProps }, ref) {
-    const style = useContext(FieldStyleContext);
+    const { variant, fullWidth } = useContext(FieldStyleContext);
     return (
-      <W.ColorField.Group {...webProps} {...style} ref={ref} className={className}>
+      <W.ColorField.Group
+        {...webProps}
+        {...resolveWebField(variant, className)}
+        fullWidth={fullWidth}
+        ref={ref}>
         {children}
       </W.ColorField.Group>
     );

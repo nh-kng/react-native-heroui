@@ -237,7 +237,7 @@ const onInk: Pair = ['#FCFCFC', '#18181B'];
 export const scales = {
   foreground: [
     { name: 'Foreground', color: ink, label: onInk },
-    { name: 'Muted', color: ['#71717A', '#A1A1AA'], label: onInk },
+    { name: 'Muted', color: ['#696972', '#A1A1AA'], label: onInk },
     { name: 'Segment', color: ink, label: onInk },
     { name: 'Overlay', color: ink, label: onInk },
     { name: 'Link', color: ink, label: onInk },
@@ -379,7 +379,7 @@ export function FieldPalette() {
           <View className="flex-row gap-2 web:min-w-28 web:grow web:basis-0 web:flex-col">
             <Tile
               name="Placeholder"
-              background={pick(['#71717A', '#A1A1AA'], mode)}
+              background={pick(['#696972', '#A1A1AA'], mode)}
               color={pick(onInk, mode)}
               className="grow justify-center"
             />

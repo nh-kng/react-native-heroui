@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Added `size` (`sm`, `md`, or `lg`) to SegmentedControl on web and native. The segments and sliding indicator are as tall as a Button of the same size, and icons inside segments follow the label color and size on their own.
+- Added a `ghost` variant on web and native to Input, TextArea, InputGroup, SearchField, NumberField, DateField, TimeField, DatePicker, DateRangePicker, ColorField, ComboBox, and Autocomplete. It removes the fill, border, shadow, and focus ring for fields composed inside another container. TextArea, InputGroup, and SearchField gained the shared `variant` prop, which replaces `variant` in their `webProps` and `nativeProps`.
 - Added Icon, one icon anatomy for web, iOS, and Android with a bundled Gravity UI pack, typed `name`, shared `size` steps, text color classes, and an accessible name. `createIcon` gives `@react-native-vector-icons/*` packs, Lucide, and custom SVGs the same props. On native, icons follow the label color of Button, ToggleButton, Chip, Link, and LinkButton.
 - Added an Icon gallery page, and replaced the emoji and Unicode characters used as icons across the gallery previews with Icon.
 - Added one Link anatomy on web, iOS, and Android with `Link.Label` and `Link.Icon`, and a new LinkButton with the same parts and Button's variants and sizes.
@@ -39,10 +41,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Darkened the light theme's `--muted` color slightly, from `oklch(0.5517 0.0138 285.94)` to `oklch(0.525 0.0138 285.94)`, so muted text and field placeholders reach the WCAG AA contrast of 4.5:1 on the default background. Override `--muted` to keep the previous color.
+- SegmentedControl segments now default to the `md` Button height: 48px instead of 36px on native, and 40px instead of 32px on web, or 36px from 768px wide. The track grows with them.
+- Selected text in a focused web field now uses the soft accent colors, or the soft danger colors when the field is invalid, instead of the browser's default blue. Inactive windows keep the browser's grey.
+- Chat `Reasoning` and `ChatTool` now use Accordion, with an expand indicator and a filled surface instead of an outline. `ChatConversation.Messages` fades content at its scroll edges.
 - Updated the example and development baseline to Expo SDK 58, React Native 0.88.2, and React 19.3.0. The example now sets `web.output` to `single` explicitly. Peer ranges are unchanged. Regenerate the example's `ios` and `android` directories and rebuild its development client after updating.
 - Native component ref types such as `BadgeRootRef` are now instance interfaces that work with React Native's Strict TypeScript API, the default since React Native 0.87, and with the earlier types. In strict projects, type your refs with these exports or `ComponentRef<typeof View>` instead of `View`.
 - Link's `href` is now optional so a router link can supply it. Native Link no longer adds a gap between its children, matching web; add `gap-*` through `className` to restore it.
-- Links now use the accent color by default in Link, Markdown, and Typography prose. Override `--link` to choose another color, such as `var(--foreground)` for the earlier look.
+- Links now use the accent color by default in Link, Markdown, and Typography prose. The dark theme uses the lighter `--accent-soft-foreground`, so links reach the WCAG AA contrast of 4.5:1 on dark backgrounds. Override `--link` to choose another color, such as `var(--foreground)` for the earlier look.
 - Markdown now renders supported HTML tags by default. The shared `allowRawHtml` prop replaces `webProps.allowRawHtml`; set it to `false` to show tags as text.
 - Restyled Markdown lists, blockquotes, tables, and code blocks to follow the HeroUI documentation pages on web and native. Bullets are smaller and muted, and bullets, numbers, and checkboxes share one indent. Blockquotes lose their background and gain quotation marks and a rounded bar, colored through the new `quoteBar` class-name slot instead of a border class on `quote`; tables have horizontal rules only, and code blocks use a borderless soft fill with a round copy button that shows the standard button hover and press feedback.
 - Markdown callouts no longer have an inline-start border, and their body aligns with the title.
@@ -84,6 +90,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- Fixed the web jump button in `ChatConversation.Messages`, which took up its own row and shrank the message list instead of floating over it. It is now an icon-only down arrow on web and native, and `latestLabel` sets its accessible name.
+- Fixed `ChatConversation.Messages` on web and native, which could stop following new content and show the jump button without any scrolling when several messages or a tall one arrived at once. Only scrolling up now stops following.
 - Fixed native text children that rendered invisibly or disappeared: plain text in Tabs.Tab, Slider.Output, Accordion.Trigger, and Accordion.Content, and text mixed with elements in parts such as Disclosure.Trigger.
 - Fixed icon-only Button and ToggleButton in full-width native groups, which grew into tall squares instead of filling the row.
 - Fixed native ButtonGroup and ToggleButtonGroup sitting at the top of a horizontal Toolbar instead of its center.

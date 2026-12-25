@@ -1,11 +1,15 @@
 import type { ComponentRef } from 'react';
 import { useRef, useState } from 'react';
-import { FlatList, View } from 'react-native';
+import { FlatList, StyleSheet, View } from 'react-native';
 import { twMerge } from 'tailwind-merge';
 
-import { isNearChatEnd } from './chat-scroll.js';
+import { isFollowingChatEnd, isNearChatEnd } from './chat-scroll.js';
 import type { ChatMessageListItem, ChatMessageListProps } from './chat.types.js';
+import { useThemeColor } from '../../primitives/native/helpers/external/hooks/index.js';
+import { colorKit } from '../../primitives/native/helpers/external/utils/index.js';
 import { Button } from '../button/index.native.js';
+import { Icon } from '../icon/index.native.js';
+import { ScrollGradient } from '../scroll-shadow/gradient.native.js';
 
 const padding = { padding: 8 };
 const visibleContent = { minIndexForVisible: 0 };
@@ -29,7 +33,13 @@ export function ChatMessageList<T extends ChatMessageListItem>({
 }: ChatMessageListProps<T>) {
   const listRef = useRef<ComponentRef<typeof FlatList<T>>>(null);
   const position = useRef({ content: 0, viewport: 0, offset: 0, atEnd: true });
+  // Compared with reported offsets only: an event sent before a jump may arrive after it.
+  const lastReportedOffset = useRef(0);
   const [showLatest, setShowLatest] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const background = useThemeColor('background');
+  // ScrollShadow only composes worklet scroll handlers, so the list draws the same fade itself.
+  const fade = [colorKit.setAlpha(background, 1).hex(), colorKit.setAlpha(background, 0).hex()];
 
   function jumpToLatest() {
     const current = position.current;
@@ -74,11 +84,13 @@ export function ChatMessageList<T extends ChatMessageListItem>({
         }}
         onScroll={({ nativeEvent }) => {
           const { contentOffset, contentSize, layoutMeasurement } = nativeEvent;
-          const atEnd = isNearChatEnd(
-            contentSize.height,
-            layoutMeasurement.height,
+          const atEnd = isFollowingChatEnd(
+            followLatest && position.current.atEnd,
+            isNearChatEnd(contentSize.height, layoutMeasurement.height, contentOffset.y),
+            lastReportedOffset.current,
             contentOffset.y
           );
+          lastReportedOffset.current = contentOffset.y;
           position.current = {
             content: contentSize.height,
             viewport: layoutMeasurement.height,
@@ -86,15 +98,28 @@ export function ChatMessageList<T extends ChatMessageListItem>({
             atEnd,
           };
           setShowLatest(!atEnd);
+          setIsScrolled(contentOffset.y > 0);
         }}
       />
+      {isScrolled && (
+        <View pointerEvents="none" className="absolute inset-x-0 top-0 h-10">
+          <ScrollGradient colors={fade} style={StyleSheet.absoluteFill} />
+        </View>
+      )}
+      {showLatest && (
+        <View pointerEvents="none" className="absolute inset-x-0 bottom-0 h-10">
+          <ScrollGradient colors={[...fade].reverse()} style={StyleSheet.absoluteFill} />
+        </View>
+      )}
       {showLatest && (
         <Button
           className="absolute bottom-3 self-center"
           variant="secondary"
           size="sm"
+          isIconOnly
+          nativeProps={{ accessibilityLabel: latestLabel }}
           onPress={jumpToLatest}>
-          {latestLabel}
+          <Icon name="arrow-down" />
         </Button>
       )}
     </View>

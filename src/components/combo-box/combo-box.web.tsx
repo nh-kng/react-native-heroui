@@ -15,6 +15,7 @@ import { ListBox as WebListBox } from '../../primitives/web/components/list-box/
 import { ListBox } from '../list-box/list-box.web.js';
 import { useChoiceSelection } from '../shared/choice-selection.js';
 import { defaultItems } from '../shared/default-items.js';
+import { resolveWebField } from '../shared/field-variant.js';
 
 export type * from './combo-box.types.js';
 export type {
@@ -51,7 +52,7 @@ const ComboBoxRoot = forwardRef<ComboBoxRootRef, ComboBoxProps>(function ComboBo
   const shared = {
     ...webProps,
     ref,
-    className,
+    ...resolveWebField(variant, className),
     inputValue,
     defaultInputValue,
     onInputChange,
@@ -65,7 +66,6 @@ const ComboBoxRoot = forwardRef<ComboBoxRootRef, ComboBoxProps>(function ComboBo
     isRequired,
     isReadOnly,
     fullWidth,
-    variant,
     'aria-label': accessibilityLabel,
   };
   return (

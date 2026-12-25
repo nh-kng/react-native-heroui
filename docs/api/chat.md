@@ -58,7 +58,7 @@ export function Conversation({
 | --- | --- |
 | `ChatConversation` | Layout with optional `header` and `composer` slots. Give the conversation a bounded parent or explicit height. |
 | `ChatListView` | A conversation picker for `threads` with stable IDs and titles. Supports a selected ID, unread and disabled rows, preview text, metadata, regular or compact density, and `onSelect`. |
-| `ChatConversation.Messages` | `items` use stable string IDs and `renderItem` renders each message. Supports `header`, `footer`, and `emptyContent`. By default, follows incoming content near the end and offers a jump button after scrolling away. Set `followLatest={false}` for manual scrolling. Native uses `FlatList` and exposes `nativeListProps`. Use your screen’s keyboard-avoidance layout around the conversation if needed. Web renders each row inside a scrollable region. |
+| `ChatConversation.Messages` | `items` use stable string IDs and `renderItem` renders each message. Supports `header`, `footer`, and `emptyContent`. Fades content at the edges with scroll shadows. By default, follows incoming content near the end and offers a floating down-arrow button after scrolling away; `latestLabel` sets its accessible name. Set `followLatest={false}` for manual scrolling. Native uses `FlatList` and exposes `nativeListProps`. Use your screen’s keyboard-avoidance layout around the conversation if needed. Web renders each row inside a scrollable region. |
 | `ChatMessage` | `role` is `user`, `assistant`, or `system`. Accepts an optional `author` and an `actions` slot. Pass plain strings for user text and compose `Markdown` for rich responses. |
 | `ChatMessageActions` | Uses an array of `{ id, label, onPress, isDisabled? }` actions for app-defined operations such as retry or copy. |
 | `ChatLoader` | Presents and announces a loading label. Render it conditionally while waiting for a reply. |
@@ -69,7 +69,7 @@ export function Conversation({
 | `CodeBlock` | Displays literal code with optional `language`, line numbers, wrapping, and the Markdown copy hooks. Uses the existing Markdown code renderer and clipboard integration. Pass a code string directly, including any backticks or fence-like text. |
 | `ChatSource` | Links approved URL schemes (`https://`, `http://`, and `mailto:`). Other values display the title as text. Supports a description and an optional navigation callback. |
 | `ChatTool` | A collapsible tool display with a `name`, `status`, and details supplied as children. |
-| `Reasoning` | A disclosure for app-supplied explanatory content. Supports controlled `isExpanded` and uncontrolled `defaultExpanded`. |
+| `Reasoning` | An Accordion for app-supplied explanatory content. Supports controlled `isExpanded` and uncontrolled `defaultExpanded`. |
 | `ChainOfThought` | Renders app-supplied steps with IDs, titles, optional statuses, and descriptions. Use it for visible progress or a summary. |
 | `ModelSelector` | Wraps [Select](components.md) for model choices. Pass `items`, `value` or `defaultValue`, and `onValueChange`. |
 | `ApprovalCard` | Displays `pending`, `approved`, or `denied` state. The app records decisions through `onApprove` and `onDeny`. Set `isBusy` while a decision is being applied. |

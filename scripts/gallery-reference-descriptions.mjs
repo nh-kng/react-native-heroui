@@ -112,6 +112,7 @@ export const byPart = {
   'RangeCalendar.Cell.date': 'Date rendered by the cell, supplied by the Grid render function.',
   'SegmentedControl.value': 'Selected segment (controlled). Provide value or defaultValue.',
   'SegmentedControl.defaultValue': 'Initially selected segment (uncontrolled). Provide defaultValue or value.',
+  'SegmentedControl.size': 'Height of the segments and sliding indicator, equal to a Button of the same size.',
   'SegmentedControl.Item.value': 'Unique value that identifies the segment.',
   'Select.items': 'Options shown in the list; each has a value and a label.',
   'Select.Item.value': 'Value that identifies the option and becomes the select value when chosen.',

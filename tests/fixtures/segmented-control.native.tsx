@@ -52,3 +52,8 @@ export const listChildren: SegmentedControlListProps = { webProps: { children: '
 
 // @ts-expect-error Native disabled state is owned by the direct isDisabled prop.
 export const nativeDisabled: SegmentedControlItemProps = { value: 'light', textValue: 'Light', nativeProps: { disabled: false } };
+export const sized = (['sm', 'md', 'lg'] as const).map((size) => <SegmentedControl key={size} defaultValue="light" size={size} />);
+// @ts-expect-error Sizes match the Button scale.
+export const unknownSize = <SegmentedControl defaultValue="light" size="xl" />;
+// @ts-expect-error Size is a shared root prop.
+export const nativeSize: SegmentedControlProps = { value: 'light', nativeProps: { size: 'sm' } };

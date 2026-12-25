@@ -3,6 +3,7 @@ import type { TextInputProps } from 'react-native';
 
 import type * as W from '../../primitives/web/components/color-field/index.js';
 import type { ColorChannel, ColorInput, ColorSpace, HsbaColor } from '../shared/color.js';
+import type { FieldVariant } from '../shared/field-variant.js';
 import type { PlatformOptions, ViewOptions } from '../shared/platform-options.js';
 
 export type {
@@ -29,7 +30,7 @@ export interface ColorFieldProps {
   isRequired?: boolean;
   isReadOnly?: boolean;
   fullWidth?: boolean;
-  variant?: 'primary' | 'secondary';
+  variant?: FieldVariant;
   accessibilityLabel?: string;
   webProps?: PlatformOptions<
     ComponentProps<typeof W.ColorField>,

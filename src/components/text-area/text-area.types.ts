@@ -2,6 +2,7 @@ import type { ComponentProps } from 'react';
 
 import * as N from '../../primitives/native/components/text-area/index.js';
 import * as W from '../../primitives/web/components/textarea/index.js';
+import type { FieldVariant } from '../shared/field-variant.js';
 type PlatformOptions<T, K extends PropertyKey> = T extends unknown
   ? Omit<
       T,
@@ -23,6 +24,7 @@ export interface TextAreaProps {
   placeholder?: string;
   isDisabled?: boolean;
   isInvalid?: boolean;
+  variant?: FieldVariant;
   nativeProps?: PlatformOptions<
     ComponentProps<typeof N.TextArea>,
     | 'children'
@@ -35,6 +37,7 @@ export interface TextAreaProps {
     | 'placeholder'
     | 'isDisabled'
     | 'isInvalid'
+    | 'variant'
     | 'onChange'
     | 'disabled'
     | 'aria-invalid'
@@ -53,6 +56,7 @@ export interface TextAreaProps {
     | 'placeholder'
     | 'isDisabled'
     | 'isInvalid'
+    | 'variant'
     | 'onChange'
     | 'disabled'
     | 'aria-invalid'

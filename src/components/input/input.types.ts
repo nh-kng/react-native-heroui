@@ -2,6 +2,7 @@ import type { KeyboardTypeOptions } from 'react-native';
 
 import type { InputProps as NativeInputProps } from '../../primitives/native/components/input/index.js';
 import type { InputRootProps as WebInputRootProps } from '../../primitives/web/components/input/index.js';
+import type { FieldVariant } from '../shared/field-variant.js';
 
 type InputOwnedProps =
   | 'className'
@@ -36,6 +37,6 @@ export interface InputProps {
   placeholder?: string;
   secureTextEntry?: boolean;
   value?: string;
-  variant?: NonNullable<NativeInputProps['variant']> & NonNullable<WebInputRootProps['variant']>;
+  variant?: FieldVariant;
   webProps?: InputWebProps;
 }

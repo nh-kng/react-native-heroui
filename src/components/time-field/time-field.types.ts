@@ -2,6 +2,7 @@ import type { ComponentProps, ReactNode } from 'react';
 
 import type * as W from '../../primitives/web/components/time-field/index.js';
 import type { TimeValue } from '../shared/date-segments.js';
+import type { FieldVariant } from '../shared/field-variant.js';
 import type { PlatformOptions, ViewOptions } from '../shared/platform-options.js';
 
 export type { TimeValue } from '../shared/date-segments.js';
@@ -41,7 +42,7 @@ export interface TimeFieldProps {
   isRequired?: boolean;
   isReadOnly?: boolean;
   fullWidth?: boolean;
-  variant?: 'primary' | 'secondary';
+  variant?: FieldVariant;
   accessibilityLabel?: string;
   webProps?: PlatformOptions<ComponentProps<typeof W.TimeField<TimeValue>>, OwnedProps>;
   nativeProps?: ViewOptions<'accessibilityLabel' | 'aria-label'>;

@@ -164,3 +164,9 @@ export const invalidNativeTextAreaRef: React.ComponentProps<typeof Native.TextAr
   // @ts-expect-error Native focus APIs cannot be replaced with DOM refs.
   ref: React.createRef<HTMLTextAreaElement>(),
 };
+
+export const ghostTextArea: Web.TextAreaProps = { variant: 'ghost' };
+export const ghostInputGroup: Native.InputGroupProps = { variant: 'ghost' };
+export const ghostSearchField: Native.SearchFieldProps = { variant: 'ghost' };
+// @ts-expect-error Field variants belong to the shared contract.
+export const textAreaVariantOverride: Web.TextAreaProps = { webProps: { variant: 'secondary' } };

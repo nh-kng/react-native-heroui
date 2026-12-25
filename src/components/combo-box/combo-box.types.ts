@@ -4,6 +4,7 @@ import type { TextInputProps, ViewProps } from 'react-native';
 import type * as W from '../../primitives/web/components/combo-box/index.js';
 import type { Input } from '../../primitives/web/components/input/index.js';
 import type { ChoiceOption, ChoiceSelection } from '../shared/choice-selection.js';
+import type { FieldVariant } from '../shared/field-variant.js';
 import type { PlatformOptions, PressableOptions, ViewOptions } from '../shared/platform-options.js';
 
 export type {
@@ -63,7 +64,7 @@ interface ComboBoxBaseProps {
   isRequired?: boolean;
   isReadOnly?: boolean;
   fullWidth?: boolean;
-  variant?: 'primary' | 'secondary';
+  variant?: FieldVariant;
   accessibilityLabel?: string;
   webProps?: PlatformOptions<ComponentProps<typeof W.ComboBox>, OwnedProps>;
   nativeProps?: ViewOptions<'accessibilityLabel' | 'aria-label'>;

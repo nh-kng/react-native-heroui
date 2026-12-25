@@ -28,7 +28,7 @@ const Context = createContext<{
 } | null>(null);
 
 const Root = forwardRef<SegmentedControlRef, SegmentedControlProps>(function SegmentedControl(
-  { children, className, isDisabled = false, webProps, nativeProps: _nativeProps, ...selection }, ref
+  { children, className, isDisabled = false, size = 'md', webProps, nativeProps: _nativeProps, ...selection }, ref
 ) {
   const { selected, selectedKeys, onSelectionChange } = useSegmentedControl(selection);
   const wrapper = useRef<HTMLDivElement>(null);
@@ -75,7 +75,7 @@ const Root = forwardRef<SegmentedControlRef, SegmentedControlProps>(function Seg
 
   return (
     <Context value={{ register, isDisabled }}>
-      <div ref={wrapper} className={['segmented-control', className].filter(Boolean).join(' ')} data-disabled={isDisabled || undefined}>
+      <div ref={wrapper} className={['segmented-control', `segmented-control--${size}`, className].filter(Boolean).join(' ')} data-disabled={isDisabled || undefined}>
         <div
           aria-hidden="true"
           className="segmented-control__indicator"

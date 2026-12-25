@@ -506,7 +506,8 @@ export function SheetProfessionsPicker() {
             <SearchField
               value={search}
               onChangeText={setSearch}
-              webProps={{ 'aria-label': 'Search occupations', variant: 'secondary' }}>
+              variant="secondary"
+              webProps={{ 'aria-label': 'Search occupations' }}>
               <SearchField.Group>
                 <SearchField.SearchIcon />
                 <SearchField.Input placeholder="Search" />

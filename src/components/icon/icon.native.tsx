@@ -1,4 +1,4 @@
-import type { ComponentType, ReactNode } from 'react';
+import { useContext, type ComponentType, type ReactNode } from 'react';
 import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
@@ -12,7 +12,7 @@ import type {
   IconProps,
 } from './icon.types.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
-import { useIconColor } from '../shared/icon-color.native.js';
+import { IconSizeContext, useIconColor } from '../shared/icon-color.native.js';
 
 export { iconNames } from './gravity-icons.js';
 export type * from './icon.types.js';
@@ -38,7 +38,8 @@ function IconFrame({
 }
 
 export function Icon({ name, size, color, className, accessibilityLabel }: IconProps) {
-  const pixels = resolveIconSize(size);
+  const inheritedSize = useContext(IconSizeContext);
+  const pixels = resolveIconSize(size ?? inheritedSize);
   const fill = useIconColor(className, color);
   const paths: readonly IconPath[] = gravityIcons[name];
   return (
@@ -69,7 +70,11 @@ export const createIcon: CreateIcon = <P extends object>(
     accessibilityLabel,
     ...props
   }: CustomIconProps<P>) {
-    const values = { size: resolveIconSize(size), color: useIconColor(className, color) };
+    const inheritedSize = useContext(IconSizeContext);
+    const values = {
+      size: resolveIconSize(size ?? inheritedSize),
+      color: useIconColor(className, color),
+    };
     return (
       <IconFrame className={className} accessibilityLabel={accessibilityLabel}>
         <Component {...({ ...props, ...(mapProps?.(values) ?? values) } as unknown as P)} />

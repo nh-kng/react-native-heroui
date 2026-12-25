@@ -2,6 +2,7 @@ import type { ComponentProps, ReactNode } from 'react';
 import type { TextInputProps } from 'react-native';
 
 import type * as W from '../../primitives/web/components/number-field/index.js';
+import type { FieldVariant } from '../shared/field-variant.js';
 import type { PlatformOptions, PressableOptions, ViewOptions } from '../shared/platform-options.js';
 
 type OwnedProps =
@@ -37,7 +38,7 @@ export interface NumberFieldProps {
   isRequired?: boolean;
   isReadOnly?: boolean;
   fullWidth?: boolean;
-  variant?: 'primary' | 'secondary';
+  variant?: FieldVariant;
   accessibilityLabel?: string;
   webProps?: PlatformOptions<ComponentProps<typeof W.NumberField>, OwnedProps>;
   nativeProps?: ViewOptions<'accessibilityLabel' | 'aria-label'>;

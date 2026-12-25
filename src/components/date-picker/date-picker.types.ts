@@ -4,6 +4,7 @@ import type { ComponentProps, ReactNode } from 'react';
 import type { DateField } from '../../primitives/web/components/date-field/index.js';
 import type * as W from '../../primitives/web/components/date-picker/index.js';
 import type { DateValue, FirstDayOfWeek } from '../shared/calendar-state.js';
+import type { FieldVariant } from '../shared/field-variant.js';
 import type { PlatformOptions, PressableOptions, ViewOptions } from '../shared/platform-options.js';
 
 type OwnedProps =
@@ -51,7 +52,7 @@ export interface DatePickerProps {
   isRequired?: boolean;
   isReadOnly?: boolean;
   fullWidth?: boolean;
-  variant?: 'primary' | 'secondary';
+  variant?: FieldVariant;
   accessibilityLabel?: string;
   webProps?: PlatformOptions<ComponentProps<typeof W.DatePicker<DateValue>>, OwnedProps>;
   nativeProps?: ViewOptions<'accessibilityLabel' | 'aria-label'>;

@@ -1,4 +1,4 @@
-import { forwardRef, type ComponentRef } from 'react';
+import { createContext, forwardRef, useContext, type ComponentRef } from 'react';
 
 import type {
   InputGroupProps,
@@ -7,18 +7,23 @@ import type {
   InputGroupSuffixProps,
 } from './input-group.types.js';
 import * as N from '../../primitives/native/components/input-group/index.js';
+import type { FieldVariant } from '../shared/field-variant.js';
 export type * from './input-group.types.js';
+
+const VariantContext = createContext<FieldVariant | undefined>(undefined);
 
 export type InputGroupRootRef = ComponentRef<typeof N.InputGroup>;
 const InputGroupRoot = forwardRef<InputGroupRootRef, InputGroupProps>(function InputGroupRoot(
-  { children, className, isDisabled, webProps, nativeProps },
+  { children, className, isDisabled, variant, webProps, nativeProps },
   ref
 ) {
   const Target = N.InputGroup;
   return (
-    <Target {...nativeProps} ref={ref} className={className} isDisabled={isDisabled}>
-      {children}
-    </Target>
+    <VariantContext value={variant}>
+      <Target {...nativeProps} ref={ref} className={className} isDisabled={isDisabled}>
+        {children}
+      </Target>
+    </VariantContext>
   );
 });
 
@@ -39,6 +44,7 @@ const InputGroupInput = forwardRef<InputGroupInputRef, InputGroupInputProps>(
     ref
   ) {
     const Target = N.InputGroup.Input;
+    const variant = useContext(VariantContext);
     return (
       <Target
         {...nativeProps}
@@ -50,6 +56,7 @@ const InputGroupInput = forwardRef<InputGroupInputRef, InputGroupInputProps>(
         placeholder={placeholder}
         isDisabled={isDisabled}
         isInvalid={isInvalid}
+        variant={variant}
       />
     );
   }

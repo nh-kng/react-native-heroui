@@ -8,6 +8,7 @@ import type {
   NumberFieldProps,
 } from './number-field.types.js';
 import * as W from '../../primitives/web/components/number-field/index.js';
+import { resolveWebField } from '../shared/field-variant.js';
 
 export type * from './number-field.types.js';
 
@@ -39,7 +40,7 @@ const NumberFieldRoot = forwardRef<NumberFieldRootRef, NumberFieldProps>(functio
     <W.NumberField
       {...webProps}
       ref={ref}
-      className={className}
+      {...resolveWebField(variant, className)}
       value={value}
       defaultValue={defaultValue}
       onChange={onValueChange}
@@ -52,7 +53,6 @@ const NumberFieldRoot = forwardRef<NumberFieldRootRef, NumberFieldProps>(functio
       isRequired={isRequired}
       isReadOnly={isReadOnly}
       fullWidth={fullWidth}
-      variant={variant}
       aria-label={accessibilityLabel}>
       {children}
     </W.NumberField>

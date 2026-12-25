@@ -9,6 +9,7 @@ import type {
   TimeValue,
 } from './time-field.types.js';
 import * as W from '../../primitives/web/components/time-field/index.js';
+import { resolveWebField } from '../shared/field-variant.js';
 
 export type * from './time-field.types.js';
 
@@ -70,9 +71,13 @@ const TimeFieldGroup = forwardRef<TimeFieldGroupRef, TimeFieldGroupProps>(functi
   { children, className, webProps, nativeProps: _nativeProps },
   ref
 ) {
-  const style = useContext(FieldStyleContext);
+  const { variant, fullWidth } = useContext(FieldStyleContext);
   return (
-    <W.TimeField.Group {...webProps} {...style} ref={ref} className={className}>
+    <W.TimeField.Group
+      {...webProps}
+      {...resolveWebField(variant, className)}
+      fullWidth={fullWidth}
+      ref={ref}>
       {children}
     </W.TimeField.Group>
   );

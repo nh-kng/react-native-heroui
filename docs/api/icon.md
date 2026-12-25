@@ -18,12 +18,12 @@ Put the icon beside the component's `Label` part. Components with their own icon
 | Prop | Values | Default |
 | --- | --- | --- |
 | `name` | `IconName`, a Gravity UI name such as `magnifier` | Required |
-| `size` | `xs` (12), `sm` (14), `md` (16), `lg` (20), `xl` (24), or a pixel number | 16, or the parent's icon size on web |
+| `size` | `xs` (12), `sm` (14), `md` (16), `lg` (20), `xl` (24), or a pixel number | 16, or the parent's icon size |
 | `className` | Layout classes and a text color class such as `text-danger` | — |
 | `color` | Exact color, which wins over `className` | — |
 | `accessibilityLabel` | Name for an icon that carries meaning alone | Hidden from assistive technology |
 
-Set the size with `size` rather than a `size-*` class, because font icons cannot read their size from a class. On web, Button, ToggleButton, and similar components size the icons inside them; an explicit `size` wins.
+Set the size with `size` rather than a `size-*` class, because font icons cannot read their size from a class. On web, Button, ToggleButton, SegmentedControl, and similar components size the icons inside them; an explicit `size` wins. On native, only SegmentedControl does.
 
 ## Color
 
@@ -31,7 +31,7 @@ Web icons use `currentColor`, so they inherit from any parent. Native has no col
 
 1. `color`
 2. The text color class in `className`
-3. The label color of the nearest Button, ToggleButton, Chip, Link, or LinkButton
+3. The label color of the nearest Button, ToggleButton, SegmentedControl item, Chip, Link, or LinkButton
 4. The `--foreground` color
 
 Inside other native components, such as Alert or a menu item, add a text color class. A class passed to a `Label` part does not reach the icon next to it, so repeat it on the icon.

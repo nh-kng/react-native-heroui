@@ -2,6 +2,7 @@ import type { ComponentProps, ReactNode } from 'react';
 
 import * as N from '../../primitives/native/components/input-group/index.js';
 import * as W from '../../primitives/web/components/input-group/index.js';
+import type { FieldVariant } from '../shared/field-variant.js';
 type PlatformOptions<T, K extends PropertyKey> = T extends unknown
   ? Omit<
       T,
@@ -19,13 +20,14 @@ export interface InputGroupProps {
   children?: ReactNode;
   className?: string;
   isDisabled?: boolean;
+  variant?: FieldVariant;
   nativeProps?: PlatformOptions<
     ComponentProps<typeof N.InputGroup>,
     'children' | 'className' | 'ref' | 'asChild' | 'isDisabled'
   >;
   webProps?: PlatformOptions<
     ComponentProps<typeof W.InputGroup>,
-    'children' | 'className' | 'ref' | 'asChild' | 'isDisabled'
+    'children' | 'className' | 'ref' | 'asChild' | 'isDisabled' | 'variant'
   >;
 }
 
@@ -39,6 +41,7 @@ export interface InputGroupInputProps {
   isInvalid?: boolean;
   nativeProps?: PlatformOptions<
     ComponentProps<typeof N.InputGroup.Input>,
+    | 'variant'
     | 'children'
     | 'className'
     | 'ref'

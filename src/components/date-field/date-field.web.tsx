@@ -9,6 +9,7 @@ import type {
 } from './date-field.types.js';
 import * as W from '../../primitives/web/components/date-field/index.js';
 import type { DateValue } from '../shared/calendar-state.js';
+import { resolveWebField } from '../shared/field-variant.js';
 
 export type * from './date-field.types.js';
 
@@ -70,9 +71,13 @@ const DateFieldGroup = forwardRef<DateFieldGroupRef, DateFieldGroupProps>(functi
   { children, className, webProps, nativeProps: _nativeProps },
   ref
 ) {
-  const style = useContext(FieldStyleContext);
+  const { variant, fullWidth } = useContext(FieldStyleContext);
   return (
-    <W.DateField.Group {...webProps} {...style} ref={ref} className={className}>
+    <W.DateField.Group
+      {...webProps}
+      {...resolveWebField(variant, className)}
+      fullWidth={fullWidth}
+      ref={ref}>
       {children}
     </W.DateField.Group>
   );

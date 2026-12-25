@@ -31,4 +31,10 @@
   .input__input--variant-secondary {
     background-color: var(--color-fill);
   }
+
+  /* Text only, for composing inside a container that draws the box */
+  .input__input--variant-ghost {
+    background-color: transparent;
+    border-color: transparent;
+  }
 }

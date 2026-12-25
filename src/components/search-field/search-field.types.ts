@@ -2,6 +2,7 @@ import type { ComponentProps, ReactNode } from 'react';
 
 import * as N from '../../primitives/native/components/search-field/index.js';
 import * as W from '../../primitives/web/components/search-field/index.js';
+import type { FieldVariant } from '../shared/field-variant.js';
 type PlatformOptions<T, K extends PropertyKey> = T extends unknown
   ? Omit<
       T,
@@ -23,6 +24,7 @@ export interface SearchFieldProps {
   onChangeText?: (value: string) => void;
   isDisabled?: boolean;
   isInvalid?: boolean;
+  variant?: FieldVariant;
   nativeProps?: PlatformOptions<
     ComponentProps<typeof N.SearchField>,
     | 'children'
@@ -34,6 +36,7 @@ export interface SearchFieldProps {
     | 'onChangeText'
     | 'isDisabled'
     | 'isInvalid'
+    | 'variant'
     | 'onChange'
   >;
   webProps?: PlatformOptions<
@@ -47,6 +50,7 @@ export interface SearchFieldProps {
     | 'onChangeText'
     | 'isDisabled'
     | 'isInvalid'
+    | 'variant'
     | 'onChange'
   >;
 }
@@ -70,6 +74,7 @@ export interface SearchFieldInputProps {
   placeholder?: string;
   nativeProps?: PlatformOptions<
     ComponentProps<typeof N.SearchField.Input>,
+    | 'variant'
     | 'children'
     | 'className'
     | 'ref'

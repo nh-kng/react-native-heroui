@@ -68,11 +68,11 @@ export function TextDemo({
           onChangeText={setValue}
           placeholder="Share a quick project update..."
           className={custom ? 'min-h-32 rounded-xl border border-purple-500' : 'min-h-24'}
-          webProps={{
-            variant,
-            ...(id === 'textarea-rows' ? { rows: 5, style: { resize: 'vertical' as const } } : {}),
-          }}
-          nativeProps={{ variant, ...(id === 'textarea-rows' ? { numberOfLines: 5 } : {}) }}
+          variant={variant}
+          webProps={
+            id === 'textarea-rows' ? { rows: 5, style: { resize: 'vertical' as const } } : undefined
+          }
+          nativeProps={id === 'textarea-rows' ? { numberOfLines: 5 } : undefined}
         />
       ) : (
         <Input
@@ -234,7 +234,7 @@ export function InputGroupDemo({
     <TextField isRequired={id === 'input-group-required'} isDisabled={disabled} isInvalid={invalid}>
       <Label>{password ? 'Password' : id.includes('text-prefix') ? 'Website' : 'Amount'}</Label>
       <InputGroup
-        webProps={{ variant }}
+        variant={variant}
         isDisabled={disabled}
         className={
           id === 'input-group-custom-styles' ? 'rounded-xl border border-purple-500' : 'w-full'
@@ -255,7 +255,7 @@ export function InputGroupDemo({
           isDisabled={disabled}
           isInvalid={invalid}
           webProps={password ? { type: visible ? 'text' : 'password' } : undefined}
-          nativeProps={{ variant, ...(password ? { secureTextEntry: !visible } : {}) }}
+          nativeProps={password ? { secureTextEntry: !visible } : undefined}
         />
         {suffix && (
           <InputGroup.Suffix>
@@ -422,7 +422,8 @@ export function SearchDemo({
       isDisabled={id === 'search-field-disabled'}
       isInvalid={invalid}
       className="w-full"
-      webProps={{ isRequired: required, variant }}
+      variant={variant}
+      webProps={{ isRequired: required }}
       nativeProps={{ isRequired: required }}>
       <Label>Search</Label>
       <SearchField.Group
@@ -434,7 +435,7 @@ export function SearchDemo({
         <SearchField.SearchIcon>
           {id === 'search-field-custom-icons' ? <Icon name="magnifier" /> : undefined}
         </SearchField.SearchIcon>
-        <SearchField.Input placeholder="Search fruit…" nativeProps={{ variant }} />
+        <SearchField.Input placeholder="Search fruit…" />
         <SearchField.ClearButton>
           {id === 'search-field-custom-icons' ? <Icon name="xmark" /> : undefined}
         </SearchField.ClearButton>

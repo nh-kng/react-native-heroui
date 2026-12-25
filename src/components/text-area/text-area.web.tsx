@@ -2,6 +2,7 @@ import { forwardRef, type ComponentRef } from 'react';
 
 import type { TextAreaProps } from './text-area.types.js';
 import * as W from '../../primitives/web/components/textarea/index.js';
+import { resolveWebField } from '../shared/field-variant.js';
 import { useWebTextInput } from '../shared/use-web-text-input.js';
 export type * from './text-area.types.js';
 
@@ -15,6 +16,7 @@ const TextAreaRoot = forwardRef<TextAreaRootRef, TextAreaProps>(function TextAre
     placeholder,
     isDisabled,
     isInvalid,
+    variant,
     webProps,
     nativeProps,
   },
@@ -26,7 +28,7 @@ const TextAreaRoot = forwardRef<TextAreaRootRef, TextAreaProps>(function TextAre
     <Target
       {...webProps}
       ref={ref}
-      className={className}
+      {...resolveWebField(variant, className)}
       {...valueProps}
       placeholder={placeholder}
       disabled={isDisabled}

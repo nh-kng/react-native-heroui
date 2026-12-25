@@ -2,6 +2,7 @@ import type { ComponentProps, ReactNode } from 'react';
 
 import type * as W from '../../primitives/web/components/date-field/index.js';
 import type { DateValue } from '../shared/calendar-state.js';
+import type { FieldVariant } from '../shared/field-variant.js';
 import type { PlatformOptions, ViewOptions } from '../shared/platform-options.js';
 
 type OwnedProps =
@@ -39,7 +40,7 @@ export interface DateFieldProps {
   isRequired?: boolean;
   isReadOnly?: boolean;
   fullWidth?: boolean;
-  variant?: 'primary' | 'secondary';
+  variant?: FieldVariant;
   accessibilityLabel?: string;
   webProps?: PlatformOptions<ComponentProps<typeof W.DateField<DateValue>>, OwnedProps>;
   nativeProps?: ViewOptions<'accessibilityLabel' | 'aria-label'>;

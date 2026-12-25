@@ -246,7 +246,7 @@ SkeletonGroup shares one loading state across its items. `SkeletonGroup.Item` ta
 
 ## `SegmentedControl`
 
-[SegmentedControl](segmented-control.md) provides primary Tabs styling, single TagGroup selection, and an automatic sliding indicator. It includes `Root`, `List`, `Item`, and item-text `Label` parts; use it for settings and filters such as the gallery Appearance footer.
+[SegmentedControl](segmented-control.md) provides primary Tabs styling, single TagGroup selection, and an automatic sliding indicator. Its `size` gives the segments and indicator the matching Button height. It includes `Root`, `List`, `Item`, and item-text `Label` parts; use it for settings and filters such as the gallery Appearance footer.
 
 ## `LoadingText`
 
@@ -295,6 +295,16 @@ RadioGroup exposes string `value`, `defaultValue`, `onValueChange(string)`, `isD
 ```
 
 ## Additional fields
+
+### Field variants
+
+Input, TextArea, InputGroup, SearchField, NumberField, DateField, TimeField, DatePicker, DateRangePicker, ColorField, ComboBox, and Autocomplete accept `variant`: `primary` (default), `secondary`, or `ghost`. Set it on the root. `ghost` is authored by this package: it removes the fill, border, shadow, and focus ring so a surrounding container can draw them. Padding, height, disabled styling, and the invalid outline stay. Give the container a visible focus state when the caret alone is not enough. Autocomplete keeps its focus ring on web because its trigger has no caret. Select and InputOTP have no ghost variant: InputOTP's empty slots would be invisible, and Select does not take typed text.
+
+```tsx
+<Surface className="rounded-3xl p-2">
+  <TextArea variant="ghost" placeholder="Ask anything…" />
+</Surface>
+```
 
 TextArea and InputGroup.Input share string `value`, `defaultValue`, `onChangeText`, `placeholder`, `isDisabled`, and `isInvalid`. Browser change events map to strings, while native retains its text-input callback. On web, a supplied leaf defaultValue initializes adapter state and is forwarded as a value without a DOM defaultValue; omitting both value props preserves the surrounding TextField context. Compose them inside TextField with Label, Description, and FieldError to retain field associations and validation. Native `editable` and `readOnly` and browser `disabled` cannot override the shared disabled state.
 

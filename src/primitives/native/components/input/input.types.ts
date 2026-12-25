@@ -44,7 +44,7 @@ export interface InputProps extends TextInputProps {
    * Variant style for the input
    * @default 'primary'
    */
-  variant?: 'primary' | 'secondary';
+  variant?: 'primary' | 'secondary' | 'ghost';
   /**
    * Additional CSS classes for the text input element
    */

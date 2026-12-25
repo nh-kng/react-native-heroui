@@ -18,6 +18,8 @@ type InitialValue =
   | { value: string; defaultValue?: never; onValueChange?: (value: string) => void }
   | { value?: never; defaultValue: string; onValueChange?: (value: string) => void };
 
+export type SegmentedControlSize = 'sm' | 'md' | 'lg';
+
 export type SegmentedControlWebProps = Omit<TagGroupProps, Owned | SelectionOwned>;
 export type SegmentedControlNativeProps = Omit<
   ComponentProps<typeof TagGroup>,
@@ -28,6 +30,8 @@ export type SegmentedControlProps = InitialValue & {
   children?: ReactNode;
   className?: string;
   isDisabled?: boolean;
+  /** Height of the segments and sliding indicator, equal to a Button of the same size. Defaults to md. */
+  size?: SegmentedControlSize;
   webProps?: SegmentedControlWebProps;
   nativeProps?: SegmentedControlNativeProps;
 };

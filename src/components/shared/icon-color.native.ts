@@ -6,6 +6,9 @@ import { useThemeColor } from '../../primitives/native/helpers/external/hooks/us
 /** Label classes of the nearest colored parent. Native icons cannot inherit text color. */
 export const IconColorContext = createContext('');
 
+/** Pixel size for icons without their own size, from a parent that scales its icons. */
+export const IconSizeContext = createContext<number | undefined>(undefined);
+
 /** Resolves an icon color from its own classes, its parent's label, then the foreground token. */
 export function useIconColor(className = '', color?: string): string {
   const own = useResolveClassNames(className).color;

@@ -4,10 +4,10 @@ import { View } from 'react-native';
 import { createChatComponents } from './chat-components.js';
 import { ChatMessageList } from './chat-message-list.native.js';
 import type { CodeBlockProps } from './chat.types.js';
-import { HeroText } from '../../primitives/native/helpers/internal/components/hero-text.js';
 import { CodeBlock as MarkdownCodeBlock } from '../../primitives/native/components/markdown/lib/ast-renderer.js';
+import { HeroText } from '../../primitives/native/helpers/internal/components/hero-text.js';
+import { Accordion } from '../accordion/index.native.js';
 import { Button } from '../button/index.native.js';
-import { Disclosure } from '../disclosure/index.native.js';
 import { Link } from '../link/index.native.js';
 import { markdownContext } from '../markdown/markdown-policy.js';
 import { PressableFeedback } from '../pressable-feedback/index.native.js';
@@ -19,8 +19,8 @@ export type * from './chat.types.js';
 export { Markdown } from '../markdown/index.native.js';
 
 const { ChatConversation: ConversationRoot, ...chatComponents } = createChatComponents({
+  Accordion,
   Button,
-  Disclosure,
   Link,
   PressableFeedback,
   Select,

@@ -1,4 +1,4 @@
-import { forwardRef, type ComponentRef } from 'react';
+import { createContext, forwardRef, useContext, type ComponentRef } from 'react';
 
 import type {
   SearchFieldProps,
@@ -8,8 +8,11 @@ import type {
   SearchFieldClearButtonProps,
 } from './search-field.types.js';
 import * as N from '../../primitives/native/components/search-field/index.js';
+import type { FieldVariant } from '../shared/field-variant.js';
 import { useControllableValue } from '../shared/use-controllable-value.js';
 export type * from './search-field.types.js';
+
+const VariantContext = createContext<FieldVariant | undefined>(undefined);
 
 export type SearchFieldRootRef = ComponentRef<typeof N.SearchField>;
 const SearchFieldRoot = forwardRef<SearchFieldRootRef, SearchFieldProps>(function SearchFieldRoot(
@@ -21,6 +24,7 @@ const SearchFieldRoot = forwardRef<SearchFieldRootRef, SearchFieldProps>(functio
     onChangeText,
     isDisabled,
     isInvalid,
+    variant,
     webProps,
     nativeProps,
   },
@@ -29,16 +33,18 @@ const SearchFieldRoot = forwardRef<SearchFieldRootRef, SearchFieldProps>(functio
   const Target = N.SearchField;
   const [text, change] = useControllableValue(value, defaultValue ?? '', onChangeText);
   return (
-    <Target
-      {...nativeProps}
-      ref={ref}
-      className={className}
-      value={text}
-      onChange={change}
-      isDisabled={isDisabled}
-      isInvalid={isInvalid}>
-      {children}
-    </Target>
+    <VariantContext value={variant}>
+      <Target
+        {...nativeProps}
+        ref={ref}
+        className={className}
+        value={text}
+        onChange={change}
+        isDisabled={isDisabled}
+        isInvalid={isInvalid}>
+        {children}
+      </Target>
+    </VariantContext>
   );
 });
 
@@ -58,7 +64,16 @@ export type SearchFieldInputRef = ComponentRef<typeof N.SearchField.Input>;
 const SearchFieldInput = forwardRef<SearchFieldInputRef, SearchFieldInputProps>(
   function SearchFieldInput({ className, placeholder, webProps, nativeProps }, ref) {
     const Target = N.SearchField.Input;
-    return <Target {...nativeProps} ref={ref} className={className} placeholder={placeholder} />;
+    const variant = useContext(VariantContext);
+    return (
+      <Target
+        {...nativeProps}
+        ref={ref}
+        className={className}
+        placeholder={placeholder}
+        variant={variant}
+      />
+    );
   }
 );
 

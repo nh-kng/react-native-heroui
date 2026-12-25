@@ -619,6 +619,7 @@ export const stylingReference: Record<DocsComponentName, StylingReference> = {
       "button__root--variant-primary",
       "button__root--variant-secondary",
       "button__root--variant-tertiary",
+      "input__input--variant-ghost",
       "input__input--variant-primary",
       "input__input--variant-secondary",
       "search-field__input--with-clear-button",
@@ -3612,6 +3613,7 @@ export const stylingReference: Record<DocsComponentName, StylingReference> = {
       "glass-view__root",
       "input__background",
       "input__input",
+      "input__input--variant-ghost",
       "input__input--variant-primary",
       "input__input--variant-secondary"
     ],
@@ -3708,6 +3710,7 @@ export const stylingReference: Record<DocsComponentName, StylingReference> = {
       "input__input",
       "input-group__prefix--is-disabled",
       "input-group__suffix--is-disabled",
+      "input__input--variant-ghost",
       "input__input--variant-primary",
       "input__input--variant-secondary"
     ],
@@ -5205,6 +5208,7 @@ export const stylingReference: Record<DocsComponentName, StylingReference> = {
       "button__root--variant-primary",
       "button__root--variant-secondary",
       "button__root--variant-tertiary",
+      "input__input--variant-ghost",
       "input__input--variant-primary",
       "input__input--variant-secondary",
       "search-field__input--with-clear-button",
@@ -6466,6 +6470,7 @@ export const stylingReference: Record<DocsComponentName, StylingReference> = {
       "input__background",
       "input__input",
       "text-area__root",
+      "input__input--variant-ghost",
       "input__input--variant-primary",
       "input__input--variant-secondary"
     ],

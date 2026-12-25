@@ -14,6 +14,7 @@ import * as W from '../../primitives/web/components/date-range-picker/index.js';
 import { cn } from '../../styles/web/index.js';
 import { RangeCalendar } from '../range-calendar/range-calendar.web.js';
 import type { DateValue } from '../shared/calendar-state.js';
+import { resolveWebField } from '../shared/field-variant.js';
 import { PickerLimitsContext } from '../shared/picker-limits-context.js';
 
 export type * from './date-range-picker.types.js';
@@ -94,9 +95,13 @@ const DateRangePickerRoot = forwardRef<DateRangePickerRootRef, DateRangePickerPr
 export type DateRangePickerGroupRef = HTMLDivElement;
 const DateRangePickerGroup = forwardRef<DateRangePickerGroupRef, DateRangePickerGroupProps>(
   function DateRangePickerGroup({ children, className, webProps, nativeProps: _nativeProps }, ref) {
-    const style = useContext(FieldStyleContext);
+    const { variant, fullWidth } = useContext(FieldStyleContext);
     return (
-      <DateField.Group {...webProps} {...style} ref={ref} className={className}>
+      <DateField.Group
+        {...webProps}
+        {...resolveWebField(variant, className)}
+        fullWidth={fullWidth}
+        ref={ref}>
         {children}
       </DateField.Group>
     );

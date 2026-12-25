@@ -8,6 +8,7 @@ import type {
   SearchFieldClearButtonProps,
 } from './search-field.types.js';
 import * as W from '../../primitives/web/components/search-field/index.js';
+import { resolveWebField } from '../shared/field-variant.js';
 import { useControllableValue } from '../shared/use-controllable-value.js';
 export type * from './search-field.types.js';
 
@@ -21,6 +22,7 @@ const SearchFieldRoot = forwardRef<SearchFieldRootRef, SearchFieldProps>(functio
     onChangeText,
     isDisabled,
     isInvalid,
+    variant,
     webProps,
     nativeProps,
   },
@@ -32,7 +34,7 @@ const SearchFieldRoot = forwardRef<SearchFieldRootRef, SearchFieldProps>(functio
     <Target
       {...webProps}
       ref={ref}
-      className={className}
+      {...resolveWebField(variant, className)}
       value={text}
       onChange={change}
       isDisabled={isDisabled}

@@ -8,12 +8,13 @@ import Animated, { Easing, ReduceMotion, useAnimatedStyle, useSharedValue, withT
 import { offsetSegmentBounds, sameSegmentBounds, segmentIndicatorX, type SegmentBounds } from './segmented-control-state.js';
 import type {
   SegmentedControlProps, SegmentedControlListProps, SegmentedControlItemProps,
-  SegmentedControlLabelProps,
+  SegmentedControlLabelProps, SegmentedControlSize,
 } from './segmented-control.types.js';
 import { useSegmentedControl } from './use-segmented-control.js';
 import { TagGroup, useTagGroupItem } from '../../primitives/native/components/tag-group/index.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { useCombinedAnimationDisabledState } from '../../primitives/native/helpers/internal/hooks/index.js';
+import { IconColorContext, IconSizeContext } from '../shared/icon-color.native.js';
 
 export type * from './segmented-control.types.js';
 export type SegmentedControlRef = ComponentRef<typeof TagGroup>;
@@ -22,11 +23,18 @@ export type SegmentedControlItemRef = ComponentRef<typeof TagGroup.Item>;
 export type SegmentedControlLabelRef = ComponentRef<typeof TagGroup.ItemLabel>;
 
 const Context = createContext<{
+  size: SegmentedControlSize;
   setList: (bounds: SegmentBounds) => void;
   setItem: (value: string, bounds: SegmentBounds | undefined) => void;
 } | null>(null);
 
-function Indicator({ bounds }: { bounds: SegmentBounds | undefined }) {
+const iconSizes = { sm: 16, md: 16, lg: 20 } as const;
+
+function labelClassName(size: SegmentedControlSize, isSelected: boolean) {
+  return cn('segmented-control__label', `segmented-control__label--${size}`, isSelected && 'segmented-control__label--selected');
+}
+
+function Indicator({ bounds, size }: { bounds: SegmentBounds | undefined; size: SegmentedControlSize }) {
   const disabled = useCombinedAnimationDisabledState(undefined);
   const positioned = useRef(false);
   const x = useSharedValue(0);
@@ -48,12 +56,12 @@ function Indicator({ bounds }: { bounds: SegmentBounds | undefined }) {
     width: width.get(), height: height.get(),
   }));
   return <Animated.View accessible={false} importantForAccessibility="no-hide-descendants" pointerEvents="none"
-    className="segmented-control__indicator shadow-sm shadow-surface/25"
+    className={cn('segmented-control__indicator shadow-sm shadow-surface/25', `segmented-control__indicator--${size}`)}
     style={[style, { opacity: bounds ? 1 : 0 }]} />;
 }
 
 const Root = forwardRef<SegmentedControlRef, SegmentedControlProps>(function SegmentedControl(
-  { children, className, isDisabled = false, nativeProps, webProps: _webProps, ...selection }, ref
+  { children, className, isDisabled = false, size = 'md', nativeProps, webProps: _webProps, ...selection }, ref
 ) {
   const { selected, selectedKeys, onSelectionChange } = useSegmentedControl(selection);
   const [trackWidth, setTrackWidth] = useState(0);
@@ -83,10 +91,10 @@ const Root = forwardRef<SegmentedControlRef, SegmentedControlProps>(function Seg
     nativeProps?.onLayout?.(event);
   };
   return (
-    <Context value={{ setList, setItem }}>
-      <TagGroup {...nativeProps} ref={ref} className={cn('segmented-control', isDisabled && 'opacity-50', className)}
+    <Context value={{ size, setList, setItem }}>
+      <TagGroup {...nativeProps} ref={ref} className={cn('segmented-control', `segmented-control--${size}`, isDisabled && 'opacity-50', className)}
         onLayout={onLayout} isDisabled={isDisabled} selectionMode="single" selectedKeys={selectedKeys} onSelectionChange={onSelectionChange}>
-        <Indicator bounds={bounds} />
+        <Indicator bounds={bounds} size={size} />
         {children}
       </TagGroup>
     </Context>
@@ -113,7 +121,7 @@ const Item = forwardRef<SegmentedControlItemRef, SegmentedControlItemProps>(func
 ) {
   const context = useContext(Context);
   if (!context) throw new Error('SegmentedControl.Item requires SegmentedControl');
-  const { setItem } = context;
+  const { setItem, size } = context;
   const layout = useRef<SegmentBounds | undefined>(undefined);
   useEffect(() => {
     if (layout.current) setItem(value, layout.current);
@@ -125,17 +133,23 @@ const Item = forwardRef<SegmentedControlItemRef, SegmentedControlItemProps>(func
     nativeProps?.onLayout?.(event);
   };
   return <TagGroup.Item {...nativeProps} ref={ref} id={value} accessibilityLabel={textValue}
-    isDisabled={isDisabled} background={null} className={cn('segmented-control__item', className)} onLayout={onLayout}>
-    {() => children}
+    isDisabled={isDisabled} background={null} className={cn('segmented-control__item', `segmented-control__item--${size}`, className)} onLayout={onLayout}>
+    {({ isSelected }) => (
+      <IconColorContext value={labelClassName(size, isSelected)}>
+        <IconSizeContext value={iconSizes[size]}>{children}</IconSizeContext>
+      </IconColorContext>
+    )}
   </TagGroup.Item>;
 });
 
 const Label = forwardRef<SegmentedControlLabelRef, SegmentedControlLabelProps>(function SegmentedControlLabel(
   { children, className, nativeProps, webProps: _webProps }, ref
 ) {
+  const context = useContext(Context);
+  if (!context) throw new Error('SegmentedControl.Label requires SegmentedControl');
   const { isSelected } = useTagGroupItem();
   return <TagGroup.ItemLabel {...nativeProps} ref={ref}
-    className={cn('segmented-control__label', isSelected && 'segmented-control__label--selected', className)}>{children}</TagGroup.ItemLabel>;
+    className={cn(labelClassName(context.size, isSelected), className)}>{children}</TagGroup.ItemLabel>;
 });
 
 export const SegmentedControl = Object.assign(Root, { Root, List, Item, Label });

@@ -7,17 +7,22 @@ import type {
   InputGroupSuffixProps,
 } from './input-group.types.js';
 import * as W from '../../primitives/web/components/input-group/index.js';
+import { resolveWebField } from '../shared/field-variant.js';
 import { useWebTextInput } from '../shared/use-web-text-input.js';
 export type * from './input-group.types.js';
 
 export type InputGroupRootRef = ComponentRef<typeof W.InputGroup>;
 const InputGroupRoot = forwardRef<InputGroupRootRef, InputGroupProps>(function InputGroupRoot(
-  { children, className, isDisabled, webProps, nativeProps },
+  { children, className, isDisabled, variant, webProps, nativeProps },
   ref
 ) {
   const Target = W.InputGroup;
   return (
-    <Target {...webProps} ref={ref} className={className} isDisabled={isDisabled}>
+    <Target
+      {...webProps}
+      ref={ref}
+      {...resolveWebField(variant, className)}
+      isDisabled={isDisabled}>
       {children}
     </Target>
   );

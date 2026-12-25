@@ -1001,7 +1001,7 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
         },
         {
           "name": "variant",
-          "type": "'primary' | 'secondary'",
+          "type": "FieldVariant",
           "default": "",
           "description": "Visual variant of the component. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces.",
           "required": false,
@@ -2337,7 +2337,7 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
         },
         {
           "name": "variant",
-          "type": "'danger' | 'primary' | 'secondary' | 'danger-soft' | 'ghost' | 'outline' | 'tertiary'",
+          "type": "'danger' | 'primary' | 'secondary' | 'ghost' | 'danger-soft' | 'outline' | 'tertiary'",
           "default": "",
           "description": "Visual style variant applied to all buttons in the group",
           "required": false,
@@ -3907,7 +3907,7 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
         },
         {
           "name": "variant",
-          "type": "'primary' | 'secondary'",
+          "type": "FieldVariant",
           "default": "",
           "description": "Visual style of the field.",
           "required": false,
@@ -4913,7 +4913,7 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
         },
         {
           "name": "variant",
-          "type": "'primary' | 'secondary'",
+          "type": "FieldVariant",
           "default": "",
           "description": "Visual variant of the component. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces.",
           "required": false,
@@ -5577,7 +5577,7 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
         },
         {
           "name": "variant",
-          "type": "'primary' | 'secondary'",
+          "type": "FieldVariant",
           "default": "",
           "description": "Visual style of the field.",
           "required": false,
@@ -5935,7 +5935,7 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
         },
         {
           "name": "variant",
-          "type": "'primary' | 'secondary'",
+          "type": "FieldVariant",
           "default": "",
           "description": "Visual style of the field.",
           "required": false,
@@ -6317,7 +6317,7 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
         },
         {
           "name": "variant",
-          "type": "'primary' | 'secondary'",
+          "type": "FieldVariant",
           "default": "",
           "description": "Visual style of the field.",
           "required": false,
@@ -8465,7 +8465,7 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
         },
         {
           "name": "variant",
-          "type": "NonNullable<'primary' | 'secondary' | undefined>",
+          "type": "FieldVariant",
           "default": "",
           "description": "Visual variant of the component. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces.",
           "required": false,
@@ -8514,6 +8514,14 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
           "type": "boolean",
           "default": "",
           "description": "Whether the entire input group and its children are disabled",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "variant",
+          "type": "FieldVariant",
+          "default": "",
+          "description": "Visual variant of the component. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces.",
           "required": false,
           "platforms": "both"
         },
@@ -10437,7 +10445,7 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
         },
         {
           "name": "variant",
-          "type": "'primary' | 'secondary'",
+          "type": "FieldVariant",
           "default": "",
           "description": "Visual variant of the component. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces.",
           "required": false,
@@ -12544,6 +12552,14 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
           "type": "boolean",
           "default": "",
           "description": "Whether the value is invalid.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "variant",
+          "type": "FieldVariant",
+          "default": "",
+          "description": "Visual variant of the component. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces.",
           "required": false,
           "platforms": "both"
         },
@@ -15172,6 +15188,14 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
           "platforms": "both"
         },
         {
+          "name": "variant",
+          "type": "FieldVariant",
+          "default": "",
+          "description": "Visual variant of the component. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
           "name": "nativeProps",
           "type": "NativeProps",
           "default": "",
@@ -15393,7 +15417,7 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
         },
         {
           "name": "variant",
-          "type": "'primary' | 'secondary'",
+          "type": "FieldVariant",
           "default": "",
           "description": "Visual style of the field.",
           "required": false,
@@ -17351,7 +17375,7 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
       "props": [
         {
           "name": "variant",
-          "type": "'danger' | 'primary' | 'secondary' | 'danger-soft' | 'ghost' | 'outline' | 'tertiary'",
+          "type": "'danger' | 'primary' | 'secondary' | 'ghost' | 'danger-soft' | 'outline' | 'tertiary'",
           "default": "'primary'",
           "description": "Visual style, shared with Button.",
           "required": false,
@@ -18292,6 +18316,14 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
           "type": "boolean",
           "default": "",
           "description": "Whether the component is disabled.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "size",
+          "type": "SegmentedControlSize",
+          "default": "",
+          "description": "Height of the segments and sliding indicator, equal to a Button of the same size. Defaults to md.",
           "required": false,
           "platforms": "both"
         },

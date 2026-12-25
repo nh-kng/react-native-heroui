@@ -4,6 +4,7 @@ import { forwardRef } from 'react';
 import { keyboardTypeToInputMode } from './input-mapping.js';
 import type { InputProps } from './input.types.js';
 import { Input as WebInput } from '../../primitives/web/components/input/index.js';
+import { resolveWebField } from '../shared/field-variant.js';
 export type { InputNativeProps, InputProps, InputWebProps } from './input.types.js';
 
 export type InputComponentRef = ComponentRef<typeof WebInput.Root>;
@@ -30,7 +31,6 @@ const InputRoot = forwardRef<InputComponentRef, InputProps>(function InputRoot(
       {...webProps}
       ref={ref}
       aria-invalid={isInvalid}
-      className={className}
       defaultValue={defaultValue}
       disabled={isDisabled}
       inputMode={keyboardTypeToInputMode(keyboardType)}
@@ -38,7 +38,7 @@ const InputRoot = forwardRef<InputComponentRef, InputProps>(function InputRoot(
       placeholder={placeholder}
       type={secureTextEntry ? 'password' : undefined}
       value={value}
-      variant={variant}
+      {...resolveWebField(variant, className)}
     />
   );
 });
