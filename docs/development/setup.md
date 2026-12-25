@@ -29,7 +29,7 @@ The example's `ios` and `android` scripts build and launch the native app. Use `
 
 - `src/` — platform adapters, component subpaths, and deliberate prop mappings.
 - `styles/` — publishable platform CSS and shared brand tokens.
-- `tests/` — platform consumer fixtures and non-rendering mapping tests.
+- `tests/` — platform consumer fixtures, non-rendering mapping tests, and Playwright tests for the web gallery in `tests/e2e/`.
 - `example/` — Expo consumer, gallery, and platform stylesheet bootstraps.
 - `upstream/` and `baselines/` — pinned upstream submodules and independently built owned source copies; see [upstream setup](../upstream/README.md).
 - `docs/` — API, setup, platform, architecture, and verification documentation.

@@ -34,7 +34,7 @@ export function PreviewSection({
   children: ReactNode;
 }) {
   return (
-    <View className="gap-4">
+    <View className="gap-4" testID="preview">
       <DocsHeading level={level}>{title}</DocsHeading>
       <PreviewFrame code={code}>{children}</PreviewFrame>
     </View>

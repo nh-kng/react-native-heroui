@@ -27,7 +27,7 @@ This index covers package setup, the owned public components, styling, platform 
 - [Stage 2 migration](changes/archive/stage-2-public-surface.md) — owned public surface, canonical contracts, styling changes, and verification limits.
 - [Upstream baselines](upstream/README.md) — owned source imports, pinned revisions, licenses, inventory, builds, and controlled synchronization.
 - [Development setup](development/setup.md) — workspace commands and repository layout.
-- [Testing](development/testing.md) — static checks and prohibited runtime checks.
+- [Testing](development/testing.md) — static checks, Playwright end-to-end tests for the web gallery, and verification limits.
 - [Component examples](development/component-examples.md) — HeroUI documentation previews, gallery coverage, and public API gaps.
 - [Web styling audit](development/web-styling-audit.md) — component-by-component gaps against the pinned HeroUI React styles and priorities for restoring them.
 - [Compatibility](development/compatibility.md) — declared peers and the example's pinned versions.

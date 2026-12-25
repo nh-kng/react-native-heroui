@@ -10,4 +10,14 @@ module.exports = defineConfig([{ ignores: ['build'] }, ...universe, ...universeW
     'react-hooks/refs': 'off',
     '@typescript-eslint/consistent-type-imports': 'off',
   },
+}, {
+  files: ['tests/e2e/**/*.ts', 'playwright.config.ts'],
+  languageOptions: {
+    parserOptions: { project: './tests/e2e/tsconfig.json', tsconfigRootDir: __dirname },
+  },
+  rules: {
+    '@typescript-eslint/no-floating-promises': 'error',
+    // Playwright fixtures receive a callback named `use`, which is not React's.
+    'react-hooks/rules-of-hooks': 'off',
+  },
 }]);

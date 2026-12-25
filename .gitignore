@@ -60,6 +60,12 @@ example/.expo/
 /example/android/
 /example/ios/
 
+# Playwright and the web export it tests
+/example/dist/
+/test-results/
+/playwright-report/
+/blob-report/
+
 # Local code search indexes
 /.mycli/
 /.mycli-fts/
