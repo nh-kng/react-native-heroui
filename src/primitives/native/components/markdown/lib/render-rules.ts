@@ -1,6 +1,6 @@
 export const nativeMarkdownTextRules = new Set([
   'text', 'textgroup', 'strong', 'em', 's', 'code_inline', 'link', 'softbreak',
-  'hardbreak', 'inline', 'span', 'math_inline',
+  'hardbreak', 'inline', 'span', 'math_inline', 'footnote_back',
   'kbd', 'mark', 'small', 'sub', 'sup', 'u',
 ]);
 

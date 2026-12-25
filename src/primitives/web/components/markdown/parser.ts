@@ -1,8 +1,8 @@
-import type { Element, Root } from 'hast';
+import type { Element, ElementContent, Root } from 'hast';
 import { urlAttributes } from 'html-url-attributes';
 import type { Root as MdastRoot, RootContent } from 'mdast';
 import remarkParse from 'remark-parse';
-import remarkRehype from 'remark-rehype';
+import remarkRehype, { defaultFootnoteBackContent } from 'remark-rehype';
 import { unified } from 'unified';
 import { visit } from 'unist-util-visit';
 import { VFile } from 'vfile';
@@ -16,6 +16,13 @@ import remarkMath from './plugins/math.js';
 import rehypeRaw, { rehypeLiteralTags } from './plugins/raw.js';
 import rehypeSanitize from './plugins/sanitize.js';
 import { isClosedMarkdownBlock, markdownContext, safeMarkdownUrl } from '../../../../components/markdown/markdown-policy.js';
+import { footnoteBackArrow } from '../../../../components/markdown/markdown-presentation.js';
+
+/** Keeps the upstream content, including the number on repeat references, with a text arrow. */
+function footnoteBackContent(referenceIndex: number, rereferenceIndex: number): ElementContent[] {
+  const content = defaultFootnoteBackContent(referenceIndex, rereferenceIndex);
+  return [{ type: 'text', value: footnoteBackArrow }, ...content.slice(1)];
+}
 
 export function createMarkdownProcessor(allowRawHtml = true) {
   const processor = unified()
@@ -23,7 +30,11 @@ export function createMarkdownProcessor(allowRawHtml = true) {
     .use(remarkGfm)
     .use(remarkMath, { singleDollarTextMath: false })
     .use(remarkDelimiters)
-    .use(remarkRehype, { allowDangerousHtml: true, handlers: { callout: calloutHandler } });
+    .use(remarkRehype, {
+      allowDangerousHtml: true,
+      handlers: { callout: calloutHandler },
+      footnoteBackContent,
+    });
   if (allowRawHtml) processor.use(rehypeLiteralTags).use(rehypeRaw).use(rehypeSanitize);
   return processor.freeze();
 }

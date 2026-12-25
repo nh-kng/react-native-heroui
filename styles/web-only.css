@@ -243,6 +243,7 @@
   .markdown__kbd { padding-block: 0.125em; font-family: var(--font-mono, monospace); font-size: 0.85em; }
   .markdown__mark { border-radius: var(--radius-sm); padding-inline: 0.2em; }
   .markdown__summary { cursor: pointer; }
+  .markdown__footnote-back-icon { display: inline-block; vertical-align: -0.125em; }
   .markdown__details[open] > .markdown__summary { margin-bottom: calc(var(--spacing) * 2); }
   .markdown__root :is(dl, figure) { margin-block: calc(var(--spacing) * 3); }
   .markdown__root dt { @apply font-semibold; }

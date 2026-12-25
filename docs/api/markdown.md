@@ -94,7 +94,8 @@ Return `undefined` for the package fallback or `null` to omit output. Mermaid fi
 | Quotes and separators | Semantic blockquote and Separator | Token-based containers and Separator |
 | Nested lists, ordered starts, tight/loose spacing | Semantic lists with owned visual markers | Separate markers and content containers |
 | Task lists | Disabled GFM checkboxes | Read-only checked/unchecked markers with accessibility state |
-| Footnotes and bare-URL autolinking | GFM | No footnote semantics; bare URLs remain text; explicit links/autolinks work |
+| Footnotes | Linked superscript numbers, and a Footnotes heading and numbered list with back links at the end | Same numbers, heading, list, and back links; tapping a number or arrow only calls `onLinkPress` |
+| Bare-URL autolinking | GFM | Bare URLs remain text; explicit links/autolinks work |
 | Tables | Semantic table in a scrolling container | Measured columns, distinguished header, horizontal scrolling |
 | Images | HTTP(S)/relative references, intrinsic dimensions, lazy loading and alt fallback | HTTP(S), bounded width, intrinsic aspect ratio, loading label and alt fallback |
 | Inline/fenced/indented code | Owned monospace presentation and optional Copy | Same presentation; copying uses the optional `expo-clipboard` peer or a host callback |
@@ -125,7 +126,7 @@ Native columns measure text-source previews without mounting duplicate custom en
 
 ## URLs and HTML
 
-Links allow HTTP(S), mailto, and relative references. Images allow HTTP(S), with relative images supported only on web. Data, file, JavaScript, control-character, and backslash URL forms are rejected. Native calls the callback for valid relative links but delegates only absolute supported URLs to `Linking.openURL`; the host can handle relative navigation and return `false`. Native navigation failures are contained. Web retains normal browser navigation and modifier-key behavior.
+Links allow HTTP(S), mailto, and relative references. Images allow HTTP(S), with relative images supported only on web. Data, file, JavaScript, control-character, and backslash URL forms are rejected. Native calls the callback for valid relative links but delegates only absolute supported URLs to `Linking.openURL`; the host can handle relative navigation and return `false`. Native navigation failures are contained. Footnote back links use the package's Icon in the link color. Footnote numbers and back arrows are fragment links, such as `#user-content-user-content-fn-1` and `#user-content-user-content-fnref-1`, with the same URLs on both platforms. Web scrolls to them; native passes them to `onLinkPress` and does not scroll, because Markdown does not own the surrounding scroll view. On native, a link whose label contains a footnote reference, such as `[text[^1]](https://example.com)`, stays as literal text around the reference. Web retains normal browser navigation and modifier-key behavior.
 
 HTML tags render by default on both platforms. Set `allowRawHtml={false}` to show them as text. Tags outside the supported set, such as `<T>` in prose, always stay visible as text, and `script` and `style` content inside a supported block is removed.
 
@@ -149,7 +150,7 @@ Static builds, typing, parser/rule contracts, clipboard service boundaries, URL/
 4. Install the optional `expo-clipboard` peer for native copying, supply `onCopyCode` to use a host clipboard service, or set `showCopyButton={false}`. Move toast/notice behavior into success/error callbacks.
 5. Supply existing Math/Mermaid engines through typed hooks, adapt presentation colors for each engine, and keep inline output text-safe. Remove engine and app service imports from the core renderer.
 6. Sanitized HTML is on by default; pass `allowRawHtml={false}` where tags must stay literal. The reference application's arbitrary HTML styling is not retained.
-7. Review the documented native footnote/autolink limitations and custom math syntax; single-dollar math remains literal.
+7. Review the documented native autolink limitation, handle footnote links in `onLinkPress` if native should scroll to them, and custom math syntax; single-dollar math remains literal.
 8. Run host runtime accessibility, clipboard, table/image layout, RTL, and streaming checks separately before claiming application parity.
 
 For source pins and upgrade procedures, see [Markdown provenance](../upstream/markdown.md).

@@ -119,13 +119,41 @@ test('native parsing preserves nested lists, numeric starts, tables and safe tex
   assert.ok(nodes.some(({ type, content }) => type === 'text' && content.includes(' tail')));
 });
 
-test('native can keep HTML literal, parses task states, has no footnote semantics and rejects relative images', () => {
+test('native and web footnotes share numbers, links, and list content', () => {
+  const source = 'a[^Two] b[^one] c[^two] d[^none]\n\n[^one]: First[^three]\n[^two]: Second\n\n    More\n[^three]: Third\n\n    ```js\n    x\n    ```\n[^unused]: Unused';
+  const links = (nodes, isLink, href, text) => nodes.filter(isLink).map((node) => [href(node), text(node)]);
+  const plain = (node) => node.value ?? (node.content || (node.children ?? []).map(plain).join(''));
+  const native = parseMarkdownNative(source);
+  const web = parseMarkdownWeb(source, false, createMarkdownProcessor(true)).tree.children;
+  const nativeLinks = links(flatten(native), ({ type }) => type === 'link', (node) => node.attributes.href, plain);
+  assert.equal(nativeLinks.length, 8);
+  assert.ok(nativeLinks.some(([, text]) => text === '\u21A9\uFE0E2'));
+  assert.deepEqual(nativeLinks, links(flatten(web), ({ tagName }) => tagName === 'a', (node) => node.properties.href, plain));
+  assert.deepEqual(native.slice(-2).map(({ type }) => type), ['heading2', 'ordered_list']);
+  assert.equal(native.at(-1).children.length, 3);
+  assert.ok(!plain({ children: native }).includes('Unused'));
+  assert.ok(plain({ children: native }).includes('[^none]'));
+});
+
+test('native footnotes work in callouts, tables, and literal HTML mode', () => {
+  const source = '> [!NOTE]\n> text[^x]\n\n| A |\n| - |\n| b[^x] |\n\n[^x]: note\n\n`[^x]` \\[^x]';
+  for (const parser of [createNativeMarkdownParser(), createNativeMarkdownParser(false)]) {
+    const tree = parseMarkdownNative(source, false, parser);
+    const nodes = flatten(tree);
+    assert.equal(tree[0].type, 'callout');
+    assert.equal(nodes.filter(({ type, attributes }) => type === 'link' && attributes['aria-label'] === 'Footnote 1').length, 2);
+    assert.equal(nodes.filter(({ type, attributes }) => type === 'link' && attributes['aria-label']?.startsWith('Back to reference 1')).length, 2);
+    assert.ok(nodes.some(({ type, content }) => type === 'code_inline' && content === '[^x]'));
+    for (const node of nodes) assert.notEqual(nativeMarkdownRule(node.type, node.block), 'unknown', node.type);
+  }
+  for (const partial of ['a[^x', 'a[^x]\n\n[^x', 'a[^x]\n\n[^x]:', '[^x]: only']) assert.doesNotThrow(() => parseMarkdownNative(partial, true));
+});
+
+test('native can keep HTML literal, parses task states and rejects relative images', () => {
   const nodes = flatten(parseMarkdownNative('<b>literal</b>\n\n- [x] task\n\na[^x]\n\n[^x]: note\n\n![alt](/relative.png)', false, createNativeMarkdownParser(false)));
   assert.ok(nodes.some(({ content }) => content.includes('<b>literal</b>')));
   assert.equal(nodes.find(({ type }) => type === 'list_item').attributes['data-task-checked'], 'true');
   assert.ok(nodes.some(({ content }) => content === 'task'));
-  assert.ok(!nodes.some(({ type }) => type.includes('footnote')));
-  assert.ok(nodes.some(({ type, content }) => type === 'text' && content.includes('^x')));
   assert.equal(nodes.find(({ type }) => type === 'image').attributes.src, '');
   assert.equal(nodes.find(({ type }) => type === 'image').attributes.alt, 'alt');
 });

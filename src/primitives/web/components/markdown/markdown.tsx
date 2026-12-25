@@ -1,6 +1,7 @@
 import type { Element } from 'hast';
 import { toJsxRuntime } from 'hast-util-to-jsx-runtime';
 import {
+  Children,
   createContext,
   createElement,
   Fragment,
@@ -13,9 +14,12 @@ import { jsx, jsxs } from 'react/jsx-runtime';
 
 import { MarkdownCopyButton } from './copy-button.js';
 import { createMarkdownProcessor, parseMarkdownWeb } from './parser.js';
+import { Icon } from '../../../../components/icon/icon.web.js';
 import { MarkdownCallout } from '../../../../components/markdown/callout.web.js';
 import { shouldOpenMarkdownLink } from '../../../../components/markdown/markdown-policy.js';
 import {
+  footnoteBackArrow,
+  footnoteBackIcon,
   markdownClass,
   markdownCodeLayout,
   markdownCodeLines,
@@ -87,6 +91,7 @@ function MarkdownSeparator({ node: _node, className }: ElementProps) {
 function MarkdownAnchor({
   node: _node,
   className,
+  children,
   ...props
 }: ComponentProps<'a'> & { node?: Element }) {
   const context = useContext(renderingContext);
@@ -97,8 +102,15 @@ function MarkdownAnchor({
       onClick={(event) => {
         if (!shouldOpenMarkdownLink(props.href ?? '', context?.options.onLinkPress))
           event.preventDefault();
-      }}
-    />
+      }}>
+      {Children.map(children, (child) =>
+        child === footnoteBackArrow ? (
+          <Icon name={footnoteBackIcon} size="sm" className="markdown__footnote-back-icon" />
+        ) : (
+          child
+        )
+      )}
+    </a>
   );
 }
 function MarkdownImage({

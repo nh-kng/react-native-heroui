@@ -4,6 +4,7 @@ import type { CalloutMetadata } from '../../../../../components/markdown/callout
 import { maskCalloutMarkers, transformCalloutParagraph } from '../../../../../components/markdown/markdown-callouts.js';
 import { isClosedMarkdownBlock, isNativeMarkdownUrl, markdownRevision, safeMarkdownUrl } from '../../../../../components/markdown/markdown-policy.js';
 import type { ASTNode, MarkdownToken } from '../markdown.types.js';
+import { footnotePlugin } from './footnotes.js';
 import { expandHtmlTokens } from './html.js';
 import { mathPlugin } from './math.js';
 import { nativeMarkdownTextRules } from './render-rules.js';
@@ -18,6 +19,7 @@ export function createNativeMarkdownParser(allowRawHtml = true) {
   parser.validateLink = (url) => safeMarkdownUrl(url) !== '';
   parser.use(mathPlugin);
   parser.use(taskPlugin);
+  parser.use(footnotePlugin);
   return parser;
 }
 

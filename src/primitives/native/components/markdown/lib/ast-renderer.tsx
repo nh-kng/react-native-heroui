@@ -17,6 +17,7 @@ import {
 } from './styles.js';
 import { markdownCellText } from './table-layout.js';
 import { MarkdownTable } from './table.js';
+import { Icon } from '../../../../../components/icon/icon.native.js';
 import { MarkdownCallout } from '../../../../../components/markdown/callout.native.js';
 import {
   isNativeMarkdownUrl,
@@ -24,6 +25,7 @@ import {
   shouldOpenMarkdownLink,
 } from '../../../../../components/markdown/markdown-policy.js';
 import {
+  footnoteBackIcon,
   markdownClass,
   markdownCodeLayout,
   markdownCodeLines,
@@ -72,6 +74,9 @@ const scriptShift = {
   sub: [{ translateY: Platform.OS === 'android' ? 8 : 6 }],
   sup: [{ translateY: Platform.OS === 'android' ? -3 : -5 }],
 };
+
+/** Centers the 14px back icon on the text beside it. */
+const footnoteBackShift = [{ translateY: Platform.OS === 'android' ? 4 : 2 }];
 
 const hiddenFromAccessibility = {
   accessibilityElementsHidden: true,
@@ -380,7 +385,7 @@ export function renderMarkdownNative(
       );
     if (nativeMarkdownRule(node.type, node.block) === 'text') {
       const content =
-        node.type === 'text' || node.type === 'code_inline'
+        node.type === 'text' || node.type === 'code_inline' || node.type === 'footnote_back'
           ? node.content
           : node.type.endsWith('break')
             ? '\n'
@@ -439,6 +444,23 @@ export function renderMarkdownNative(
             </Typography.Code>
           </View>
         </Fragment>
+      ) : node.type === 'link' && node.children[0]?.type === 'footnote_back' ? (
+        <Fragment key={node.key}>
+          {Platform.OS === 'ios' && node.index === 0 && '\u200B'}
+          <Pressable
+            accessibilityRole="link"
+            accessibilityLabel={node.attributes['aria-label']}
+            hitSlop={8}
+            onPress={() => openLink(node.attributes.href ?? '')}
+            style={[markdownStructure.row, { transform: footnoteBackShift }]}>
+            <Icon name={footnoteBackIcon} size="sm" color={theme.link} />
+            {node.children.slice(1).map((child) => (
+              <Text key={child.key} className="markdown__script" style={{ color: theme.link }}>
+                {markdownCellText(child)}
+              </Text>
+            ))}
+          </Pressable>
+        </Fragment>
       ) : node.type === 'sub' || node.type === 'sup' ? (
         <Fragment key={node.key}>
           {Platform.OS === 'ios' && node.index === 0 && '\u200B'}
@@ -461,6 +483,7 @@ export function renderMarkdownNative(
           }
           style={textStyle}
           accessibilityRole={node.type === 'link' ? 'link' : undefined}
+          accessibilityLabel={node.attributes['aria-label']}
           onPress={node.type === 'link' ? () => openLink(node.attributes.href ?? '') : undefined}>
           {content}
         </Text>

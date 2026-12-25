@@ -57,3 +57,10 @@ export function markdownCodeTextClass(
     .filter(Boolean)
     .join(' ');
 }
+
+/**
+ * Text form of the footnote back arrow, which renderers draw as `footnoteBackIcon`. The variation
+ * selector asks for a text glyph rather than an emoji.
+ */
+export const footnoteBackArrow = '\u21A9\uFE0E';
+export const footnoteBackIcon = 'arrow-uturn-ccw-left';

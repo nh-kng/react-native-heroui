@@ -127,7 +127,8 @@
         "baselines/react-markdown/lib/index.js"
       ],
       "transformations": [
-        "Strict TypeScript conversion with local .js imports; narrowed synchronous API and package integration. Structural keys and content revisions replace counters; shared URL policy and completion metadata; errors propagate."
+        "Strict TypeScript conversion with local .js imports; narrowed synchronous API and package integration. Structural keys and content revisions replace counters; shared URL policy and completion metadata; errors propagate.",
+        "Footnote back links carry a text arrow that the renderer draws as an Icon."
       ]
     },
     {
@@ -206,6 +207,14 @@
       "sources": [],
       "transformations": [
         "Locally authored disclosure for HTML details elements."
+      ]
+    },
+    {
+      "local": "src/primitives/native/components/markdown/lib/footnotes.ts",
+      "kind": "authored",
+      "sources": [],
+      "transformations": [
+        "Locally authored GFM footnote parser extension that emits ordinary heading, list, superscript and link tokens."
       ]
     },
     {
