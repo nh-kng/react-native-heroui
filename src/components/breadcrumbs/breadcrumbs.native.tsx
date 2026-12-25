@@ -14,6 +14,7 @@ import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { ChevronRightIcon } from '../../primitives/native/helpers/internal/components/chevron-right-icon.js';
 import { HeroText } from '../../primitives/native/helpers/internal/components/hero-text.js';
 import { navigateLink } from '../link/link-navigation.js';
+import { NavigationContext } from '../shared/navigation-context.js';
 
 export type * from './breadcrumbs.types.js';
 export type BreadcrumbsRootRef = View;
@@ -52,10 +53,11 @@ const BreadcrumbsRoot = forwardRef<BreadcrumbsRootRef, BreadcrumbsProps>(functio
   ref
 ) {
   const items = Children.toArray(children).filter(isValidElement);
+  const appNavigate = useContext(NavigationContext);
   const navigate = (href: string) => {
     void navigateLink(
       href,
-      { onNavigate, onNavigationError },
+      { onNavigate, onNavigationError, navigate: appNavigate },
       (url) => Linking.openURL(url),
       (error) => {
         if (__DEV__) console.warn('Breadcrumbs could not open its href.', error);

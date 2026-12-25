@@ -421,8 +421,13 @@ export function DateRangePickerFormExample() {
     </Form>
   );
 }`,
-  'date-range-picker-with-custom-indicator': `import { DateRangePicker, Description, Label, RangeCalendar } from '@nh-kng/react-native-heroui';
-import { Text } from 'react-native';
+  'date-range-picker-with-custom-indicator': `import {
+  DateRangePicker,
+  Description,
+  Icon,
+  Label,
+  RangeCalendar,
+} from '@nh-kng/react-native-heroui';
 
 function TripCalendar({ label = 'Trip dates' }: { label?: string }) {
   return (
@@ -447,7 +452,7 @@ export function DateRangePickerWithCustomIndicator() {
         <DateRangePicker.RangeSeparator />
         <DateRangePicker.Input part="end" />
         <DateRangePicker.Trigger>
-          <Text className="text-base text-muted">⌄</Text>
+          <Icon name="chevron-down" className="text-muted" />
         </DateRangePicker.Trigger>
       </DateRangePicker.Group>
       <Description>Replace the default calendar icon by passing custom children.</Description>

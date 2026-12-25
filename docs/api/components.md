@@ -4,7 +4,7 @@ Shared contracts wrap locally owned implementations. The original field contexts
 
 ## `HeroUIProvider`
 
-`HeroUIProvider` accepts `children`, `colorScheme`, and native upstream provider options through `nativeProps`. `colorScheme` accepts `system`, `light`, or `dark` and defaults to `system`. On native it renders the HeroUI Native provider and coordinates Uniwind's theme. On web it coordinates Uniwind and the document root theme class. Cleanup restores the previous adaptive or explicit theme selection and prior light/dark root classes.
+`HeroUIProvider` accepts `children`, `colorScheme`, and native upstream provider options through `nativeProps`. `colorScheme` accepts `system`, `light`, or `dark` and defaults to `system`. On native it renders the HeroUI Native provider and coordinates Uniwind's theme. On web it coordinates Uniwind and the document root theme class. `navigate(href)` sends in-app link presses to a client-side router; see [navigation](#navigation). Cleanup restores the previous adaptive or explicit theme selection and prior light/dark root classes.
 
 ## `Button`
 
@@ -61,13 +61,69 @@ import { PressableFeedback, Typography } from '@nh-kng/react-native-heroui';
 </PressableFeedback>;
 ```
 
-## `Link`
+## `Link` and `LinkButton`
 
-`Link` navigates to a required string `href`; `Link.Root` aliases it. Shared props are `children`, `className`, `isDisabled` (default false), `accessibilityLabel`, `onNavigate(href)`, and `onNavigationError(error)`. Use Button for actions that have no destination.
+`Link` is inline destination text. `LinkButton` is a destination styled as a button. Both share one anatomy on web, iOS, and Android:
 
-Without `onNavigate`, web keeps ordinary anchor navigation and native opens `href` with React Native `Linking.openURL` when pressed. A failed native open is passed to `onNavigationError`, or logged as a development warning when that callback is absent; URLs are never probed during rendering. With `onNavigate`, native calls it instead of opening the URL. Web supplies it to a React Aria `RouterProvider` scoped to the link, so only an unmodified same-origin activation with no other `target` and no `download` is intercepted; modified clicks, new tabs, downloads, and other origins keep browser navigation. Without `onNavigate`, an app-level React Aria `RouterProvider` handles web links as usual. Use `onNavigate` to integrate an app router such as Expo Router; the package has no router dependency.
+```tsx
+<Link href="/about">
+  <Link.Label>About</Link.Label>
+  <Link.Icon />
+</Link>
 
-`isDisabled` suppresses navigation and both callbacks. Web keeps the anchor and marks it `aria-disabled`; native sets the disabled accessibility state. Native always uses the link accessibility role. Web renders the pinned React link styles; native renders the pinned ghost LinkButton, whose string children become its label. Keep `target`, `rel`, `download`, and router options in `webProps`, and native size and feedback options in `nativeProps`; `href`, press callbacks, disabled state, and the accessible name cannot be replaced there. `LinkRef` is the web anchor or the native pressable. The web-only `Link.Icon` part is not exposed, native has no browser context menu or tab model, and `rel` is not normalized for `target="_blank"`.
+<LinkButton href="/about" variant="secondary" size="lg">
+  <LinkButton.Label>About</LinkButton.Label>
+  <LinkButton.Icon />
+</LinkButton>
+```
+
+`Root` aliases each component. Bare text children also work, and native wraps them in a label. `Icon` shows a default arrow and is hidden from assistive technology; pass an [Icon](icon.md) as children to replace it, which follows the link color on both platforms. Native text does not inherit from its pressable, so put text classes on `Label`.
+
+Shared props are `href`, `children`, `className`, `isDisabled` (default false), `accessibilityLabel`, `onNavigate(href)`, and `onNavigationError(error)`. LinkButton adds `variant` (default `primary`), `size` (default `md`), `fullWidth`, and `isIconOnly`, matching Button. Use Button for actions that have no destination. HeroUI Native uses the name LinkButton for borderless inline text, which is `Link` here.
+
+### Navigation
+
+The package has no router dependency. The first match handles a press:
+
+| Setup | Web | iOS and Android |
+| --- | --- | --- |
+| Router link with `asChild` | The router link | The router link |
+| `onNavigate` on the link | Called for unmodified same-origin clicks | Called for every `href` |
+| `navigate` on `HeroUIProvider` | Called for unmodified same-origin clicks | Called for an `href` without a scheme or host |
+| None | Ordinary anchor navigation | React Native `Linking.openURL` |
+
+With Expo Router, connect every link once in the root layout:
+
+```tsx
+import { HeroUIProvider } from '@nh-kng/react-native-heroui';
+import { router, Stack } from 'expo-router';
+
+export default function RootLayout() {
+  return (
+    <HeroUIProvider navigate={(href) => router.navigate(href)}>
+      <Stack />
+    </HeroUIProvider>
+  );
+}
+```
+
+Use Expo Router's own link for `push`, `replace`, `prefetch`, or route objects. It supplies `href`, so omit it on the child:
+
+```tsx
+import { Link as RouterLink } from 'expo-router';
+
+<RouterLink href={{ pathname: '/user/[id]', params: { id: '1' } }} push asChild>
+  <LinkButton>
+    <LinkButton.Label>View user</LinkButton.Label>
+  </LinkButton>
+</RouterLink>;
+```
+
+Style the child rather than the router link, because an inherited `style` is ignored. Expo Router's `Link.Preview`, `Link.Menu`, and zoom transitions are unverified with these components. Without a router link, `href` is required for navigation: web renders text with the link role and native logs a development warning when pressed.
+
+On web, modified clicks, new tabs, downloads, and other origins always keep browser navigation. A failed native open is passed to `onNavigationError`, or logged as a development warning when that callback is absent; URLs are never probed during rendering.
+
+`isDisabled` suppresses navigation and every callback. Web keeps the anchor and marks it `aria-disabled`; native sets the disabled accessibility state. Keep `target`, `rel`, and `download` in `webProps`, and native feedback options in `nativeProps`; `href`, press callbacks, disabled state, and the accessible name cannot be replaced there. `LinkRef` and `LinkButtonRef` are the web anchor or the native pressable. Native has no browser context menu or tab model, and `rel` is not normalized for `target="_blank"`.
 
 ## `Card`
 

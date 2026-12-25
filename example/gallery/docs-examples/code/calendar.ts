@@ -284,8 +284,7 @@ export function CalendarWithIndicators() {
     </Calendar>
   );
 }`,
-  'calendar-custom-icons': `import { Calendar } from '@nh-kng/react-native-heroui';
-import { Text } from 'react-native';
+  'calendar-custom-icons': `import { Calendar, Icon } from '@nh-kng/react-native-heroui';
 
 export function CalendarCustomIcons() {
   return (
@@ -293,10 +292,10 @@ export function CalendarCustomIcons() {
       <Calendar.Header>
         <Calendar.Heading />
         <Calendar.PreviousButton>
-          <Text className="text-lg text-foreground">‹</Text>
+          <Icon name="chevron-left" size="lg" />
         </Calendar.PreviousButton>
         <Calendar.NextButton>
-          <Text className="text-lg text-foreground">›</Text>
+          <Icon name="chevron-right" size="lg" />
         </Calendar.NextButton>
       </Calendar.Header>
       <Calendar.Grid>{(date) => <Calendar.Cell date={date} />}</Calendar.Grid>

@@ -1,6 +1,6 @@
 /** Source for previews in disclosure.tsx, keyed by upstream preview ID. Generated from the renderer module so each snippet repeats the code its preview runs. */
 export const disclosureCode: Partial<Record<string, string>> = {
-  'disclosure-basic': `import { Button, Disclosure } from '@nh-kng/react-native-heroui';
+  'disclosure-basic': `import { Button, Disclosure, Icon } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
 import { Image, Text, View } from 'react-native';
 
@@ -13,7 +13,7 @@ export function DisclosureBasic() {
       <Disclosure className="w-full" isExpanded={isExpanded} onExpandedChange={setIsExpanded}>
         <Disclosure.Heading className="flex flex-col items-center">
           <Disclosure.Trigger className="flex h-10 flex-row items-center gap-2 self-center rounded-full bg-default px-4">
-            <Text className="text-sm text-foreground">▦</Text>
+            <Icon name="qr-code" />
             <Text className="text-sm font-medium text-foreground">Preview HeroUI Native</Text>
             <Disclosure.Indicator />
           </Disclosure.Trigger>
@@ -41,7 +41,7 @@ export function DisclosureBasic() {
     </View>
   );
 }`,
-  'disclosure-custom-styles': `import { Disclosure } from '@nh-kng/react-native-heroui';
+  'disclosure-custom-styles': `import { Disclosure, Icon } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 
@@ -53,7 +53,7 @@ export function DisclosureCustomStyles() {
         <Disclosure.Heading>
           <Disclosure.Trigger className="flex w-full flex-row items-center justify-between rounded-xl border border-border/70 bg-surface px-4 py-3 shadow-sm">
             <View className="flex-row items-center gap-2">
-              <Text className="text-sm text-muted">🛍</Text>
+              <Icon name="shopping-bag" className="text-muted" />
               <Text className="text-sm font-medium text-foreground">Shipping details</Text>
             </View>
             <Disclosure.Indicator className="text-muted" />

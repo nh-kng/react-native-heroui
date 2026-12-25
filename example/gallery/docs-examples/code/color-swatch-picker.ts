@@ -147,8 +147,7 @@ export function ColorSwatchPickerControlled() {
     </View>
   );
 }`,
-  'color-swatch-picker-custom-indicator': `import { ColorSwatchPicker } from '@nh-kng/react-native-heroui';
-import { Text } from 'react-native';
+  'color-swatch-picker-custom-indicator': `import { ColorSwatchPicker, Icon } from '@nh-kng/react-native-heroui';
 
 const colors = ['#F43F5E', '#D946EF', '#8B5CF6', '#3B82F6', '#06B6D4', '#10B981', '#84CC16'];
 
@@ -159,7 +158,7 @@ export function ColorSwatchPickerCustomIndicator() {
         <ColorSwatchPicker.Item key={color} color={color}>
           <ColorSwatchPicker.Swatch />
           <ColorSwatchPicker.Indicator>
-            <Text className="text-xs text-white">♥</Text>
+            <Icon name="heart-fill" size="xs" className="text-white" />
           </ColorSwatchPicker.Indicator>
         </ColorSwatchPicker.Item>
       ))}

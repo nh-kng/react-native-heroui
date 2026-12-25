@@ -4,6 +4,7 @@ import {
   Card,
   Description,
   ErrorMessage,
+  Icon,
   Input,
   Label,
   Popover,
@@ -21,7 +22,7 @@ import { useState } from 'react';
 import { Platform, ScrollView, View } from 'react-native';
 import { useCSSVariable } from 'uniwind';
 
-import { Glyph, NativeHorizontalScroller, Row, type DemoProps } from './shared';
+import { NativeHorizontalScroller, Row, type DemoProps } from './shared';
 
 const questions = [
   [
@@ -78,7 +79,7 @@ export function AccordionDemo({ id }: DemoProps) {
               {id === 'accordion-faq' ? `${index + 1}. ${title}` : title}
             </Typography.Paragraph>
             {id === 'accordion-custom-indicator' ? (
-              <Glyph>{keys.has(value) ? '−' : '+'}</Glyph>
+              <Icon name={keys.has(value) ? 'minus' : 'plus'} className="text-muted" />
             ) : (
               <Accordion.Indicator />
             )}
@@ -423,7 +424,7 @@ export function TagGroupDemo({ id }: DemoProps) {
               className={
                 id === 'tag-group-custom-styles' ? 'rounded-md border border-purple-500' : undefined
               }>
-              {id === 'tag-group-with-prefix' && <Glyph>♯</Glyph>}
+              {id === 'tag-group-with-prefix' && <Icon name="hashtag" />}
               <TagGroup.Label>{tag}</TagGroup.Label>
               {removable && <TagGroup.RemoveButton />}
             </TagGroup.Item>

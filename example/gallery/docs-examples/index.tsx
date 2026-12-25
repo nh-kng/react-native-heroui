@@ -36,6 +36,7 @@ import { colorPickerDemos } from './color-picker';
 import { colorSliderDemos } from './color-slider';
 import { colorSwatchDemos } from './color-swatch';
 import { colorSwatchPickerDemos } from './color-swatch-picker';
+import { linkDemos } from './link';
 import { listBoxDemos } from './list-box';
 import { tableDemos } from './table';
 import { dropdownDemos } from './dropdown';
@@ -129,6 +130,7 @@ const renderers = {
   InputOTP: OTPDemo,
   Kbd: byId(kbdDemos),
   Label: TextDemo,
+  Link: byId(linkDemos),
   ListBox: byId(listBoxDemos),
   Meter: byId(meterDemos),
   Modal: byId(modalDemos),
@@ -206,6 +208,7 @@ const centeredComponents = new Set<string>([
   'Drawer',
   'Dropdown',
   'Kbd',
+  'Link',
   'ListBox',
   'Meter',
   'Modal',
@@ -227,7 +230,7 @@ const centeredComponents = new Set<string>([
 
 export type DocsExamplesName = Exclude<
   ComponentName,
-  'PressableFeedback' | 'Markdown' | 'LoadingText' | 'SegmentedControl' | ExpandedName
+  'PressableFeedback' | 'Icon' | 'Markdown' | 'LinkButton' | 'LoadingText' | 'SegmentedControl' | ExpandedName
 >;
 
 function getDocsExampleGroups(name: DocsExamplesName) {

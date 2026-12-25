@@ -35,6 +35,7 @@
     "prepublishOnly": "pnpm run build",
     "build:baselines": "node scripts/build-baselines.mjs",
     "typecheck:baselines": "tsc -p tsconfig.baselines.web.json --noEmit && tsc -p tsconfig.baselines.native.json --noEmit",
+    "generate:icons": "node scripts/generate-icons.mjs",
     "verify:upstream": "node scripts/verify-upstream.mjs",
     "verify:owned": "node scripts/verify-owned.mjs",
     "refresh:baselines": "node scripts/refresh-baselines.mjs"
@@ -50,6 +51,7 @@
     "access": "public"
   },
   "devDependencies": {
+    "@gravity-ui/icons": "2.25.0",
     "@heroui/react": "3.2.9",
     "@internationalized/date": "3.12.4",
     "@lodev09/react-native-true-sheet": "4.2.1",
@@ -435,6 +437,36 @@
       "types": "./build/web/components/link/index.web.d.ts",
       "import": "./build/web/components/link/index.web.js",
       "default": "./build/web/components/link/index.web.js"
+    },
+    "./link-button": {
+      "react-native": {
+        "types": "./build/native/components/link-button/index.native.d.ts",
+        "import": "./build/native/components/link-button/index.native.js",
+        "default": "./build/native/components/link-button/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/link-button/index.web.d.ts",
+        "import": "./build/web/components/link-button/index.web.js",
+        "default": "./build/web/components/link-button/index.web.js"
+      },
+      "types": "./build/web/components/link-button/index.web.d.ts",
+      "import": "./build/web/components/link-button/index.web.js",
+      "default": "./build/web/components/link-button/index.web.js"
+    },
+    "./icon": {
+      "react-native": {
+        "types": "./build/native/components/icon/index.native.d.ts",
+        "import": "./build/native/components/icon/index.native.js",
+        "default": "./build/native/components/icon/index.native.js"
+      },
+      "browser": {
+        "types": "./build/web/components/icon/index.web.d.ts",
+        "import": "./build/web/components/icon/index.web.js",
+        "default": "./build/web/components/icon/index.web.js"
+      },
+      "types": "./build/web/components/icon/index.web.d.ts",
+      "import": "./build/web/components/icon/index.web.js",
+      "default": "./build/web/components/icon/index.web.js"
     },
     "./popover": {
       "react-native": {

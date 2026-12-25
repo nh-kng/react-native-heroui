@@ -241,7 +241,7 @@ export function BadgeDot() {
     </View>
   );
 }`,
-  'badge-with-content': `import { Avatar, Badge } from '@nh-kng/react-native-heroui';
+  'badge-with-content': `import { Avatar, Badge, Icon } from '@nh-kng/react-native-heroui';
 import { View } from 'react-native';
 
 const GREEN_AVATAR_URL = 'https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg';
@@ -277,7 +277,7 @@ export function BadgeWithContent() {
       <Badge.Anchor>
         <UserAvatar />
         <Badge color="accent" size="sm">
-          <Badge.Label>🔔</Badge.Label>
+          <Icon name="bell" size="xs" className="text-accent-foreground" />
         </Badge>
       </Badge.Anchor>
     </View>

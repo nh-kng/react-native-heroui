@@ -36,6 +36,8 @@ export * from './components/input-group/index.native.js';
 export * from './components/search-field/index.native.js';
 export * from './components/input-otp/index.native.js';
 export * from './components/link/index.native.js';
+export * from './components/icon/index.native.js';
+export * from './components/link-button/index.native.js';
 export * from './components/scroll-shadow/index.native.js';
 export * from './components/radio-group/index.native.js';
 export * from './components/accordion/index.native.js';

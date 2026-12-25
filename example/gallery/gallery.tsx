@@ -1,4 +1,4 @@
-import { Button, PressableFeedback, Spinner, Typography } from '@nh-kng/react-native-heroui';
+import { Button, Icon, PressableFeedback, Spinner, Typography } from '@nh-kng/react-native-heroui';
 import {
   lazy,
   Suspense,
@@ -24,7 +24,6 @@ import { docsExamples, isDocsComponentName } from './docs-examples/catalog';
 import { TocProvider, useHeadingOffsets, useTocRegistry, type TocEntry } from './docs-page';
 import { expandedPages, isExpandedName } from './expanded/pages';
 import { GuidePage, guides } from './guides';
-import { Icon } from './icons';
 import { SIDEBAR_BREAKPOINT } from './navigation';
 import { useGalleryTheme } from './theme';
 import { FooterNavigation } from './footer-navigation';

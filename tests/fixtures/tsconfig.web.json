@@ -21,6 +21,7 @@
     "./segmented-control.web.tsx",
     "./skeleton-group.web.tsx",
     "./link.web.tsx",
+    "./icon.tsx",
     "./expanded-contracts.tsx",
     "./expanded.web.tsx",
     "./chat.tsx",

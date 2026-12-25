@@ -1,6 +1,7 @@
 import {
   Button,
   Chip,
+  Icon,
   PressableFeedback,
   SearchField,
   Typography,
@@ -13,7 +14,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { withUniwind } from 'uniwind';
 
 import { AppearanceControl } from './appearance-control';
-import { Icon } from './icons';
+import { BrandIcon } from './icons';
 import { pageAtPath, pagePath } from './routes';
 import { SearchDialog } from './search-dialog';
 import { isSamePage, pageKey, pageTitle, sidebar, type PageId } from './sidebar';
@@ -31,7 +32,7 @@ const navigationItemHeight = Platform.OS === 'web' ? 'h-9 md:h-8' : 'h-11';
 function Wordmark({ compact = false }: { compact?: boolean }) {
   return (
     <View className="min-w-0 flex-1 flex-row items-center gap-2">
-      <Icon name="brand" size={24} />
+      <BrandIcon size={24} />
       <Typography.Paragraph weight="semibold">HeroUI</Typography.Paragraph>
       {!compact && (
         <Chip color="accent" variant="soft" size="sm" className="self-center">
@@ -47,7 +48,7 @@ export function IconButton({
   label,
   onPress,
 }: {
-  icon: 'menu' | 'close' | 'arrow-left';
+  icon: 'bars' | 'xmark' | 'arrow-left';
   label: string;
   onPress: () => void;
 }) {
@@ -84,7 +85,7 @@ export function GalleryHeader({ navigation }: DrawerHeaderProps) {
         ) : (
           compact && (
             <IconButton
-              icon="menu"
+              icon="bars"
               label="Open navigation"
               onPress={() => navigation.openDrawer()}
             />
@@ -196,7 +197,7 @@ function Navigation({
         <View className="min-w-0 flex-1">
           <GallerySearchField label="Filter components" value={query} onChangeText={setQuery} />
         </View>
-        {onClose && <IconButton icon="close" label="Close navigation" onPress={onClose} />}
+        {onClose && <IconButton icon="xmark" label="Close navigation" onPress={onClose} />}
       </View>
       <FlatList
         style={{ flex: 1, minHeight: 0 }}

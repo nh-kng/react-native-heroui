@@ -8987,7 +8987,7 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
         },
         {
           "name": "keyValue",
-          "type": "'shift' | 'option' | 'end' | 'alt' | 'tab' | 'enter' | 'left' | 'right' | 'command' | 'ctrl' | 'delete' | 'escape' | 'capslock' | 'up' | 'down' | 'pageup' | 'pagedown' | 'home' | 'help' | 'space' | 'fn' | 'win'",
+          "type": "KbdKey",
           "default": "",
           "description": "Named key whose symbol and accessible title are rendered.",
           "required": true,
@@ -9118,6 +9118,168 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
       "aliasOf": "Label",
       "platforms": "both",
       "props": []
+    }
+  ],
+  "Link": [
+    {
+      "name": "Link",
+      "platforms": "both",
+      "props": [
+        {
+          "name": "webProps",
+          "type": "WebProps",
+          "default": "",
+          "description": "Options forwarded only to the web implementation. Adapter-owned props and refs are excluded.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "nativeProps",
+          "type": "NativeProps",
+          "default": "",
+          "description": "Options forwarded only to the native implementation. Adapter-owned props and refs are excluded.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "default": "",
+          "description": "Destination URL or path. Omit it only when a router link supplies it through `asChild`.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": "",
+          "description": "Content rendered inside the part.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "",
+          "description": "Custom classes merged with the default styles",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Disables pointer and keyboard interaction",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "accessibilityLabel",
+          "type": "string",
+          "default": "",
+          "description": "Accessible name announced by assistive technologies.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "onNavigate",
+          "type": "((href: string) => void)",
+          "default": "",
+          "description": "Handles navigation for this link instead of the app router, browser, or `Linking`.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "onNavigationError",
+          "type": "((error: unknown) => void)",
+          "default": "",
+          "description": "Handler called when native `Linking` cannot open the destination.",
+          "required": false,
+          "platforms": "both"
+        }
+      ]
+    },
+    {
+      "name": "Link.Root",
+      "aliasOf": "Link",
+      "platforms": "both",
+      "props": []
+    },
+    {
+      "name": "Link.Label",
+      "platforms": "both",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": "",
+          "description": "Content rendered inside the part.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "",
+          "description": "Additional Tailwind or Uniwind classes merged with the part styles.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "webProps",
+          "type": "WebProps",
+          "default": "",
+          "description": "Options forwarded only to the web implementation. Adapter-owned props and refs are excluded.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "nativeProps",
+          "type": "NativeProps",
+          "default": "",
+          "description": "Options forwarded only to the native implementation. Adapter-owned props and refs are excluded.",
+          "required": false,
+          "platforms": "both"
+        }
+      ]
+    },
+    {
+      "name": "Link.Icon",
+      "platforms": "both",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": "",
+          "description": "Replaces the default arrow. Use `Icon`, which follows the link color on both platforms.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "",
+          "description": "Additional CSS classes",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "webProps",
+          "type": "WebProps",
+          "default": "",
+          "description": "Options forwarded only to the web implementation. Adapter-owned props and refs are excluded.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "nativeProps",
+          "type": "NativeProps",
+          "default": "",
+          "description": "Options forwarded only to the native implementation. Adapter-owned props and refs are excluded.",
+          "required": false,
+          "platforms": "both"
+        }
+      ]
     }
   ],
   "ListBox": [
@@ -17132,6 +17294,248 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
       "aliasOf": "Header",
       "platforms": "both",
       "props": []
+    }
+  ],
+  "Icon": [
+    {
+      "name": "Icon",
+      "platforms": "both",
+      "props": [
+        {
+          "name": "name",
+          "type": "IconName",
+          "default": "",
+          "description": "Icon from the default Gravity UI pack.",
+          "required": true,
+          "platforms": "both"
+        },
+        {
+          "name": "size",
+          "type": "number | IconSize",
+          "default": "",
+          "description": "A step (12, 14, 16, 20, or 24 pixels) or an exact pixel size. Defaults to 16, except where a web component such as Button sizes its own icons.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "default": "",
+          "description": "Exact color. Prefer a text color class such as `text-danger` in `className`.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "",
+          "description": "Layout classes and a text color class. Without a color class the icon follows its parent.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "accessibilityLabel",
+          "type": "string",
+          "default": "",
+          "description": "Names a meaningful icon. Without it the icon is hidden from assistive technology.",
+          "required": false,
+          "platforms": "both"
+        }
+      ]
+    }
+  ],
+  "LinkButton": [
+    {
+      "name": "LinkButton",
+      "platforms": "both",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'danger' | 'primary' | 'secondary' | 'danger-soft' | 'ghost' | 'outline' | 'tertiary'",
+          "default": "'primary'",
+          "description": "Visual style, shared with Button.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "default": "'md'",
+          "description": "Size of the link, shared with Button.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "default": "",
+          "description": "Whether the component stretches to the width of its container.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "isIconOnly",
+          "type": "boolean",
+          "default": "",
+          "description": "Whether the link shows only an icon. Add an accessibilityLabel.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "webProps",
+          "type": "WebProps",
+          "default": "",
+          "description": "Options forwarded only to the web implementation. Adapter-owned props and refs are excluded.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "nativeProps",
+          "type": "NativeProps",
+          "default": "",
+          "description": "Options forwarded only to the native implementation. Adapter-owned props and refs are excluded.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "default": "",
+          "description": "Destination URL or path. Omit it only when a router link supplies it through `asChild`.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": "",
+          "description": "Content rendered inside the part.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "",
+          "description": "Additional Tailwind or Uniwind classes merged with the part styles.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Whether the component is disabled.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "accessibilityLabel",
+          "type": "string",
+          "default": "",
+          "description": "Accessible name announced by assistive technologies.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "onNavigate",
+          "type": "((href: string) => void)",
+          "default": "",
+          "description": "Handles navigation for this link instead of the app router, browser, or `Linking`.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "onNavigationError",
+          "type": "((error: unknown) => void)",
+          "default": "",
+          "description": "Handler called when native `Linking` cannot open the destination.",
+          "required": false,
+          "platforms": "both"
+        }
+      ]
+    },
+    {
+      "name": "LinkButton.Root",
+      "aliasOf": "LinkButton",
+      "platforms": "both",
+      "props": []
+    },
+    {
+      "name": "LinkButton.Label",
+      "platforms": "both",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": "",
+          "description": "Content rendered inside the part.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "",
+          "description": "Additional Tailwind or Uniwind classes merged with the part styles.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "webProps",
+          "type": "WebProps",
+          "default": "",
+          "description": "Options forwarded only to the web implementation. Adapter-owned props and refs are excluded.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "nativeProps",
+          "type": "NativeProps",
+          "default": "",
+          "description": "Options forwarded only to the native implementation. Adapter-owned props and refs are excluded.",
+          "required": false,
+          "platforms": "both"
+        }
+      ]
+    },
+    {
+      "name": "LinkButton.Icon",
+      "platforms": "both",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "default": "",
+          "description": "Replaces the default arrow. Use `Icon`, which follows the link color on both platforms.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "",
+          "description": "Additional Tailwind or Uniwind classes merged with the part styles.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "webProps",
+          "type": "WebProps",
+          "default": "",
+          "description": "Options forwarded only to the web implementation. Adapter-owned props and refs are excluded.",
+          "required": false,
+          "platforms": "both"
+        },
+        {
+          "name": "nativeProps",
+          "type": "NativeProps",
+          "default": "",
+          "description": "Options forwarded only to the native implementation. Adapter-owned props and refs are excluded.",
+          "required": false,
+          "platforms": "both"
+        }
+      ]
     }
   ],
   "ListGroup": [

@@ -3916,6 +3916,93 @@ export const stylingReference: Record<DocsComponentName, StylingReference> = {
     "globalCss": "@layer components {\n  .label {\n    @apply font-semibold text-foreground;\n  }\n\n  .label--required::after {\n    @apply text-accent;\n  }\n}",
     "nativeCss": ""
   },
+  "Link": {
+    "web": [
+      {
+        "name": "link",
+        "description": "Base link styles"
+      },
+      {
+        "name": "link__icon",
+        "description": "Link icon styles"
+      }
+    ],
+    "native": [
+      "button__background",
+      "button__label",
+      "button__root",
+      "glass-view__root",
+      "link-button__root",
+      "pressable-feedback__highlight",
+      "pressable-feedback__ripple",
+      "pressable-feedback__ripple-container",
+      "pressable-feedback__root",
+      "button__background--size-lg",
+      "button__background--size-md",
+      "button__background--size-sm",
+      "button__label--size-lg",
+      "button__label--size-md",
+      "button__label--size-sm",
+      "button__label--variant-danger",
+      "button__label--variant-danger-soft",
+      "button__label--variant-ghost",
+      "button__label--variant-outline",
+      "button__label--variant-primary",
+      "button__label--variant-secondary",
+      "button__label--variant-tertiary",
+      "button__root--is-icon-only",
+      "button__root--size-lg",
+      "button__root--size-md",
+      "button__root--size-sm",
+      "button__root--variant-danger",
+      "button__root--variant-danger-soft",
+      "button__root--variant-ghost",
+      "button__root--variant-outline",
+      "button__root--variant-primary",
+      "button__root--variant-secondary",
+      "button__root--variant-tertiary"
+    ],
+    "webFiles": [
+      "styles/react/components/link.css"
+    ],
+    "nativeFiles": [
+      "styles/shared/components/button.css",
+      "styles/shared/components/glass-view.css",
+      "styles/shared/components/link-button.css",
+      "styles/shared/components/pressable-feedback.css"
+    ],
+    "states": [
+      {
+        "name": "Focus",
+        "selectors": [
+          ":focus-visible",
+          "[data-focus-visible=\"true\"]"
+        ]
+      },
+      {
+        "name": "Hover",
+        "selectors": [
+          ":hover",
+          "[data-hovered=\"true\"]"
+        ]
+      },
+      {
+        "name": "Pressed",
+        "selectors": [
+          ":active",
+          "[data-pressed=\"true\"]"
+        ]
+      },
+      {
+        "name": "Disabled",
+        "selectors": [
+          "[aria-disabled=\"true\"]"
+        ]
+      }
+    ],
+    "globalCss": "@layer components {\n  .link {\n    @apply font-semibold no-underline hover:underline;\n  }\n}",
+    "nativeCss": ""
+  },
   "ListBox": {
     "web": [
       {

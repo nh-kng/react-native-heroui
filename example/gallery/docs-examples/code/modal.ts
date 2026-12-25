@@ -1,7 +1,6 @@
 /** Source for previews in modal.tsx, keyed by upstream preview ID. Generated from the renderer module so each snippet repeats the code its preview runs. */
 export const modalCode: Partial<Record<string, string>> = {
-  'modal-default': `import { Button, Modal, Typography } from '@nh-kng/react-native-heroui';
-import { Text } from 'react-native';
+  'modal-default': `import { Button, Icon, Modal, Typography } from '@nh-kng/react-native-heroui';
 
 export function ModalDefault() {
   return (
@@ -13,7 +12,7 @@ export function ModalDefault() {
         <Modal.CloseTrigger />
         <Modal.Header>
           <Modal.Icon className="bg-default">
-            <Text className="text-base text-foreground">🚀</Text>
+            <Icon name="rocket" />
           </Modal.Icon>
           <Modal.Title>Welcome to HeroUI</Modal.Title>
         </Modal.Header>
@@ -32,8 +31,8 @@ export function ModalDefault() {
     </Modal>
   );
 }`,
-  'modal-sizes': `import { Button, Modal, Typography } from '@nh-kng/react-native-heroui';
-import { Text, View } from 'react-native';
+  'modal-sizes': `import { Button, Icon, Modal, Typography } from '@nh-kng/react-native-heroui';
+import { View } from 'react-native';
 
 const modalSizes = ['xs', 'sm', 'md', 'lg', 'cover', 'full'] as const;
 
@@ -51,7 +50,7 @@ export function ModalSizes() {
               <Modal.CloseTrigger />
               <Modal.Header>
                 <Modal.Icon className="bg-default">
-                  <Text className="text-base text-foreground">🚀</Text>
+                  <Icon name="rocket" />
                 </Modal.Icon>
                 <Modal.Title>{\`Size: \${name}\`}</Modal.Title>
               </Modal.Header>
@@ -79,8 +78,8 @@ export function ModalSizes() {
     </View>
   );
 }`,
-  'modal-placements': `import { Button, Modal, Typography } from '@nh-kng/react-native-heroui';
-import { Text, View } from 'react-native';
+  'modal-placements': `import { Button, Icon, Modal, Typography } from '@nh-kng/react-native-heroui';
+import { View } from 'react-native';
 
 const modalPlacements = ['auto', 'top', 'center', 'bottom'] as const;
 
@@ -98,7 +97,7 @@ export function ModalPlacements() {
               <Modal.CloseTrigger />
               <Modal.Header>
                 <Modal.Icon className="bg-default">
-                  <Text className="text-base text-foreground">🚀</Text>
+                  <Icon name="rocket" />
                 </Modal.Icon>
                 <Modal.Title>{\`Placement: \${name}\`}</Modal.Title>
               </Modal.Header>
@@ -174,7 +173,7 @@ export function ModalScrollComparison() {
     </View>
   );
 }`,
-  'modal-controlled': `import { Button, Modal, Typography } from '@nh-kng/react-native-heroui';
+  'modal-controlled': `import { Button, Icon, Modal, Typography } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 
@@ -206,7 +205,7 @@ export function ModalControlled() {
           <Modal.CloseTrigger />
           <Modal.Header>
             <Modal.Icon className="bg-accent-soft">
-              <Text className="text-base text-accent">✓</Text>
+              <Icon name="check" className="text-accent" />
             </Modal.Icon>
             <Modal.Title>Controlled with useState()</Modal.Title>
           </Modal.Header>
@@ -229,9 +228,17 @@ export function ModalControlled() {
     </View>
   );
 }`,
-  'modal-with-form': `import { Button, Form, Input, Label, Modal, Surface, TextField } from '@nh-kng/react-native-heroui';
+  'modal-with-form': `import {
+  Button,
+  Form,
+  Icon,
+  Input,
+  Label,
+  Modal,
+  Surface,
+  TextField,
+} from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text } from 'react-native';
 
 const contactFields = [
   { label: 'Name', placeholder: 'Enter your name', keyboardType: 'default' },
@@ -252,7 +259,7 @@ export function ModalWithForm() {
         <Modal.CloseTrigger />
         <Modal.Header>
           <Modal.Icon className="bg-accent-soft">
-            <Text className="text-base text-accent">✉</Text>
+            <Icon name="envelope" className="text-accent" />
           </Modal.Icon>
           <Modal.Title>Contact Us</Modal.Title>
           <Modal.Description>
@@ -291,8 +298,8 @@ export function ModalWithForm() {
     </Modal>
   );
 }`,
-  'modal-custom-trigger': `import { Button, Modal, PressableFeedback, Typography } from '@nh-kng/react-native-heroui';
-import { Text, View } from 'react-native';
+  'modal-custom-trigger': `import { Button, Icon, Modal, PressableFeedback, Typography } from '@nh-kng/react-native-heroui';
+import { View } from 'react-native';
 
 export function ModalCustomTrigger() {
   return (
@@ -304,7 +311,7 @@ export function ModalCustomTrigger() {
           className="flex-row items-center gap-3 rounded-2xl bg-surface p-4 shadow-xs">
           <PressableFeedback.Highlight />
           <View className="size-12 items-center justify-center rounded-xl bg-accent-soft">
-            <Text className="text-xl text-accent">⚙</Text>
+            <Icon name="gear" size="lg" className="text-accent" />
           </View>
           <View className="flex-1 gap-0.5">
             <Typography.Paragraph type="body-sm" weight="semibold">
@@ -320,7 +327,7 @@ export function ModalCustomTrigger() {
         <Modal.CloseTrigger />
         <Modal.Header>
           <Modal.Icon className="bg-accent-soft">
-            <Text className="text-base text-accent">⚙</Text>
+            <Icon name="gear" className="text-accent" />
           </Modal.Icon>
           <Modal.Title>Settings</Modal.Title>
         </Modal.Header>
@@ -343,8 +350,8 @@ export function ModalCustomTrigger() {
     </Modal>
   );
 }`,
-  'modal-backdrop-variants': `import { Button, Modal, Typography } from '@nh-kng/react-native-heroui';
-import { Text, View } from 'react-native';
+  'modal-backdrop-variants': `import { Button, Icon, Modal, Typography } from '@nh-kng/react-native-heroui';
+import { View } from 'react-native';
 
 const modalBackdrops = ['opaque', 'blur', 'transparent'] as const;
 
@@ -362,7 +369,7 @@ export function ModalBackdropVariants() {
               <Modal.CloseTrigger />
               <Modal.Header>
                 <Modal.Icon className="bg-default">
-                  <Text className="text-base text-foreground">🚀</Text>
+                  <Icon name="rocket" />
                 </Modal.Icon>
                 <Modal.Title>{\`Backdrop: \${name}\`}</Modal.Title>
               </Modal.Header>
@@ -385,8 +392,7 @@ export function ModalBackdropVariants() {
     </View>
   );
 }`,
-  'modal-custom-backdrop': `import { Button, Modal, Typography } from '@nh-kng/react-native-heroui';
-import { Text } from 'react-native';
+  'modal-custom-backdrop': `import { Button, Icon, Modal, Typography } from '@nh-kng/react-native-heroui';
 
 export function ModalCustomBackdrop() {
   return (
@@ -408,7 +414,7 @@ export function ModalCustomBackdrop() {
         nativeProps={{ overlay: { style: { backgroundColor: 'rgba(0, 0, 0, 0.6)' } } }}>
         <Modal.Header className="items-center">
           <Modal.Icon className="bg-accent-soft">
-            <Text className="text-base text-accent">✦</Text>
+            <Icon name="sparkles" className="text-accent" />
           </Modal.Icon>
           <Modal.Title className="text-center">Premium Backdrop</Modal.Title>
         </Modal.Header>
@@ -510,7 +516,7 @@ export function ModalDismissBehavior() {
     </View>
   );
 }`,
-  'modal-close-methods': `import { Button, Modal, Typography } from '@nh-kng/react-native-heroui';
+  'modal-close-methods': `import { Button, Icon, Modal, Typography } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 
@@ -565,7 +571,7 @@ export function ModalCloseMethods() {
           <Modal.Content className="sm:max-w-[360px]">
             <Modal.Header>
               <Modal.Icon className="bg-success-soft">
-                <Text className="text-base text-success">✓</Text>
+                <Icon name="check" className="text-success" />
               </Modal.Icon>
               <Modal.Title>Using controlled state</Modal.Title>
             </Modal.Header>
@@ -587,8 +593,8 @@ export function ModalCloseMethods() {
     </View>
   );
 }`,
-  'modal-custom-styles': `import { Button, Modal, Typography } from '@nh-kng/react-native-heroui';
-import { Text, View } from 'react-native';
+  'modal-custom-styles': `import { Button, Icon, Modal, Typography } from '@nh-kng/react-native-heroui';
+import { View } from 'react-native';
 
 export function ModalCustomStyles() {
   return (
@@ -612,7 +618,7 @@ export function ModalCustomStyles() {
         <Modal.CloseTrigger />
         <Modal.Header className="relative">
           <Modal.Icon className="bg-neutral-100 dark:bg-neutral-800">
-            <Text className="text-base text-neutral-700 dark:text-neutral-200">✓</Text>
+            <Icon name="check" className="text-neutral-700 dark:text-neutral-200" />
           </Modal.Icon>
           <Modal.Title>Changes saved</Modal.Title>
         </Modal.Header>

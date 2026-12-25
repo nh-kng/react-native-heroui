@@ -129,6 +129,8 @@ function describeType(checker, symbol) {
       : '';
   const type = checker.getTypeOfSymbol(symbol);
   if (type.isUnion() && type.types.every((member) => member.isLiteral())) {
+    // Listing every member is unreadable for a large named union such as IconName.
+    if (type.types.length > 20 && /^\w+$/.test(written)) return written;
     return type.types
       .map((member) => (member.isStringLiteral() ? `'${member.value}'` : String(member.value)))
       .join(' | ');

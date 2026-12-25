@@ -1,4 +1,4 @@
-import { Button, ButtonGroup, Chip, Dropdown } from '@nh-kng/react-native-heroui';
+import { Button, ButtonGroup, Chip, Dropdown, Icon } from '@nh-kng/react-native-heroui';
 import { View } from 'react-native';
 import { Text } from '../text';
 
@@ -51,7 +51,7 @@ export function ButtonGroupBasic() {
           <Dropdown.Trigger>
             <Button isIconOnly {...a11y('More options')}>
               <ButtonGroup.Separator />
-              <Button.Label>⌄</Button.Label>
+              <Icon name="chevron-down" />
             </Button>
           </Dropdown.Trigger>
           <Dropdown.Content accessibilityLabel="Merge options" className="max-w-[290px]">
@@ -62,7 +62,7 @@ export function ButtonGroupBasic() {
       <View className="flex-row flex-wrap gap-x-2 gap-y-4">
         <ButtonGroup className="self-center" variant="tertiary">
           <Button>
-            <Button.Label>⑂</Button.Label>
+            <Icon name="code-fork" />
             <Button.Label>Fork</Button.Label>
             <Chip className="self-center" color="accent" size="sm" variant="soft">
               24
@@ -70,12 +70,12 @@ export function ButtonGroupBasic() {
           </Button>
           <Button isIconOnly {...a11y('More fork options')}>
             <ButtonGroup.Separator />
-            <Button.Label>⌄</Button.Label>
+            <Icon name="chevron-down" />
           </Button>
         </ButtonGroup>
         <ButtonGroup className="self-center" variant="tertiary">
           <Button isIconOnly {...a11y('Show QR code')}>
-            <Button.Label>▦</Button.Label>
+            <Icon name="qr-code" />
           </Button>
           <Button>
             <ButtonGroup.Separator />
@@ -84,17 +84,17 @@ export function ButtonGroupBasic() {
         </ButtonGroup>
         <ButtonGroup className="self-center" variant="tertiary">
           <Button>
-            <Button.Label>👍</Button.Label>
+            <Icon name="thumbs-up" />
             <Button.Label className="text-xs font-semibold">2.4K</Button.Label>
           </Button>
           <Button isIconOnly {...a11y('Dislike')}>
             <ButtonGroup.Separator />
-            <Button.Label>👎</Button.Label>
+            <Icon name="thumbs-down" />
           </Button>
         </ButtonGroup>
         <ButtonGroup className="self-center" variant="tertiary">
           <Button>
-            <Button.Label>☆</Button.Label>
+            <Icon name="star" />
             <Button.Label>Star</Button.Label>
           </Button>
           <Button className="px-2">
@@ -106,39 +106,39 @@ export function ButtonGroupBasic() {
         </ButtonGroup>
         <ButtonGroup className="self-center" variant="tertiary">
           <Button>
-            <Button.Label>📌</Button.Label>
+            <Icon name="pin" />
             <Button.Label>Pinned</Button.Label>
           </Button>
           <Button isIconOnly {...a11y('More pin options')}>
             <ButtonGroup.Separator />
-            <Button.Label>⌄</Button.Label>
+            <Icon name="chevron-down" />
           </Button>
         </ButtonGroup>
       </View>
       <ButtonGroup className="self-center" variant="tertiary">
         <Button>
-          <Button.Label>‹</Button.Label>
+          <Icon name="chevron-left" />
           <Button.Label>Previous</Button.Label>
         </Button>
         <Button>
           <ButtonGroup.Separator />
           <Button.Label>Next</Button.Label>
-          <Button.Label>›</Button.Label>
+          <Icon name="chevron-right" />
         </Button>
       </ButtonGroup>
       <ButtonGroup className="self-center" variant="tertiary">
         <Button>
-          <Button.Label>🖼</Button.Label>
+          <Icon name="picture" />
           <Button.Label>Photos</Button.Label>
         </Button>
         <Button>
           <ButtonGroup.Separator />
-          <Button.Label>🎞</Button.Label>
+          <Icon name="filmstrip" />
           <Button.Label>Videos</Button.Label>
         </Button>
         <Button isIconOnly {...a11y('More options')}>
           <ButtonGroup.Separator />
-          <Button.Label>⋯</Button.Label>
+          <Icon name="ellipsis" />
         </Button>
       </ButtonGroup>
       <ButtonGroup className="self-center" variant="tertiary">
@@ -248,20 +248,20 @@ function AlignmentGroup({
       orientation={orientation}
       variant={variant}>
       <Button isIconOnly {...a11y('Align left')}>
-        <Button.Label>⇤</Button.Label>
+        <Icon name="text-align-left" />
       </Button>
       <Button isIconOnly {...a11y('Align center')}>
         <ButtonGroup.Separator />
-        <Button.Label>↔</Button.Label>
+        <Icon name="text-align-center" />
       </Button>
       <Button isIconOnly {...a11y('Align right')}>
         <ButtonGroup.Separator />
-        <Button.Label>⇥</Button.Label>
+        <Icon name="text-align-right" />
       </Button>
       {justify && (
         <Button isIconOnly {...a11y('Justify')}>
           <ButtonGroup.Separator />
-          <Button.Label>☰</Button.Label>
+          <Icon name="text-align-justify" />
         </Button>
       )}
     </ButtonGroup>
@@ -284,9 +284,9 @@ export function ButtonGroupOrientation() {
 }
 
 const actions = [
-  ['Search', '🌐'],
-  ['Add', '＋'],
-  ['Delete', '🗑'],
+  ['Search', 'globe'],
+  ['Add', 'plus'],
+  ['Delete', 'trash-bin'],
 ] as const;
 
 export function ButtonGroupWithIcons() {
@@ -298,7 +298,7 @@ export function ButtonGroupWithIcons() {
           {actions.map(([label, icon], index) => (
             <Button key={label}>
               {index > 0 && <ButtonGroup.Separator />}
-              <Button.Label>{icon}</Button.Label>
+              <Icon name={icon} />
               <Button.Label>{label}</Button.Label>
             </Button>
           ))}
@@ -310,7 +310,7 @@ export function ButtonGroupWithIcons() {
           {actions.map(([label, icon], index) => (
             <Button key={label} isIconOnly {...a11y(label)}>
               {index > 0 && <ButtonGroup.Separator />}
-              <Button.Label>{icon}</Button.Label>
+              <Icon name={icon} />
             </Button>
           ))}
         </ButtonGroup>
@@ -366,7 +366,7 @@ export function ButtonGroupCustomStyles() {
             className="rounded-none bg-[#08872B] data-hovered:bg-[#0FBF3E]"
             {...a11y('Merge options')}>
             <ButtonGroup.Separator />
-            <Button.Label>⌄</Button.Label>
+            <Icon name="chevron-down" />
           </Button>
         </Dropdown.Trigger>
         <Dropdown.Content accessibilityLabel="Merge options" className="max-w-[290px] rounded-none">

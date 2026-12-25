@@ -28,7 +28,7 @@ test('every implemented React component accounts for all official previews in pa
   const { components: names } = await loadTypeScript('example/gallery/component-names.ts');
   assert.deepEqual(
     Object.keys(docsExamples).sort(),
-    names.filter((name) => !['PressableFeedback', 'Markdown', 'LoadingText', 'SegmentedControl'].includes(name)).sort()
+    names.filter((name) => !['PressableFeedback', 'Markdown', 'LoadingText', 'LinkButton', 'Icon', 'SegmentedControl'].includes(name)).sort()
   );
   const ids = new Set();
   for (const [name, page] of Object.entries(docsExamples)) {

@@ -21,6 +21,7 @@
     "./segmented-control.native.tsx",
     "./skeleton-group.native.tsx",
     "./link.native.tsx",
+    "./icon.tsx",
     "./expanded-contracts.tsx",
     "./expanded.native.tsx",
     "./chat.tsx",

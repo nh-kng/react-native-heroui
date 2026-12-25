@@ -1,6 +1,6 @@
 /** Source for previews in disclosure-group.tsx, keyed by upstream preview ID. Generated from the renderer module so each snippet repeats the code its preview runs. */
 export const disclosureGroupCode: Partial<Record<string, string>> = {
-  'disclosure-group-basic': `import { Button, Disclosure, DisclosureGroup, Separator } from '@nh-kng/react-native-heroui';
+  'disclosure-group-basic': `import { Button, Disclosure, DisclosureGroup, Icon, Separator } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
 import { Image, Text, View } from 'react-native';
 
@@ -29,7 +29,7 @@ function NativeDisclosures({
             accessibilityLabel="Preview HeroUI Native"
             className={triggerClass(expandedKeys.has('preview'))}>
             <View className="flex-1 flex-row items-center gap-2">
-              <Text className="text-sm text-foreground">▦</Text>
+              <Icon name="qr-code" />
               <Text className="text-sm font-medium text-foreground">Preview HeroUI Native</Text>
             </View>
             <Disclosure.Indicator className="text-muted" />
@@ -103,7 +103,7 @@ export function DisclosureGroupBasic() {
     </View>
   );
 }`,
-  'disclosure-group-controlled': `import { Button, Disclosure, DisclosureGroup, Separator } from '@nh-kng/react-native-heroui';
+  'disclosure-group-controlled': `import { Button, Disclosure, DisclosureGroup, Icon, Separator } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
 import { Image, Text, View } from 'react-native';
 
@@ -132,7 +132,7 @@ function NativeDisclosures({
             accessibilityLabel="Preview HeroUI Native"
             className={triggerClass(expandedKeys.has('preview'))}>
             <View className="flex-1 flex-row items-center gap-2">
-              <Text className="text-sm text-foreground">▦</Text>
+              <Icon name="qr-code" />
               <Text className="text-sm font-medium text-foreground">Preview HeroUI Native</Text>
             </View>
             <Disclosure.Indicator className="text-muted" />
@@ -212,7 +212,7 @@ export function DisclosureGroupControlled() {
             size="sm"
             variant="secondary"
             onPress={() => open(index - 1)}>
-            ⌃
+            <Icon name="chevron-up" />
           </Button>
           <Button
             isIconOnly
@@ -222,7 +222,7 @@ export function DisclosureGroupControlled() {
             size="sm"
             variant="secondary"
             onPress={() => open(index + 1)}>
-            ⌄
+            <Icon name="chevron-down" />
           </Button>
         </View>
       </View>

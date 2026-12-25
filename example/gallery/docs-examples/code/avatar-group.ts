@@ -333,7 +333,7 @@ export function AvatarGroupOverlap() {
     </View>
   );
 }`,
-  'avatar-group-custom-styles': `import { Avatar, AvatarGroup } from '@nh-kng/react-native-heroui';
+  'avatar-group-custom-styles': `import { Avatar, AvatarGroup, Icon } from '@nh-kng/react-native-heroui';
 import { Text, View } from 'react-native';
 
 const users = [
@@ -389,7 +389,9 @@ export function AvatarGroupCustomStyles() {
         webProps={{ 'aria-label': 'Assignees', role: 'group' }}>
         {userAvatars(3)}
         <Avatar>
-          <Avatar.Fallback>👤</Avatar.Fallback>
+          <Avatar.Fallback>
+            <Icon name="person" />
+          </Avatar.Fallback>
         </Avatar>
         <AvatarGroup.Count>+3</AvatarGroup.Count>
       </AvatarGroup>

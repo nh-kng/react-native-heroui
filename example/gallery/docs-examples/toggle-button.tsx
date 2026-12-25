@@ -1,4 +1,4 @@
-import { ToggleButton } from '@nh-kng/react-native-heroui';
+import { Icon, ToggleButton } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { Text } from '../text';
@@ -6,7 +6,7 @@ import { Text } from '../text';
 export function ToggleButtonBasic() {
   return (
     <ToggleButton className="self-center">
-      <ToggleButton.Label>♡</ToggleButton.Label>
+      <Icon name="heart" />
       <ToggleButton.Label>Like</ToggleButton.Label>
     </ToggleButton>
   );
@@ -16,11 +16,11 @@ export function ToggleButtonVariants() {
   return (
     <View className="flex-row items-center gap-3">
       <ToggleButton>
-        <ToggleButton.Label>♡</ToggleButton.Label>
+        <Icon name="heart" />
         <ToggleButton.Label>Default</ToggleButton.Label>
       </ToggleButton>
       <ToggleButton variant="ghost">
-        <ToggleButton.Label>♡</ToggleButton.Label>
+        <Icon name="heart" />
         <ToggleButton.Label>Ghost</ToggleButton.Label>
       </ToggleButton>
     </View>
@@ -31,10 +31,10 @@ export function ToggleButtonIconOnly() {
   return (
     <View className="flex-row items-center gap-3">
       <ToggleButton isIconOnly accessibilityLabel="Like">
-        <ToggleButton.Label>♡</ToggleButton.Label>
+        <Icon name="heart" />
       </ToggleButton>
       <ToggleButton isIconOnly accessibilityLabel="Bookmark" variant="ghost">
-        <ToggleButton.Label>🔖</ToggleButton.Label>
+        <Icon name="bookmark" />
       </ToggleButton>
     </View>
   );
@@ -52,7 +52,7 @@ export function ToggleButtonSizes() {
           ] as const
         ).map(([size, label]) => (
           <ToggleButton key={size} size={size}>
-            <ToggleButton.Label>♡</ToggleButton.Label>
+            <Icon name="heart" />
             <ToggleButton.Label>{label}</ToggleButton.Label>
           </ToggleButton>
         ))}
@@ -60,7 +60,7 @@ export function ToggleButtonSizes() {
       <View className="flex-row items-center gap-3">
         {(['sm', 'md', 'lg'] as const).map((size) => (
           <ToggleButton key={size} isIconOnly accessibilityLabel="Like" size={size}>
-            <ToggleButton.Label>♡</ToggleButton.Label>
+            <Icon name="heart" />
           </ToggleButton>
         ))}
       </View>
@@ -72,11 +72,11 @@ export function ToggleButtonDisabled() {
   return (
     <View className="flex-row items-center gap-3">
       <ToggleButton isDisabled>
-        <ToggleButton.Label>♡</ToggleButton.Label>
+        <Icon name="heart" />
         <ToggleButton.Label>Like</ToggleButton.Label>
       </ToggleButton>
       <ToggleButton defaultSelected isDisabled>
-        <ToggleButton.Label>♥</ToggleButton.Label>
+        <Icon name="heart-fill" />
         <ToggleButton.Label>Like</ToggleButton.Label>
       </ToggleButton>
     </View>
@@ -90,7 +90,7 @@ export function ToggleButtonControlled() {
       <ToggleButton isSelected={isSelected} onSelectedChange={setIsSelected}>
         {({ isSelected: selected }) => (
           <>
-            <ToggleButton.Label>{selected ? '♥' : '♡'}</ToggleButton.Label>
+            <Icon name={selected ? 'heart-fill' : 'heart'} />
             <ToggleButton.Label>{selected ? 'Liked' : 'Like'}</ToggleButton.Label>
           </>
         )}
@@ -112,9 +112,10 @@ export function ToggleButtonCustomStyles() {
       }`}
       isSelected={isSelected}
       onSelectedChange={setIsSelected}>
-      <ToggleButton.Label className={isSelected ? 'text-accent' : 'text-foreground'}>
-        {isSelected ? '♥' : '♡'}
-      </ToggleButton.Label>
+      <Icon
+        name={isSelected ? 'heart-fill' : 'heart'}
+        className={isSelected ? 'text-accent' : 'text-foreground'}
+      />
       <ToggleButton.Label className={isSelected ? 'text-accent' : 'text-foreground'}>
         Save article
       </ToggleButton.Label>

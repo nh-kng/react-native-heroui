@@ -431,8 +431,8 @@ export function NumberFieldWithValidation() {
     </View>
   );
 }`,
-  'number-field-custom-icons': `import { Description, Label, NumberField } from '@nh-kng/react-native-heroui';
-import { Text, View } from 'react-native';
+  'number-field-custom-icons': `import { Description, Icon, Label, NumberField } from '@nh-kng/react-native-heroui';
+import { View } from 'react-native';
 
 export function NumberFieldCustomIcons() {
   return (
@@ -441,11 +441,11 @@ export function NumberFieldCustomIcons() {
         <Label>Width (Custom Icons)</Label>
         <NumberField.Group>
           <NumberField.DecrementButton>
-            <Text className="text-base text-foreground">⊖</Text>
+            <Icon name="circle-minus" />
           </NumberField.DecrementButton>
           <NumberField.Input className="w-[120px]" />
           <NumberField.IncrementButton>
-            <Text className="text-base text-foreground">⊕</Text>
+            <Icon name="circle-plus" />
           </NumberField.IncrementButton>
         </NumberField.Group>
         <Description>Custom icon children</Description>
@@ -453,8 +453,8 @@ export function NumberFieldCustomIcons() {
     </View>
   );
 }`,
-  'number-field-with-chevrons': `import { Label, NumberField } from '@nh-kng/react-native-heroui';
-import { Text, View } from 'react-native';
+  'number-field-with-chevrons': `import { Icon, Label, NumberField } from '@nh-kng/react-native-heroui';
+import { View } from 'react-native';
 
 export function NumberFieldWithChevrons() {
   return (
@@ -468,10 +468,10 @@ export function NumberFieldWithChevrons() {
         <NumberField.Input className="flex-1" />
         <View className="h-full border-s border-field-placeholder/15">
           <NumberField.IncrementButton className="h-1/2 w-6 items-center justify-center rounded-none border-0 pt-0.5">
-            <Text className="text-[11px] text-foreground">⌃</Text>
+            <Icon name="chevron-up" size="xs" />
           </NumberField.IncrementButton>
           <NumberField.DecrementButton className="h-1/2 w-6 items-center justify-center rounded-none border-0 pb-0.5">
-            <Text className="text-[11px] text-foreground">⌄</Text>
+            <Icon name="chevron-down" size="xs" />
           </NumberField.DecrementButton>
         </View>
       </NumberField.Group>

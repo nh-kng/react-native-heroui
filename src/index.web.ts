@@ -36,6 +36,8 @@ export * from './components/input-group/index.web.js';
 export * from './components/search-field/index.web.js';
 export * from './components/input-otp/index.web.js';
 export * from './components/link/index.web.js';
+export * from './components/icon/index.web.js';
+export * from './components/link-button/index.web.js';
 export * from './components/scroll-shadow/index.web.js';
 export * from './components/radio-group/index.web.js';
 export * from './components/accordion/index.web.js';

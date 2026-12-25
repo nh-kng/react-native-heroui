@@ -3,6 +3,7 @@ import {
   Chip,
   Description,
   FieldError,
+  Icon,
   Input,
   InputGroup,
   InputOTP,
@@ -18,7 +19,6 @@ import { useEffect, useId, useState } from 'react';
 
 import { Glyph, type DemoProps } from './shared';
 import { copyCode } from '../copy-code';
-import { Icon } from '../icons';
 
 export function TextDemo({
   id,
@@ -166,7 +166,7 @@ export function TextDemo({
 }
 
 const copyLabels = { idle: 'Copy', copied: 'Copied', failed: 'Copy failed' } as const;
-const copyIcons = { idle: 'copy', copied: 'check', failed: 'close' } as const;
+const copyIcons = { idle: 'copy', copied: 'check', failed: 'xmark' } as const;
 
 function CopySuffixDemo({ id }: DemoProps) {
   const [value, setValue] = useState('heroui.com');
@@ -184,7 +184,7 @@ function CopySuffixDemo({ id }: DemoProps) {
       <InputGroup className="w-full">
         {id === 'input-group-with-icon-prefix-and-copy-suffix' && (
           <InputGroup.Prefix>
-            <Icon name="globe" tone="muted" />
+            <Icon name="globe" className="text-muted" />
           </InputGroup.Prefix>
         )}
         <InputGroup.Input value={value} onChangeText={setValue} />
@@ -241,9 +241,11 @@ export function InputGroupDemo({
         }>
         {prefix && (
           <InputGroup.Prefix>
-            <Glyph>
-              {id === 'input-group-with-text-prefix' ? 'https://' : id.includes('icon') ? '⌕' : '$'}
-            </Glyph>
+            {id.includes('icon') ? (
+              <Icon name="magnifier" className="text-muted" />
+            ) : (
+              <Glyph>{id === 'input-group-with-text-prefix' ? 'https://' : '$'}</Glyph>
+            )}
           </InputGroup.Prefix>
         )}
         <InputGroup.Input
@@ -267,8 +269,10 @@ export function InputGroupDemo({
               <Chip size="sm">
                 <Chip.Label>PRO</Chip.Label>
               </Chip>
+            ) : id.includes('suffix-icon') ? (
+              <Icon name="check" className="text-muted" />
             ) : (
-              <Glyph>{id.includes('suffix-icon') ? '✓' : 'USD'}</Glyph>
+              <Glyph>USD</Glyph>
             )}
           </InputGroup.Suffix>
         )}
@@ -428,11 +432,11 @@ export function SearchDemo({
             : undefined
         }>
         <SearchField.SearchIcon>
-          {id === 'search-field-custom-icons' ? <Glyph>⌕</Glyph> : undefined}
+          {id === 'search-field-custom-icons' ? <Icon name="magnifier" /> : undefined}
         </SearchField.SearchIcon>
         <SearchField.Input placeholder="Search fruit…" nativeProps={{ variant }} />
         <SearchField.ClearButton>
-          {id === 'search-field-custom-icons' ? <Glyph>×</Glyph> : undefined}
+          {id === 'search-field-custom-icons' ? <Icon name="xmark" /> : undefined}
         </SearchField.ClearButton>
       </SearchField.Group>
       {id === 'search-field-with-description' && (

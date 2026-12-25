@@ -1,8 +1,7 @@
-import { SegmentedControl, Typography } from '@nh-kng/react-native-heroui';
+import { Icon, SegmentedControl, Typography } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
 
 import { PreviewSection } from '../preview-section';
-import { Text } from '../text';
 
 const reports = ['Overview', 'Analytics', 'Reports'] as const;
 
@@ -35,14 +34,13 @@ export function ControlledSelection() {
     </>
   );
 }`,
-  icons: `import { SegmentedControl } from '@nh-kng/react-native-heroui';
-import { Text } from 'react-native';
+  icons: `import { Icon, SegmentedControl } from '@nh-kng/react-native-heroui';
 
 const topics = [
-  { value: 'news', label: 'News', icon: '▤' },
-  { value: 'travel', label: 'Travel', icon: '◎' },
-  { value: 'gaming', label: 'Gaming', icon: '♧' },
-];
+  { value: 'news', label: 'News', icon: 'square-article' },
+  { value: 'travel', label: 'Travel', icon: 'planet-earth' },
+  { value: 'gaming', label: 'Gaming', icon: 'puzzle' },
+] as const;
 
 export function UncontrolledWithIcons() {
   return (
@@ -53,13 +51,7 @@ export function UncontrolledWithIcons() {
       <SegmentedControl.List>
         {topics.map((item) => (
           <SegmentedControl.Item key={item.value} value={item.value} textValue={item.label}>
-            <Text
-              className="text-foreground"
-              accessibilityElementsHidden
-              importantForAccessibility="no"
-              aria-hidden>
-              {item.icon}
-            </Text>
+            <Icon name={item.icon} />
             <SegmentedControl.Label>{item.label}</SegmentedControl.Label>
           </SegmentedControl.Item>
         ))}
@@ -136,13 +128,13 @@ export function SegmentedControlExamples() {
         <SegmentedControl defaultValue="news"
           webProps={{ 'aria-label': 'Topic' }} nativeProps={{ accessibilityLabel: 'Topic' }}>
           <SegmentedControl.List>
-            {[
-              { value: 'news', label: 'News', icon: '▤' },
-              { value: 'travel', label: 'Travel', icon: '◎' },
-              { value: 'gaming', label: 'Gaming', icon: '♧' },
-            ].map((item) => (
+            {([
+              { value: 'news', label: 'News', icon: 'square-article' },
+              { value: 'travel', label: 'Travel', icon: 'planet-earth' },
+              { value: 'gaming', label: 'Gaming', icon: 'puzzle' },
+            ] as const).map((item) => (
               <SegmentedControl.Item key={item.value} value={item.value} textValue={item.label}>
-                <Text className="text-foreground" accessibilityElementsHidden importantForAccessibility="no" aria-hidden>{item.icon}</Text>
+                <Icon name={item.icon} />
                 <SegmentedControl.Label>{item.label}</SegmentedControl.Label>
               </SegmentedControl.Item>
             ))}

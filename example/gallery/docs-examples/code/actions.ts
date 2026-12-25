@@ -50,21 +50,20 @@ export function Sizes() {
     </View>
   );
 }`,
-  'button-with-icons': `import { Button } from '@nh-kng/react-native-heroui';
-import { Text } from 'react-native';
+  'button-with-icons': `import { Button, Icon } from '@nh-kng/react-native-heroui';
 
 export function WithIcons() {
   return (
     <Button>
-      <Text className="text-base text-accent-foreground">＋</Text>
+      <Icon name="plus" />
       <Button.Label>Add item</Button.Label>
-      <Text className="text-base text-accent-foreground">→</Text>
+      <Icon name="arrow-right" />
     </Button>
   );
 }`,
-  'button-icon-only': `import { Button, Typography } from '@nh-kng/react-native-heroui';
+  'button-icon-only': `import { Button, Icon, Typography } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 export function IconOnly() {
   const [count, setCount] = useState(0);
@@ -79,7 +78,7 @@ export function IconOnly() {
           onPress={() => setCount(count + 1)}
           webProps={{ 'aria-label': 'Add item' }}
           nativeProps={{ accessibilityLabel: 'Add item' }}>
-          <Text className="text-base text-accent-foreground">＋</Text>
+          <Icon name="plus" />
         </Button>
       ))}
       <Typography.Paragraph>Items: {count}</Typography.Paragraph>
@@ -96,9 +95,8 @@ export function Loading() {
     </Button>
   );
 }`,
-  'button-loading-state': `import { Button, Spinner } from '@nh-kng/react-native-heroui';
+  'button-loading-state': `import { Button, Icon, Spinner } from '@nh-kng/react-native-heroui';
 import { useEffect, useState } from 'react';
-import { Text } from 'react-native';
 
 export function LoadingState() {
   const [pending, setPending] = useState(false);
@@ -112,7 +110,7 @@ export function LoadingState() {
 
   return (
     <Button isLoading={pending} onPress={() => setPending(true)}>
-      {pending ? <Spinner size="sm" className="text-accent-foreground" /> : <Text className="text-base text-foreground">📎</Text>}
+      {pending ? <Spinner size="sm" className="text-accent-foreground" /> : <Icon name="paperclip" />}
       <Button.Label>{pending ? 'Uploading…' : 'Upload file'}</Button.Label>
     </Button>
   );
@@ -566,13 +564,12 @@ export function Interactive() {
     </View>
   );
 }`,
-  'close-button-with-custom-icon': `import { CloseButton } from '@nh-kng/react-native-heroui';
-import { Text } from 'react-native';
+  'close-button-with-custom-icon': `import { CloseButton, Icon } from '@nh-kng/react-native-heroui';
 
 export function WithCustomIcon() {
   return (
     <CloseButton webProps={{ 'aria-label': 'Close' }} nativeProps={{ accessibilityLabel: 'Close' }}>
-      <Text className="text-base text-foreground">×</Text>
+      <Icon name="xmark" />
     </CloseButton>
   );
 }`,
@@ -1080,9 +1077,9 @@ export function Basic() {
     </View>
   );
 }`,
-  'switch-with-icons': `import { Label, Switch } from '@nh-kng/react-native-heroui';
+  'switch-with-icons': `import { Icon, Label, Switch } from '@nh-kng/react-native-heroui';
 import { useId, useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 export function WithIcons() {
   const id = useId();
@@ -1096,7 +1093,7 @@ export function WithIcons() {
         webProps={{ 'aria-label': 'Airplane mode', id }}
         nativeProps={{ accessibilityLabel: 'Airplane mode' }}>
         <Switch.Thumb>
-          <Text className="text-base text-foreground">{selected ? '☀' : '☾'}</Text>
+          <Icon name={selected ? 'sun' : 'moon'} size="xs" />
         </Switch.Thumb>
       </Switch>
       <Label webProps={{ htmlFor: id }} nativeProps={{ onPress: () => setSelected(!selected) }}>

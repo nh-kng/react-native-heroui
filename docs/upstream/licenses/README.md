@@ -5,3 +5,5 @@ The `heroui-react.txt` and `heroui-native.txt` files retain the exact root LICEN
 Copied implementation and stylesheet files carry source, revision, and local-modification notices. The [owned source map](../owned-source-map.json) links them to the current baseline or, for deliberately unapplied changes, to the archived older revision in the [retained source map](../retained-source-map.json). Local contribution licensing does not remove the notices or attribution retained for upstream and embedded third-party sources.
 
 The Mulish v18 font files in `styles/fonts/`, and the copies embedded in `styles/mulish.css`, come from [Google Fonts](https://fonts.google.com/specimen/Mulish). They are licensed under the SIL Open Font License 1.1, separately from the package's MIT license; the notice is in [OFL.txt](../../../styles/fonts/OFL.txt).
+
+The default Icon pack in `src/components/icon/gravity-icons.ts` contains path data generated from `@gravity-ui/icons`, licensed under MIT; the notice is in [gravity-ui-icons.txt](gravity-ui-icons.txt).

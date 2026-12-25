@@ -1,6 +1,6 @@
 # @nh-kng/react-native-heroui
 
-Source-owned React components based on pinned HeroUI React and Native implementations. The package includes all 31 shared HeroUI component families, 47 further components that complete both HeroUI inventories, PressableFeedback, LoadingText, SegmentedControl, SkeletonGroup, Link, a theme and toast provider, shared contracts, and one semantic styling system for web, iOS, and Android. See the [component API](docs/api/components.md) for the complete surface.
+Source-owned React components based on pinned HeroUI React and Native implementations. The package includes all 31 shared HeroUI component families, 47 further components that complete both HeroUI inventories, PressableFeedback, LoadingText, SegmentedControl, SkeletonGroup, Icon, Link, LinkButton, a theme and toast provider, shared contracts, and one semantic styling system for web, iOS, and Android. See the [component API](docs/api/components.md) for the complete surface.
 
 Build chat interfaces on all three platforms and add recording and playback on the web with the [AI chat and voice components](docs/api/chat.md).
 

@@ -4,6 +4,7 @@ import {
   Description,
   FieldError,
   Form,
+  Icon,
   Label,
   Surface,
   TimeField,
@@ -11,14 +12,13 @@ import {
 } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
 import { View } from 'react-native';
-import { Text } from '../text';
 
 function ClockIcon() {
-  return <Text className="text-sm text-muted">🕘</Text>;
+  return <Icon name="clock" className="text-muted" />;
 }
 
 function ChevronDownIcon() {
-  return <Text className="text-sm text-muted">⌄</Text>;
+  return <Icon name="chevron-down" className="text-muted" />;
 }
 
 function currentTime() {

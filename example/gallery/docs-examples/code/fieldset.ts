@@ -6,6 +6,7 @@ export const fieldsetCode: Partial<Record<string, string>> = {
   FieldError,
   Fieldset,
   Form,
+  Icon,
   Input,
   Label,
   TextArea,
@@ -13,7 +14,6 @@ export const fieldsetCode: Partial<Record<string, string>> = {
   Typography,
 } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text } from 'react-native';
 
 function profileErrors(profile: { name: string; email: string; bio: string }) {
   return {
@@ -78,7 +78,7 @@ export function FieldsetBasic() {
         <Fieldset.Actions className="flex-wrap">
           <Form.Submit>
             <Button>
-              <Text className="text-sm text-accent-foreground">💾</Text>
+              <Icon name="floppy-disk" />
               <Button.Label>Save changes</Button.Label>
             </Button>
           </Form.Submit>
@@ -107,6 +107,7 @@ export function FieldsetBasic() {
   FieldError,
   Fieldset,
   Form,
+  Icon,
   Input,
   Label,
   Surface,
@@ -115,7 +116,7 @@ export function FieldsetBasic() {
   Typography,
 } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 function surfaceProfileErrors(profile: { name: string; email: string; bio: string }) {
   return {
@@ -189,7 +190,7 @@ export function FieldsetOnSurface() {
             <Fieldset.Actions className="flex-wrap">
               <Form.Submit>
                 <Button>
-                  <Text className="text-sm text-accent-foreground">💾</Text>
+                  <Icon name="floppy-disk" />
                   <Button.Label>Save changes</Button.Label>
                 </Button>
               </Form.Submit>
@@ -220,6 +221,7 @@ export function FieldsetOnSurface() {
   FieldError,
   Fieldset,
   Form,
+  Icon,
   Input,
   Label,
   TextArea,
@@ -227,7 +229,6 @@ export function FieldsetOnSurface() {
   Typography,
 } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text } from 'react-native';
 
 function styledProfileErrors(profile: { name: string; email: string; bio: string }) {
   return {
@@ -307,7 +308,7 @@ export function FieldsetCustomStyles() {
         <Fieldset.Actions className="flex-wrap">
           <Form.Submit>
             <Button>
-              <Text className="text-sm text-accent-foreground">💾</Text>
+              <Icon name="floppy-disk" />
               <Button.Label>Save changes</Button.Label>
             </Button>
           </Form.Submit>

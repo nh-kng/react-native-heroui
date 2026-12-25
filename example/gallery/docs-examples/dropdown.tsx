@@ -1,4 +1,12 @@
-import { Avatar, Button, Description, Dropdown, Kbd } from '@nh-kng/react-native-heroui';
+import {
+  Avatar,
+  Button,
+  Description,
+  Dropdown,
+  Icon,
+  Kbd,
+  type IconName,
+} from '@nh-kng/react-native-heroui';
 import { useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 import { Text } from '../text';
@@ -28,19 +36,25 @@ export function DropdownDefault() {
 }
 
 const fileActions = [
-  { id: 'new-file', title: 'New file', description: 'Create a new file', glyph: '⊞', key: 'N' },
+  {
+    id: 'new-file',
+    title: 'New file',
+    description: 'Create a new file',
+    icon: 'square-plus',
+    key: 'N',
+  },
   {
     id: 'open-file',
     title: 'Open file',
     description: 'Open an existing file',
-    glyph: '📂',
+    icon: 'folder-open',
     key: 'O',
   },
   {
     id: 'save-file',
     title: 'Save file',
     description: 'Save the current file',
-    glyph: '💾',
+    icon: 'floppy-disk',
     key: 'S',
   },
 ] as const;
@@ -54,7 +68,7 @@ export function DropdownWithIcons() {
       <Dropdown.Content accessibilityLabel="Menu">
         {fileActions.map((action) => (
           <Dropdown.Item key={action.id} id={action.id} textValue={action.title}>
-            <Text className="text-sm text-muted">{action.glyph}</Text>
+            <Icon name={action.icon} className="text-muted" />
             <Dropdown.ItemTitle>{action.title}</Dropdown.ItemTitle>
             <Kbd className="ms-auto" variant="light">
               <Kbd.Abbr keyValue="command" />
@@ -63,7 +77,7 @@ export function DropdownWithIcons() {
           </Dropdown.Item>
         ))}
         <Dropdown.Item id="delete-file" textValue="Delete file" variant="danger">
-          <Text className="text-sm text-danger">🗑</Text>
+          <Icon name="trash-bin" className="text-danger" />
           <Dropdown.ItemTitle>Delete file</Dropdown.ItemTitle>
           <Kbd className="ms-auto" variant="light">
             <Kbd.Abbr keyValue="command" />
@@ -86,7 +100,7 @@ export function DropdownWithDescriptions() {
         {fileActions.map((action) => (
           <Dropdown.Item key={action.id} id={action.id} textValue={action.title}>
             <View className="h-8 items-center justify-start pt-px">
-              <Text className="text-sm text-muted">{action.glyph}</Text>
+              <Icon name={action.icon} className="text-muted" />
             </View>
             <View>
               <Dropdown.ItemTitle>{action.title}</Dropdown.ItemTitle>
@@ -100,7 +114,7 @@ export function DropdownWithDescriptions() {
         ))}
         <Dropdown.Item id="delete-file" textValue="Delete file" variant="danger">
           <View className="h-8 items-center justify-start pt-px">
-            <Text className="text-sm text-danger">🗑</Text>
+            <Icon name="trash-bin" className="text-danger" />
           </View>
           <View>
             <Dropdown.ItemTitle>Delete file</Dropdown.ItemTitle>
@@ -122,7 +136,7 @@ function SectionedFileMenu({
   label,
   isDeleteDisabled = false,
 }: {
-  trigger: string;
+  trigger: IconName;
   label: string;
   isDeleteDisabled?: boolean;
 }) {
@@ -134,7 +148,7 @@ function SectionedFileMenu({
           variant="secondary"
           webProps={{ 'aria-label': label }}
           nativeProps={{ accessibilityLabel: label }}>
-          <Text className="text-base text-foreground">{trigger}</Text>
+          <Icon name={trigger} />
         </Button>
       </Dropdown.Trigger>
       <Dropdown.Content accessibilityLabel={label} className="min-w-[220px]">
@@ -142,7 +156,7 @@ function SectionedFileMenu({
           <Dropdown.GroupLabel>Actions</Dropdown.GroupLabel>
           <Dropdown.Item id="new-file" textValue="New file">
             <View className="h-8 items-center justify-start pt-px">
-              <Text className="text-sm text-muted">⊞</Text>
+              <Icon name="square-plus" className="text-muted" />
             </View>
             <View>
               <Dropdown.ItemTitle>New file</Dropdown.ItemTitle>
@@ -155,7 +169,7 @@ function SectionedFileMenu({
           </Dropdown.Item>
           <Dropdown.Item id="edit-file" textValue="Edit file">
             <View className="h-8 items-center justify-start pt-px">
-              <Text className="text-sm text-muted">✎</Text>
+              <Icon name="pencil" className="text-muted" />
             </View>
             <View>
               <Dropdown.ItemTitle>Edit file</Dropdown.ItemTitle>
@@ -176,7 +190,7 @@ function SectionedFileMenu({
             textValue="Delete file"
             variant="danger">
             <View className="h-8 items-center justify-start pt-px">
-              <Text className="text-sm text-danger">🗑</Text>
+              <Icon name="trash-bin" className="text-danger" />
             </View>
             <View>
               <Dropdown.ItemTitle>Delete file</Dropdown.ItemTitle>
@@ -195,11 +209,11 @@ function SectionedFileMenu({
 }
 
 export function DropdownWithDisabledItems() {
-  return <SectionedFileMenu isDeleteDisabled label="Menu" trigger="☰" />;
+  return <SectionedFileMenu isDeleteDisabled label="Menu" trigger="bars" />;
 }
 
 export function DropdownWithSections() {
-  return <SectionedFileMenu label="Menu" trigger="⋮" />;
+  return <SectionedFileMenu label="Menu" trigger="ellipsis-vertical" />;
 }
 
 const fruits = [
@@ -314,7 +328,7 @@ export function DropdownWithSingleSelection() {
 export function DropdownSingleWithCustomIndicator() {
   return (
     <FruitMenu
-      indicator={<Text className="text-sm text-accent-soft-foreground">✔︎</Text>}
+      indicator={<Icon name="check" className="text-accent-soft-foreground" />}
       selectionMode="single"
       trigger="Fruits"
     />
@@ -516,15 +530,15 @@ export function DropdownCustomTrigger() {
         </Dropdown.Item>
         <Dropdown.Item id="settings" textValue="Settings">
           <Dropdown.ItemTitle>Settings</Dropdown.ItemTitle>
-          <Text className="ms-auto text-sm text-muted">⚙</Text>
+          <Icon name="gear" className="ms-auto text-muted" />
         </Dropdown.Item>
         <Dropdown.Item id="new-project" textValue="New project">
           <Dropdown.ItemTitle>Create Team</Dropdown.ItemTitle>
-          <Text className="ms-auto text-sm text-muted">👥</Text>
+          <Icon name="persons" className="ms-auto text-muted" />
         </Dropdown.Item>
         <Dropdown.Item id="logout" textValue="Logout" variant="danger">
           <Dropdown.ItemTitle>Log Out</Dropdown.ItemTitle>
-          <Text className="ms-auto text-sm text-danger">⇥</Text>
+          <Icon name="arrow-right-from-square" className="ms-auto text-danger" />
         </Dropdown.Item>
       </Dropdown.Content>
     </Dropdown>

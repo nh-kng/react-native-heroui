@@ -1,14 +1,14 @@
-import { ToggleButton, ToggleButtonGroup } from '@nh-kng/react-native-heroui';
+import { Icon, ToggleButton, ToggleButtonGroup } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { Text } from '../text';
 
 const formats = [
-  { id: 'bold', label: 'Bold', glyph: 'B', className: 'font-bold' },
-  { id: 'italic', label: 'Italic', glyph: 'I', className: 'italic' },
-  { id: 'underline', label: 'Underline', glyph: 'U', className: 'underline' },
-  { id: 'strikethrough', label: 'Strikethrough', glyph: 'S', className: 'line-through' },
-];
+  { id: 'bold', label: 'Bold', icon: 'bold' },
+  { id: 'italic', label: 'Italic', icon: 'italic' },
+  { id: 'underline', label: 'Underline', icon: 'underline' },
+  { id: 'strikethrough', label: 'Strikethrough', icon: 'strikethrough' },
+] as const;
 
 function formatButtons({
   count = 4,
@@ -30,22 +30,22 @@ function formatButtons({
       id={format.id}
       isDisabled={format.id === disabledId}>
       {separators && index > 0 && <ToggleButtonGroup.Separator />}
-      <ToggleButton.Label className={format.className}>{format.glyph}</ToggleButton.Label>
+      <Icon name={format.icon} />
     </ToggleButton>
   ));
 }
 
 const alignments = [
-  { id: 'left', label: 'Left', glyph: '⇤' },
-  { id: 'center', label: 'Center', glyph: '↔' },
-  { id: 'right', label: 'Right', glyph: '⇥' },
-];
+  { id: 'left', label: 'Left', icon: 'text-align-left' },
+  { id: 'center', label: 'Center', icon: 'text-align-center' },
+  { id: 'right', label: 'Right', icon: 'text-align-right' },
+] as const;
 
 function alignmentButtons() {
   return alignments.map((alignment, index) => (
     <ToggleButton key={alignment.id} id={alignment.id}>
       {index > 0 && <ToggleButtonGroup.Separator />}
-      <ToggleButton.Label>{alignment.glyph}</ToggleButton.Label>
+      <Icon name={alignment.icon} />
       <ToggleButton.Label>{alignment.label}</ToggleButton.Label>
     </ToggleButton>
   ));

@@ -1,5 +1,6 @@
 import {
   Button,
+  Icon,
   Kbd,
   Modal,
   PressableFeedback,
@@ -9,7 +10,6 @@ import {
 import { useDeferredValue, useMemo, useRef, useState } from 'react';
 import { FlatList, Platform, View } from 'react-native';
 
-import { Icon } from './icons';
 import { searchDocumentation } from './search-content';
 import { pageKey, pageTitle, type PageId } from './sidebar';
 
@@ -142,7 +142,7 @@ export default function SearchPanel({ onSelect }: { onSelect: (page: PageId) => 
             className={`w-full flex-row items-center gap-3 rounded-xl px-2.5 py-2 web:h-[54px] ${isWeb && index === active ? 'bg-default' : ''}`}>
             <PressableFeedback.Highlight />
             <View className="size-8 items-center justify-center rounded-lg bg-default">
-              <Icon name={page.kind === 'component' ? 'code' : 'file'} size={16} tone="muted" />
+              <Icon name={page.kind === 'component' ? 'code' : 'file'} size={16} className="text-muted" />
             </View>
             <View className="min-w-0 flex-1">
               <Typography.Paragraph

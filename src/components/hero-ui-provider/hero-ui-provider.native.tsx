@@ -3,12 +3,14 @@ import { Uniwind } from 'uniwind';
 
 import type { HeroUIProviderProps } from './hero-ui-provider.types.js';
 import { HeroUINativeProvider } from '../../primitives/native/providers/hero-ui-native/index.js';
+import { NavigationContext } from '../shared/navigation-context.js';
 import { ToastHost } from '../toast/toast-host.native.js';
 export type { ColorScheme, HeroUIProviderProps } from './hero-ui-provider.types.js';
 
 export function HeroUIProvider({
   children,
   colorScheme = 'system',
+  navigate,
   nativeProps,
 }: HeroUIProviderProps) {
   useEffect(() => {
@@ -23,9 +25,10 @@ export function HeroUIProvider({
 
   const toast = nativeProps?.config?.toast;
   const enabled = toast !== false && toast !== 'disabled';
-  return (
+  const content = (
     <HeroUINativeProvider {...nativeProps}>
       {enabled ? <ToastHost>{children}</ToastHost> : children}
     </HeroUINativeProvider>
   );
+  return navigate ? <NavigationContext value={navigate}>{content}</NavigationContext> : content;
 }

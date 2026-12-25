@@ -396,4 +396,12 @@ export const exampleNotes: Readonly<Record<string, string>> = {
     'Native text cannot contain views, so each sentence is a wrapping row of text and Kbd elements.',
   'kbd-custom-styles':
     'The text color classes are repeated on Kbd.Abbr and Kbd.Content because native text does not inherit color from the Kbd view.',
+  'link-basic':
+    'Link.Label holds the text on both platforms. Bare text also works, and native wraps it in a label.',
+  'link-underline-and-offset':
+    'The classes repeat on Link.Label because native text does not inherit from its pressable. Native has no hover underline and ignores the offset utilities.',
+  'link-custom-icon':
+    'Icons come from the Icon component, which follows the link color on both platforms.',
+  'link-custom-styles':
+    'Text classes sit on Link.Label, and hover, decoration color, and offset classes are left out because native has no equivalent.',
 };

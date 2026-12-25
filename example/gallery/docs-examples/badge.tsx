@@ -1,4 +1,4 @@
-import { Avatar, Badge, Separator } from '@nh-kng/react-native-heroui';
+import { Avatar, Badge, Icon, Separator } from '@nh-kng/react-native-heroui';
 import { Fragment } from 'react';
 import { View } from 'react-native';
 import { Text } from '../text';
@@ -147,7 +147,7 @@ export function BadgeWithContent() {
       <Badge.Anchor>
         <UserAvatar />
         <Badge color="accent" size="sm">
-          <Badge.Label>🔔</Badge.Label>
+          <Icon name="bell" size="xs" className="text-accent-foreground" />
         </Badge>
       </Badge.Anchor>
     </View>

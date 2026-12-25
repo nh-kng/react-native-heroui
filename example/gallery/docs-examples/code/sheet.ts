@@ -411,6 +411,7 @@ export function SheetHandleOnly() {
   'sheet-professions-picker': `import {
   Button,
   EmptyState,
+  Icon,
   Input,
   Label,
   ListBox,
@@ -531,7 +532,7 @@ export function SheetProfessionsPicker() {
           <Sheet.Body className="p-0">
             {filtered.length === 0 ? (
               <EmptyState className="min-h-32 flex-1 items-center justify-center gap-2">
-                <Text className="text-base text-muted">⌕</Text>
+                <Icon name="magnifier" className="text-muted" />
                 <Typography.Paragraph type="body-sm" color="muted">
                   No occupations found.
                 </Typography.Paragraph>

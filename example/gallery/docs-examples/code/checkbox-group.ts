@@ -169,25 +169,25 @@ export function CheckboxGroupValidation() {
     </Form>
   );
 }`,
-  'checkbox-group-features-and-addons': `import { CheckboxGroup, Description, Label } from '@nh-kng/react-native-heroui';
+  'checkbox-group-features-and-addons': `import { CheckboxGroup, Description, Icon, Label } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 
 const addOns = [
   {
     description: 'Receive updates via email',
-    icon: '✉',
+    icon: 'envelope',
     title: 'Email Notifications',
     value: 'email',
   },
-  { description: 'Get instant SMS notifications', icon: '💬', title: 'SMS Alerts', value: 'sms' },
+  { description: 'Get instant SMS notifications', icon: 'comment', title: 'SMS Alerts', value: 'sms' },
   {
     description: 'Browser and mobile push alerts',
-    icon: '🔔',
+    icon: 'bell',
     title: 'Push Notifications',
     value: 'push',
   },
-];
+] as const;
 
 export function CheckboxGroupFeaturesAndAddons() {
   const [selected, setSelected] = useState<string[]>([]);
@@ -206,7 +206,7 @@ export function CheckboxGroupFeaturesAndAddons() {
                   selected.includes(addon.value) ? 'bg-accent/10' : 'bg-surface'
                 }\`}>
                 <View className="flex-1 flex-row items-start gap-4">
-                  <Text className="w-6 text-center text-base text-accent">{addon.icon}</Text>
+                  <Icon name={addon.icon} size="lg" className="text-accent" />
                   <View className="flex-1 gap-1">
                     <Text className="text-sm font-medium text-foreground">{addon.title}</Text>
                     <Description>{addon.description}</Description>

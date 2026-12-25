@@ -14,11 +14,10 @@ export function TimeFieldBasic() {
   );
 }`,
   'time-field-with-prefix-icon': `import { Time } from '@internationalized/date';
-import { Label, TimeField } from '@nh-kng/react-native-heroui';
-import { Text } from 'react-native';
+import { Icon, Label, TimeField } from '@nh-kng/react-native-heroui';
 
 function ClockIcon() {
-  return <Text className="text-sm text-muted">🕘</Text>;
+  return <Icon name="clock" className="text-muted" />;
 }
 
 export function TimeFieldWithPrefixIcon() {
@@ -35,11 +34,10 @@ export function TimeFieldWithPrefixIcon() {
   );
 }`,
   'time-field-with-suffix-icon': `import { Time } from '@internationalized/date';
-import { Label, TimeField } from '@nh-kng/react-native-heroui';
-import { Text } from 'react-native';
+import { Icon, Label, TimeField } from '@nh-kng/react-native-heroui';
 
 function ClockIcon() {
-  return <Text className="text-sm text-muted">🕘</Text>;
+  return <Icon name="clock" className="text-muted" />;
 }
 
 export function TimeFieldWithSuffixIcon() {
@@ -56,15 +54,14 @@ export function TimeFieldWithSuffixIcon() {
   );
 }`,
   'time-field-with-prefix-and-suffix': `import { Time } from '@internationalized/date';
-import { Description, Label, TimeField } from '@nh-kng/react-native-heroui';
-import { Text } from 'react-native';
+import { Description, Icon, Label, TimeField } from '@nh-kng/react-native-heroui';
 
 function ClockIcon() {
-  return <Text className="text-sm text-muted">🕘</Text>;
+  return <Icon name="clock" className="text-muted" />;
 }
 
 function ChevronDownIcon() {
-  return <Text className="text-sm text-muted">⌄</Text>;
+  return <Icon name="chevron-down" className="text-muted" />;
 }
 
 export function TimeFieldWithPrefixAndSuffix() {
@@ -85,11 +82,10 @@ export function TimeFieldWithPrefixAndSuffix() {
   );
 }`,
   'time-field-on-surface': `import { Time } from '@internationalized/date';
-import { Description, Label, Surface, TimeField } from '@nh-kng/react-native-heroui';
-import { Text } from 'react-native';
+import { Description, Icon, Label, Surface, TimeField } from '@nh-kng/react-native-heroui';
 
 function ClockIcon() {
-  return <Text className="text-sm text-muted">🕘</Text>;
+  return <Icon name="clock" className="text-muted" />;
 }
 
 export function TimeFieldOnSurface() {
@@ -191,15 +187,15 @@ export function TimeFieldDisabled() {
   );
 }`,
   'time-field-full-width': `import { Time } from '@internationalized/date';
-import { Label, TimeField } from '@nh-kng/react-native-heroui';
-import { Text, View } from 'react-native';
+import { Icon, Label, TimeField } from '@nh-kng/react-native-heroui';
+import { View } from 'react-native';
 
 function ClockIcon() {
-  return <Text className="text-sm text-muted">🕘</Text>;
+  return <Icon name="clock" className="text-muted" />;
 }
 
 function ChevronDownIcon() {
-  return <Text className="text-sm text-muted">⌄</Text>;
+  return <Icon name="chevron-down" className="text-muted" />;
 }
 
 export function TimeFieldFullWidth() {
@@ -288,15 +284,15 @@ import {
   Description,
   FieldError,
   Form,
+  Icon,
   Label,
   TimeField,
   type TimeValue,
 } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text } from 'react-native';
 
 function ClockIcon() {
-  return <Text className="text-sm text-muted">🕘</Text>;
+  return <Icon name="clock" className="text-muted" />;
 }
 
 const minTime = parseTime('09:00');

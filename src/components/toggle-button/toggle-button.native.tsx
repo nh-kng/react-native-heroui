@@ -4,6 +4,7 @@ import { Pressable, type Text, type View } from 'react-native';
 import type { ToggleButtonLabelProps, ToggleButtonProps } from './toggle-button.types.js';
 import { cn, tv } from '../../primitives/native/helpers/external/utils/cn.js';
 import { HeroText } from '../../primitives/native/helpers/internal/components/hero-text.js';
+import { IconColorContext } from '../shared/icon-color.native.js';
 import { segmentCorners } from '../shared/segment.js';
 import { ToggleButtonStyleContext, ToggleGroupItemContext } from '../shared/toggle-group-context.js';
 import { useControllableValue } from '../shared/use-controllable-value.js';
@@ -108,7 +109,7 @@ const ToggleButtonRoot = forwardRef<ToggleButtonRootRef, ToggleButtonProps>(func
         {typeof content === 'string' || typeof content === 'number' ? (
           <HeroText className={labelClass}>{content}</HeroText>
         ) : (
-          content
+          <IconColorContext value={labelClass}>{content}</IconColorContext>
         )}
       </Pressable>
     </ToggleButtonStyleContext>

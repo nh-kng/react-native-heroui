@@ -1,15 +1,16 @@
 import {
   Button,
+  Icon,
+  type IconName,
   type MarkdownCodeBlockContext,
   type MarkdownCodeBlockPresentation,
   type MarkdownProps,
 } from '@nh-kng/react-native-heroui';
-import { type ComponentProps, Fragment, useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useUniwind } from 'uniwind';
 
 import { copyCode } from './copy-code';
-import { Icon } from './icons';
 import { isHighlightable, tokenizeCode, type CodeScheme, type CodeTokens } from './syntax-highlight';
 
 export const monospace = Platform.select({
@@ -63,7 +64,7 @@ export function CodeTokenSpans({ tokens }: { tokens: CodeTokens[number] }) {
   );
 }
 
-const copyIcons = { idle: 'copy', copied: 'check', failed: 'close' } as const;
+const copyIcons = { idle: 'copy', copied: 'check', failed: 'xmark' } as const;
 
 /** Icon button for a code-block corner. */
 export function CodeActionButton({
@@ -71,7 +72,7 @@ export function CodeActionButton({
   label,
   onPress,
 }: {
-  icon: ComponentProps<typeof Icon>['name'];
+  icon: IconName;
   label: string;
   onPress: () => void;
 }) {
@@ -84,7 +85,7 @@ export function CodeActionButton({
       webProps={{ 'aria-label': label }}
       nativeProps={{ accessibilityLabel: label, hitSlop: 6 }}
       onPress={onPress}>
-      <Icon name={icon} size={16} tone="muted" />
+      <Icon name={icon} size={16} className="text-muted" />
     </Button>
   );
 }

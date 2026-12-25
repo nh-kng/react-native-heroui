@@ -152,8 +152,8 @@ export function AlertDialogPlacements() {
     </View>
   );
 }`,
-  'alert-dialog-sizes': `import { AlertDialog, Button, Typography } from '@nh-kng/react-native-heroui';
-import { Text, View } from 'react-native';
+  'alert-dialog-sizes': `import { AlertDialog, Button, Icon, Typography } from '@nh-kng/react-native-heroui';
+import { View } from 'react-native';
 
 const alertSizes = ['xs', 'sm', 'md', 'lg', 'cover'] as const;
 
@@ -171,7 +171,7 @@ export function AlertDialogSizes() {
               <AlertDialog.CloseTrigger />
               <AlertDialog.Header>
                 <AlertDialog.Icon className="bg-default">
-                  <Text className="text-base text-foreground">🚀</Text>
+                  <Icon name="rocket" />
                 </AlertDialog.Icon>
                 <AlertDialog.Title>{\`Size: \${name}\`}</AlertDialog.Title>
               </AlertDialog.Header>
@@ -250,8 +250,7 @@ export function AlertDialogControlled() {
     </View>
   );
 }`,
-  'alert-dialog-custom-icon': `import { AlertDialog, Button, Typography } from '@nh-kng/react-native-heroui';
-import { Text } from 'react-native';
+  'alert-dialog-custom-icon': `import { AlertDialog, Button, Icon, Typography } from '@nh-kng/react-native-heroui';
 
 export function AlertDialogCustomIcon() {
   return (
@@ -263,7 +262,7 @@ export function AlertDialogCustomIcon() {
         <AlertDialog.CloseTrigger />
         <AlertDialog.Header>
           <AlertDialog.Icon status="warning">
-            <Text className="text-base text-warning">🔓</Text>
+            <Icon name="lock-open" className="text-warning" />
           </AlertDialog.Icon>
           <AlertDialog.Title>Reset your password?</AlertDialog.Title>
         </AlertDialog.Header>
@@ -285,8 +284,14 @@ export function AlertDialogCustomIcon() {
     </AlertDialog>
   );
 }`,
-  'alert-dialog-custom-trigger': `import { AlertDialog, Button, PressableFeedback, Typography } from '@nh-kng/react-native-heroui';
-import { Text, View } from 'react-native';
+  'alert-dialog-custom-trigger': `import {
+  AlertDialog,
+  Button,
+  Icon,
+  PressableFeedback,
+  Typography,
+} from '@nh-kng/react-native-heroui';
+import { View } from 'react-native';
 
 export function AlertDialogCustomTrigger() {
   return (
@@ -298,7 +303,7 @@ export function AlertDialogCustomTrigger() {
           className="flex-row items-center gap-3 rounded-2xl bg-surface p-4 shadow-xs">
           <PressableFeedback.Highlight />
           <View className="size-12 items-center justify-center rounded-xl bg-danger-soft">
-            <Text className="text-xl text-danger">🗑</Text>
+            <Icon name="trash-bin" size="lg" className="text-danger" />
           </View>
           <View className="flex-1 gap-0.5">
             <Typography.Paragraph type="body-sm" weight="semibold">
@@ -314,7 +319,7 @@ export function AlertDialogCustomTrigger() {
         <AlertDialog.CloseTrigger />
         <AlertDialog.Header>
           <AlertDialog.Icon status="danger">
-            <Text className="text-base text-danger">🗑</Text>
+            <Icon name="trash-bin" className="text-danger" />
           </AlertDialog.Icon>
           <AlertDialog.Title>Delete this item?</AlertDialog.Title>
         </AlertDialog.Header>
@@ -389,8 +394,7 @@ export function AlertDialogBackdropVariants() {
     </View>
   );
 }`,
-  'alert-dialog-custom-backdrop': `import { AlertDialog, Button, Typography } from '@nh-kng/react-native-heroui';
-import { Text } from 'react-native';
+  'alert-dialog-custom-backdrop': `import { AlertDialog, Button, Icon, Typography } from '@nh-kng/react-native-heroui';
 
 export function AlertDialogCustomBackdrop() {
   return (
@@ -413,7 +417,7 @@ export function AlertDialogCustomBackdrop() {
         <AlertDialog.CloseTrigger />
         <AlertDialog.Header className="items-center">
           <AlertDialog.Icon status="danger">
-            <Text className="text-base text-danger">⚠</Text>
+            <Icon name="triangle-exclamation" className="text-danger" />
           </AlertDialog.Icon>
           <AlertDialog.Title className="text-center">
             Permanently delete your account?

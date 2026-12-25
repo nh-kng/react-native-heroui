@@ -16,6 +16,8 @@ pnpm exec expo install react react-dom react-native react-native-gesture-handler
 
 LoadingText uses the required MaskedView peer on native; the SDK 57 example pins `0.3.2`. After adding a native dependency, rebuild an existing native host so its binary includes the package. The adapter itself adds no native module code.
 
+Icon needs no extra package: its default Gravity UI pack is bundled and drawn with the required `react-native-svg` peer on native. To add another pack, see [other icon packages](../api/icon.md#other-icon-packages).
+
 Markdown's native Copy button uses the optional `expo-clipboard` peer. Install it when you render Markdown code blocks on native, unless you pass `onCopyCode` or set `showCopyButton={false}`:
 
 ```sh

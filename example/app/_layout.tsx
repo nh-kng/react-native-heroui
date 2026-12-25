@@ -1,6 +1,6 @@
 import { HeroUIProvider, type ColorScheme } from '@nh-kng/react-native-heroui';
 import { Drawer } from 'expo-router/drawer';
-import { usePathname } from 'expo-router';
+import { router, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useMemo, useState } from 'react';
 import { StyleSheet, useWindowDimensions } from 'react-native';
@@ -28,7 +28,7 @@ export default function RootLayout() {
 
   return (
     <GestureHandlerRootView style={styles.fill}>
-      <HeroUIProvider colorScheme={colorScheme}>
+      <HeroUIProvider colorScheme={colorScheme} navigate={(href) => router.navigate(href)}>
         <GalleryTheme.Provider value={theme}>
           <GalleryNavigator />
         </GalleryTheme.Provider>

@@ -5,6 +5,7 @@ import {
   Description,
   FieldError,
   Form,
+  Icon,
   Label,
   Separator,
   Surface,
@@ -278,7 +279,7 @@ export function ComboBoxCustomIndicator() {
       <ComboBox.InputGroup>
         <ComboBox.Input placeholder="Search animals..." />
         <ComboBox.Trigger>
-          <Text className="text-xs text-muted">⇕</Text>
+          <Icon name="chevrons-expand-vertical" size="xs" className="text-muted" />
         </ComboBox.Trigger>
       </ComboBox.InputGroup>
       <ComboBox.Content />

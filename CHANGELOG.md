@@ -8,6 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Added Icon, one icon anatomy for web, iOS, and Android with a bundled Gravity UI pack, typed `name`, shared `size` steps, text color classes, and an accessible name. `createIcon` gives `@react-native-vector-icons/*` packs, Lucide, and custom SVGs the same props. On native, icons follow the label color of Button, ToggleButton, Chip, Link, and LinkButton.
+- Added an Icon gallery page, and replaced the emoji and Unicode characters used as icons across the gallery previews with Icon.
+- Added one Link anatomy on web, iOS, and Android with `Link.Label` and `Link.Icon`, and a new LinkButton with the same parts and Button's variants and sizes.
+- Added `navigate` to HeroUIProvider so in-app links use a client-side router such as Expo Router. Link and LinkButton also work as the child of Expo Router's `Link` with `asChild`. The package still has no router dependency.
+- Added gallery pages for Link, covering its HeroUI React previews, and LinkButton, covering use with and without Expo Router.
 - Added sanitized HTML tags to Markdown on web and native, including `details`, `kbd`, `sub`, `sup`, `mark`, lists, and tables. Unknown tags stay visible as text.
 - Added an Information color on web, iOS, and Android: `information` as a color, status, or variant on Alert, AlertDialog.Icon, Avatar, AvatarGroup, Badge, Chip, Meter, ProgressBar, ProgressCircle, Spinner, and Toast, plus `--information` theme variables and matching utilities.
 - Added original AI chat components for web, iOS, and Android, with a conversation layout, scrollable history, composer, response cards, model selection, approval controls, and standalone CodeBlock using the existing Markdown renderer. Added web-only audio playback, microphone selection and recording, waveform and voice status components, plus a local Expo chat preview.
@@ -34,6 +39,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Link's `href` is now optional so a router link can supply it. Native Link no longer adds a gap between its children, matching web; add `gap-*` through `className` to restore it.
 - Links now use the accent color by default in Link, Markdown, and Typography prose. Override `--link` to choose another color, such as `var(--foreground)` for the earlier look.
 - Markdown now renders supported HTML tags by default. The shared `allowRawHtml` prop replaces `webProps.allowRawHtml`; set it to `false` to show tags as text.
 - Restyled Markdown lists, blockquotes, tables, and code blocks to follow the HeroUI documentation pages on web and native. Bullets are smaller and muted, and bullets, numbers, and checkboxes share one indent. Blockquotes lose their background and gain quotation marks and a rounded bar, colored through the new `quoteBar` class-name slot instead of a border class on `quote`; tables have horizontal rules only, and code blocks use a borderless soft fill with a round copy button that shows the standard button hover and press feedback.

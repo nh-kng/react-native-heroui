@@ -166,4 +166,6 @@ export const limitations: Readonly<Record<string, string>> = {
     "The adapter's Breadcrumbs and Breadcrumbs.Item accept no render prop, so replacing the rendered ol and li elements cannot be shown.",
   'disclosure-render-function':
     "The adapter's Disclosure and Disclosure.Content accept no render prop, so replacing their rendered elements cannot be shown.",
+  'link-render-function':
+    "The adapter's Link accepts no render prop, because native has no DOM element to replace. Wrap Link in a router link with asChild to change how it navigates.",
 };

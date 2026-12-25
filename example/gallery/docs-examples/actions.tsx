@@ -4,6 +4,7 @@ import {
   CloseButton,
   Description,
   FieldError,
+  Icon,
   Label,
   RadioGroup,
   Slider,
@@ -16,7 +17,7 @@ import { useEffect, useId, useState } from 'react';
 import Svg, { Path } from 'react-native-svg';
 import { Platform, View } from 'react-native';
 
-import { Glyph, Row, sizes, type DemoProps } from './shared';
+import { Row, sizes, type DemoProps } from './shared';
 
 function ButtonLoadingState() {
   const [pending, setPending] = useState(false);
@@ -30,7 +31,11 @@ function ButtonLoadingState() {
 
   return (
     <Button isLoading={pending} onPress={() => setPending(true)}>
-      {pending ? <Spinner size="sm" className="text-accent-foreground" /> : <Glyph>📎</Glyph>}
+      {pending ? (
+        <Spinner size="sm" className="text-accent-foreground" />
+      ) : (
+        <Icon name="paperclip" />
+      )}
       <Button.Label>{pending ? 'Uploading…' : 'Upload file'}</Button.Label>
     </Button>
   );
@@ -71,7 +76,7 @@ export function ButtonDemo({ id }: DemoProps) {
             onPress={() => setCount(count + 1)}
             webProps={{ 'aria-label': 'Add item' }}
             nativeProps={{ accessibilityLabel: 'Add item' }}>
-            <Glyph className="text-accent-foreground">＋</Glyph>
+            <Icon name="plus" />
           </Button>
         ))}
         <Typography.Paragraph>Items: {count}</Typography.Paragraph>
@@ -118,11 +123,11 @@ export function ButtonDemo({ id }: DemoProps) {
             : undefined
       }
       onPress={() => setCount(count + 1)}>
-      {id === 'button-with-icons' && <Glyph className="text-accent-foreground">＋</Glyph>}
+      {id === 'button-with-icons' && <Icon name="plus" />}
       <Button.Label>
         {id === 'button-with-icons' ? 'Add item' : count ? `Pressed ${count} times` : 'Click me'}
       </Button.Label>
-      {id === 'button-with-icons' && <Glyph className="text-accent-foreground">→</Glyph>}
+      {id === 'button-with-icons' && <Icon name="arrow-right" />}
     </Button>
   );
 }
@@ -138,7 +143,7 @@ export function CloseButtonDemo({ id }: DemoProps) {
         className={id === 'close-button-custom-styles' ? 'rounded-full bg-danger/10' : undefined}
         webProps={{ 'aria-label': 'Close' }}
         nativeProps={{ accessibilityLabel: 'Close' }}>
-        {id === 'close-button-with-custom-icon' ? <Glyph>×</Glyph> : undefined}
+        {id === 'close-button-with-custom-icon' ? <Icon name="xmark" /> : undefined}
       </CloseButton>
       {id === 'close-button-interactive' && <Description>Pressed {count} times</Description>}
     </Row>
@@ -295,7 +300,7 @@ function SwitchControl({
               : undefined,
         }}>
         <Switch.Thumb>
-          {id === 'switch-with-icons' && <Glyph>{selected ? '☀' : '☾'}</Glyph>}
+          {id === 'switch-with-icons' && <Icon name={selected ? 'sun' : 'moon'} size="xs" />}
         </Switch.Thumb>
       </Switch>
       {id !== 'switch-without-label' && id !== 'switch-label-position' && (

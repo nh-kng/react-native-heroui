@@ -1,7 +1,6 @@
-import { Button } from '@nh-kng/react-native-heroui';
+import { Button, Icon } from '@nh-kng/react-native-heroui';
 import { View } from 'react-native';
 
-import { Icon } from './icons';
 import { isSamePage, pageOrder, pageTitle, type PageId } from './sidebar';
 
 export function FooterNavigation({

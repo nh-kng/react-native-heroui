@@ -1,10 +1,12 @@
 import {
   Button,
   ButtonGroup,
+  Icon,
   Separator,
   ToggleButton,
   ToggleButtonGroup,
   Toolbar,
+  type IconName,
 } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
 import { ScrollView } from 'react-native';
@@ -14,10 +16,10 @@ function a11y(label: string) {
 }
 
 const formats = [
-  { id: 'bold', label: 'Bold', glyph: 'B', className: 'font-bold' },
-  { id: 'italic', label: 'Italic', glyph: 'I', className: 'italic' },
-  { id: 'underline', label: 'Underline', glyph: 'U', className: 'underline' },
-];
+  { id: 'bold', label: 'Bold', icon: 'bold' },
+  { id: 'italic', label: 'Italic', icon: 'italic' },
+  { id: 'underline', label: 'Underline', icon: 'underline' },
+] as const;
 
 function TextStyle({ separators = true }: { separators?: boolean }) {
   return (
@@ -25,20 +27,20 @@ function TextStyle({ separators = true }: { separators?: boolean }) {
       {formats.map((format, index) => (
         <ToggleButton key={format.id} isIconOnly accessibilityLabel={format.label} id={format.id}>
           {separators && index > 0 && <ToggleButtonGroup.Separator />}
-          <ToggleButton.Label className={format.className}>{format.glyph}</ToggleButton.Label>
+          <Icon name={format.icon} />
         </ToggleButton>
       ))}
     </ToggleButtonGroup>
   );
 }
 
-function IconButtons({ items }: { items: readonly (readonly [string, string])[] }) {
+function IconButtons({ items }: { items: readonly (readonly [string, IconName])[] }) {
   return (
     <ButtonGroup variant="tertiary">
-      {items.map(([label, glyph], index) => (
+      {items.map(([label, icon], index) => (
         <Button key={label} isIconOnly {...a11y(label)}>
           {index > 0 && <ButtonGroup.Separator />}
-          <Button.Label>{glyph}</Button.Label>
+          <Icon name={icon} />
         </Button>
       ))}
     </ButtonGroup>
@@ -46,8 +48,8 @@ function IconButtons({ items }: { items: readonly (readonly [string, string])[] 
 }
 
 const clipboard = [
-  ['Copy', '⧉'],
-  ['Cut', '✂'],
+  ['Copy', 'copy'],
+  ['Cut', 'scissors'],
 ] as const;
 
 export function ToolbarBasic() {
@@ -67,8 +69,8 @@ export function ToolbarVertical() {
       <Separator />
       <IconButtons
         items={[
-          ['Undo', '↶'],
-          ['Redo', '↷'],
+          ['Undo', 'arrow-uturn-ccw-left'],
+          ['Redo', 'arrow-uturn-cw-right'],
         ]}
       />
     </Toolbar>
@@ -91,12 +93,12 @@ export function ToolbarWithButtonGroup() {
       <Toolbar accessibilityLabel="Editor toolbar">
         <ButtonGroup variant="tertiary">
           <Button>
-            <Button.Label>↶</Button.Label>
+            <Icon name="arrow-uturn-ccw-left" />
             <Button.Label>Undo</Button.Label>
           </Button>
           <Button>
             <ButtonGroup.Separator />
-            <Button.Label>↷</Button.Label>
+            <Icon name="arrow-uturn-cw-right" />
             <Button.Label>Redo</Button.Label>
           </Button>
         </ButtonGroup>
@@ -105,9 +107,9 @@ export function ToolbarWithButtonGroup() {
         <Separator />
         <IconButtons
           items={[
-            ['Align left', '⇤'],
-            ['Align center', '↔'],
-            ['Align right', '⇥'],
+            ['Align left', 'text-align-left'],
+            ['Align center', 'text-align-center'],
+            ['Align right', 'text-align-right'],
           ]}
         />
       </Toolbar>
@@ -137,10 +139,10 @@ export function ToolbarCustomStyles() {
               accessibilityLabel={format.label}
               className={isSelected ? 'rounded-lg bg-accent' : 'rounded-lg'}
               id={format.id}>
-              <ToggleButton.Label
-                className={`${format.className} ${isSelected ? 'text-accent-foreground' : ''}`}>
-                {format.glyph}
-              </ToggleButton.Label>
+              <Icon
+                name={format.icon}
+                className={isSelected ? 'text-accent-foreground' : undefined}
+              />
             </ToggleButton>
           );
         })}

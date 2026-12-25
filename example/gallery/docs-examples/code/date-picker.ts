@@ -382,8 +382,7 @@ export function DatePickerFormExample() {
     </Form>
   );
 }`,
-  'date-picker-with-custom-indicator': `import { Calendar, DatePicker, Description, Label } from '@nh-kng/react-native-heroui';
-import { Text } from 'react-native';
+  'date-picker-with-custom-indicator': `import { Calendar, DatePicker, Description, Icon, Label } from '@nh-kng/react-native-heroui';
 
 function EventCalendar() {
   return (
@@ -406,7 +405,7 @@ export function DatePickerWithCustomIndicator() {
       <DatePicker.Group>
         <DatePicker.Input />
         <DatePicker.Trigger>
-          <Text className="text-base text-muted">⌄</Text>
+          <Icon name="chevron-down" className="text-muted" />
         </DatePicker.Trigger>
       </DatePicker.Group>
       <Description>Replace the default calendar icon by passing custom children.</Description>

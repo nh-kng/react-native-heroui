@@ -1,11 +1,16 @@
 import { useEffect } from 'react';
+import { RouterProvider } from 'react-aria-components';
 import { Uniwind } from 'uniwind';
 
 import type { HeroUIProviderProps } from './hero-ui-provider.types.js';
 import { ToastHost } from '../toast/toast-host.web.js';
 export type { ColorScheme, HeroUIProviderProps } from './hero-ui-provider.types.js';
 
-export function HeroUIProvider({ children, colorScheme = 'system' }: HeroUIProviderProps) {
+export function HeroUIProvider({
+  children,
+  colorScheme = 'system',
+  navigate,
+}: HeroUIProviderProps) {
   useEffect(() => {
     const root = document.documentElement;
     const hadDarkClass = root.classList.contains('dark');
@@ -33,5 +38,10 @@ export function HeroUIProvider({ children, colorScheme = 'system' }: HeroUIProvi
     };
   }, [colorScheme]);
 
-  return <ToastHost>{children}</ToastHost>;
+  const content = <ToastHost>{children}</ToastHost>;
+  return navigate ? (
+    <RouterProvider navigate={(path) => navigate(path)}>{content}</RouterProvider>
+  ) : (
+    content
+  );
 }

@@ -229,24 +229,30 @@ export function DrawerWithForm() {
     </Drawer>
   );
 }`,
-  'drawer-navigation': `import { Button, Drawer, Label, PressableFeedback, Typography } from '@nh-kng/react-native-heroui';
-import { Text } from 'react-native';
+  'drawer-navigation': `import {
+  Button,
+  Drawer,
+  Icon,
+  Label,
+  PressableFeedback,
+  Typography,
+} from '@nh-kng/react-native-heroui';
 
 const navItems = [
-  { icon: '⌂', label: 'Home' },
-  { icon: '⌕', label: 'Search' },
-  { icon: '🔔', label: 'Notifications' },
-  { icon: '✉', label: 'Messages' },
-  { icon: '👤', label: 'Profile' },
-  { icon: '⚙', label: 'Settings' },
-];
+  { icon: 'house', label: 'Home' },
+  { icon: 'magnifier', label: 'Search' },
+  { icon: 'bell', label: 'Notifications' },
+  { icon: 'envelope', label: 'Messages' },
+  { icon: 'person', label: 'Profile' },
+  { icon: 'gear', label: 'Settings' },
+] as const;
 
 export function DrawerNavigation() {
   return (
     <Drawer>
       <Drawer.Trigger>
         <Button variant="secondary">
-          <Text className="text-base text-foreground">☰</Text>
+          <Icon name="bars" />
           <Button.Label>Menu</Button.Label>
         </Button>
       </Drawer.Trigger>
@@ -260,7 +266,7 @@ export function DrawerNavigation() {
             <Drawer.Close key={item.label}>
               <PressableFeedback className="flex-row items-center gap-3 rounded-xl px-3 py-2.5">
                 <PressableFeedback.Highlight />
-                <Text className="w-5 text-center text-base text-muted">{item.icon}</Text>
+                <Icon name={item.icon} className="text-muted" />
                 <Typography.Paragraph type="body-sm">{item.label}</Typography.Paragraph>
               </PressableFeedback>
             </Drawer.Close>

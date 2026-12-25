@@ -1669,6 +1669,35 @@ export const docsExamples = {
       },
     ],
   },
+  Link: {
+    slug: 'link',
+    examples: [
+      {
+        id: 'link-basic',
+        title: 'Usage',
+      },
+      {
+        id: 'link-icon-placement',
+        title: 'Icon Placement',
+      },
+      {
+        id: 'link-underline-and-offset',
+        title: 'Text Decoration with Tailwind CSS',
+      },
+      {
+        id: 'link-custom-icon',
+        title: 'Custom Icon',
+      },
+      {
+        id: 'link-render-function',
+        title: 'Render Function',
+      },
+      {
+        id: 'link-custom-styles',
+        title: 'Tailwind CSS',
+      },
+    ],
+  },
   ListBox: {
     slug: 'list-box',
     examples: [

@@ -5,13 +5,14 @@ export const formCode: Partial<Record<string, string>> = {
   Description,
   FieldError,
   Form,
+  Icon,
   Input,
   Label,
   TextField,
   Typography,
 } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 function passwordError(value: string) {
   if (value.length < 8) return 'Password must be at least 8 characters';
@@ -63,7 +64,7 @@ export function FormBasic() {
       <View className="flex-row gap-2">
         <Form.Submit>
           <Button>
-            <Text className="text-sm text-accent-foreground">✓</Text>
+            <Icon name="check" />
             <Button.Label>Submit</Button.Label>
           </Button>
         </Form.Submit>

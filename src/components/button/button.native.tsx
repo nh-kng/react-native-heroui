@@ -2,6 +2,7 @@ import type { ComponentRef, ForwardRefExoticComponent, RefAttributes } from 'rea
 import { forwardRef, useContext } from 'react';
 
 import { resolveButtonState } from './button-state.js';
+import { buttonClassNames } from './button.styles.js';
 import type { ButtonBackgroundProps, ButtonLabelProps, ButtonProps } from './button.types.js';
 import { Button as NativeButton } from '../../primitives/native/components/button/index.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
@@ -9,6 +10,7 @@ import {
   ButtonGroupItemContext,
   ButtonGroupSeparatorVariantContext,
 } from '../shared/button-group-context.js';
+import { IconColorContext } from '../shared/icon-color.native.js';
 import { segmentBorders, segmentCorners } from '../shared/segment.js';
 export type {
   ButtonBackgroundProps,
@@ -65,47 +67,52 @@ const ButtonRoot: ForwardRefExoticComponent<ButtonProps & RefAttributes<ButtonRe
       .filter(Boolean)
       .join(' ') || undefined;
   const resolvedVariant = variant ?? group?.variant;
+  const labelClassName = buttonClassNames.label({ variant: resolvedVariant });
 
   if (group) {
     return (
       <ButtonGroupItemContext value={null}>
         <ButtonGroupSeparatorVariantContext value={resolvedVariant ?? 'primary'}>
-          <NativeButton
-            {...nativeProps}
-            {...GROUPED_FEEDBACK}
-            ref={ref}
-            accessibilityState={{ disabled, busy: loading }}
-            className={resolvedClassName}
-            style={[
-              segmentCorners(group.segment),
-              resolvedVariant === 'outline' && segmentBorders(group.segment),
-              nativeProps?.style,
-            ]}
-            isDisabled={disabled}
-            isIconOnly={isIconOnly}
-            onPress={onPress}
-            size={size ?? group.size}
-            variant={resolvedVariant}>
-            {children}
-          </NativeButton>
+          <IconColorContext value={labelClassName}>
+            <NativeButton
+              {...nativeProps}
+              {...GROUPED_FEEDBACK}
+              ref={ref}
+              accessibilityState={{ disabled, busy: loading }}
+              className={resolvedClassName}
+              style={[
+                segmentCorners(group.segment),
+                resolvedVariant === 'outline' && segmentBorders(group.segment),
+                nativeProps?.style,
+              ]}
+              isDisabled={disabled}
+              isIconOnly={isIconOnly}
+              onPress={onPress}
+              size={size ?? group.size}
+              variant={resolvedVariant}>
+              {children}
+            </NativeButton>
+          </IconColorContext>
         </ButtonGroupSeparatorVariantContext>
       </ButtonGroupItemContext>
     );
   }
 
   return (
-    <NativeButton
-      {...nativeProps}
-      ref={ref}
-      accessibilityState={{ disabled, busy: loading }}
-      className={resolvedClassName}
-      isDisabled={disabled}
-      isIconOnly={isIconOnly}
-      onPress={onPress}
-      size={size}
-      variant={variant}>
-      {children}
-    </NativeButton>
+    <IconColorContext value={labelClassName}>
+      <NativeButton
+        {...nativeProps}
+        ref={ref}
+        accessibilityState={{ disabled, busy: loading }}
+        className={resolvedClassName}
+        isDisabled={disabled}
+        isIconOnly={isIconOnly}
+        onPress={onPress}
+        size={size}
+        variant={variant}>
+        {children}
+      </NativeButton>
+    </IconColorContext>
   );
 });
 

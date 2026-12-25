@@ -1,9 +1,9 @@
+import { Icon } from '@nh-kng/react-native-heroui';
 import { useEffect, useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { copyCode } from './copy-code';
 import { CodeTokenSpans, monospace, useCodeTokens } from './highlighted-code';
-import { Icon } from './icons';
 import { Text } from './text';
 
 const collapsedOpacity = [1, 0.75, 0.4, 0.15];
@@ -97,7 +97,7 @@ export function CodePanel({
         className="absolute right-3 top-3 rounded-full p-1.5 active:bg-default web:hover:bg-default"
         style={{ opacity: copyVisible ? 1 : 0 }}
         hitSlop={6}>
-        <Icon name={copyState === 'copied' ? 'check' : 'copy'} size={16} tone="muted" />
+        <Icon name={copyState === 'copied' ? 'check' : 'copy'} size={16} className="text-muted" />
       </Pressable>
       {collapsible && (
         <View

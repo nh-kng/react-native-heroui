@@ -1,5 +1,5 @@
 import { createRef } from 'react';
-import { Link, type LinkProps, type LinkRef } from '@nh-kng/react-native-heroui';
+import { HeroUIProvider, Link, LinkButton, type LinkButtonRef, type LinkProps, type LinkRef } from '@nh-kng/react-native-heroui';
 import { Link as Subpath } from '@nh-kng/react-native-heroui/link';
 
 export const sameExport: typeof Link = Subpath;
@@ -25,8 +25,17 @@ export const nativeRole: LinkProps = { href: '/a', nativeProps: { accessibilityR
 // @ts-expect-error LinkButton enforces its ghost variant.
 export const nativeVariant: LinkProps = { href: '/a', nativeProps: { variant: 'primary' } };
 
-// @ts-expect-error A destination href is required.
-export const missingHref = <Link>Missing</Link>;
+// A router link such as Expo Router's asChild supplies the destination.
+export const routerChild = <Link><Link.Label>About</Link.Label><Link.Icon /></Link>;
+export const linkButton = (
+  <LinkButton href="/about" variant="secondary" size="lg" fullWidth ref={createRef<LinkButtonRef>()}>
+    <LinkButton.Label>About</LinkButton.Label>
+    <LinkButton.Icon />
+  </LinkButton>
+);
+export const provider = <HeroUIProvider navigate={(href) => href.toUpperCase()}>{linkButton}</HeroUIProvider>;
+// @ts-expect-error Action-only buttons use Button.
+export const pressLinkButton = <LinkButton href="/a" onPress={() => undefined}>Press</LinkButton>;
 // @ts-expect-error The destination is a string, not a router object.
 export const objectHref = <Link href={{ pathname: '/a' }}>Object</Link>;
 // @ts-expect-error Action-only links use Button.

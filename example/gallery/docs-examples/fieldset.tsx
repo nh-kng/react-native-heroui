@@ -4,6 +4,7 @@ import {
   FieldError,
   Fieldset,
   Form,
+  Icon,
   Input,
   Label,
   Surface,
@@ -13,7 +14,6 @@ import {
 } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
 import { View } from 'react-native';
-import { Text } from '../text';
 
 function profileErrors(profile: { name: string; email: string; bio: string }) {
   return {
@@ -78,7 +78,7 @@ export function FieldsetBasic() {
         <Fieldset.Actions className="flex-wrap">
           <Form.Submit>
             <Button>
-              <Text className="text-sm text-accent-foreground">💾</Text>
+              <Icon name="floppy-disk" />
               <Button.Label>Save changes</Button.Label>
             </Button>
           </Form.Submit>
@@ -174,7 +174,7 @@ export function FieldsetOnSurface() {
             <Fieldset.Actions className="flex-wrap">
               <Form.Submit>
                 <Button>
-                  <Text className="text-sm text-accent-foreground">💾</Text>
+                  <Icon name="floppy-disk" />
                   <Button.Label>Save changes</Button.Label>
                 </Button>
               </Form.Submit>
@@ -276,7 +276,7 @@ export function FieldsetCustomStyles() {
         <Fieldset.Actions className="flex-wrap">
           <Form.Submit>
             <Button>
-              <Text className="text-sm text-accent-foreground">💾</Text>
+              <Icon name="floppy-disk" />
               <Button.Label>Save changes</Button.Label>
             </Button>
           </Form.Submit>

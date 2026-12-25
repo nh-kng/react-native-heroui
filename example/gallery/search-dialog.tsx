@@ -1,10 +1,9 @@
-import { Button, Modal, Spinner } from '@nh-kng/react-native-heroui';
+import { Button, Icon, Modal, Spinner } from '@nh-kng/react-native-heroui';
 import { usePathname, useRouter } from 'expo-router';
 import { lazy, Suspense, useState } from 'react';
 import { Platform, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Icon } from './icons';
 import { pagePath } from './routes';
 import type { PageId } from './sidebar';
 
@@ -33,7 +32,7 @@ export function SearchDialog() {
           className="rounded-full"
           webProps={{ 'aria-label': label }}
           nativeProps={{ accessibilityLabel: label }}>
-          <Icon name="search" />
+          <Icon name="magnifier" />
         </Button>
       </Modal.Trigger>
       <Modal.Content

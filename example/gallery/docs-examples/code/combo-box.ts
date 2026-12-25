@@ -357,8 +357,7 @@ export function ComboBoxAllowsCustomValue() {
     </ComboBox>
   );
 }`,
-  'combo-box-custom-indicator': `import { ComboBox, Label } from '@nh-kng/react-native-heroui';
-import { Text } from 'react-native';
+  'combo-box-custom-indicator': `import { ComboBox, Icon, Label } from '@nh-kng/react-native-heroui';
 
 const animals = [
   { value: 'aardvark', label: 'Aardvark' },
@@ -376,7 +375,7 @@ export function ComboBoxCustomIndicator() {
       <ComboBox.InputGroup>
         <ComboBox.Input placeholder="Search animals..." />
         <ComboBox.Trigger>
-          <Text className="text-xs text-muted">⇕</Text>
+          <Icon name="chevrons-expand-vertical" size="xs" className="text-muted" />
         </ComboBox.Trigger>
       </ComboBox.InputGroup>
       <ComboBox.Content />

@@ -320,9 +320,8 @@ export function Controlled() {
     </>
   );
 }`,
-  'accordion-custom-indicator': `import { Accordion, Typography } from '@nh-kng/react-native-heroui';
+  'accordion-custom-indicator': `import { Accordion, Icon, Typography } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text } from 'react-native';
 
 const questions = [
   {
@@ -366,7 +365,7 @@ export function CustomIndicator() {
         <Accordion.Item key={item.value} value={item.value}>
           <Accordion.Trigger>
             <Typography.Paragraph className="shrink" weight="medium">{item.title}</Typography.Paragraph>
-            <Text className="text-base text-foreground">{keys.has(item.value) ? '−' : '+'}</Text>
+            <Icon name={keys.has(item.value) ? 'minus' : 'plus'} className="text-muted" />
           </Accordion.Trigger>
           <Accordion.Content>
             <Typography.Paragraph>{item.body}</Typography.Paragraph>
@@ -1715,8 +1714,7 @@ export function WithListData() {
     </>
   );
 }`,
-  'tag-group-with-prefix': `import { TagGroup } from '@nh-kng/react-native-heroui';
-import { Text } from 'react-native';
+  'tag-group-with-prefix': `import { Icon, TagGroup } from '@nh-kng/react-native-heroui';
 
 const teams = ['Design', 'Engineering', 'Marketing'];
 
@@ -1726,7 +1724,7 @@ export function WithPrefix() {
       <TagGroup.List>
         {teams.map((tag) => (
           <TagGroup.Item key={tag} id={tag} textValue={tag}>
-            <Text className="text-base text-foreground">♯</Text>
+            <Icon name="hashtag" />
             <TagGroup.Label>{tag}</TagGroup.Label>
           </TagGroup.Item>
         ))}

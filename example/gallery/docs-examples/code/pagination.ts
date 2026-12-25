@@ -460,9 +460,8 @@ function ResultsPagination({ className }: { className?: string }) {
 export function PaginationWithSummary() {
   return <ResultsPagination className="w-full" />;
 }`,
-  'pagination-custom-icons': `import { Pagination } from '@nh-kng/react-native-heroui';
+  'pagination-custom-icons': `import { Icon, Pagination } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text } from 'react-native';
 
 function pageNumbers(page: number, totalPages: number) {
   const pages: (number | 'ellipsis')[] = [];
@@ -513,7 +512,7 @@ export function PaginationCustomIcons() {
         <Pagination.Item>
           <Pagination.Previous isDisabled={page === 1} onPress={() => setPage((p) => p - 1)}>
             <Pagination.PreviousIcon>
-              <Text className="text-sm text-foreground">←</Text>
+              <Icon name="arrow-left" />
             </Pagination.PreviousIcon>
             Back
           </Pagination.Previous>
@@ -523,7 +522,7 @@ export function PaginationCustomIcons() {
           <Pagination.Next isDisabled={page === totalPages} onPress={() => setPage((p) => p + 1)}>
             Forward
             <Pagination.NextIcon>
-              <Text className="text-sm text-foreground">→</Text>
+              <Icon name="arrow-right" />
             </Pagination.NextIcon>
           </Pagination.Next>
         </Pagination.Item>

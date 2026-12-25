@@ -99,7 +99,14 @@ export function TooltipWithArrow() {
     </View>
   );
 }`,
-  'tooltip-custom-trigger': `import { Avatar, Chip, PressableFeedback, Tooltip, Typography } from '@nh-kng/react-native-heroui';
+  'tooltip-custom-trigger': `import {
+  Avatar,
+  Chip,
+  Icon,
+  PressableFeedback,
+  Tooltip,
+  Typography,
+} from '@nh-kng/react-native-heroui';
 import { Text, View } from 'react-native';
 
 export function TooltipCustomTrigger() {
@@ -138,7 +145,7 @@ export function TooltipCustomTrigger() {
             webProps={{ 'aria-label': 'Status chip' }}
             nativeProps={{ accessibilityLabel: 'Status chip' }}>
             <Chip color="success">
-              <Text className="text-xs text-success-foreground">●</Text>
+              <Icon name="circle-fill" size="xs" />
               <Chip.Label>Active</Chip.Label>
             </Chip>
           </PressableFeedback>

@@ -28,6 +28,7 @@ import { fieldsCode } from './fields';
 import { fieldsetCode } from './fieldset';
 import { formCode } from './form';
 import { kbdCode } from './kbd';
+import { linkCode } from './link';
 import { listBoxCode } from './list-box';
 import { meterCode } from './meter';
 import { modalCode } from './modal';
@@ -76,6 +77,7 @@ export const exampleCode: Partial<Record<string, string>> = {
   ...fieldsetCode,
   ...formCode,
   ...kbdCode,
+  ...linkCode,
   ...listBoxCode,
   ...meterCode,
   ...modalCode,

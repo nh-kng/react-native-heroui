@@ -1,5 +1,4 @@
-import { Breadcrumbs } from '@nh-kng/react-native-heroui';
-import { Text } from '../text';
+import { Breadcrumbs, Icon } from '@nh-kng/react-native-heroui';
 
 const stayInGallery = () => undefined;
 
@@ -47,7 +46,7 @@ export function BreadcrumbsDisabled() {
 export function BreadcrumbsCustomSeparator() {
   return (
     <Breadcrumbs
-      separator={<Text className="text-[8px] text-muted">▶</Text>}
+      separator={<Icon name="play-fill" size="xs" className="text-muted" />}
       onNavigate={stayInGallery}>
       <Breadcrumbs.Item href="#">Home</Breadcrumbs.Item>
       <Breadcrumbs.Item href="#">Products</Breadcrumbs.Item>

@@ -25,7 +25,9 @@ The package supports both a root import and component-specific subpaths. Each pa
 | `CloseButton` | `@nh-kng/react-native-heroui` | `@nh-kng/react-native-heroui/close-button` |
 | `InputGroup` | `@nh-kng/react-native-heroui` | `@nh-kng/react-native-heroui/input-group` |
 | `InputOTP` | `@nh-kng/react-native-heroui` | `@nh-kng/react-native-heroui/input-otp` |
+| `Icon` | `@nh-kng/react-native-heroui` | `@nh-kng/react-native-heroui/icon` |
 | `Link` | `@nh-kng/react-native-heroui` | `@nh-kng/react-native-heroui/link` |
+| `LinkButton` | `@nh-kng/react-native-heroui` | `@nh-kng/react-native-heroui/link-button` |
 | `Popover` | `@nh-kng/react-native-heroui` | `@nh-kng/react-native-heroui/popover` |
 | `RadioGroup` | `@nh-kng/react-native-heroui` | `@nh-kng/react-native-heroui/radio-group` |
 | `ScrollShadow` | `@nh-kng/react-native-heroui` | `@nh-kng/react-native-heroui/scroll-shadow` |

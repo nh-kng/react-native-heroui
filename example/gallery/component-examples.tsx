@@ -1,4 +1,6 @@
 import { SegmentedControlExamples } from './examples/segmented-control';
+import { IconExamples } from './examples/icon';
+import { LinkButtonExamples } from './examples/link-button';
 import { LoadingTextExamples } from './examples/loading-text';
 import { DocsExamples } from './docs-examples';
 import { ApiReferenceSection } from './docs-examples/reference/sections';
@@ -453,6 +455,8 @@ function TypographyExamples() {
 
 const examples: Partial<Record<Exclude<ComponentName, ExpandedName>, ComponentType>> = {
   SegmentedControl: SegmentedControlExamples,
+  Icon: IconExamples,
+  LinkButton: LinkButtonExamples,
   LoadingText: LoadingTextExamples,
   Markdown: MarkdownExamples,
   Surface: SurfaceExamples,
@@ -499,7 +503,7 @@ export function ComponentExamples({ name }: { name: ComponentName }) {
       </>
     );
   }
-  if (name === 'SegmentedControl' || name === 'PressableFeedback' || name === 'Markdown' || name === 'LoadingText') {
+  if (name === 'SegmentedControl' || name === 'PressableFeedback' || name === 'Markdown' || name === 'LoadingText' || name === 'LinkButton' || name === 'Icon') {
     const Examples = examples[name];
     return (
       <>

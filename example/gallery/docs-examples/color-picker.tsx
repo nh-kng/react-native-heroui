@@ -7,6 +7,7 @@ import {
   ColorSwatch,
   ColorSwatchPicker,
   formatColor,
+  Icon,
   Label,
   parseColor,
   Select,
@@ -108,7 +109,7 @@ export function ColorPickerControlled() {
               onPress={shuffleColor}
               webProps={{ 'aria-label': 'Shuffle color' }}
               nativeProps={{ accessibilityLabel: 'Shuffle color' }}>
-              <Text className="text-sm text-foreground">⤨</Text>
+              <Icon name="shuffle" />
             </Button>
           </View>
           <ColorField accessibilityLabel="Color field" variant="secondary">

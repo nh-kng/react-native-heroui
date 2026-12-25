@@ -5,6 +5,7 @@ import {
   Description,
   FieldError,
   Form,
+  Icon,
   Label,
   Select,
   Surface,
@@ -17,11 +18,11 @@ import { View } from 'react-native';
 import { Text } from '../text';
 
 function CalendarIcon() {
-  return <Text className="text-sm text-muted">📅</Text>;
+  return <Icon name="calendar" className="text-muted" />;
 }
 
 function ChevronDownIcon() {
-  return <Text className="text-sm text-muted">⌄</Text>;
+  return <Icon name="chevron-down" className="text-muted" />;
 }
 
 export function DateFieldBasic() {

@@ -13,6 +13,7 @@ import {
   ButtonGroup,
   Calendar,
   Description,
+  Icon,
   type DateValue,
 } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
@@ -268,10 +269,10 @@ export function CalendarCustomIcons() {
       <Calendar.Header>
         <Calendar.Heading />
         <Calendar.PreviousButton>
-          <Text className="text-lg text-foreground">‹</Text>
+          <Icon name="chevron-left" size="lg" />
         </Calendar.PreviousButton>
         <Calendar.NextButton>
-          <Text className="text-lg text-foreground">›</Text>
+          <Icon name="chevron-right" size="lg" />
         </Calendar.NextButton>
       </Calendar.Header>
       <Calendar.Grid>{(date) => <Calendar.Cell date={date} />}</Calendar.Grid>

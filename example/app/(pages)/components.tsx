@@ -1,10 +1,9 @@
-import { PressableFeedback, Typography } from '@nh-kng/react-native-heroui';
+import { Icon, PressableFeedback, Typography } from '@nh-kng/react-native-heroui';
 import { useRouter } from 'expo-router';
 import { useDeferredValue, useMemo, useState } from 'react';
 import { FlatList, useWindowDimensions, View } from 'react-native';
 
 import { FooterNavigation } from '../../gallery/footer-navigation';
-import { Icon } from '../../gallery/icons';
 import {
   GallerySearchField,
   matchesComponentName,
@@ -88,7 +87,7 @@ export default function ComponentsRoute() {
                     <Typography.Paragraph weight="semibold" className="min-w-0 flex-1">
                       {page.id}
                     </Typography.Paragraph>
-                    <Icon name="arrow-right" size={14} tone="muted" />
+                    <Icon name="arrow-right" size={14} className="text-muted" />
                   </View>
                   <Typography.Paragraph type="body-sm" color="muted">
                     {componentDescription(page.id)}

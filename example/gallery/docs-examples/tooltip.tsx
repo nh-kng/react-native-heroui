@@ -2,6 +2,7 @@ import {
   Avatar,
   Button,
   Chip,
+  Icon,
   PressableFeedback,
   Tooltip,
   Typography,
@@ -138,7 +139,7 @@ export function TooltipCustomTrigger() {
             webProps={{ 'aria-label': 'Status chip' }}
             nativeProps={{ accessibilityLabel: 'Status chip' }}>
             <Chip color="success">
-              <Text className="text-xs text-success-foreground">●</Text>
+              <Icon name="circle-fill" size="xs" />
               <Chip.Label>Active</Chip.Label>
             </Chip>
           </PressableFeedback>

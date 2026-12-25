@@ -1,4 +1,4 @@
-import { Pagination } from '@nh-kng/react-native-heroui';
+import { Icon, Pagination } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { Text } from '../text';
@@ -227,7 +227,7 @@ export function PaginationCustomIcons() {
         <Pagination.Item>
           <Pagination.Previous isDisabled={page === 1} onPress={() => setPage((p) => p - 1)}>
             <Pagination.PreviousIcon>
-              <Text className="text-sm text-foreground">←</Text>
+              <Icon name="arrow-left" />
             </Pagination.PreviousIcon>
             Back
           </Pagination.Previous>
@@ -237,7 +237,7 @@ export function PaginationCustomIcons() {
           <Pagination.Next isDisabled={page === totalPages} onPress={() => setPage((p) => p + 1)}>
             Forward
             <Pagination.NextIcon>
-              <Text className="text-sm text-foreground">→</Text>
+              <Icon name="arrow-right" />
             </Pagination.NextIcon>
           </Pagination.Next>
         </Pagination.Item>

@@ -12,11 +12,10 @@ export function DateFieldBasic() {
     </DateField>
   );
 }`,
-  'date-field-with-prefix-icon': `import { DateField, Label } from '@nh-kng/react-native-heroui';
-import { Text } from 'react-native';
+  'date-field-with-prefix-icon': `import { DateField, Icon, Label } from '@nh-kng/react-native-heroui';
 
 function CalendarIcon() {
-  return <Text className="text-sm text-muted">📅</Text>;
+  return <Icon name="calendar" className="text-muted" />;
 }
 
 export function DateFieldWithPrefixIcon() {
@@ -32,11 +31,10 @@ export function DateFieldWithPrefixIcon() {
     </DateField>
   );
 }`,
-  'date-field-with-suffix-icon': `import { DateField, Label } from '@nh-kng/react-native-heroui';
-import { Text } from 'react-native';
+  'date-field-with-suffix-icon': `import { DateField, Icon, Label } from '@nh-kng/react-native-heroui';
 
 function CalendarIcon() {
-  return <Text className="text-sm text-muted">📅</Text>;
+  return <Icon name="calendar" className="text-muted" />;
 }
 
 export function DateFieldWithSuffixIcon() {
@@ -52,15 +50,14 @@ export function DateFieldWithSuffixIcon() {
     </DateField>
   );
 }`,
-  'date-field-with-prefix-and-suffix': `import { DateField, Description, Label } from '@nh-kng/react-native-heroui';
-import { Text } from 'react-native';
+  'date-field-with-prefix-and-suffix': `import { DateField, Description, Icon, Label } from '@nh-kng/react-native-heroui';
 
 function CalendarIcon() {
-  return <Text className="text-sm text-muted">📅</Text>;
+  return <Icon name="calendar" className="text-muted" />;
 }
 
 function ChevronDownIcon() {
-  return <Text className="text-sm text-muted">⌄</Text>;
+  return <Icon name="chevron-down" className="text-muted" />;
 }
 
 export function DateFieldWithPrefixAndSuffix() {
@@ -101,11 +98,10 @@ export function DateFieldVariants() {
     </View>
   );
 }`,
-  'date-field-on-surface': `import { DateField, Description, Label, Surface } from '@nh-kng/react-native-heroui';
-import { Text } from 'react-native';
+  'date-field-on-surface': `import { DateField, Description, Icon, Label, Surface } from '@nh-kng/react-native-heroui';
 
 function CalendarIcon() {
-  return <Text className="text-sm text-muted">📅</Text>;
+  return <Icon name="calendar" className="text-muted" />;
 }
 
 export function DateFieldOnSurface() {
@@ -200,15 +196,15 @@ export function DateFieldDisabled() {
     </View>
   );
 }`,
-  'date-field-full-width': `import { DateField, Label } from '@nh-kng/react-native-heroui';
-import { Text, View } from 'react-native';
+  'date-field-full-width': `import { DateField, Icon, Label } from '@nh-kng/react-native-heroui';
+import { View } from 'react-native';
 
 function CalendarIcon() {
-  return <Text className="text-sm text-muted">📅</Text>;
+  return <Icon name="calendar" className="text-muted" />;
 }
 
 function ChevronDownIcon() {
-  return <Text className="text-sm text-muted">⌄</Text>;
+  return <Icon name="chevron-down" className="text-muted" />;
 }
 
 export function DateFieldFullWidth() {
@@ -381,14 +377,14 @@ import {
   Description,
   FieldError,
   Form,
+  Icon,
   Label,
   type DateValue,
 } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text } from 'react-native';
 
 function CalendarIcon() {
-  return <Text className="text-sm text-muted">📅</Text>;
+  return <Icon name="calendar" className="text-muted" />;
 }
 
 export function DateFieldFormExample() {

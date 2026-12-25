@@ -80,7 +80,14 @@ export const guideTitles: Record<GuideId, string> = {
 
 /** Component groups follow the HeroUI React documentation sidebar order; package-authored components join the closest category alphabetically. */
 const componentGroups = {
-  Buttons: ['Button', 'ButtonGroup', 'CloseButton', 'ToggleButton', 'ToggleButtonGroup'],
+  Buttons: [
+    'Button',
+    'ButtonGroup',
+    'CloseButton',
+    'LinkButton',
+    'ToggleButton',
+    'ToggleButtonGroup',
+  ],
   Forms: [
     'Checkbox',
     'CheckboxGroup',
@@ -116,7 +123,15 @@ const componentGroups = {
     'ColorSwatch',
     'ColorSwatchPicker',
   ],
-  Navigation: ['Accordion', 'Breadcrumbs', 'Disclosure', 'DisclosureGroup', 'Pagination', 'Tabs'],
+  Navigation: [
+    'Accordion',
+    'Breadcrumbs',
+    'Disclosure',
+    'DisclosureGroup',
+    'Link',
+    'Pagination',
+    'Tabs',
+  ],
   Overlays: [
     'AlertDialog',
     'BottomSheet',
@@ -140,7 +155,7 @@ const componentGroups = {
     'Spinner',
   ],
   Layout: ['Card', 'ListGroup', 'Separator', 'Surface', 'Toolbar'],
-  Media: ['Avatar', 'AvatarGroup'],
+  Media: ['Avatar', 'AvatarGroup', 'Icon'],
   Pickers: ['Autocomplete', 'ComboBox', 'Select'],
   Typography: ['Kbd', 'Markdown', 'Typography'],
   'Data Display': ['Badge', 'Chip', 'Table'],
@@ -255,9 +270,13 @@ const catalogDescriptions: Record<Exclude<ComponentName, ExpandedName>, string> 
   Form: 'Wrapper component for form validation and submission handling.',
   Input: 'Primitive single-line text input component.',
   InputGroup: 'Group related input controls with prefix and suffix elements for enhanced form fields.',
+  Icon: 'One icon anatomy for the default Gravity UI pack and any other icon package. Authored in this package.',
   InputOTP: 'A one-time password input component for verification codes and secure authentication.',
   Kbd: 'Display keyboard shortcuts and key combinations.',
   Label: 'Renders an accessible label associated with form controls.',
+  Link: 'A styled anchor component for navigation with built-in icon support',
+  LinkButton:
+    'A destination link styled as a button, with the same parts as Link. Works with or without Expo Router. Authored in this package.',
   ListBox: 'A listbox displays a list of options and allows a user to select one or more of them.',
   LoadingText:
     'Animated text for pending states with directional glyph shimmer, pulse, and static modes. Authored in this package.',

@@ -486,6 +486,13 @@ export const anatomies: Record<DocsComponentName, string> = {
   <Input />
 </TextField>`
   ),
+  Link: anatomy(
+    ['Link'],
+    `<Link href="/about">
+  <Link.Label />
+  <Link.Icon />
+</Link>`
+  ),
   ListBox: anatomy(
     ['ListBox'],
     `<ListBox>

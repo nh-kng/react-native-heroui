@@ -1,6 +1,7 @@
 import {
   Avatar,
   Description,
+  Icon,
   Kbd,
   Label,
   ListBox,
@@ -75,7 +76,7 @@ function FileActions({ disabledKeys }: { disabledKeys?: ReadonlySet<string> }) {
             <ListBox.SectionLabel>Actions</ListBox.SectionLabel>
             <ListBox.Item id="new-file" textValue="New file">
               <View className="h-8 items-center justify-start pt-px">
-                <Text className="text-sm text-muted">⊞</Text>
+                <Icon name="square-plus" className="text-muted" />
               </View>
               <View className="flex-1">
                 <Label>New file</Label>
@@ -88,7 +89,7 @@ function FileActions({ disabledKeys }: { disabledKeys?: ReadonlySet<string> }) {
             </ListBox.Item>
             <ListBox.Item id="edit-file" textValue="Edit file">
               <View className="h-8 items-center justify-start pt-px">
-                <Text className="text-sm text-muted">✎</Text>
+                <Icon name="pencil" className="text-muted" />
               </View>
               <View className="flex-1">
                 <Label>Edit file</Label>
@@ -105,7 +106,7 @@ function FileActions({ disabledKeys }: { disabledKeys?: ReadonlySet<string> }) {
             <ListBox.SectionLabel>Danger zone</ListBox.SectionLabel>
             <ListBox.Item id="delete-file" textValue="Delete file" variant="danger">
               <View className="h-8 items-center justify-start pt-px">
-                <Text className="text-sm text-danger">🗑</Text>
+                <Icon name="trash-bin" className="text-danger" />
               </View>
               <View className="flex-1">
                 <Label>Delete file</Label>
@@ -165,7 +166,7 @@ export function ListBoxControlled() {
             <ListBox.Item key={user.id} id={user.id} textValue={user.name}>
               <UserDetails user={user} />
               <ListBox.ItemIndicator>
-                <Text className="text-sm text-accent-soft-foreground">✓</Text>
+                <Icon name="check" className="text-accent-soft-foreground" />
               </ListBox.ItemIndicator>
             </ListBox.Item>
           ))}
@@ -186,7 +187,7 @@ export function ListBoxCustomCheckIcon() {
           <ListBox.Item key={user.id} id={user.id} textValue={user.name}>
             <UserDetails user={user} />
             <ListBox.ItemIndicator>
-              <Text className="text-sm text-accent-soft-foreground">✓</Text>
+              <Icon name="check" className="text-accent-soft-foreground" />
             </ListBox.ItemIndicator>
           </ListBox.Item>
         ))}

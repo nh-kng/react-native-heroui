@@ -1,4 +1,4 @@
-import { ColorSwatchPicker, formatColor, parseColor } from '@nh-kng/react-native-heroui';
+import { ColorSwatchPicker, formatColor, Icon, parseColor } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { Text } from '../text';
@@ -134,7 +134,7 @@ export function ColorSwatchPickerCustomIndicator() {
         <ColorSwatchPicker.Item key={color} color={color}>
           <ColorSwatchPicker.Swatch />
           <ColorSwatchPicker.Indicator>
-            <Text className="text-xs text-white">♥</Text>
+            <Icon name="heart-fill" size="xs" className="text-white" />
           </ColorSwatchPicker.Indicator>
         </ColorSwatchPicker.Item>
       ))}

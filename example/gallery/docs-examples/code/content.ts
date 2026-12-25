@@ -172,8 +172,8 @@ export function Variants() {
     </View>
   );
 }`,
-  'avatar-fallback': `import { Avatar } from '@nh-kng/react-native-heroui';
-import { Text, View } from 'react-native';
+  'avatar-fallback': `import { Avatar, Icon } from '@nh-kng/react-native-heroui';
+import { View } from 'react-native';
 
 export function Fallback() {
   return (
@@ -183,7 +183,7 @@ export function Fallback() {
       </Avatar>
       <Avatar>
         <Avatar.Fallback>
-          <Text className="text-base text-foreground">♙</Text>
+          <Icon name="person" />
         </Avatar.Fallback>
       </Avatar>
       <Avatar>
@@ -463,13 +463,12 @@ export function Statuses() {
     </View>
   );
 }`,
-  'chip-with-icon': `import { Chip } from '@nh-kng/react-native-heroui';
-import { Text } from 'react-native';
+  'chip-with-icon': `import { Chip, Icon } from '@nh-kng/react-native-heroui';
 
 export function WithIcon() {
   return (
     <Chip color="accent">
-      <Text className="text-base text-accent-foreground">✓</Text>
+      <Icon name="check" />
       <Chip.Label>New</Chip.Label>
     </Chip>
   );

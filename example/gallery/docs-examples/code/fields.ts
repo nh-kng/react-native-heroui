@@ -853,7 +853,7 @@ export function WithTextSuffix() {
     </TextField>
   );
 }`,
-  'input-group-with-icon-prefix-and-text-suffix': `import { InputGroup, Label, TextField } from '@nh-kng/react-native-heroui';
+  'input-group-with-icon-prefix-and-text-suffix': `import { Icon, InputGroup, Label, TextField } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
 import { Text } from 'react-native';
 
@@ -865,7 +865,7 @@ export function WithIconPrefixAndTextSuffix() {
       <Label>Amount</Label>
       <InputGroup className="w-full">
         <InputGroup.Prefix>
-          <Text className="text-base text-foreground">⌕</Text>
+          <Icon name="magnifier" />
         </InputGroup.Prefix>
         <InputGroup.Input value={value} onChangeText={setValue} placeholder="Enter a value" />
         <InputGroup.Suffix>
@@ -875,36 +875,12 @@ export function WithIconPrefixAndTextSuffix() {
     </TextField>
   );
 }`,
-  'input-group-with-copy-suffix': `import { Button, InputGroup, Label, TextField } from '@nh-kng/react-native-heroui';
+  'input-group-with-copy-suffix': `import { Button, Icon, InputGroup, Label, TextField } from '@nh-kng/react-native-heroui';
 import { setStringAsync } from 'expo-clipboard';
 import { useEffect, useState } from 'react';
-import Svg, { Path } from 'react-native-svg';
-import { useCSSVariable } from 'uniwind';
-
-const icons = {
-  copy: 'M9 9h10v10H9zM15 9V5H5v10h4',
-  check: 'M5 12l5 5 9-9',
-  close: 'M6 6l12 12M18 6L6 18',
-};
-
-function Icon({ name }: { name: keyof typeof icons }) {
-  const color = useCSSVariable('--color-foreground');
-  return (
-    <Svg viewBox="0 0 24 24" width={16} height={16} pointerEvents="none">
-      <Path
-        d={icons[name]}
-        fill="none"
-        stroke={typeof color === 'string' ? color : 'currentColor'}
-        strokeWidth={2}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </Svg>
-  );
-}
 
 const copyLabels = { idle: 'Copy', copied: 'Copied', failed: 'Copy failed' } as const;
-const copyIcons = { idle: 'copy', copied: 'check', failed: 'close' } as const;
+const copyIcons = { idle: 'copy', copied: 'check', failed: 'xmark' } as const;
 
 export function WithCopySuffix() {
   const [value, setValue] = useState('heroui.com');
@@ -944,43 +920,12 @@ export function WithCopySuffix() {
     </TextField>
   );
 }`,
-  'input-group-with-icon-prefix-and-copy-suffix': `import { Button, InputGroup, Label, TextField } from '@nh-kng/react-native-heroui';
+  'input-group-with-icon-prefix-and-copy-suffix': `import { Button, Icon, InputGroup, Label, TextField } from '@nh-kng/react-native-heroui';
 import { setStringAsync } from 'expo-clipboard';
 import { useEffect, useState } from 'react';
-import Svg, { Path } from 'react-native-svg';
-import { useCSSVariable } from 'uniwind';
-
-const icons = {
-  copy: 'M9 9h10v10H9zM15 9V5H5v10h4',
-  check: 'M5 12l5 5 9-9',
-  close: 'M6 6l12 12M18 6L6 18',
-  globe: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18',
-};
-
-function Icon({
-  name,
-  tone = 'foreground',
-}: {
-  name: keyof typeof icons;
-  tone?: 'foreground' | 'muted';
-}) {
-  const color = useCSSVariable(tone === 'muted' ? '--color-muted' : '--color-foreground');
-  return (
-    <Svg viewBox="0 0 24 24" width={16} height={16} pointerEvents="none">
-      <Path
-        d={icons[name]}
-        fill="none"
-        stroke={typeof color === 'string' ? color : 'currentColor'}
-        strokeWidth={2}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </Svg>
-  );
-}
 
 const copyLabels = { idle: 'Copy', copied: 'Copied', failed: 'Copy failed' } as const;
-const copyIcons = { idle: 'copy', copied: 'check', failed: 'close' } as const;
+const copyIcons = { idle: 'copy', copied: 'check', failed: 'xmark' } as const;
 
 export function WithIconPrefixAndCopySuffix() {
   const [value, setValue] = useState('heroui.com');
@@ -1005,7 +950,7 @@ export function WithIconPrefixAndCopySuffix() {
       <Label>Website</Label>
       <InputGroup className="w-full">
         <InputGroup.Prefix>
-          <Icon name="globe" tone="muted" />
+          <Icon name="globe" className="text-muted" />
         </InputGroup.Prefix>
         <InputGroup.Input value={value} onChangeText={setValue} />
         <InputGroup.Suffix className="pe-0">
@@ -1092,9 +1037,8 @@ export function Invalid() {
     </TextField>
   );
 }`,
-  'input-group-with-prefix-icon': `import { InputGroup, Label, TextField } from '@nh-kng/react-native-heroui';
+  'input-group-with-prefix-icon': `import { Icon, InputGroup, Label, TextField } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text } from 'react-native';
 
 export function WithPrefixIcon() {
   const [value, setValue] = useState('');
@@ -1104,16 +1048,15 @@ export function WithPrefixIcon() {
       <Label>Amount</Label>
       <InputGroup className="w-full">
         <InputGroup.Prefix>
-          <Text className="text-base text-foreground">⌕</Text>
+          <Icon name="magnifier" />
         </InputGroup.Prefix>
         <InputGroup.Input value={value} onChangeText={setValue} placeholder="Enter a value" />
       </InputGroup>
     </TextField>
   );
 }`,
-  'input-group-with-suffix-icon': `import { InputGroup, Label, TextField } from '@nh-kng/react-native-heroui';
+  'input-group-with-suffix-icon': `import { Icon, InputGroup, Label, TextField } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text } from 'react-native';
 
 export function WithSuffixIcon() {
   const [value, setValue] = useState('');
@@ -1124,7 +1067,7 @@ export function WithSuffixIcon() {
       <InputGroup className="w-full">
         <InputGroup.Input value={value} onChangeText={setValue} placeholder="Enter a value" />
         <InputGroup.Suffix>
-          <Text className="text-base text-foreground">✓</Text>
+          <Icon name="check" />
         </InputGroup.Suffix>
       </InputGroup>
     </TextField>
@@ -1779,9 +1722,8 @@ export function WithValidation() {
     </>
   );
 }`,
-  'search-field-custom-icons': `import { Label, SearchField } from '@nh-kng/react-native-heroui';
+  'search-field-custom-icons': `import { Icon, Label, SearchField } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text } from 'react-native';
 
 export function CustomIcons() {
   const [value, setValue] = useState('');
@@ -1791,11 +1733,11 @@ export function CustomIcons() {
       <Label>Search</Label>
       <SearchField.Group>
         <SearchField.SearchIcon>
-          <Text className="text-base text-foreground">⌕</Text>
+          <Icon name="magnifier" />
         </SearchField.SearchIcon>
         <SearchField.Input placeholder="Search fruit…" />
         <SearchField.ClearButton>
-          <Text className="text-base text-foreground">×</Text>
+          <Icon name="xmark" />
         </SearchField.ClearButton>
       </SearchField.Group>
     </SearchField>

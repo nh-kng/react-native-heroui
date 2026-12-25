@@ -125,7 +125,7 @@ function MermaidDiagram({
       <View className="markdown__code-copy" style={{ flexDirection: 'row', gap: 4 }}>
         {svg !== undefined && (
           <CodeActionButton
-            icon={showDiagram ? 'code' : 'diagram'}
+            icon={showDiagram ? 'code' : 'nodes-down'}
             label={showDiagram ? 'Show code' : 'Show diagram'}
             onPress={() => setShowCode(showDiagram)}
           />

@@ -1,14 +1,13 @@
 /** Source for previews in toggle-button-group.tsx, keyed by upstream preview ID. Generated from the renderer module so each snippet repeats the code its preview runs. */
 export const toggleButtonGroupCode: Partial<Record<string, string>> = {
-  'toggle-button-group-basic': `import { ToggleButton, ToggleButtonGroup } from '@nh-kng/react-native-heroui';
-import { Text } from 'react-native';
+  'toggle-button-group-basic': `import { Icon, ToggleButton, ToggleButtonGroup } from '@nh-kng/react-native-heroui';
 
 const formats = [
-  { id: 'bold', label: 'Bold', glyph: 'B', className: 'font-bold' },
-  { id: 'italic', label: 'Italic', glyph: 'I', className: 'italic' },
-  { id: 'underline', label: 'Underline', glyph: 'U', className: 'underline' },
-  { id: 'strikethrough', label: 'Strikethrough', glyph: 'S', className: 'line-through' },
-];
+  { id: 'bold', label: 'Bold', icon: 'bold' },
+  { id: 'italic', label: 'Italic', icon: 'italic' },
+  { id: 'underline', label: 'Underline', icon: 'underline' },
+  { id: 'strikethrough', label: 'Strikethrough', icon: 'strikethrough' },
+] as const;
 
 function formatButtons({
   count = 4,
@@ -30,7 +29,7 @@ function formatButtons({
       id={format.id}
       isDisabled={format.id === disabledId}>
       {separators && index > 0 && <ToggleButtonGroup.Separator />}
-      <ToggleButton.Label className={format.className}>{format.glyph}</ToggleButton.Label>
+      <Icon name={format.icon} />
     </ToggleButton>
   ));
 }
@@ -42,15 +41,15 @@ export function ToggleButtonGroupBasic() {
     </ToggleButtonGroup>
   );
 }`,
-  'toggle-button-group-sizes': `import { ToggleButton, ToggleButtonGroup } from '@nh-kng/react-native-heroui';
+  'toggle-button-group-sizes': `import { Icon, ToggleButton, ToggleButtonGroup } from '@nh-kng/react-native-heroui';
 import { Text, View } from 'react-native';
 
 const formats = [
-  { id: 'bold', label: 'Bold', glyph: 'B', className: 'font-bold' },
-  { id: 'italic', label: 'Italic', glyph: 'I', className: 'italic' },
-  { id: 'underline', label: 'Underline', glyph: 'U', className: 'underline' },
-  { id: 'strikethrough', label: 'Strikethrough', glyph: 'S', className: 'line-through' },
-];
+  { id: 'bold', label: 'Bold', icon: 'bold' },
+  { id: 'italic', label: 'Italic', icon: 'italic' },
+  { id: 'underline', label: 'Underline', icon: 'underline' },
+  { id: 'strikethrough', label: 'Strikethrough', icon: 'strikethrough' },
+] as const;
 
 function formatButtons({
   count = 4,
@@ -72,7 +71,7 @@ function formatButtons({
       id={format.id}
       isDisabled={format.id === disabledId}>
       {separators && index > 0 && <ToggleButtonGroup.Separator />}
-      <ToggleButton.Label className={format.className}>{format.glyph}</ToggleButton.Label>
+      <Icon name={format.icon} />
     </ToggleButton>
   ));
 }
@@ -104,15 +103,15 @@ export function ToggleButtonGroupSizes() {
     </View>
   );
 }`,
-  'toggle-button-group-orientation': `import { ToggleButton, ToggleButtonGroup } from '@nh-kng/react-native-heroui';
+  'toggle-button-group-orientation': `import { Icon, ToggleButton, ToggleButtonGroup } from '@nh-kng/react-native-heroui';
 import { Text, View } from 'react-native';
 
 const formats = [
-  { id: 'bold', label: 'Bold', glyph: 'B', className: 'font-bold' },
-  { id: 'italic', label: 'Italic', glyph: 'I', className: 'italic' },
-  { id: 'underline', label: 'Underline', glyph: 'U', className: 'underline' },
-  { id: 'strikethrough', label: 'Strikethrough', glyph: 'S', className: 'line-through' },
-];
+  { id: 'bold', label: 'Bold', icon: 'bold' },
+  { id: 'italic', label: 'Italic', icon: 'italic' },
+  { id: 'underline', label: 'Underline', icon: 'underline' },
+  { id: 'strikethrough', label: 'Strikethrough', icon: 'strikethrough' },
+] as const;
 
 function formatButtons({
   count = 4,
@@ -134,7 +133,7 @@ function formatButtons({
       id={format.id}
       isDisabled={format.id === disabledId}>
       {separators && index > 0 && <ToggleButtonGroup.Separator />}
-      <ToggleButton.Label className={format.className}>{format.glyph}</ToggleButton.Label>
+      <Icon name={format.icon} />
     </ToggleButton>
   ));
 }
@@ -165,15 +164,15 @@ export function ToggleButtonGroupOrientation() {
     </View>
   );
 }`,
-  'toggle-button-group-full-width': `import { ToggleButton, ToggleButtonGroup } from '@nh-kng/react-native-heroui';
-import { Text, View } from 'react-native';
+  'toggle-button-group-full-width': `import { Icon, ToggleButton, ToggleButtonGroup } from '@nh-kng/react-native-heroui';
+import { View } from 'react-native';
 
 const formats = [
-  { id: 'bold', label: 'Bold', glyph: 'B', className: 'font-bold' },
-  { id: 'italic', label: 'Italic', glyph: 'I', className: 'italic' },
-  { id: 'underline', label: 'Underline', glyph: 'U', className: 'underline' },
-  { id: 'strikethrough', label: 'Strikethrough', glyph: 'S', className: 'line-through' },
-];
+  { id: 'bold', label: 'Bold', icon: 'bold' },
+  { id: 'italic', label: 'Italic', icon: 'italic' },
+  { id: 'underline', label: 'Underline', icon: 'underline' },
+  { id: 'strikethrough', label: 'Strikethrough', icon: 'strikethrough' },
+] as const;
 
 function formatButtons({
   count = 4,
@@ -195,22 +194,22 @@ function formatButtons({
       id={format.id}
       isDisabled={format.id === disabledId}>
       {separators && index > 0 && <ToggleButtonGroup.Separator />}
-      <ToggleButton.Label className={format.className}>{format.glyph}</ToggleButton.Label>
+      <Icon name={format.icon} />
     </ToggleButton>
   ));
 }
 
 const alignments = [
-  { id: 'left', label: 'Left', glyph: '⇤' },
-  { id: 'center', label: 'Center', glyph: '↔' },
-  { id: 'right', label: 'Right', glyph: '⇥' },
-];
+  { id: 'left', label: 'Left', icon: 'text-align-left' },
+  { id: 'center', label: 'Center', icon: 'text-align-center' },
+  { id: 'right', label: 'Right', icon: 'text-align-right' },
+] as const;
 
 function alignmentButtons() {
   return alignments.map((alignment, index) => (
     <ToggleButton key={alignment.id} id={alignment.id}>
       {index > 0 && <ToggleButtonGroup.Separator />}
-      <ToggleButton.Label>{alignment.glyph}</ToggleButton.Label>
+      <Icon name={alignment.icon} />
       <ToggleButton.Label>{alignment.label}</ToggleButton.Label>
     </ToggleButton>
   ));
@@ -228,15 +227,15 @@ export function ToggleButtonGroupFullWidth() {
     </View>
   );
 }`,
-  'toggle-button-group-disabled': `import { ToggleButton, ToggleButtonGroup } from '@nh-kng/react-native-heroui';
+  'toggle-button-group-disabled': `import { Icon, ToggleButton, ToggleButtonGroup } from '@nh-kng/react-native-heroui';
 import { Text, View } from 'react-native';
 
 const formats = [
-  { id: 'bold', label: 'Bold', glyph: 'B', className: 'font-bold' },
-  { id: 'italic', label: 'Italic', glyph: 'I', className: 'italic' },
-  { id: 'underline', label: 'Underline', glyph: 'U', className: 'underline' },
-  { id: 'strikethrough', label: 'Strikethrough', glyph: 'S', className: 'line-through' },
-];
+  { id: 'bold', label: 'Bold', icon: 'bold' },
+  { id: 'italic', label: 'Italic', icon: 'italic' },
+  { id: 'underline', label: 'Underline', icon: 'underline' },
+  { id: 'strikethrough', label: 'Strikethrough', icon: 'strikethrough' },
+] as const;
 
 function formatButtons({
   count = 4,
@@ -258,7 +257,7 @@ function formatButtons({
       id={format.id}
       isDisabled={format.id === disabledId}>
       {separators && index > 0 && <ToggleButtonGroup.Separator />}
-      <ToggleButton.Label className={format.className}>{format.glyph}</ToggleButton.Label>
+      <Icon name={format.icon} />
     </ToggleButton>
   ));
 }
@@ -285,15 +284,14 @@ export function ToggleButtonGroupDisabled() {
     </View>
   );
 }`,
-  'toggle-button-group-without-separator': `import { ToggleButton, ToggleButtonGroup } from '@nh-kng/react-native-heroui';
-import { Text } from 'react-native';
+  'toggle-button-group-without-separator': `import { Icon, ToggleButton, ToggleButtonGroup } from '@nh-kng/react-native-heroui';
 
 const formats = [
-  { id: 'bold', label: 'Bold', glyph: 'B', className: 'font-bold' },
-  { id: 'italic', label: 'Italic', glyph: 'I', className: 'italic' },
-  { id: 'underline', label: 'Underline', glyph: 'U', className: 'underline' },
-  { id: 'strikethrough', label: 'Strikethrough', glyph: 'S', className: 'line-through' },
-];
+  { id: 'bold', label: 'Bold', icon: 'bold' },
+  { id: 'italic', label: 'Italic', icon: 'italic' },
+  { id: 'underline', label: 'Underline', icon: 'underline' },
+  { id: 'strikethrough', label: 'Strikethrough', icon: 'strikethrough' },
+] as const;
 
 function formatButtons({
   count = 4,
@@ -315,7 +313,7 @@ function formatButtons({
       id={format.id}
       isDisabled={format.id === disabledId}>
       {separators && index > 0 && <ToggleButtonGroup.Separator />}
-      <ToggleButton.Label className={format.className}>{format.glyph}</ToggleButton.Label>
+      <Icon name={format.icon} />
     </ToggleButton>
   ));
 }
@@ -327,15 +325,15 @@ export function ToggleButtonGroupWithoutSeparator() {
     </ToggleButtonGroup>
   );
 }`,
-  'toggle-button-group-attached': `import { ToggleButton, ToggleButtonGroup } from '@nh-kng/react-native-heroui';
+  'toggle-button-group-attached': `import { Icon, ToggleButton, ToggleButtonGroup } from '@nh-kng/react-native-heroui';
 import { Text, View } from 'react-native';
 
 const formats = [
-  { id: 'bold', label: 'Bold', glyph: 'B', className: 'font-bold' },
-  { id: 'italic', label: 'Italic', glyph: 'I', className: 'italic' },
-  { id: 'underline', label: 'Underline', glyph: 'U', className: 'underline' },
-  { id: 'strikethrough', label: 'Strikethrough', glyph: 'S', className: 'line-through' },
-];
+  { id: 'bold', label: 'Bold', icon: 'bold' },
+  { id: 'italic', label: 'Italic', icon: 'italic' },
+  { id: 'underline', label: 'Underline', icon: 'underline' },
+  { id: 'strikethrough', label: 'Strikethrough', icon: 'strikethrough' },
+] as const;
 
 function formatButtons({
   count = 4,
@@ -357,7 +355,7 @@ function formatButtons({
       id={format.id}
       isDisabled={format.id === disabledId}>
       {separators && index > 0 && <ToggleButtonGroup.Separator />}
-      <ToggleButton.Label className={format.className}>{format.glyph}</ToggleButton.Label>
+      <Icon name={format.icon} />
     </ToggleButton>
   ));
 }
@@ -384,15 +382,15 @@ export function ToggleButtonGroupAttached() {
     </View>
   );
 }`,
-  'toggle-button-group-selection-mode': `import { ToggleButton, ToggleButtonGroup } from '@nh-kng/react-native-heroui';
+  'toggle-button-group-selection-mode': `import { Icon, ToggleButton, ToggleButtonGroup } from '@nh-kng/react-native-heroui';
 import { Text, View } from 'react-native';
 
 const formats = [
-  { id: 'bold', label: 'Bold', glyph: 'B', className: 'font-bold' },
-  { id: 'italic', label: 'Italic', glyph: 'I', className: 'italic' },
-  { id: 'underline', label: 'Underline', glyph: 'U', className: 'underline' },
-  { id: 'strikethrough', label: 'Strikethrough', glyph: 'S', className: 'line-through' },
-];
+  { id: 'bold', label: 'Bold', icon: 'bold' },
+  { id: 'italic', label: 'Italic', icon: 'italic' },
+  { id: 'underline', label: 'Underline', icon: 'underline' },
+  { id: 'strikethrough', label: 'Strikethrough', icon: 'strikethrough' },
+] as const;
 
 function formatButtons({
   count = 4,
@@ -414,22 +412,22 @@ function formatButtons({
       id={format.id}
       isDisabled={format.id === disabledId}>
       {separators && index > 0 && <ToggleButtonGroup.Separator />}
-      <ToggleButton.Label className={format.className}>{format.glyph}</ToggleButton.Label>
+      <Icon name={format.icon} />
     </ToggleButton>
   ));
 }
 
 const alignments = [
-  { id: 'left', label: 'Left', glyph: '⇤' },
-  { id: 'center', label: 'Center', glyph: '↔' },
-  { id: 'right', label: 'Right', glyph: '⇥' },
-];
+  { id: 'left', label: 'Left', icon: 'text-align-left' },
+  { id: 'center', label: 'Center', icon: 'text-align-center' },
+  { id: 'right', label: 'Right', icon: 'text-align-right' },
+] as const;
 
 function alignmentButtons() {
   return alignments.map((alignment, index) => (
     <ToggleButton key={alignment.id} id={alignment.id}>
       {index > 0 && <ToggleButtonGroup.Separator />}
-      <ToggleButton.Label>{alignment.glyph}</ToggleButton.Label>
+      <Icon name={alignment.icon} />
       <ToggleButton.Label>{alignment.label}</ToggleButton.Label>
     </ToggleButton>
   ));
@@ -463,16 +461,16 @@ export function ToggleButtonGroupSelectionMode() {
     </View>
   );
 }`,
-  'toggle-button-group-controlled': `import { ToggleButton, ToggleButtonGroup } from '@nh-kng/react-native-heroui';
+  'toggle-button-group-controlled': `import { Icon, ToggleButton, ToggleButtonGroup } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 
 const formats = [
-  { id: 'bold', label: 'Bold', glyph: 'B', className: 'font-bold' },
-  { id: 'italic', label: 'Italic', glyph: 'I', className: 'italic' },
-  { id: 'underline', label: 'Underline', glyph: 'U', className: 'underline' },
-  { id: 'strikethrough', label: 'Strikethrough', glyph: 'S', className: 'line-through' },
-];
+  { id: 'bold', label: 'Bold', icon: 'bold' },
+  { id: 'italic', label: 'Italic', icon: 'italic' },
+  { id: 'underline', label: 'Underline', icon: 'underline' },
+  { id: 'strikethrough', label: 'Strikethrough', icon: 'strikethrough' },
+] as const;
 
 function formatButtons({
   count = 4,
@@ -494,7 +492,7 @@ function formatButtons({
       id={format.id}
       isDisabled={format.id === disabledId}>
       {separators && index > 0 && <ToggleButtonGroup.Separator />}
-      <ToggleButton.Label className={format.className}>{format.glyph}</ToggleButton.Label>
+      <Icon name={format.icon} />
     </ToggleButton>
   ));
 }
@@ -519,16 +517,15 @@ export function ToggleButtonGroupControlled() {
     </View>
   );
 }`,
-  'toggle-button-group-custom-styles': `import { ToggleButton, ToggleButtonGroup } from '@nh-kng/react-native-heroui';
+  'toggle-button-group-custom-styles': `import { Icon, ToggleButton, ToggleButtonGroup } from '@nh-kng/react-native-heroui';
 import { useState } from 'react';
-import { Text } from 'react-native';
 
 const formats = [
-  { id: 'bold', label: 'Bold', glyph: 'B', className: 'font-bold' },
-  { id: 'italic', label: 'Italic', glyph: 'I', className: 'italic' },
-  { id: 'underline', label: 'Underline', glyph: 'U', className: 'underline' },
-  { id: 'strikethrough', label: 'Strikethrough', glyph: 'S', className: 'line-through' },
-];
+  { id: 'bold', label: 'Bold', icon: 'bold' },
+  { id: 'italic', label: 'Italic', icon: 'italic' },
+  { id: 'underline', label: 'Underline', icon: 'underline' },
+  { id: 'strikethrough', label: 'Strikethrough', icon: 'strikethrough' },
+] as const;
 
 function formatButtons({
   count = 4,
@@ -550,7 +547,7 @@ function formatButtons({
       id={format.id}
       isDisabled={format.id === disabledId}>
       {separators && index > 0 && <ToggleButtonGroup.Separator />}
-      <ToggleButton.Label className={format.className}>{format.glyph}</ToggleButton.Label>
+      <Icon name={format.icon} />
     </ToggleButton>
   ));
 }

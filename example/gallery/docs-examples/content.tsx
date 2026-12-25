@@ -5,6 +5,7 @@ import {
   Card,
   Chip,
   Description,
+  Icon,
   Input,
   Label,
   Separator,
@@ -17,7 +18,7 @@ import {
 import { useState } from 'react';
 import { Image, View } from 'react-native';
 
-import { colors, Glyph, Row, sizes, variants, type DemoProps } from './shared';
+import { colors, Row, sizes, variants, type DemoProps } from './shared';
 
 const portrait = 'https://img.heroui.chat/image/avatar?w=400&h=400&u=3';
 
@@ -105,7 +106,7 @@ export function AvatarDemo({ id }: DemoProps) {
         </Avatar>
         <Avatar>
           <Avatar.Fallback>
-            <Glyph>♙</Glyph>
+            <Icon name="person" />
           </Avatar.Fallback>
         </Avatar>
         <Avatar>
@@ -145,7 +146,7 @@ export function ChipDemo({ id }: DemoProps) {
           className={
             id === 'chip-custom-styles' ? 'rounded-md border border-purple-500' : undefined
           }>
-          {id === 'chip-with-icon' && <Glyph className="text-accent-foreground">✓</Glyph>}
+          {id === 'chip-with-icon' && <Icon name="check" />}
           <Chip.Label>{id === 'chip-statuses' ? color : 'New'}</Chip.Label>
         </Chip>
       ))}

@@ -5,6 +5,7 @@ import {
   Description,
   FieldError,
   Form,
+  Icon,
   Label,
   RangeCalendar,
   Select,
@@ -327,7 +328,7 @@ export function DateRangePickerWithCustomIndicator() {
         <DateRangePicker.RangeSeparator />
         <DateRangePicker.Input part="end" />
         <DateRangePicker.Trigger>
-          <Text className="text-base text-muted">⌄</Text>
+          <Icon name="chevron-down" className="text-muted" />
         </DateRangePicker.Trigger>
       </DateRangePicker.Group>
       <Description>Replace the default calendar icon by passing custom children.</Description>

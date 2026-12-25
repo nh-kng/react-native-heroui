@@ -15,6 +15,7 @@
     "@nh-kng/react-native-heroui": "workspace:*",
     "@react-aria/utils": "3.34.1",
     "@react-native-masked-view/masked-view": "0.3.2",
+    "@react-native-vector-icons/ionicons": "14.0.2",
     "@shikijs/core": "4.6.1",
     "@shikijs/engine-javascript": "4.6.1",
     "@shikijs/langs": "4.6.1",

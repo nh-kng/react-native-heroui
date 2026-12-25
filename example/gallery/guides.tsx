@@ -93,7 +93,7 @@ export const guides: Record<Exclude<GuideId, 'all-components'>, Guide> = {
         title: 'What is included',
         body: `
 - 78 HeroUI component families, from Button and TextField to Table, DatePicker, and ColorPicker
-- Adapter components: PressableFeedback, LoadingText, Markdown, SegmentedControl, SkeletonGroup, and Link
+- Adapter components: PressableFeedback, LoadingText, Markdown, SegmentedControl, SkeletonGroup, Icon, Link, and LinkButton
 - \`HeroUIProvider\` for color scheme and toast coordination
 - Owned sources pinned to HeroUI React 3.2.9 and HeroUI Native 1.1.2
 `,
@@ -105,7 +105,7 @@ Each component page follows its HeroUI React documentation page: the **Usage** p
 
 Pages such as Modal, Table, and DatePicker show package-authored previews instead; their upstream previews are not adapted yet, and each page says so.
 
-LoadingText, Markdown, PressableFeedback, and SegmentedControl are authored for this package and have no HeroUI React counterpart; they appear in the closest sidebar category and their pages have no upstream documentation link.
+Icon, LinkButton, LoadingText, Markdown, PressableFeedback, and SegmentedControl are authored for this package and have no HeroUI React counterpart; they appear in the closest sidebar category and their pages have no upstream documentation link.
 `,
       },
       {

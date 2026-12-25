@@ -1,4 +1,4 @@
-import { Avatar, AvatarGroup } from '@nh-kng/react-native-heroui';
+import { Avatar, AvatarGroup, Icon } from '@nh-kng/react-native-heroui';
 import { View } from 'react-native';
 import { Text } from '../text';
 
@@ -137,7 +137,9 @@ export function AvatarGroupCustomStyles() {
         webProps={{ 'aria-label': 'Assignees', role: 'group' }}>
         {userAvatars(3)}
         <Avatar>
-          <Avatar.Fallback>👤</Avatar.Fallback>
+          <Avatar.Fallback>
+            <Icon name="person" />
+          </Avatar.Fallback>
         </Avatar>
         <AvatarGroup.Count>+3</AvatarGroup.Count>
       </AvatarGroup>

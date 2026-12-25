@@ -356,3 +356,8 @@
   img.markdown__image { height: auto; }
   .markdown__copy-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
+
+/* Utilities outrank the component layer, where Button and others size every svg they contain. */
+@layer utilities {
+  .icon--sized > svg { width: var(--icon-size); height: var(--icon-size); }
+}

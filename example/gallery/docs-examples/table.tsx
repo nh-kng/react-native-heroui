@@ -3,8 +3,10 @@ import {
   Button,
   Chip,
   EmptyState,
+  Icon,
   Pagination,
   Table,
+  type IconName,
   type TableSelection,
   type TableSortDescriptor,
 } from '@nh-kng/react-native-heroui';
@@ -324,7 +326,7 @@ export function TableEmptyState() {
           <Table.Body
             emptyState={
               <EmptyState className="flex w-full flex-col items-center justify-center gap-4 native:min-h-36 web:h-full">
-                <Text className="text-2xl text-muted">📥</Text>
+                <Icon name="tray" size="xl" className="text-muted" />
                 <Text className="text-sm text-muted">No results found</Text>
               </EmptyState>
             }>
@@ -392,11 +394,11 @@ function isWorkerColumn(column: string): column is WorkerColumn {
 }
 
 function IconButton({
-  glyph,
+  icon,
   label,
   variant = 'tertiary',
 }: {
-  glyph: string;
+  icon: IconName;
   label: string;
   variant?: 'ghost' | 'tertiary' | 'danger-soft';
 }) {
@@ -407,7 +409,7 @@ function IconButton({
       variant={variant}
       webProps={{ 'aria-label': label }}
       nativeProps={{ accessibilityLabel: label }}>
-      <Text className="text-sm text-muted">{glyph}</Text>
+      <Icon name={icon} />
     </Button>
   );
 }
@@ -466,7 +468,7 @@ export function TableCustomCells() {
                 <Table.Cell className="font-medium">
                   <View className="flex-row items-center gap-2">
                     <Text className="text-sm font-medium text-foreground">{`#${worker.id}`}</Text>
-                    <IconButton glyph="⧉" label={`Copy ID #${worker.id}`} variant="ghost" />
+                    <IconButton icon="copy" label={`Copy ID #${worker.id}`} variant="ghost" />
                   </View>
                 </Table.Cell>
                 <Table.Cell>
@@ -494,9 +496,13 @@ export function TableCustomCells() {
                 </Table.Cell>
                 <Table.Cell>
                   <View className="flex-row items-center gap-1">
-                    <IconButton glyph="👁" label={`View ${worker.name}`} />
-                    <IconButton glyph="✎" label={`Edit ${worker.name}`} />
-                    <IconButton glyph="🗑" label={`Delete ${worker.name}`} variant="danger-soft" />
+                    <IconButton icon="eye" label={`View ${worker.name}`} />
+                    <IconButton icon="pencil" label={`Edit ${worker.name}`} />
+                    <IconButton
+                      icon="trash-bin"
+                      label={`Delete ${worker.name}`}
+                      variant="danger-soft"
+                    />
                   </View>
                 </Table.Cell>
               </Table.Row>
