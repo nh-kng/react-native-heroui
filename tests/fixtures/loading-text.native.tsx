@@ -1,3 +1,4 @@
+import type { ComponentRef } from 'react';
 import { createRef } from 'react';
 import { LoadingText, type LoadingTextProps, type LoadingTextRef } from '@nh-kng/react-native-heroui';
 import { LoadingText as SubpathLoadingText } from '@nh-kng/react-native-heroui/loading-text';
@@ -16,7 +17,7 @@ export const platformProps: LoadingTextProps = {
   nativeProps: { style: { marginTop: 4 }, accessibilityLabel: 'Working' },
   webProps: { id: 'thinking', 'aria-label': 'Working' },
 };
-export const hostRef: ReturnType<typeof createRef<View>> = loadingTextRef;
+export const hostRef: ReturnType<typeof createRef<ComponentRef<typeof View>>> = loadingTextRef;
 
 // @ts-expect-error Children cannot replace the single-line text contract.
 export const children = <LoadingText>Thinking</LoadingText>;

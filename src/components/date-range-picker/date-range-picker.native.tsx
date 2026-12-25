@@ -1,5 +1,4 @@
 import { createContext, forwardRef, useContext, useState } from 'react';
-import type { View } from 'react-native';
 
 import type {
   DateRangePickerContentProps,
@@ -11,6 +10,7 @@ import type {
 } from './date-range-picker.types.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { HeroText } from '../../primitives/native/helpers/internal/components/hero-text.js';
+import type { ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { RangeCalendar } from '../range-calendar/range-calendar.native.js';
 import { rangeValueKey, type DateRange, type DateValue } from '../shared/calendar-state.js';
 import {
@@ -29,11 +29,11 @@ import {
 import { useControllableValue } from '../shared/use-controllable-value.js';
 
 export type * from './date-range-picker.types.js';
-export type DateRangePickerRootRef = View;
-export type DateRangePickerGroupRef = View;
-export type DateRangePickerInputRef = View;
-export type DateRangePickerTriggerRef = View;
-export type DateRangePickerContentRef = View;
+export type DateRangePickerRootRef = RNViewRef;
+export type DateRangePickerGroupRef = RNViewRef;
+export type DateRangePickerInputRef = RNViewRef;
+export type DateRangePickerTriggerRef = RNViewRef;
+export type DateRangePickerContentRef = RNViewRef;
 
 interface PickerFieldState {
   ends: { start: DateValue | null; end: DateValue | null };

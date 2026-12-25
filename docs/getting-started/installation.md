@@ -14,7 +14,7 @@ In an Expo app, use `expo install` to select SDK-compatible React, React DOM, an
 pnpm exec expo install react react-dom react-native react-native-gesture-handler react-native-reanimated react-native-safe-area-context react-native-svg react-native-worklets @react-native-masked-view/masked-view
 ```
 
-LoadingText uses the required MaskedView peer on native; the SDK 57 example pins `0.3.2`. After adding a native dependency, rebuild an existing native host so its binary includes the package. The adapter itself adds no native module code.
+LoadingText uses the required MaskedView peer on native; the SDK 58 example pins `0.3.2`. After adding a native dependency, rebuild an existing native host so its binary includes the package. The adapter itself adds no native module code.
 
 Icon needs no extra package: its default Gravity UI pack is bundled and drawn with the required `react-native-svg` peer on native. To add another pack, see [other icon packages](../api/icon.md#other-icon-packages).
 
@@ -87,9 +87,9 @@ Expo Go cannot use fonts embedded this way; use a development build. Until the a
 
 Uniwind's Metro integration compiles the shared global CSS for native and web. No separate Tailwind PostCSS plugin is required for this setup; see [quick start](quick-start.md).
 
-The package peer list and SDK 57 example versions are summarized in [requirements](requirements.md).
+The package peer list and SDK 58 example versions are summarized in [requirements](requirements.md).
 
-The repository example is configured for Expo SDK 57. From the repository root, install once, build the package, then typecheck and inspect the Expo app configuration:
+The repository example is configured for Expo SDK 58. From the repository root, install once, build the package, then typecheck and inspect the Expo app configuration:
 
 ```sh
 pnpm install

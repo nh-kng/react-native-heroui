@@ -1,6 +1,6 @@
 # Contributing
 
-The root package contains the TypeScript adapters and published styles. `example/` is a private Expo SDK 57 workspace consumer. Install dependencies once from the repository root with pnpm 10.32.1.
+The root package contains the TypeScript adapters and published styles. `example/` is a private Expo SDK 58 workspace consumer. Install dependencies once from the repository root with pnpm 10.32.1.
 
 ```sh
 pnpm install

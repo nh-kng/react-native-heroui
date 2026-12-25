@@ -1,5 +1,5 @@
 import { forwardRef } from 'react';
-import { View, type Text } from 'react-native';
+import { View } from 'react-native';
 
 import type {
   FieldsetActionsProps,
@@ -8,13 +8,14 @@ import type {
   FieldsetProps,
 } from './fieldset.types.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
+import type { TextRef as RNTextRef, ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { nativeTextPart, nativeViewPart } from '../shared/native-parts.js';
 
 export type * from './fieldset.types.js';
-export type FieldsetRootRef = View;
-export type FieldsetLegendRef = Text;
-export type FieldsetGroupRef = View;
-export type FieldsetActionsRef = View;
+export type FieldsetRootRef = RNViewRef;
+export type FieldsetLegendRef = RNTextRef;
+export type FieldsetGroupRef = RNViewRef;
+export type FieldsetActionsRef = RNViewRef;
 
 const FieldsetRoot = forwardRef<FieldsetRootRef, FieldsetProps>(function Fieldset(
   { children, className, isDisabled = false, nativeProps },

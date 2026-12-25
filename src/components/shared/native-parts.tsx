@@ -1,9 +1,10 @@
 import { Children, forwardRef, type ReactNode } from 'react';
-import { View, type Text } from 'react-native';
+import { View } from 'react-native';
 
 import type { TextOptions, ViewOptions } from './platform-options.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { HeroText } from '../../primitives/native/helpers/internal/components/hero-text.js';
+import type { TextRef as RNTextRef, ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 
 interface PartProps<TNative> {
   children?: ReactNode;
@@ -14,7 +15,7 @@ interface PartProps<TNative> {
 
 /** Builds a layout part whose only native behavior is a base class. */
 export function nativeViewPart<P extends PartProps<ViewOptions>>(name: string, base: string) {
-  const Part = forwardRef<View, P>(function NativeViewPart(props, ref) {
+  const Part = forwardRef<RNViewRef, P>(function NativeViewPart(props, ref) {
     const { children, className, nativeProps } = props as PartProps<ViewOptions>;
     return (
       <View {...nativeProps} ref={ref} className={cn(base, className)}>
@@ -28,7 +29,7 @@ export function nativeViewPart<P extends PartProps<ViewOptions>>(name: string, b
 
 /** Builds a text part whose only native behavior is a base class. */
 export function nativeTextPart<P extends PartProps<TextOptions>>(name: string, base: string) {
-  const Part = forwardRef<Text, P>(function NativeTextPart(props, ref) {
+  const Part = forwardRef<RNTextRef, P>(function NativeTextPart(props, ref) {
     const { children, className, nativeProps } = props as PartProps<TextOptions>;
     return (
       <HeroText {...nativeProps} ref={ref} className={cn(base, className)}>

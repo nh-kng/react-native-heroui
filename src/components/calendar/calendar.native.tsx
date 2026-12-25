@@ -1,6 +1,5 @@
 import { isSameDay, toCalendarDate } from '@internationalized/date';
 import { forwardRef, useContext } from 'react';
-import type { Text, View } from 'react-native';
 
 import type {
   CalendarCellProps,
@@ -14,6 +13,7 @@ import type {
   CalendarYearPickerGridProps,
   CalendarYearPickerTriggerProps,
 } from './calendar.types.js';
+import type { TextRef as RNTextRef, ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { replaceDay } from '../shared/calendar-state.js';
 import type { DateValue } from '../shared/calendar-types.js';
 import {
@@ -31,14 +31,14 @@ import { DatePickerStateContext } from '../shared/picker-context.js';
 import { useControllableValue } from '../shared/use-controllable-value.js';
 
 export type * from './calendar.types.js';
-export type CalendarRootRef = View;
-export type CalendarHeaderRef = View;
-export type CalendarHeadingRef = Text;
-export type CalendarPreviousButtonRef = View;
-export type CalendarNextButtonRef = View;
-export type CalendarGridRef = View;
-export type CalendarCellRef = View;
-export type CalendarYearPickerTriggerRef = View;
+export type CalendarRootRef = RNViewRef;
+export type CalendarHeaderRef = RNViewRef;
+export type CalendarHeadingRef = RNTextRef;
+export type CalendarPreviousButtonRef = RNViewRef;
+export type CalendarNextButtonRef = RNViewRef;
+export type CalendarGridRef = RNViewRef;
+export type CalendarCellRef = RNViewRef;
+export type CalendarYearPickerTriggerRef = RNViewRef;
 
 const CalendarRoot = forwardRef<CalendarRootRef, CalendarProps>(function Calendar(
   {

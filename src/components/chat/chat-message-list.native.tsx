@@ -1,3 +1,4 @@
+import type { ComponentRef } from 'react';
 import { useRef, useState } from 'react';
 import { FlatList, View } from 'react-native';
 import { twMerge } from 'tailwind-merge';
@@ -26,7 +27,7 @@ export function ChatMessageList<T extends ChatMessageListItem>({
   nativeProps,
   nativeListProps,
 }: ChatMessageListProps<T>) {
-  const listRef = useRef<FlatList<T>>(null);
+  const listRef = useRef<ComponentRef<typeof FlatList<T>>>(null);
   const position = useRef({ content: 0, viewport: 0, offset: 0, atEnd: true });
   const [showLatest, setShowLatest] = useState(false);
 

@@ -4,6 +4,7 @@ import { ScrollView, View } from 'react-native';
 
 import { markdownTableLayoutOffset } from '../../../../../components/markdown/markdown-table-scroll.js';
 import { useIsRTL } from '../../../helpers/internal/hooks/use-is-rtl.js';
+import type { ScrollViewRef as RNScrollViewRef } from '../../../helpers/internal/types/index.js';
 
 /** Scrolls with the platform indicator in physical coordinates, so RTL tables can start at their right edge. */
 export function MarkdownTableScroll({
@@ -14,7 +15,7 @@ export function MarkdownTableScroll({
   onViewportChange: (width: number) => void;
 }) {
   const isRTL = useIsRTL();
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<RNScrollViewRef>(null);
   const size = useRef({ viewport: 0, content: 0, offset: 0 });
   const previous = useRef<{ maximum: number; rtl: boolean } | null>(null);
 

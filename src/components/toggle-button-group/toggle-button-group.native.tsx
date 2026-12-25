@@ -6,6 +6,7 @@ import type {
   ToggleButtonGroupSeparatorProps,
 } from './toggle-button-group.types.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
+import type { ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { GroupSeparator } from '../shared/group-separator.native.js';
 import { segmentAt, type Orientation } from '../shared/segment.js';
 import { toggleSelection } from '../shared/selection-state.js';
@@ -17,7 +18,7 @@ import { ToolbarOrientationContext } from '../shared/toolbar-context.js';
 import { useControllableValue } from '../shared/use-controllable-value.js';
 
 export type * from './toggle-button-group.types.js';
-export type ToggleButtonGroupRootRef = View;
+export type ToggleButtonGroupRootRef = RNViewRef;
 
 const EMPTY: ReadonlySet<string> = new Set();
 const SeparatorContext = createContext<Orientation | null>('horizontal');

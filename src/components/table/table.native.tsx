@@ -35,20 +35,21 @@ import type {
 import { Checkbox } from '../../primitives/native/components/checkbox/index.js';
 import { useThemeColor } from '../../primitives/native/helpers/external/hooks/use-theme-color.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
+import type { ScrollViewRef as RNScrollViewRef, ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { wrapNativeText } from '../shared/native-parts.js';
 import { useControllableValue } from '../shared/use-controllable-value.js';
 import { EASE_OUT, useNativeMotion } from '../shared/use-native-motion.js';
 
 export type * from './table.types.js';
-export type TableRootRef = View;
-export type TableScrollContainerRef = React.ComponentRef<typeof ScrollView>;
-export type TableContentRef = View;
-export type TableHeaderRef = View;
-export type TableColumnRef = View;
-export type TableBodyRef = View;
-export type TableRowRef = View;
-export type TableCellRef = View;
-export type TableFooterRef = View;
+export type TableRootRef = RNViewRef;
+export type TableScrollContainerRef = RNScrollViewRef;
+export type TableContentRef = RNViewRef;
+export type TableHeaderRef = RNViewRef;
+export type TableColumnRef = RNViewRef;
+export type TableBodyRef = RNViewRef;
+export type TableRowRef = RNViewRef;
+export type TableCellRef = RNViewRef;
+export type TableFooterRef = RNViewRef;
 
 const EMPTY: ReadonlySet<string> = new Set();
 const MIN_COLUMN_WIDTH = 96;

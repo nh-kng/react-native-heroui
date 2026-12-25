@@ -13,15 +13,16 @@ import type {
 import { useThemeColor } from '../../primitives/native/helpers/external/hooks/use-theme-color.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { ChevronDownIcon } from '../../primitives/native/helpers/internal/components/chevron-down-icon.js';
+import type { ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { DisclosureGroupStateContext } from '../shared/disclosure-group-context.js';
 import { nativeViewPart, wrapNativeText } from '../shared/native-parts.js';
 import { useControllableValue } from '../shared/use-controllable-value.js';
 import { EASE_OUT, useNativeMotion } from '../shared/use-native-motion.js';
 
 export type * from './disclosure.types.js';
-export type DisclosureRootRef = View;
-export type DisclosureHeadingRef = View;
-export type DisclosureBodyRef = View;
+export type DisclosureRootRef = RNViewRef;
+export type DisclosureHeadingRef = RNViewRef;
+export type DisclosureBodyRef = RNViewRef;
 
 const PANEL_TIMING = { duration: 200, easing: EASE_OUT };
 const INDICATOR_TIMING = { duration: 250, easing: EASE_OUT };

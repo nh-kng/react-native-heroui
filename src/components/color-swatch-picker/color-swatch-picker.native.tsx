@@ -10,6 +10,7 @@ import type {
   ColorSwatchPickerSwatchProps,
 } from './color-swatch-picker.types.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
+import type { ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { useColorValue } from '../shared/color-context.js';
 import { ColorFill } from '../shared/color-paint.native.js';
 import {
@@ -22,9 +23,9 @@ import {
 import { EASE_OUT, useNativeMotion } from '../shared/use-native-motion.js';
 
 export type * from './color-swatch-picker.types.js';
-export type ColorSwatchPickerRootRef = View;
-export type ColorSwatchPickerItemRef = View;
-export type ColorSwatchPickerSwatchRef = View;
+export type ColorSwatchPickerRootRef = RNViewRef;
+export type ColorSwatchPickerItemRef = RNViewRef;
+export type ColorSwatchPickerSwatchRef = RNViewRef;
 
 type Size = NonNullable<ColorSwatchPickerProps['size']>;
 const ITEM: Record<Size, string> = {

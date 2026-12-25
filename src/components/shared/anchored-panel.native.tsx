@@ -1,5 +1,5 @@
 import { useEffect, useId, type ReactNode } from 'react';
-import { BackHandler, Keyboard, Pressable, StyleSheet, View } from 'react-native';
+import { BackHandler, Keyboard, Pressable, StyleSheet } from 'react-native';
 import Animated, {
   measure,
   useAnimatedRef,
@@ -14,12 +14,13 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { placePanel, type PanelFrame } from './panel-position.js';
 import { EASE_OUT, useNativeMotion } from './use-native-motion.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
+import type { ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { Portal } from '../../primitives/native/primitives/portal/index.js';
 
 interface AnchoredPanelProps {
   children: ReactNode;
   className?: string;
-  anchor: AnimatedRef<View>;
+  anchor: AnimatedRef<RNViewRef>;
   onDismiss: () => void;
   /** Covers the screen so a press outside closes the panel. Omit it to keep a text field usable. */
   hasBackdrop?: boolean;
@@ -59,7 +60,7 @@ export function AnchoredPanel(props: AnchoredPanelProps) {
 function PanelLayer({ children, className, anchor, onDismiss, hasBackdrop }: AnchoredPanelProps) {
   const hasMotion = useNativeMotion();
   const { top, bottom } = useSafeAreaInsets();
-  const host = useAnimatedRef<View>();
+  const host = useAnimatedRef<RNViewRef>();
   const keyboardTop = useSharedValue(Infinity);
   const frame = useSharedValue<PanelFrame | null>(null);
 

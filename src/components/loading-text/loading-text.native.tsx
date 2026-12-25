@@ -1,6 +1,6 @@
 import MaskedView from '@react-native-masked-view/masked-view';
-import { forwardRef, useEffect, useId, useState, type ComponentRef } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { forwardRef, useEffect, useId, useState, type ComponentType, type ReactElement } from 'react';
+import { StyleSheet, View, type ViewProps } from 'react-native';
 import Animated, {
   cancelAnimation,
   Easing,
@@ -22,9 +22,14 @@ import {
   useCombinedAnimationDisabledState,
   useIsRTL,
 } from '../../primitives/native/helpers/internal/hooks/index.js';
+import type { ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
+
+const Mask = MaskedView as unknown as ComponentType<
+  ViewProps & { maskElement: ReactElement; androidRenderingMode?: 'software' | 'hardware' }
+>;
 
 export type * from './loading-text.types.js';
-export type LoadingTextRef = ComponentRef<typeof View>;
+export type LoadingTextRef = RNViewRef;
 
 const shimmerBaseOpacity = 0.55;
 
@@ -104,7 +109,7 @@ const Root = forwardRef<LoadingTextRef, LoadingTextProps>(function LoadingText(
           </HeroText>
         </Animated.View>
         {activeVariant === 'shimmer' && (
-          <MaskedView
+          <Mask
             pointerEvents="none"
             androidRenderingMode="hardware"
             style={StyleSheet.absoluteFill}
@@ -131,7 +136,7 @@ const Root = forwardRef<LoadingTextRef, LoadingTextProps>(function LoadingText(
                 <Rect width="100%" height="100%" fill={`url(#${gradientId})`} />
               </Svg>
             </Animated.View>
-          </MaskedView>
+          </Mask>
         )}
       </View>
     </View>

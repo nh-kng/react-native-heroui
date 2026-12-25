@@ -16489,7 +16489,7 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
         },
         {
           "name": "weight",
-          "type": "'bold' | 'medium' | 'normal' | 'semibold'",
+          "type": "'normal' | 'bold' | 'medium' | 'semibold'",
           "default": "",
           "description": "Font weight.",
           "required": false,
@@ -16567,7 +16567,7 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
         },
         {
           "name": "weight",
-          "type": "'bold' | 'medium' | 'normal' | 'semibold'",
+          "type": "'normal' | 'bold' | 'medium' | 'semibold'",
           "default": "",
           "description": "Font weight.",
           "required": false,
@@ -16637,7 +16637,7 @@ export const apiReference: Record<ComponentName, ApiPart[]> = {
         },
         {
           "name": "weight",
-          "type": "'bold' | 'medium' | 'normal' | 'semibold'",
+          "type": "'normal' | 'bold' | 'medium' | 'semibold'",
           "default": "",
           "description": "Font weight.",
           "required": false,

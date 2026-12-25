@@ -23,9 +23,10 @@ import { useControllableValue } from './use-controllable-value.js';
 import { Dialog, useDialog } from '../../primitives/native/components/dialog/index.js';
 import { useThemeColor } from '../../primitives/native/helpers/external/hooks/use-theme-color.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
+import type { ScrollViewRef as RNScrollViewRef, ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 
-export type NativeDialogViewRef = View;
-export type NativeDialogBodyRef = ScrollView;
+export type NativeDialogViewRef = RNViewRef;
+export type NativeDialogBodyRef = RNScrollViewRef;
 export type NativeDialogContentRef = ComponentRef<typeof Dialog.Content>;
 export type NativeDialogTextRef = ComponentRef<typeof Dialog.Title>;
 export type NativeDialogCloseRef = ComponentRef<typeof Dialog.Close>;

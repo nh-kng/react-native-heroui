@@ -1,5 +1,5 @@
 import { createContext, forwardRef, useContext, useState } from 'react';
-import { Pressable, View, type TextInput } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { Path, Svg } from 'react-native-svg';
 
 import {
@@ -21,15 +21,16 @@ import { useThemeColor } from '../../primitives/native/helpers/external/hooks/us
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { HeroTextInput } from '../../primitives/native/helpers/internal/components/hero-text-input.js';
 import { FormFieldProvider } from '../../primitives/native/helpers/internal/contexts/index.js';
+import type { TextInputRef as RNTextInputRef, ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { fieldClasses } from '../shared/field-classes.js';
 import { useControllableValue } from '../shared/use-controllable-value.js';
 
 export type * from './number-field.types.js';
-export type NumberFieldRootRef = View;
-export type NumberFieldGroupRef = View;
-export type NumberFieldInputRef = TextInput;
-export type NumberFieldIncrementButtonRef = View;
-export type NumberFieldDecrementButtonRef = View;
+export type NumberFieldRootRef = RNViewRef;
+export type NumberFieldGroupRef = RNViewRef;
+export type NumberFieldInputRef = RNTextInputRef;
+export type NumberFieldIncrementButtonRef = RNViewRef;
+export type NumberFieldDecrementButtonRef = RNViewRef;
 
 interface FieldState {
   value: number;
@@ -167,7 +168,7 @@ const NumberFieldInput = forwardRef<NumberFieldInputRef, NumberFieldInputProps>(
   }
 );
 
-const StepButton = forwardRef<View, NumberFieldIncrementButtonProps & { direction: 1 | -1 }>(
+const StepButton = forwardRef<RNViewRef, NumberFieldIncrementButtonProps & { direction: 1 | -1 }>(
   function StepButton({ children, className, direction, accessibilityLabel, nativeProps }, ref) {
     const state = useFieldState();
     const { options, commit, isDisabled: isFieldDisabled, isReadOnly } = state;

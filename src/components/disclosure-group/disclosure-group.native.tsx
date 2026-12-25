@@ -3,12 +3,13 @@ import { View } from 'react-native';
 
 import type { DisclosureGroupProps } from './disclosure-group.types.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
+import type { ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { DisclosureGroupStateContext } from '../shared/disclosure-group-context.js';
 import { toggleSelection } from '../shared/selection-state.js';
 import { useControllableValue } from '../shared/use-controllable-value.js';
 
 export type * from './disclosure-group.types.js';
-export type DisclosureGroupRootRef = View;
+export type DisclosureGroupRootRef = RNViewRef;
 
 const EMPTY: ReadonlySet<string> = new Set();
 

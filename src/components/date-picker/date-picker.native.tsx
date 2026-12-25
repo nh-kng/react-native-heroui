@@ -1,5 +1,4 @@
 import { createContext, forwardRef, useContext } from 'react';
-import type { View } from 'react-native';
 
 import type {
   DatePickerContentProps,
@@ -8,6 +7,7 @@ import type {
   DatePickerProps,
   DatePickerTriggerProps,
 } from './date-picker.types.js';
+import type { ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { Calendar } from '../calendar/calendar.native.js';
 import type { DateValue } from '../shared/calendar-state.js';
 import {
@@ -26,11 +26,11 @@ import {
 import { useControllableValue } from '../shared/use-controllable-value.js';
 
 export type * from './date-picker.types.js';
-export type DatePickerRootRef = View;
-export type DatePickerGroupRef = View;
-export type DatePickerInputRef = View;
-export type DatePickerTriggerRef = View;
-export type DatePickerContentRef = View;
+export type DatePickerRootRef = RNViewRef;
+export type DatePickerGroupRef = RNViewRef;
+export type DatePickerInputRef = RNViewRef;
+export type DatePickerTriggerRef = RNViewRef;
+export type DatePickerContentRef = RNViewRef;
 
 interface PickerFieldState {
   value: DateValue | null;

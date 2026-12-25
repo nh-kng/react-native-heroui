@@ -5,6 +5,7 @@ import type { AnimatedRef } from 'react-native-reanimated';
 import { AnchoredPanel } from './anchored-panel.native.js';
 import { ListContext, type ListState } from './list-context.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
+import type { ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 
 interface ListPanelProps {
   children?: ReactNode;
@@ -15,12 +16,12 @@ interface ListPanelProps {
   emptyState?: ReactNode;
   isEmpty: boolean;
   list: Omit<ListState, 'isInPopover'>;
-  anchor: AnimatedRef<View>;
+  anchor: AnimatedRef<RNViewRef>;
   onDismiss: () => void;
   hasBackdrop?: boolean;
   accessibilityLabel?: string;
   nativeProps?: object;
-  forwardedRef: React.Ref<View>;
+  forwardedRef: React.Ref<RNViewRef>;
 }
 
 /** Scrolling list of ListBox items attached to a field. */

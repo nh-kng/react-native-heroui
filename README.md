@@ -44,7 +44,7 @@ export function Screen() {
 
 ## Development
 
-The repository is a pnpm workspace with the library at the root and an Expo SDK 57 consumer under `example/`.
+The repository is a pnpm workspace with the library at the root and an Expo SDK 58 consumer under `example/`.
 
 ```sh
 pnpm install

@@ -3,8 +3,10 @@
  * Modified locally for owned imports, contracts, or shared styling.
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
-import type { ComponentRef, ComponentType, RefAttributes } from 'react';
-import type { View, ViewProps } from 'react-native';
+import type { ComponentType, RefAttributes } from 'react';
+import type { ViewProps } from 'react-native';
+
+import type { ViewRef as RNViewRef } from '../helpers/internal/types/index.js';
 
 /**
  * Mirrors expo-blur's `BlurTint` union. Kept in sync manually because
@@ -41,7 +43,7 @@ export type ExpoBlurBlurViewProps = ViewProps & {
 
 export type ExpoBlurModule = {
   BlurView: ComponentType<
-    ExpoBlurBlurViewProps & RefAttributes<ComponentRef<typeof View>>
+    ExpoBlurBlurViewProps & RefAttributes<RNViewRef>
   >;
 };
 

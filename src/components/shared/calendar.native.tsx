@@ -45,6 +45,7 @@ import { EASE_OUT, useNativeMotion } from './use-native-motion.js';
 import { useThemeColor } from '../../primitives/native/helpers/external/hooks/use-theme-color.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { HeroText } from '../../primitives/native/helpers/internal/components/hero-text.js';
+import type { ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 
 const DEFAULT_MIN = new CalendarDate(1900, 1, 1);
 const DEFAULT_MAX = new CalendarDate(2099, 12, 31);
@@ -104,7 +105,7 @@ interface CalendarFrameProps extends CalendarBaseProps {
   isUnavailable: CalendarState['isUnavailable'];
   onSelect: (date: CalendarDate) => void;
   nativeProps?: ViewOptions<'accessibilityLabel' | 'aria-label' | 'role'>;
-  forwardedRef: React.Ref<View>;
+  forwardedRef: React.Ref<RNViewRef>;
 }
 
 export function CalendarFrame({
@@ -207,7 +208,7 @@ interface ViewPartProps {
   children?: ReactNode;
   className?: string;
   nativeProps?: ViewOptions;
-  forwardedRef?: React.Ref<View>;
+  forwardedRef?: React.Ref<RNViewRef>;
 }
 
 export function CalendarHeaderPart({
@@ -259,7 +260,7 @@ interface PressablePartProps {
   children?: ReactNode;
   className?: string;
   nativeProps?: PressableOptions;
-  forwardedRef: React.Ref<View>;
+  forwardedRef: React.Ref<RNViewRef>;
 }
 
 export function CalendarNavPart({
@@ -316,7 +317,7 @@ export function CalendarGridPart({
 }: Omit<CalendarGridBaseProps, 'children'> & {
   children: (date: CalendarDate) => ReactElement;
   nativeProps?: ViewOptions;
-  forwardedRef: React.Ref<View>;
+  forwardedRef: React.Ref<RNViewRef>;
 }) {
   const {
     locale,

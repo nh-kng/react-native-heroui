@@ -3,10 +3,11 @@ import { View } from 'react-native';
 
 import type { EmptyStateProps } from './empty-state.types.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
+import type { ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { wrapNativeText } from '../shared/native-parts.js';
 
 export type * from './empty-state.types.js';
-export type EmptyStateRootRef = View;
+export type EmptyStateRootRef = RNViewRef;
 
 const EmptyStateRoot = forwardRef<EmptyStateRootRef, EmptyStateProps>(function EmptyState(
   { children, className, nativeProps },

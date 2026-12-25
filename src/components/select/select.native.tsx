@@ -108,7 +108,7 @@ const SelectContent = forwardRef<SelectContentRef, SelectContentProps>(function 
         style={StyleSheet.flatten([
           presentation !== 'dialog' && { minWidth: triggerPosition?.width },
           contentProps.style,
-        ])}>
+        ]) ?? undefined}>
         {children}
       </N.Content>
     </N.Portal>

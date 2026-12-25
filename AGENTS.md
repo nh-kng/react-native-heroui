@@ -6,7 +6,7 @@ These instructions apply across the repository; follow any more specific `AGENTS
 
 - The repository root is the publishable TypeScript package; `src/` contains platform-resolved adapters and their type mappings.
 - `styles/` contains the published native and web stylesheets and shared brand tokens.
-- `example/` is a private Expo SDK 57 workspace consumer with the component gallery.
+- `example/` is a private Expo SDK 58 workspace consumer with the component gallery.
 - `tests/fixtures/` contains separate native and web TypeScript consumers; `tests/` contains non-rendering unit tests.
 - `docs/` contains public API and contributor documentation. Keep `docs/references/` untouched unless a task explicitly requests its use.
 - pnpm 10.32.1 manages the root package and `example/` with one lockfile.

@@ -4,7 +4,6 @@
  * Upstream license notice: docs/upstream/licenses/heroui-native.txt.
  */
 import { forwardRef, useEffect, useLayoutEffect, useMemo, useRef, type Ref } from 'react';
-import type { View } from 'react-native';
 
 import BottomSheet from '../../../components/bottom-sheet/bottom-sheet.js';
 import type {
@@ -14,6 +13,7 @@ import type {
 } from '../../../components/bottom-sheet/bottom-sheet.types.js';
 import { composeRefs } from '../../../primitives/slot/utils.js';
 import type { PopupSheetContentProps } from '../types/bottom-sheet.js';
+import type { ViewRef as RNViewRef } from '../types/index.js';
 
 /*
  * Not re-exported from the internal components barrel: this file imports
@@ -29,7 +29,7 @@ export const PopupSheetContent = forwardRef<
   BottomSheetRef,
   PopupSheetContentProps & {
     contentProps?: Omit<BottomSheetContentProps, 'children' | 'className'>;
-    contentRef?: Ref<View>;
+    contentRef?: Ref<RNViewRef>;
   }
 >(
   (

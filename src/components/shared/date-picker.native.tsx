@@ -8,6 +8,7 @@ import { Popover, usePopover } from '../../primitives/native/components/popover/
 import { useThemeColor } from '../../primitives/native/helpers/external/hooks/use-theme-color.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { FormFieldProvider } from '../../primitives/native/helpers/internal/contexts/index.js';
+import type { ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 
 interface PickerState {
   isOpen: boolean;
@@ -27,7 +28,7 @@ interface PickerPartProps {
   children?: ReactNode;
   className?: string;
   nativeProps?: ViewOptions;
-  forwardedRef: React.Ref<View>;
+  forwardedRef: React.Ref<RNViewRef>;
 }
 
 export function PickerRoot({
@@ -71,7 +72,7 @@ export function PickerRoot({
 export function PickerGroup({ children, className, nativeProps, forwardedRef }: PickerPartProps) {
   const { isOpen, fieldStyle } = usePicker();
   const { setTriggerPosition } = usePopover();
-  const anchor = useRef<View>(null);
+  const anchor = useRef<RNViewRef>(null);
   const { width, height } = useWindowDimensions();
   useLayoutEffect(() => {
     if (!isOpen) return;
@@ -102,7 +103,7 @@ export function PickerTrigger({
   className?: string;
   accessibilityLabel?: string;
   nativeProps?: PressableOptions<'accessibilityLabel' | 'accessibilityRole' | 'role'>;
-  forwardedRef: React.Ref<View>;
+  forwardedRef: React.Ref<RNViewRef>;
 }) {
   const { isOpen, isReadOnly, setOpen, fieldStyle } = usePicker();
   const color = useThemeColor('field-placeholder');

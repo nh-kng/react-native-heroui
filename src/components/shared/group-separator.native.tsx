@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import type { ViewOptions } from './platform-options.js';
 import type { Orientation } from './segment.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
+import type { ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 
 interface GroupSeparatorProps {
   className?: string;
@@ -12,7 +13,7 @@ interface GroupSeparatorProps {
 }
 
 /** Hairline drawn on the leading edge of a grouped control, inside that control. */
-export const GroupSeparator = forwardRef<View, GroupSeparatorProps>(function GroupSeparator(
+export const GroupSeparator = forwardRef<RNViewRef, GroupSeparatorProps>(function GroupSeparator(
   { className, orientation, nativeProps },
   ref
 ) {

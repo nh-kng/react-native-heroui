@@ -8,12 +8,13 @@ import type {
 } from './color-picker.types.js';
 import { Popover } from '../../primitives/native/components/popover/index.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
+import type { ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { ColorContext, useColorValue } from '../shared/color-context.js';
 import { wrapNativeText } from '../shared/native-parts.js';
 
 export type * from './color-picker.types.js';
 export type ColorPickerTriggerRef = ComponentRef<typeof Popover.Trigger>;
-export type ColorPickerContentRef = View;
+export type ColorPickerContentRef = RNViewRef;
 
 function ColorPickerRoot({
   children,

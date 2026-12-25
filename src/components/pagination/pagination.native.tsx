@@ -1,5 +1,5 @@
 import { createContext, forwardRef, useContext, type ReactNode } from 'react';
-import { I18nManager, Pressable, useWindowDimensions, View, type Text } from 'react-native';
+import { I18nManager, Pressable, useWindowDimensions, View } from 'react-native';
 
 import type {
   PaginationContentProps,
@@ -17,19 +17,20 @@ import { useThemeColor } from '../../primitives/native/helpers/external/hooks/us
 import { cn, tv } from '../../primitives/native/helpers/external/utils/cn.js';
 import { ChevronRightIcon } from '../../primitives/native/helpers/internal/components/chevron-right-icon.js';
 import { HeroText } from '../../primitives/native/helpers/internal/components/hero-text.js';
+import type { TextRef as RNTextRef, ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { nativeViewPart, wrapNativeText } from '../shared/native-parts.js';
 
 export type * from './pagination.types.js';
-export type PaginationRootRef = View;
-export type PaginationSummaryRef = View;
-export type PaginationContentRef = View;
-export type PaginationItemRef = View;
-export type PaginationLinkRef = View;
-export type PaginationPreviousRef = View;
-export type PaginationPreviousIconRef = View;
-export type PaginationNextRef = View;
-export type PaginationNextIconRef = View;
-export type PaginationEllipsisRef = Text;
+export type PaginationRootRef = RNViewRef;
+export type PaginationSummaryRef = RNViewRef;
+export type PaginationContentRef = RNViewRef;
+export type PaginationItemRef = RNViewRef;
+export type PaginationLinkRef = RNViewRef;
+export type PaginationPreviousRef = RNViewRef;
+export type PaginationPreviousIconRef = RNViewRef;
+export type PaginationNextRef = RNViewRef;
+export type PaginationNextIconRef = RNViewRef;
+export type PaginationEllipsisRef = RNTextRef;
 
 type Size = NonNullable<PaginationProps['size']>;
 const SizeContext = createContext<Size>('md');
@@ -98,7 +99,7 @@ const PaginationContent = nativeViewPart<PaginationContentProps>(
 );
 const PaginationItem = nativeViewPart<PaginationItemProps>('Pagination.Item', 'flex-row');
 
-const PageButton = forwardRef<View, PaginationLinkProps & { isNav?: boolean }>(function PageButton(
+const PageButton = forwardRef<RNViewRef, PaginationLinkProps & { isNav?: boolean }>(function PageButton(
   {
     children,
     className,
@@ -156,7 +157,7 @@ const PaginationNext = forwardRef<PaginationNextRef, PaginationNextProps>(functi
 });
 
 function navIcon(direction: 'previous' | 'next') {
-  return forwardRef<View, PaginationPreviousIconProps & PaginationNextIconProps>(
+  return forwardRef<RNViewRef, PaginationPreviousIconProps & PaginationNextIconProps>(
     function PaginationNavIcon({ children, className, nativeProps }, ref) {
       const color = useThemeColor('default-foreground');
       const pointsLeft = (direction === 'previous') !== I18nManager.isRTL;

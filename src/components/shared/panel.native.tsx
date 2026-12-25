@@ -23,6 +23,7 @@ import { useDialogAnimation } from '../../primitives/native/components/dialog/di
 import { Dialog, useDialog } from '../../primitives/native/components/dialog/index.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { PortalGestureRoot } from '../../primitives/native/helpers/internal/components/portal-gesture-root.js';
+import type { ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import * as DialogPrimitives from '../../primitives/native/primitives/dialog/index.js';
 
 const EASE_DRAWER = Easing.bezier(0.32, 0.72, 0, 1);
@@ -69,7 +70,7 @@ interface PanelContentProps {
   isDetached?: boolean;
   accessibilityLabel?: string;
   nativeProps?: ViewOptions<'accessibilityLabel' | 'aria-label' | 'role'>;
-  forwardedRef: React.Ref<View>;
+  forwardedRef: React.Ref<RNViewRef>;
 }
 
 const EDGE = {

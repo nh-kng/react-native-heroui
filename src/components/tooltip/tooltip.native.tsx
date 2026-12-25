@@ -1,18 +1,11 @@
-import {
-  createContext,
-  forwardRef,
-  useContext,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  type ComponentRef,
-} from 'react';
+import { createContext, forwardRef, useContext, useEffect, useLayoutEffect, useRef } from 'react';
 import { useWindowDimensions, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 
 import type { TooltipContentProps, TooltipProps, TooltipTriggerProps } from './tooltip.types.js';
 import { Popover, usePopover } from '../../primitives/native/components/popover/index.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
+import type { ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { wrapNativeText } from '../shared/native-parts.js';
 import { useControllableValue } from '../shared/use-controllable-value.js';
 
@@ -68,7 +61,7 @@ function TooltipTrigger({ children }: TooltipTriggerProps) {
   if (!context) throw new Error('Tooltip.Trigger must be used within a Tooltip');
   const { isOpen, isDisabled, delay, open, scheduleClose } = context;
   const { setTriggerPosition } = usePopover();
-  const anchor = useRef<View>(null);
+  const anchor = useRef<RNViewRef>(null);
   const { width, height } = useWindowDimensions();
   useLayoutEffect(() => {
     if (!isOpen) return;
@@ -92,7 +85,7 @@ function TooltipTrigger({ children }: TooltipTriggerProps) {
   );
 }
 
-export type TooltipContentRef = ComponentRef<typeof View>;
+export type TooltipContentRef = RNViewRef;
 const TooltipContent = forwardRef<TooltipContentRef, TooltipContentProps>(function TooltipContent(
   { children, className, placement = 'top', showArrow = false, nativeProps },
   ref

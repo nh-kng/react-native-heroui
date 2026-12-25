@@ -1,6 +1,6 @@
 # Development setup
 
-The repository root is the publishable package and `example/` is a private Expo SDK 57 workspace consumer. pnpm 10.32.1 manages both packages with one lockfile.
+The repository root is the publishable package and `example/` is a private Expo SDK 58 workspace consumer. pnpm 10.32.1 manages both packages with one lockfile.
 
 Install once from the repository root:
 

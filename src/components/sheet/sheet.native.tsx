@@ -1,5 +1,5 @@
-import { createContext, forwardRef, useCallback, useContext, useRef, type ComponentRef } from 'react';
-import { Platform, ScrollView, useWindowDimensions, View, type Text } from 'react-native';
+import { createContext, forwardRef, useCallback, useContext, useRef } from 'react';
+import { Platform, ScrollView, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type {
@@ -11,6 +11,7 @@ import type {
 } from './sheet.types.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { PopupSheetContent } from '../../primitives/native/helpers/internal/components/popup-sheet-content.js';
+import type { ScrollViewRef as RNScrollViewRef, TextRef as RNTextRef, ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { Pressable as SlotPressable } from '../../primitives/native/primitives/slot/index.js';
 import { assignRef } from '../shared/assign-ref.js';
 import { wrapNativeText } from '../shared/native-parts.js';
@@ -25,14 +26,14 @@ import {
 import { useControllableValue } from '../shared/use-controllable-value.js';
 
 export type * from './sheet.types.js';
-export type SheetContentRef = View;
-export type SheetHandleRef = View;
-export type SheetHeaderRef = View;
-export type SheetTitleRef = Text;
-export type SheetDescriptionRef = Text;
-export type SheetBodyRef = ComponentRef<typeof ScrollView>;
-export type SheetFooterRef = View;
-export type SheetCloseTriggerRef = View;
+export type SheetContentRef = RNViewRef;
+export type SheetHandleRef = RNViewRef;
+export type SheetHeaderRef = RNViewRef;
+export type SheetTitleRef = RNTextRef;
+export type SheetDescriptionRef = RNTextRef;
+export type SheetBodyRef = RNScrollViewRef;
+export type SheetFooterRef = RNViewRef;
+export type SheetCloseTriggerRef = RNViewRef;
 
 const TOP_GAP = 32;
 interface SheetSettings {

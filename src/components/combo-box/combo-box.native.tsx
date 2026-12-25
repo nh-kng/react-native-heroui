@@ -7,7 +7,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import { Pressable, View, type TextInput } from 'react-native';
+import { Pressable, View } from 'react-native';
 import Animated, { useAnimatedRef, type AnimatedRef } from 'react-native-reanimated';
 
 import type {
@@ -23,6 +23,7 @@ import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { HeroTextInput } from '../../primitives/native/helpers/internal/components/hero-text-input.js';
 import { HeroText } from '../../primitives/native/helpers/internal/components/hero-text.js';
 import { FormFieldProvider } from '../../primitives/native/helpers/internal/contexts/index.js';
+import type { TextInputRef as RNTextInputRef, ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { ListBox } from '../list-box/list-box.native.js';
 import { assignRef } from '../shared/assign-ref.js';
 import { Chevron } from '../shared/chevron.native.js';
@@ -40,11 +41,11 @@ export type {
   ListBoxSectionRef as ComboBoxSectionRef,
   ListBoxSectionLabelRef as ComboBoxSectionLabelRef,
 } from '../list-box/list-box.native.js';
-export type ComboBoxRootRef = View;
-export type ComboBoxInputRef = TextInput;
-export type ComboBoxTriggerRef = View;
-export type ComboBoxValueRef = View;
-export type ComboBoxContentRef = View;
+export type ComboBoxRootRef = RNViewRef;
+export type ComboBoxInputRef = RNTextInputRef;
+export type ComboBoxTriggerRef = RNViewRef;
+export type ComboBoxValueRef = RNViewRef;
+export type ComboBoxContentRef = RNViewRef;
 
 interface ComboBoxState {
   items: readonly ChoiceOption[];
@@ -58,8 +59,8 @@ interface ComboBoxState {
   isReadOnly: boolean;
   variant: 'primary' | 'secondary';
   accessibilityLabel?: string;
-  attachInput: (node: TextInput | null) => void;
-  anchor: AnimatedRef<View>;
+  attachInput: (node: RNTextInputRef | null) => void;
+  anchor: AnimatedRef<RNViewRef>;
   type: (text: string) => void;
   focus: () => void;
   blur: () => void;
@@ -105,11 +106,11 @@ const ComboBoxRoot = forwardRef<ComboBoxRootRef, ComboBoxProps>(function ComboBo
   );
   const [isExpanded, setExpanded] = useState(false);
   const [isFiltering, setFiltering] = useState(false);
-  const input = useRef<TextInput>(null);
-  const attachInput = useCallback((node: TextInput | null) => {
+  const input = useRef<RNTextInputRef>(null);
+  const attachInput = useCallback((node: RNTextInputRef | null) => {
     input.current = node;
   }, []);
-  const anchor = useAnimatedRef<View>();
+  const anchor = useAnimatedRef<RNViewRef>();
 
   const visible = isFiltering ? items.filter(({ label }) => containsText(label, text)) : items;
   const isOpen = isExpanded && (visible.length > 0 || allowsEmptyCollection);
@@ -231,7 +232,7 @@ const ComboBoxInput = forwardRef<ComboBoxInputRef, ComboBoxInputProps>(function 
   const placeholderColor = useThemeColor('field-placeholder');
   const { attachInput } = state;
   const mergedRef = useCallback(
-    (node: TextInput | null) => {
+    (node: RNTextInputRef | null) => {
       attachInput(node);
       return assignRef(ref, node);
     },

@@ -1,5 +1,5 @@
 import { createContext, forwardRef, useContext, useRef } from 'react';
-import { View, type Text } from 'react-native';
+import { View } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 
 import type {
@@ -10,6 +10,7 @@ import type {
 } from './color-slider.types.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { HeroText } from '../../primitives/native/helpers/internal/components/hero-text.js';
+import type { TextRef as RNTextRef, ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { useColorValue } from '../shared/color-context.js';
 import { ChannelTrack } from '../shared/color-paint.native.js';
 import {
@@ -28,10 +29,10 @@ import {
 import { useTrackGesture } from '../shared/use-track-gesture.js';
 
 export type * from './color-slider.types.js';
-export type ColorSliderRootRef = View;
-export type ColorSliderOutputRef = Text;
-export type ColorSliderTrackRef = View;
-export type ColorSliderThumbRef = View;
+export type ColorSliderRootRef = RNViewRef;
+export type ColorSliderOutputRef = RNTextRef;
+export type ColorSliderTrackRef = RNViewRef;
+export type ColorSliderThumbRef = RNViewRef;
 
 /** Half of the 20px track, so the thumb stays inside its rounded ends. */
 const INSET = 10;

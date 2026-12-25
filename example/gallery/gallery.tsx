@@ -67,7 +67,7 @@ export default function DocsPage({
   const isReadingGuide = page.kind === 'guide' && page.id !== 'chat' && page.id !== 'all-components';
   const theme = useGalleryTheme();
   const pagePadding = { paddingHorizontal: isMd ? 40 : 16, paddingTop: isMd ? 40 : 24 };
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const contentRef = useRef<ComponentRef<typeof View>>(null);
   const { registry, entries } = useTocRegistry();
   const { offsets, sorted, measure } = useHeadingOffsets(entries, contentRef);

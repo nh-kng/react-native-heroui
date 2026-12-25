@@ -1,8 +1,9 @@
-import { forwardRef, type ComponentRef } from 'react';
-import { ScrollView, View, type Text } from 'react-native';
+import { forwardRef } from 'react';
+import { ScrollView, View } from 'react-native';
 
 import type { DrawerBodyProps, DrawerContentProps, DrawerHandleProps } from './drawer.types.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
+import type { ScrollViewRef as RNScrollViewRef, TextRef as RNTextRef, ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { wrapNativeText } from '../shared/native-parts.js';
 import { createPanelParts } from '../shared/panel-layout.native.js';
 import {
@@ -13,14 +14,14 @@ import {
 } from '../shared/panel.native.js';
 
 export type * from './drawer.types.js';
-export type DrawerContentRef = View;
-export type DrawerHandleRef = View;
-export type DrawerHeaderRef = View;
-export type DrawerTitleRef = Text;
-export type DrawerDescriptionRef = Text;
-export type DrawerBodyRef = ComponentRef<typeof ScrollView>;
-export type DrawerFooterRef = View;
-export type DrawerCloseTriggerRef = View;
+export type DrawerContentRef = RNViewRef;
+export type DrawerHandleRef = RNViewRef;
+export type DrawerHeaderRef = RNViewRef;
+export type DrawerTitleRef = RNTextRef;
+export type DrawerDescriptionRef = RNTextRef;
+export type DrawerBodyRef = RNScrollViewRef;
+export type DrawerFooterRef = RNViewRef;
+export type DrawerCloseTriggerRef = RNViewRef;
 
 const parts = createPanelParts('Drawer', {
   header: 'gap-3',

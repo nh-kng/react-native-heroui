@@ -1,17 +1,18 @@
 import { forwardRef, useContext } from 'react';
-import { Pressable, type Text, type View } from 'react-native';
+import { Pressable } from 'react-native';
 
 import type { ToggleButtonLabelProps, ToggleButtonProps } from './toggle-button.types.js';
 import { cn, tv } from '../../primitives/native/helpers/external/utils/cn.js';
 import { HeroText } from '../../primitives/native/helpers/internal/components/hero-text.js';
+import type { TextRef as RNTextRef, ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { IconColorContext } from '../shared/icon-color.native.js';
 import { segmentCorners } from '../shared/segment.js';
 import { ToggleButtonStyleContext, ToggleGroupItemContext } from '../shared/toggle-group-context.js';
 import { useControllableValue } from '../shared/use-controllable-value.js';
 
 export type * from './toggle-button.types.js';
-export type ToggleButtonRootRef = View;
-export type ToggleButtonLabelRef = Text;
+export type ToggleButtonRootRef = RNViewRef;
+export type ToggleButtonLabelRef = RNTextRef;
 
 const styles = tv({
   slots: {

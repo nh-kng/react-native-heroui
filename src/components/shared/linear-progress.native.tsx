@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { I18nManager, View, type LayoutChangeEvent, type Text } from 'react-native';
+import { I18nManager, View, type LayoutChangeEvent } from 'react-native';
 import Animated, {
   cancelAnimation,
   Easing,
@@ -22,6 +22,7 @@ import { resolveProgress, type ProgressInput, type ProgressState } from './progr
 import { EASE_OUT, useNativeMotion } from './use-native-motion.js';
 import { cn, tv } from '../../primitives/native/helpers/external/utils/cn.js';
 import { HeroText } from '../../primitives/native/helpers/internal/components/hero-text.js';
+import type { TextRef as RNTextRef, ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 
 type ProgressColor = 'default' | 'accent' | 'information' | 'success' | 'warning' | 'danger';
 type ProgressSize = 'sm' | 'md' | 'lg';
@@ -79,7 +80,7 @@ export function createLinearProgress(name: string) {
     return context;
   };
 
-  const Root = forwardRef<View, RootProps>(function LinearProgress(
+  const Root = forwardRef<RNViewRef, RootProps>(function LinearProgress(
     { children, className, color, size, accessibilityLabel, nativeProps, ...input },
     ref
   ) {
@@ -122,7 +123,7 @@ export function createLinearProgress(name: string) {
   Root.displayName = name;
 
   const Output = forwardRef<
-    Text,
+    RNTextRef,
     { children?: ReactNode; className?: string; nativeProps?: TextOptions }
   >(function LinearProgressOutput({ children, className, nativeProps }, ref) {
     const { state } = useLinearProgress();
@@ -138,7 +139,7 @@ export function createLinearProgress(name: string) {
   Output.displayName = `${name}.Output`;
 
   const Track = forwardRef<
-    View,
+    RNViewRef,
     { children?: ReactNode; className?: string; nativeProps?: ViewOptions }
   >(function LinearProgressTrack({ children, className, nativeProps }, ref) {
     const { size, setTrackWidth } = useLinearProgress();
@@ -158,7 +159,7 @@ export function createLinearProgress(name: string) {
   });
   Track.displayName = `${name}.Track`;
 
-  const Fill = forwardRef<View, { className?: string; nativeProps?: ViewOptions }>(
+  const Fill = forwardRef<RNViewRef, { className?: string; nativeProps?: ViewOptions }>(
     function LinearProgressFill({ className, nativeProps }, ref) {
       const { state, color, size, trackWidth } = useLinearProgress();
       const { isIndeterminate, percentage } = state;

@@ -1,5 +1,4 @@
 import type { ComponentType, RefAttributes } from 'react';
-import type { Text, View } from 'react-native';
 
 import type {
   ProgressBarFillProps,
@@ -7,13 +6,14 @@ import type {
   ProgressBarProps,
   ProgressBarTrackProps,
 } from './progress-bar.types.js';
+import type { TextRef as RNTextRef, ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { createLinearProgress } from '../shared/linear-progress.native.js';
 
 export type * from './progress-bar.types.js';
-export type ProgressBarRootRef = View;
-export type ProgressBarOutputRef = Text;
-export type ProgressBarTrackRef = View;
-export type ProgressBarFillRef = View;
+export type ProgressBarRootRef = RNViewRef;
+export type ProgressBarOutputRef = RNTextRef;
+export type ProgressBarTrackRef = RNViewRef;
+export type ProgressBarFillRef = RNViewRef;
 
 const parts = createLinearProgress('ProgressBar');
 const ProgressBarRoot: ComponentType<ProgressBarProps & RefAttributes<ProgressBarRootRef>> =

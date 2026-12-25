@@ -1,6 +1,5 @@
 import { toCalendarDate, type CalendarDate } from '@internationalized/date';
 import { forwardRef, useContext, useMemo, useState } from 'react';
-import type { Text, View } from 'react-native';
 
 import type {
   RangeCalendarCellProps,
@@ -14,6 +13,7 @@ import type {
   RangeCalendarYearPickerGridProps,
   RangeCalendarYearPickerTriggerProps,
 } from './range-calendar.types.js';
+import type { TextRef as RNTextRef, ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import {
   createContiguousRangeValidator,
   isOutOfRange,
@@ -38,14 +38,14 @@ import { RangePickerStateContext } from '../shared/picker-context.js';
 import { useControllableValue } from '../shared/use-controllable-value.js';
 
 export type * from './range-calendar.types.js';
-export type RangeCalendarRootRef = View;
-export type RangeCalendarHeaderRef = View;
-export type RangeCalendarHeadingRef = Text;
-export type RangeCalendarPreviousButtonRef = View;
-export type RangeCalendarNextButtonRef = View;
-export type RangeCalendarGridRef = View;
-export type RangeCalendarCellRef = View;
-export type RangeCalendarYearPickerTriggerRef = View;
+export type RangeCalendarRootRef = RNViewRef;
+export type RangeCalendarHeaderRef = RNViewRef;
+export type RangeCalendarHeadingRef = RNTextRef;
+export type RangeCalendarPreviousButtonRef = RNViewRef;
+export type RangeCalendarNextButtonRef = RNViewRef;
+export type RangeCalendarGridRef = RNViewRef;
+export type RangeCalendarCellRef = RNViewRef;
+export type RangeCalendarYearPickerTriggerRef = RNViewRef;
 
 const RangeCalendarRoot = forwardRef<RangeCalendarRootRef, RangeCalendarProps>(
   function RangeCalendar(

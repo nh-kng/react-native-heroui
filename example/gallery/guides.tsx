@@ -237,7 +237,7 @@ See the repository's \`docs/getting-started\` folder for pinned peer versions an
 | iOS | Owned React Native components | Uniwind, Tailwind CSS 4, \`styles/index.css\` |
 | Android | Owned React Native components | Uniwind, Tailwind CSS 4, \`styles/index.css\` |
 
-Expo SDK 57 and React Native 0.86.3 are the example app's pinned baseline. The package does not require a custom development client or package-specific autolinking.
+Expo SDK 58 and React Native 0.88.2 are the example app's pinned baseline. The package does not require a custom development client or package-specific autolinking.
 `,
       },
       {

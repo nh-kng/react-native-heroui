@@ -4,11 +4,12 @@ import { View } from 'react-native';
 import { visibleAvatars } from './avatar-group-state.js';
 import type { AvatarGroupCountProps, AvatarGroupProps } from './avatar-group.types.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
+import type { ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { Avatar, type AvatarRootRef } from '../avatar/avatar.native.js';
 import { AvatarGroupDefaultsContext } from '../shared/avatar-group-context.js';
 
 export type * from './avatar-group.types.js';
-export type AvatarGroupRootRef = View;
+export type AvatarGroupRootRef = RNViewRef;
 export type AvatarGroupCountRef = AvatarRootRef;
 
 const AvatarGroupCount = forwardRef<AvatarGroupCountRef, AvatarGroupCountProps>(

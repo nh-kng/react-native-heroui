@@ -1,6 +1,6 @@
 import { DateFormatter, getLocalTimeZone, now } from '@internationalized/date';
 import { createContext, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Pressable, View, type TextInput } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import {
   draftFromValue,
@@ -29,6 +29,7 @@ import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { HeroTextInput } from '../../primitives/native/helpers/internal/components/hero-text-input.js';
 import { HeroText } from '../../primitives/native/helpers/internal/components/hero-text.js';
 import { FormFieldProvider } from '../../primitives/native/helpers/internal/contexts/index.js';
+import type { TextInputRef as RNTextInputRef, ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 
 interface FieldStyle {
   variant: 'primary' | 'secondary';
@@ -62,7 +63,7 @@ interface SegmentProviderProps extends Omit<SegmentInputState, 'value'> {
   fullWidth?: boolean;
   variant?: 'primary' | 'secondary';
   nativeProps?: ViewOptions<'accessibilityLabel' | 'aria-label'>;
-  forwardedRef: React.Ref<View>;
+  forwardedRef: React.Ref<RNViewRef>;
 }
 
 /** Compares two values of the same kind; values of different kinds cannot be ordered. */
@@ -149,7 +150,7 @@ interface PartProps {
   children?: ReactNode;
   className?: string;
   nativeProps?: ViewOptions;
-  forwardedRef: React.Ref<View>;
+  forwardedRef: React.Ref<RNViewRef>;
 }
 
 export function SegmentGroup({ children, className, nativeProps, forwardedRef }: PartProps) {
@@ -223,7 +224,7 @@ export function SegmentEditor({
   const key = valueKey(value);
   const draft = typed?.key === key ? typed.draft : draftFromValue(value, isTwelveHour);
   const [focused, setFocused] = useState<SegmentType | null>(null);
-  const inputs = useRef(new Map<SegmentType, TextInput>());
+  const inputs = useRef(new Map<SegmentType, RNTextInputRef>());
 
   const commit = (next: SegmentDraft, isFinal = false) => {
     if (isDraftEmpty(next, types)) {
@@ -317,7 +318,7 @@ interface SegmentProps {
   isInvalid: boolean;
   isTwelveHour: boolean;
   hasLeadingZeros: boolean;
-  attach: (node: TextInput | null) => void;
+  attach: (node: RNTextInputRef | null) => void;
   onFocus: () => void;
   onBlur: () => void;
   onChange: (value: number | undefined) => void;

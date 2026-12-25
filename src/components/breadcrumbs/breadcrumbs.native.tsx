@@ -13,11 +13,12 @@ import { useThemeColor } from '../../primitives/native/helpers/external/hooks/us
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { ChevronRightIcon } from '../../primitives/native/helpers/internal/components/chevron-right-icon.js';
 import { HeroText } from '../../primitives/native/helpers/internal/components/hero-text.js';
+import type { ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { navigateLink } from '../link/link-navigation.js';
 import { NavigationContext } from '../shared/navigation-context.js';
 
 export type * from './breadcrumbs.types.js';
-export type BreadcrumbsRootRef = View;
+export type BreadcrumbsRootRef = RNViewRef;
 
 interface ItemContext {
   isCurrent: boolean;

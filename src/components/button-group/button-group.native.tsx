@@ -3,6 +3,7 @@ import { View } from 'react-native';
 
 import type { ButtonGroupProps, ButtonGroupSeparatorProps } from './button-group.types.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
+import type { ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import {
   ButtonGroupItemContext,
   ButtonGroupSeparatorVariantContext,
@@ -12,7 +13,7 @@ import { segmentAt, type Orientation } from '../shared/segment.js';
 import { ToolbarOrientationContext } from '../shared/toolbar-context.js';
 
 export type * from './button-group.types.js';
-export type ButtonGroupRootRef = View;
+export type ButtonGroupRootRef = RNViewRef;
 
 const OrientationContext = createContext<Orientation>('horizontal');
 

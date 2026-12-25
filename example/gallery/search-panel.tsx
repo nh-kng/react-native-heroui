@@ -1,3 +1,4 @@
+import type { ComponentRef } from 'react';
 import {
   Button,
   Icon,
@@ -19,6 +20,7 @@ const isWeb = Platform.OS === 'web';
 const ROW_HEIGHT = 54;
 const filters = ['All', 'Components', 'Guides'] as const;
 type Filter = (typeof filters)[number];
+type SearchRow = ReturnType<typeof searchDocumentation>[number];
 
 function matchesFilter(page: PageId, filter: Filter) {
   return filter === 'All' || (page.kind === 'component') === (filter === 'Components');
@@ -28,7 +30,7 @@ export default function SearchPanel({ onSelect }: { onSelect: (page: PageId) => 
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<Filter>('All');
   const [active, setActive] = useState(0);
-  const listRef = useRef<FlatList>(null);
+  const listRef = useRef<ComponentRef<typeof FlatList<SearchRow>>>(null);
   const phrase = useDeferredValue(query.trim());
   const results = useMemo(
     () => searchDocumentation(phrase).filter(({ page }) => matchesFilter(page, filter)),

@@ -2,10 +2,11 @@ import { createContext, forwardRef, useContext } from 'react';
 import { Keyboard, View } from 'react-native';
 
 import type { FormProps, FormSubmitProps } from './form.types.js';
+import type { ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { withPressHandler } from '../shared/press-handler.js';
 
 export type * from './form.types.js';
-export type FormRootRef = View;
+export type FormRootRef = RNViewRef;
 
 const SubmitContext = createContext<(() => void) | null>(null);
 

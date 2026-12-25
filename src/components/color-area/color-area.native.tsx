@@ -4,6 +4,7 @@ import { GestureDetector } from 'react-native-gesture-handler';
 
 import type { ColorAreaProps, ColorAreaThumbProps } from './color-area.types.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
+import type { ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { useColorValue } from '../shared/color-context.js';
 import { ChannelArea, DotTexture } from '../shared/color-paint.native.js';
 import {
@@ -20,8 +21,8 @@ import {
 import { useTrackGesture } from '../shared/use-track-gesture.js';
 
 export type * from './color-area.types.js';
-export type ColorAreaRootRef = View;
-export type ColorAreaThumbRef = View;
+export type ColorAreaRootRef = RNViewRef;
+export type ColorAreaThumbRef = RNViewRef;
 
 interface AreaState {
   color: HsbaColor;

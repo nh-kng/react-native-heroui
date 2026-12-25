@@ -1,16 +1,17 @@
 import { createContext, forwardRef, useContext } from 'react';
-import { I18nManager, View, type Text } from 'react-native';
+import { I18nManager, View } from 'react-native';
 
 import { badgeOffset, badgeStyles, hasSoftBase } from './badge.styles.js';
 import type { BadgeAnchorProps, BadgeLabelProps, BadgeProps } from './badge.types.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { HeroText } from '../../primitives/native/helpers/internal/components/hero-text.js';
+import type { TextRef as RNTextRef, ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { nativeViewPart, wrapNativeText } from '../shared/native-parts.js';
 
 export type * from './badge.types.js';
-export type BadgeRootRef = View;
-export type BadgeAnchorRef = View;
-export type BadgeLabelRef = Text;
+export type BadgeRootRef = RNViewRef;
+export type BadgeAnchorRef = RNViewRef;
+export type BadgeLabelRef = RNTextRef;
 
 const BadgeContext = createContext('');
 

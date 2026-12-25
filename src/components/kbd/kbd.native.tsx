@@ -1,16 +1,17 @@
 import { forwardRef } from 'react';
-import { View, type Text } from 'react-native';
+import { View } from 'react-native';
 
 import type { KbdAbbrProps, KbdContentProps, KbdProps } from './kbd.types.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { HeroText } from '../../primitives/native/helpers/internal/components/hero-text.js';
+import type { TextRef as RNTextRef, ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { kbdKeysLabelMap, kbdKeysMap } from '../../primitives/web/components/kbd/kbd.constants.js';
 import { nativeTextPart, wrapNativeText } from '../shared/native-parts.js';
 
 export type * from './kbd.types.js';
-export type KbdRootRef = View;
-export type KbdAbbrRef = Text;
-export type KbdContentRef = Text;
+export type KbdRootRef = RNViewRef;
+export type KbdAbbrRef = RNTextRef;
+export type KbdContentRef = RNTextRef;
 
 const TEXT = 'text-center text-sm font-medium text-muted';
 

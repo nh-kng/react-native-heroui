@@ -7,6 +7,7 @@ import { withPressHandler, type PressableElement } from './press-handler.js';
 import { CloseButton } from '../../primitives/native/components/close-button/index.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { HeroText } from '../../primitives/native/helpers/internal/components/hero-text.js';
+import type { ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 
 export interface PanelPartProps<T> {
   children?: ReactNode;
@@ -72,7 +73,7 @@ export function createPanelParts(name: string, classes: PanelClasses) {
   }
   Close.displayName = `${name}.Close`;
 
-  const CloseTrigger = forwardRef<View, PanelPartProps<PressableOptions>>(
+  const CloseTrigger = forwardRef<RNViewRef, PanelPartProps<PressableOptions>>(
     function PanelCloseTrigger({ children, className, nativeProps }, ref) {
       const close = useClosePanel(`${name}.CloseTrigger`);
       const marginTop = useContext(CloseInsetContext);

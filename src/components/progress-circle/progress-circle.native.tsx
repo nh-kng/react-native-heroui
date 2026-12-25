@@ -19,12 +19,13 @@ import type {
 } from './progress-circle.types.js';
 import { useThemeColor } from '../../primitives/native/helpers/external/hooks/use-theme-color.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
+import type { ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { resolveProgress, type ProgressState } from '../shared/progress-state.js';
 import { EASE_OUT, useNativeMotion } from '../shared/use-native-motion.js';
 
 export type * from './progress-circle.types.js';
-export type ProgressCircleRootRef = View;
-export type ProgressCircleTrackRef = View;
+export type ProgressCircleRootRef = RNViewRef;
+export type ProgressCircleTrackRef = RNViewRef;
 
 const STROKE_WIDTH = 4;
 const CENTER = 18;

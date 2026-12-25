@@ -1,5 +1,4 @@
 import type { ComponentType, RefAttributes } from 'react';
-import type { Text, View } from 'react-native';
 
 import type {
   MeterFillProps,
@@ -7,13 +6,14 @@ import type {
   MeterProps,
   MeterTrackProps,
 } from './meter.types.js';
+import type { TextRef as RNTextRef, ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { createLinearProgress } from '../shared/linear-progress.native.js';
 
 export type * from './meter.types.js';
-export type MeterRootRef = View;
-export type MeterOutputRef = Text;
-export type MeterTrackRef = View;
-export type MeterFillRef = View;
+export type MeterRootRef = RNViewRef;
+export type MeterOutputRef = RNTextRef;
+export type MeterTrackRef = RNViewRef;
+export type MeterFillRef = RNViewRef;
 
 const parts = createLinearProgress('Meter');
 const MeterRoot: ComponentType<MeterProps & RefAttributes<MeterRootRef>> = parts.Root;

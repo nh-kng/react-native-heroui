@@ -3,10 +3,11 @@ import { View } from 'react-native';
 
 import type { ToolbarProps } from './toolbar.types.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
+import type { ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { ToolbarOrientationContext } from '../shared/toolbar-context.js';
 
 export type * from './toolbar.types.js';
-export type ToolbarRootRef = View;
+export type ToolbarRootRef = RNViewRef;
 
 const ToolbarRoot = forwardRef<ToolbarRootRef, ToolbarProps>(function Toolbar(
   {

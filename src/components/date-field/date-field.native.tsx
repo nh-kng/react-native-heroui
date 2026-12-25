@@ -1,5 +1,4 @@
 import { forwardRef } from 'react';
-import type { View } from 'react-native';
 
 import type {
   DateFieldGroupProps,
@@ -8,6 +7,7 @@ import type {
   DateFieldProps,
   DateFieldSuffixProps,
 } from './date-field.types.js';
+import type { ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import {
   SegmentGroup,
   SegmentInput,
@@ -17,11 +17,11 @@ import {
 } from '../shared/segment-field.native.js';
 
 export type * from './date-field.types.js';
-export type DateFieldRootRef = View;
-export type DateFieldGroupRef = View;
-export type DateFieldInputRef = View;
-export type DateFieldPrefixRef = View;
-export type DateFieldSuffixRef = View;
+export type DateFieldRootRef = RNViewRef;
+export type DateFieldGroupRef = RNViewRef;
+export type DateFieldInputRef = RNViewRef;
+export type DateFieldPrefixRef = RNViewRef;
+export type DateFieldSuffixRef = RNViewRef;
 
 const DateFieldRoot = forwardRef<DateFieldRootRef, DateFieldProps>(function DateField(
   { webProps: _webProps, onValueChange, ...props },

@@ -8,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { Pressable, View, type Text } from 'react-native';
+import { Pressable, View } from 'react-native';
 import Animated, { useAnimatedProps, useSharedValue, withTiming } from 'react-native-reanimated';
 import { Path, Svg } from 'react-native-svg';
 
@@ -24,6 +24,7 @@ import type {
 import { useThemeColor } from '../../primitives/native/helpers/external/hooks/use-theme-color.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { HeroText } from '../../primitives/native/helpers/internal/components/hero-text.js';
+import type { TextRef as RNTextRef, ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { ListContext } from '../shared/list-context.js';
 import { mapNativeText } from '../shared/native-parts.js';
 import { toggleSelection } from '../shared/selection-state.js';
@@ -31,12 +32,12 @@ import { useControllableValue } from '../shared/use-controllable-value.js';
 import { useNativeMotion } from '../shared/use-native-motion.js';
 
 export type * from './list-box.types.js';
-export type ListBoxRootRef = View;
-export type ListBoxItemRef = View;
-export type ListBoxItemTitleRef = Text;
-export type ListBoxItemDescriptionRef = Text;
-export type ListBoxSectionRef = View;
-export type ListBoxSectionLabelRef = Text;
+export type ListBoxRootRef = RNViewRef;
+export type ListBoxItemRef = RNViewRef;
+export type ListBoxItemTitleRef = RNTextRef;
+export type ListBoxItemDescriptionRef = RNTextRef;
+export type ListBoxSectionRef = RNViewRef;
+export type ListBoxSectionLabelRef = RNTextRef;
 
 const EMPTY: ReadonlySet<string> = new Set();
 const always = () => true;

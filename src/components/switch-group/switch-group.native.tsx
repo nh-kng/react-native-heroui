@@ -3,9 +3,10 @@ import { View } from 'react-native';
 
 import type { SwitchGroupProps } from './switch-group.types.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
+import type { ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 
 export type * from './switch-group.types.js';
-export type SwitchGroupRootRef = View;
+export type SwitchGroupRootRef = RNViewRef;
 
 const SwitchGroupRoot = forwardRef<SwitchGroupRootRef, SwitchGroupProps>(function SwitchGroup(
   { children, className, orientation = 'vertical', accessibilityLabel, nativeProps },

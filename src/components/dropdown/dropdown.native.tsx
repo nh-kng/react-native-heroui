@@ -20,6 +20,7 @@ import { Menu } from '../../primitives/native/components/menu/index.js';
 import { SubMenu } from '../../primitives/native/components/sub-menu/index.js';
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { HeroText } from '../../primitives/native/helpers/internal/components/hero-text.js';
+import type { ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { useControllableValue } from '../shared/use-controllable-value.js';
 
 export type * from './dropdown.types.js';
@@ -50,7 +51,7 @@ function DropdownTrigger({ children }: DropdownTriggerProps) {
 const isText = (children: ReactNode): children is string | number =>
   typeof children === 'string' || typeof children === 'number';
 
-export type DropdownContentRef = ComponentRef<typeof View>;
+export type DropdownContentRef = RNViewRef;
 const DropdownContent = forwardRef<DropdownContentRef, DropdownContentProps>(
   function DropdownContent(
     { children, className, placement = 'bottom', align = 'start', accessibilityLabel, nativeProps },

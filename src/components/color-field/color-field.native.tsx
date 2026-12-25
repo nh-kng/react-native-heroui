@@ -1,5 +1,5 @@
 import { createContext, forwardRef, useContext, useState } from 'react';
-import { View, type TextInput } from 'react-native';
+import { View } from 'react-native';
 
 import { colorFieldText, readColorField } from './color-field-state.js';
 import type {
@@ -13,6 +13,7 @@ import { useThemeColor } from '../../primitives/native/helpers/external/hooks/us
 import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { HeroTextInput } from '../../primitives/native/helpers/internal/components/hero-text-input.js';
 import { FormFieldProvider } from '../../primitives/native/helpers/internal/contexts/index.js';
+import type { TextInputRef as RNTextInputRef, ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { ColorContext } from '../shared/color-context.js';
 import { channelSpace, parseColor, type HsbaColor } from '../shared/color.js';
 import { fieldClasses } from '../shared/field-classes.js';
@@ -20,11 +21,11 @@ import { wrapNativeText } from '../shared/native-parts.js';
 import { useControllableValue } from '../shared/use-controllable-value.js';
 
 export type * from './color-field.types.js';
-export type ColorFieldRootRef = View;
-export type ColorFieldGroupRef = View;
-export type ColorFieldInputRef = TextInput;
-export type ColorFieldPrefixRef = View;
-export type ColorFieldSuffixRef = View;
+export type ColorFieldRootRef = RNViewRef;
+export type ColorFieldGroupRef = RNViewRef;
+export type ColorFieldInputRef = RNTextInputRef;
+export type ColorFieldPrefixRef = RNViewRef;
+export type ColorFieldSuffixRef = RNViewRef;
 
 interface FieldState {
   text: string;

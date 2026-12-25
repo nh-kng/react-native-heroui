@@ -39,6 +39,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Updated the example and development baseline to Expo SDK 58, React Native 0.88.2, and React 19.3.0. The example now sets `web.output` to `single` explicitly. Peer ranges are unchanged. Regenerate the example's `ios` and `android` directories and rebuild its development client after updating.
+- Native component ref types such as `BadgeRootRef` are now instance interfaces that work with React Native's Strict TypeScript API, the default since React Native 0.87, and with the earlier types. In strict projects, type your refs with these exports or `ComponentRef<typeof View>` instead of `View`.
 - Link's `href` is now optional so a router link can supply it. Native Link no longer adds a gap between its children, matching web; add `gap-*` through `className` to restore it.
 - Links now use the accent color by default in Link, Markdown, and Typography prose. Override `--link` to choose another color, such as `var(--foreground)` for the earlier look.
 - Markdown now renders supported HTML tags by default. The shared `allowRawHtml` prop replaces `webProps.allowRawHtml`; set it to `false` to show tags as text.
@@ -54,7 +56,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Split the Expo gallery’s Markdown showcase into separate pages for basic syntax, code blocks, LaTeX, Mermaid, streaming, and customization.
 - Branded the Expo gallery with the HeroUI mark, including iOS light, dark, and tinted icons, Android adaptive and themed icons, and a light/dark web favicon with a content-hashed URL.
 - Native BottomSheet, bottom Sheet, and Popover and Select sheet presentation now use the optional TrueSheet peer. Rebuild existing native apps with TrueSheet. Popover and Select sheet options now use TrueSheet’s `detents` and `dismissible` props. The shared Sheet API still uses `snapPoints` and maps up to two partial positions plus full height on native.
-- Updated Tailwind, Uniwind, the Markdown parser and utilities, and gallery dependencies. The example remains on Expo SDK 57.
+- Updated Tailwind, Uniwind, the Markdown parser and utilities, and gallery dependencies.
 - The example's iOS and Android tasks now build and launch the native React Native app. The shared start task targets an installed native build by default.
 - Button now inherits `variant`, `size`, `isDisabled`, and `fullWidth` from a surrounding ButtonGroup, Avatar inherits `size` and `color` from AvatarGroup, and native Separator takes its orientation from Toolbar. Explicit props still win, and nothing changes outside those groups.
 - Markdown code blocks no longer have a header or language caption. An always-visible Copy icon stays at the top right instead, and the `codeHeader` class-name slot is removed; style the button with `copyButton`.
@@ -66,7 +68,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Updated the Slider gallery to the 3.2.9 preview inventory, adding controlled value, USD formatting, and app-controlled custom range output examples, with explicit limitations for the five step-indicator and mark previews.
 - Raised the web peers to `react-aria-components` `^1.23.0`, `react-aria` `^3.54.0`, and `tailwind-variants` `^4.1.0`, and removed the unused `@radix-ui/react-avatar` and `@react-aria/ssr` peers. The example now pins the same versions.
 - Refined web TagGroup remove buttons with a compact circular shape, matching vertical and trailing spacing, and subtle hover feedback that follows the selected tag's foreground color.
-- Updated the example's TypeScript development dependency to Expo SDK 57's recommended `~6.0.3`.
+- Updated the example's TypeScript development dependency to Expo's recommended `~6.0.3`.
 - Normalized compound parts, controlled/default selection, string collection identities, field changes, and browser slot styles while retaining pinned source ownership. Added the existing Radix Avatar version as a declared peer for the web implementation. No dependency versions were upgraded.
 - Reorganized the Expo example into a responsive gallery for all nine public UI components, with a persistent sidebar, a narrow-screen navigation drawer, live previews, and shared theme controls.
 - Replaced installed HeroUI runtime components and stylesheet imports with owned web/native implementations and one Native-derived semantic token and component CSS system; browser focus and selector behavior remains platform-specific.

@@ -1,5 +1,5 @@
 import { createContext, forwardRef, useContext, useState } from 'react';
-import { Pressable, View, type Text } from 'react-native';
+import { Pressable, View } from 'react-native';
 import Animated, { useAnimatedRef, type AnimatedRef } from 'react-native-reanimated';
 
 import type {
@@ -15,6 +15,7 @@ import { cn } from '../../primitives/native/helpers/external/utils/cn.js';
 import { CloseIcon } from '../../primitives/native/helpers/internal/components/close-icon.js';
 import { HeroText } from '../../primitives/native/helpers/internal/components/hero-text.js';
 import { FormFieldProvider } from '../../primitives/native/helpers/internal/contexts/index.js';
+import type { TextRef as RNTextRef, ViewRef as RNViewRef } from '../../primitives/native/helpers/internal/types/index.js';
 import { EmptyState } from '../empty-state/empty-state.native.js';
 import { ListBox } from '../list-box/list-box.native.js';
 import { Chevron } from '../shared/chevron.native.js';
@@ -32,11 +33,11 @@ export type {
   ListBoxSectionRef as AutocompleteSectionRef,
   ListBoxSectionLabelRef as AutocompleteSectionLabelRef,
 } from '../list-box/list-box.native.js';
-export type AutocompleteRootRef = View;
-export type AutocompleteTriggerRef = View;
-export type AutocompleteValueRef = Text;
-export type AutocompleteClearButtonRef = View;
-export type AutocompleteContentRef = View;
+export type AutocompleteRootRef = RNViewRef;
+export type AutocompleteTriggerRef = RNViewRef;
+export type AutocompleteValueRef = RNTextRef;
+export type AutocompleteClearButtonRef = RNViewRef;
+export type AutocompleteContentRef = RNViewRef;
 
 interface AutocompleteState {
   items: readonly ChoiceOption[];
@@ -47,7 +48,7 @@ interface AutocompleteState {
   isInvalid: boolean;
   variant: 'primary' | 'secondary';
   accessibilityLabel?: string;
-  anchor: AnimatedRef<View>;
+  anchor: AnimatedRef<RNViewRef>;
   setOpen: (isOpen: boolean) => void;
   select: (key: string) => void;
   clear: () => void;
@@ -80,7 +81,7 @@ const AutocompleteRoot = forwardRef<AutocompleteRootRef, AutocompleteProps>(
     } = props;
     const { keys, setKeys, isMultiple } = useChoiceSelection(props);
     const [isOpen, setOpen] = useControllableValue(isOpenProp, defaultOpen, onOpenChange);
-    const anchor = useAnimatedRef<View>();
+    const anchor = useAnimatedRef<RNViewRef>();
     const select = (key: string) => {
       const next = toggleSelection(keys, key, isMultiple ? 'multiple' : 'single', !isMultiple);
       if (next !== keys) setKeys(next);
@@ -215,7 +216,7 @@ function OpenContent({
   emptyState,
   nativeProps,
   forwardedRef,
-}: AutocompleteContentProps & { forwardedRef: React.Ref<View> }) {
+}: AutocompleteContentProps & { forwardedRef: React.Ref<RNViewRef> }) {
   const state = useAutocomplete();
   const { items, keys, isMultiple } = state;
   const [query, setQuery] = useState('');
