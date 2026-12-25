@@ -131,8 +131,8 @@ export function PopoverDemo({ id }: DemoProps) {
             <Popover.Content
               className={
                 id === 'popover-custom-styles'
-                  ? 'max-w-72 rounded-2xl border border-purple-500 p-5'
-                  : 'max-w-72 p-4'
+                  ? 'max-w-72 rounded-2xl border border-purple-500 p-5 web:p-1'
+                  : 'max-w-72'
               }
               webProps={{ placement }}
               nativeProps={{ presentation: 'popover', placement }}>

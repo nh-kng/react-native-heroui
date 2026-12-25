@@ -1,3 +1,4 @@
+import { Chip, Icon } from '@nh-kng/react-native-heroui';
 import { Fragment, useId, type ReactNode } from 'react';
 import { View, type ViewStyle } from 'react-native';
 import Svg, {
@@ -7,13 +8,13 @@ import Svg, {
   Filter,
   G,
   LinearGradient,
-  Path,
   Pattern,
   Rect,
   Stop,
 } from 'react-native-svg';
 import { useUniwind } from 'uniwind';
 
+import { useSpecPlatform } from './platform-control';
 import { Text } from './text';
 
 /*
@@ -107,30 +108,33 @@ export const roles = {
 const modes: readonly Mode[] = ['light', 'dark'];
 const outline = 'rgba(127, 127, 127, 0.2)';
 
+const modeNames: Record<Mode, string> = { light: 'Light', dark: 'Dark' };
+
 function ModeMark({ mode, color }: { mode: Mode; color: string }) {
   return (
     <View className="flex-row items-center gap-1">
-      <Svg width={10} height={10} viewBox="0 0 24 24">
-        <Path
-          d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5"
-          stroke={color}
-          strokeWidth={2.5}
-          fill="none"
-        />
-      </Svg>
+      <Icon name="gear" size={12} color={color} />
       <Text className="text-xs font-medium" style={{ color }}>
-        {mode === 'light' ? 'Light' : 'Dark'}
+        {modeNames[mode]}
       </Text>
     </View>
   );
 }
 
+/** Colored for the mode it names, not for the gallery's current appearance. */
 function ModeBadge({ mode }: { mode: Mode }) {
-  const { theme } = useUniwind();
+  const color = pick(roles.default.foreground, mode);
+  const background = { backgroundColor: pick(roles.default.base, mode) };
   return (
-    <View className="self-start rounded-full bg-background-secondary px-2 py-0.5">
-      <ModeMark mode={mode} color={pick(ink, theme === 'dark' ? 'dark' : 'light')} />
-    </View>
+    <Chip
+      className="self-start"
+      webProps={{ style: background }}
+      nativeProps={{ style: background }}>
+      <Icon name="gear" size={12} color={color} />
+      <Chip.Label webProps={{ style: { color } }} nativeProps={{ style: { color } }}>
+        {modeNames[mode]}
+      </Chip.Label>
+    </Chip>
   );
 }
 
@@ -411,10 +415,13 @@ type Weight = 'Regular' | 'Medium' | 'SemiBold';
 interface TextStyleSpec {
   name: string;
   use: string;
+  web: Size;
   ios: Size;
   android: Size;
   weight: Weight;
-  /** Whether each platform's values are calculated rather than defined in the design. */
+  /** Set where the web design uses another weight. */
+  webWeight?: Weight;
+  /** Whether each mobile platform's values are calculated rather than defined in the design. */
   provisional?: 'both' | 'android' | 'ios';
   underline?: boolean;
 }
@@ -423,66 +430,69 @@ const weights = { Regular: '400', Medium: '500', SemiBold: '600' } as const;
 
 export const textStyles = {
   headings: [
-    { name: 'Heading 1', use: 'Main screen title. Use once per screen and pair with Body base.', ios: [28, 34], android: [28, 36], weight: 'SemiBold' },
-    { name: 'Heading 2', use: 'Main section titles. Use sparingly and pair with Body base.', ios: [22, 28], android: [22, 28], weight: 'SemiBold' },
-    { name: 'Heading 3', use: 'Subsection titles and important blocks.', ios: [20, 25], android: [19, 26], weight: 'SemiBold', provisional: 'both' },
-    { name: 'Heading 4', use: 'Titles nested below Heading 3.', ios: [19, 24], android: [18, 25], weight: 'SemiBold', provisional: 'both' },
-    { name: 'Heading 5', use: 'Titles nested below Heading 4.', ios: [18, 23], android: [17, 25], weight: 'SemiBold', provisional: 'both' },
-    { name: 'Heading 6', use: 'Smallest heading. Same size as Body base.', ios: [17, 22], android: [16, 24], weight: 'SemiBold', provisional: 'both' },
+    { name: 'Heading 1', use: 'Main screen title. Use once per screen and pair with Body base.', web: [36, 40], ios: [28, 34], android: [28, 36], weight: 'SemiBold' },
+    { name: 'Heading 2', use: 'Main section titles. Use sparingly and pair with Body base.', web: [30, 36], ios: [22, 28], android: [22, 28], weight: 'SemiBold' },
+    { name: 'Heading 3', use: 'Subsection titles and important blocks.', web: [24, 32], ios: [20, 25], android: [19, 26], weight: 'SemiBold', provisional: 'both' },
+    { name: 'Heading 4', use: 'Titles nested below Heading 3.', web: [20, 28], ios: [19, 24], android: [18, 25], weight: 'SemiBold', provisional: 'both' },
+    { name: 'Heading 5', use: 'Titles nested below Heading 4.', web: [18, 28], ios: [18, 23], android: [17, 25], weight: 'SemiBold', provisional: 'both' },
+    { name: 'Heading 6', use: 'Smallest heading. Same size as Body base.', web: [16, 24], ios: [17, 22], android: [16, 24], weight: 'SemiBold', provisional: 'both' },
   ],
   body: [
-    { name: 'Body base', use: 'Default paragraph text.', ios: [17, 22], android: [16, 24], weight: 'Regular' },
-    { name: 'Body base medium', use: 'Key points, labels, and short blocks.', ios: [17, 22], android: [16, 24], weight: 'Medium', provisional: 'both' },
-    { name: 'Body sm', use: 'Secondary text, captions, and metadata.', ios: [15, 20], android: [14, 20], weight: 'Regular' },
-    { name: 'Body sm medium', use: 'Inline labels and status indicators.', ios: [15, 20], android: [14, 20], weight: 'Medium', provisional: 'both' },
-    { name: 'Body xs', use: 'Fine print and dense UI. Do not overuse.', ios: [12, 16], android: [11, 16], weight: 'Regular' },
-    { name: 'Body xs medium', use: 'Tables and input helper text.', ios: [12, 16], android: [11, 16], weight: 'Medium', provisional: 'both' },
+    { name: 'Body base', use: 'Default paragraph text.', web: [16, 28], ios: [17, 22], android: [16, 24], weight: 'Regular' },
+    { name: 'Body base medium', use: 'Key points, labels, and short blocks.', web: [16, 28], ios: [17, 22], android: [16, 24], weight: 'Medium', provisional: 'both' },
+    { name: 'Body sm', use: 'Secondary text, captions, and metadata.', web: [14, 24], ios: [15, 20], android: [14, 20], weight: 'Regular' },
+    { name: 'Body sm medium', use: 'Inline labels and status indicators.', web: [14, 24], ios: [15, 20], android: [14, 20], weight: 'Medium', provisional: 'both' },
+    { name: 'Body xs', use: 'Fine print and dense UI. Do not overuse.', web: [12, 20], ios: [12, 16], android: [11, 16], weight: 'Regular' },
+    { name: 'Body xs medium', use: 'Tables and input helper text.', web: [12, 20], ios: [12, 16], android: [11, 16], weight: 'Medium', provisional: 'both' },
   ],
   controls: [
-    { name: 'Link base', use: 'Links in body content, menus, and lists.', ios: [17, 22], android: [16, 24], weight: 'Medium', provisional: 'both', underline: true },
-    { name: 'Link sm', use: 'Links in captions and footnotes.', ios: [15, 20], android: [14, 20], weight: 'Medium', provisional: 'both', underline: true },
-    { name: 'Text field base', use: 'Input text in standard fields.', ios: [17, 22], android: [16, 24], weight: 'Regular', provisional: 'both' },
-    { name: 'Text field sm', use: 'Input text in compact fields.', ios: [15, 20], android: [14, 20], weight: 'Regular', provisional: 'both' },
-    { name: 'Button base', use: 'Medium and large buttons. Keep wording short.', ios: [17, 22], android: [14, 20], weight: 'SemiBold' },
-    { name: 'Button sm', use: 'Compact buttons.', ios: [15, 20], android: [12, 16], weight: 'SemiBold', provisional: 'both' },
+    { name: 'Link base', use: 'Links in body content, menus, and lists.', web: [16, 24], ios: [17, 22], android: [16, 24], weight: 'Medium', provisional: 'both', underline: true },
+    { name: 'Link sm', use: 'Links in captions and footnotes.', web: [14, 20], ios: [15, 20], android: [14, 20], weight: 'Medium', provisional: 'both', underline: true },
+    { name: 'Text field base', use: 'Input text in standard fields.', web: [16, 24], ios: [17, 22], android: [16, 24], weight: 'Regular', provisional: 'both' },
+    { name: 'Text field sm', use: 'Input text in compact fields.', web: [14, 20], ios: [15, 20], android: [14, 20], weight: 'Regular', provisional: 'both' },
+    { name: 'Button base', use: 'Medium and large buttons. Keep wording short.', web: [16, 24], ios: [17, 22], android: [14, 20], weight: 'SemiBold', webWeight: 'Medium' },
+    { name: 'Button sm', use: 'Compact buttons.', web: [14, 20], ios: [15, 20], android: [12, 16], weight: 'SemiBold', webWeight: 'Medium', provisional: 'both' },
   ],
 } as const satisfies Record<string, readonly TextStyleSpec[]>;
 
+const units = { web: 'px', ios: 'pt', android: 'sp' } as const;
+
 export function TextStyles({ group }: { group: keyof typeof textStyles }) {
+  const platform = useSpecPlatform();
   const specs: readonly TextStyleSpec[] = textStyles[group];
+  const unit = units[platform];
   return (
     <View className="gap-6">
-      {specs.flatMap(({ name, use, weight, provisional, underline, ...sizes }) =>
-        (['ios', 'android'] as const).map((platform) => {
-          const [fontSize, lineHeight] = sizes[platform];
-          const unit = platform === 'ios' ? 'pt' : 'sp';
-          const isProvisional = provisional === 'both' || provisional === platform;
-          return (
-            <View key={`${name}-${platform}`} className="flex-row gap-4">
-              <View className="w-28">
-                <Text className="text-xs font-medium text-foreground">Mulish</Text>
-                <Text className="text-xs text-foreground">{`${weight} ${fontSize} ${unit}`}</Text>
-                <Text className="text-xs text-foreground">{`Line height ${lineHeight} ${unit}`}</Text>
-              </View>
-              <View className="min-w-0 flex-1 gap-1">
-                <Text
-                  className="text-foreground"
-                  style={{
-                    fontSize,
-                    lineHeight,
-                    fontWeight: weights[weight],
-                    textDecorationLine: underline ? 'underline' : 'none',
-                  }}>
-                  {`${platform === 'ios' ? 'iOS' : 'Android'} · ${name}`}
-                </Text>
-                <Text className="text-xs text-muted">
-                  {isProvisional ? `${use} Provisional.` : use}
-                </Text>
-              </View>
+      {specs.map(({ name, use, weight, webWeight, provisional, underline, ...sizes }) => {
+        const [fontSize, lineHeight] = sizes[platform];
+        const shownWeight = platform === 'web' && webWeight ? webWeight : weight;
+        const isProvisional =
+          platform !== 'web' && (provisional === 'both' || provisional === platform);
+        return (
+          <View key={name} className="flex-row gap-4">
+            <View className="w-28">
+              <Text className="text-xs font-medium text-foreground">Mulish</Text>
+              <Text className="text-xs text-foreground">{`${shownWeight} ${fontSize} ${unit}`}</Text>
+              <Text className="text-xs text-foreground">{`Line height ${lineHeight} ${unit}`}</Text>
             </View>
-          );
-        })
-      )}
+            <View className="min-w-0 flex-1 gap-1">
+              <Text
+                className="text-foreground"
+                style={{
+                  fontSize,
+                  lineHeight,
+                  fontWeight: weights[shownWeight],
+                  textDecorationLine: underline ? 'underline' : 'none',
+                }}>
+                {name}
+              </Text>
+              <Text className="text-xs text-muted">
+                {isProvisional ? `${use} Provisional.` : use}
+              </Text>
+            </View>
+          </View>
+        );
+      })}
     </View>
   );
 }

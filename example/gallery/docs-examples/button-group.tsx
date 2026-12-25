@@ -25,11 +25,11 @@ const mergeOptions = [
   },
 ];
 
-function MergeOptions({ itemClassName }: { itemClassName?: string }) {
+function MergeOptions({ itemClassName = '' }: { itemClassName?: string }) {
   return mergeOptions.map((option) => (
     <Dropdown.Item
       key={option.id}
-      className={itemClassName}
+      className={`flex-col items-start gap-1 ${itemClassName}`}
       id={option.id}
       textValue={option.title}>
       <Dropdown.ItemTitle>{option.title}</Dropdown.ItemTitle>

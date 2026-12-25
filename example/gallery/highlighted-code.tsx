@@ -6,7 +6,7 @@ import {
   type MarkdownCodeBlockPresentation,
   type MarkdownProps,
 } from '@nh-kng/react-native-heroui';
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState, type ComponentProps } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useUniwind } from 'uniwind';
 
@@ -61,6 +61,24 @@ export function CodeTokenSpans({ tokens }: { tokens: CodeTokens[number] }) {
         </Text>
       ))}
     </>
+  );
+}
+
+/** Horizontal scroller for code. On web it takes keyboard focus while its content overflows. */
+export function CodeScroll(
+  props: Omit<ComponentProps<typeof ScrollView>, 'horizontal' | 'onLayout' | 'onContentSizeChange'>
+) {
+  const [width, setWidth] = useState(0);
+  const [contentWidth, setContentWidth] = useState(0);
+  const isScrollable = Platform.OS === 'web' && width > 0 && contentWidth > width;
+  return (
+    <ScrollView
+      {...props}
+      {...(isScrollable && { tabIndex: 0, role: 'group', 'aria-label': 'Code' })}
+      horizontal
+      onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
+      onContentSizeChange={setContentWidth}
+    />
   );
 }
 
@@ -208,13 +226,9 @@ export function CodeBody({
   const body = presentation.wrapCodeLines ? (
     text
   ) : (
-    <ScrollView
-      horizontal
-      nestedScrollEnabled
-      className="markdown__code-scroll"
-      style={styles.fill}>
+    <CodeScroll nestedScrollEnabled className="markdown__code-scroll" style={styles.fill}>
       {text}
-    </ScrollView>
+    </CodeScroll>
   );
   if (!presentation.showLineNumbers) return body;
   return (

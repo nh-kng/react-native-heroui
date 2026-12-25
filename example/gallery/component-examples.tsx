@@ -35,7 +35,6 @@ import {
   Input,
   Label,
   PressableFeedback,
-  Spinner,
   TextField,
   Typography,
 } from '@nh-kng/react-native-heroui';
@@ -46,6 +45,7 @@ import type { ComponentName } from './navigation';
 import { ExpandedExamples } from './expanded';
 import { isExpandedName, type ExpandedName } from './expanded/pages';
 import { PreviewSection } from './preview-section';
+import { PreviewsSkeleton } from './preview-skeleton';
 
 const MarkdownExamples = lazy(async () => ({
   default: (await import('./examples/markdown')).MarkdownExamples,
@@ -507,7 +507,7 @@ export function ComponentExamples({ name }: { name: ComponentName }) {
     const Examples = examples[name];
     return (
       <>
-        {Examples && <Suspense fallback={<Spinner />}><Examples /></Suspense>}
+        {Examples && <Suspense fallback={<PreviewsSkeleton />}><Examples /></Suspense>}
         <ApiReferenceSection name={name} />
       </>
     );

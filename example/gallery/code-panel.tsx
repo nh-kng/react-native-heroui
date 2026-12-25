@@ -1,14 +1,14 @@
 import { Icon } from '@nh-kng/react-native-heroui';
 import { useEffect, useState } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
 import { copyCode } from './copy-code';
-import { CodeTokenSpans, monospace, useCodeTokens } from './highlighted-code';
+import { CodeScroll, CodeTokenSpans, monospace, useCodeTokens } from './highlighted-code';
 import { Text } from './text';
 
-const collapsedOpacity = [1, 0.75, 0.4, 0.15];
+const collapsedLines = 4;
 
-/** Mirrors the HeroUI docs code block: a faded excerpt with "View code", expanding to numbered source. */
+/** Mirrors the HeroUI docs code block: a short excerpt with "View code", expanding to numbered source. */
 export function CodePanel({
   code,
   language = 'tsx',
@@ -26,10 +26,8 @@ export function CodePanel({
   const source = code.replace(/^\n+|\s+$/g, '');
   const lines = source.split('\n');
   const tokens = useCodeTokens(source, language);
-  const collapsible = isCollapsible && lines.length > collapsedOpacity.length;
-  const visible = expanded || !collapsible ? lines : lines.slice(0, collapsedOpacity.length);
-  const opacity = (index: number) =>
-    expanded || !collapsible ? 1 : (collapsedOpacity[index] ?? 1);
+  const collapsible = isCollapsible && lines.length > collapsedLines;
+  const visible = expanded || !collapsible ? lines : lines.slice(0, collapsedLines);
   const gutterWidth = String(lines.length).length * 9 + 8;
   const copyVisible = Platform.OS !== 'web' || hovered || focused || copyState !== 'idle';
 
@@ -52,7 +50,7 @@ export function CodePanel({
             <Text
               key={index}
               className="text-right text-border-tertiary"
-              style={[styles.line, { opacity: opacity(index) }]}
+              style={styles.line}
               accessibilityElementsHidden
               importantForAccessibility="no"
               aria-hidden>
@@ -60,8 +58,7 @@ export function CodePanel({
             </Text>
           ))}
         </View>
-        <ScrollView
-          horizontal
+        <CodeScroll
           className="markdown__code-scroll flex-1 ios:mr-8 android:mr-8"
           contentContainerStyle={styles.code}>
           <View>
@@ -69,13 +66,13 @@ export function CodePanel({
               <Text
                 key={index}
                 className="text-foreground"
-                style={[styles.line, { opacity: opacity(index) }]}
+                style={styles.line}
                 selectable>
                 {tokens?.[index]?.length ? <CodeTokenSpans tokens={tokens[index]} /> : line || ' '}
               </Text>
             ))}
           </View>
-        </ScrollView>
+        </CodeScroll>
       </View>
       <Pressable
         accessibilityRole="button"
@@ -103,7 +100,7 @@ export function CodePanel({
         <View
           className="items-center"
           pointerEvents="box-none"
-          style={expanded ? styles.toggleBelow : styles.toggleOver}>
+          style={styles.toggle}>
           <Pressable
             accessibilityRole="button"
             accessibilityState={{ expanded }}
@@ -123,6 +120,5 @@ export function CodePanel({
 const styles = StyleSheet.create({
   line: { fontFamily: monospace, fontSize: 13, lineHeight: 24 },
   code: { paddingLeft: 16, paddingRight: 40 },
-  toggleOver: { marginTop: -40 },
-  toggleBelow: { marginTop: 4 },
+  toggle: { marginTop: 4 },
 });

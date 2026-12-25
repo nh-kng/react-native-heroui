@@ -12,7 +12,8 @@ export type GuideId =
   | 'radius'
   | 'theming'
   | 'dark-mode'
-  | 'chat';
+  | 'chats'
+  | 'recording';
 
 export const markdownPages = {
   'code-blocks': {
@@ -58,6 +59,8 @@ export interface SidebarGroup {
 
 export interface SidebarSection {
   title: string;
+  /** Where the section's breadcrumb leads. */
+  page: PageId;
   groups: readonly SidebarGroup[];
 }
 
@@ -75,7 +78,8 @@ export const guideTitles: Record<GuideId, string> = {
   radius: 'Radius',
   theming: 'Theming',
   'dark-mode': 'Dark Mode',
-  chat: 'AI Chat',
+  chats: 'Chats Prototype',
+  recording: 'Recording Prototype',
 };
 
 /** Component groups follow the HeroUI React documentation sidebar order; package-authored components join the closest category alphabetically. */
@@ -173,15 +177,17 @@ export const allComponents: PageId = guide('all-components');
 export const sidebar: readonly SidebarSection[] = [
   {
     title: 'Getting Started',
+    page: introduction,
     groups: [
       { title: 'Overview', pages: (['introduction', 'quick-start', 'all-components', 'platform-support'] as const).map(guide) },
       { title: 'Foundations', pages: (['colors', 'text-styles', 'effect-styles', 'radius'] as const).map(guide) },
       { title: 'Handbook', pages: (['theming', 'dark-mode'] as const).map(guide) },
-      { title: 'Examples', pages: [guide('chat')] },
+      { title: 'Examples', pages: (['chats', 'recording'] as const).map(guide) },
     ],
   },
   {
     title: 'Components',
+    page: allComponents,
     groups: Object.entries(componentGroups).map(([title, names]) => ({
       title,
       pages: names.flatMap((name): PageId[] => [
@@ -211,7 +217,13 @@ export function pageGroup(page: PageId) {
   for (const section of sidebar) {
     for (const group of section.groups) {
       if (group.pages.some((item) => isSamePage(item, page))) {
-        return { section: section.title, group: group.title };
+        return {
+          section: section.title,
+          sectionPage: section.page,
+          group: group.title,
+          // Groups have no page of their own, so their breadcrumb opens the first page.
+          groupPage: group.pages[0] ?? section.page,
+        };
       }
     }
   }

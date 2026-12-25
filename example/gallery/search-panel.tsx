@@ -1,6 +1,6 @@
 import type { ComponentRef } from 'react';
 import {
-  Button,
+  CloseButton,
   Icon,
   Kbd,
   Modal,
@@ -81,13 +81,10 @@ export default function SearchPanel({ onSelect }: { onSelect: (page: PageId) => 
           </SearchField.Group>
         </SearchField>
         <Modal.Close>
-          <Button
-            size="sm"
-            variant={isWeb ? 'tertiary' : 'ghost'}
+          <CloseButton
             webProps={{ 'aria-label': 'Close search' }}
-            nativeProps={{ accessibilityLabel: 'Close search' }}>
-            <Button.Label>{isWeb ? 'esc' : 'Cancel'}</Button.Label>
-          </Button>
+            nativeProps={{ accessibilityLabel: 'Close search' }}
+          />
         </Modal.Close>
       </View>
       <View className="flex-row gap-1 px-3 pt-2">

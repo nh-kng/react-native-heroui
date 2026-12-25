@@ -74,7 +74,7 @@ export function Conversation({
 | `ModelSelector` | Wraps [Select](components.md) for model choices. Pass `items`, `value` or `defaultValue`, and `onValueChange`. |
 | `ApprovalCard` | Displays `pending`, `approved`, or `denied` state. The app records decisions through `onApprove` and `onDeny`. Set `isBusy` while a decision is being applied. |
 
-The app owns network requests, storage, message IDs, attachment picking and uploads, and model and approval state. The Expo gallery has an **AI Chat** example with a local reply simulation.
+The app owns network requests, storage, message IDs, attachment picking and uploads, and model and approval state. The Expo gallery has a **Chats Prototype** page with a local reply simulation.
 
 ## Voice on web
 

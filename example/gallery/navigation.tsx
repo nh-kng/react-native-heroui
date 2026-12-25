@@ -5,19 +5,21 @@ import {
   PressableFeedback,
   SearchField,
   Typography,
+  type IconName,
 } from '@nh-kng/react-native-heroui';
 import { usePathname, useRouter } from 'expo-router';
 import type { DrawerContentComponentProps, DrawerHeaderProps } from 'expo-router/drawer';
 import { useDeferredValue, useMemo, useState } from 'react';
-import { FlatList, Platform, useWindowDimensions, View } from 'react-native';
+import { FlatList, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { withUniwind } from 'uniwind';
 
 import { AppearanceControl } from './appearance-control';
-import { BrandIcon } from './icons';
+import { BrandIcon, PaletteIcon, SquareDashedIcon } from './icons';
+import { navigationRow } from './navigation-row';
 import { pageAtPath, pagePath } from './routes';
 import { SearchDialog } from './search-dialog';
-import { isSamePage, pageKey, pageTitle, sidebar, type PageId } from './sidebar';
+import { isSamePage, pageKey, pageTitle, sidebar, type GuideId, type PageId } from './sidebar';
 import { useGalleryTheme } from './theme';
 
 export type { ComponentName } from './component-names';
@@ -27,7 +29,28 @@ export const SIDEBAR_BREAKPOINT = 768;
 export const SIDEBAR_WIDTH = 264;
 
 const StyledSafeAreaView = withUniwind(SafeAreaView);
-const navigationItemHeight = Platform.OS === 'web' ? 'h-9 md:h-8' : 'h-11';
+
+const guideIcons: Record<GuideId, IconName | typeof PaletteIcon> = {
+  introduction: 'house',
+  'quick-start': 'rocket',
+  'all-components': 'layout-cells',
+  'platform-support': 'globe',
+  colors: PaletteIcon,
+  'text-styles': 'text-align-left',
+  'effect-styles': 'sparkles',
+  radius: SquareDashedIcon,
+  theming: 'sliders',
+  'dark-mode': 'moon',
+  chats: 'comment',
+  recording: 'microphone',
+};
+
+function GuideIcon({ id, className }: { id: GuideId; className: string }) {
+  const icon = guideIcons[id];
+  if (typeof icon === 'string') return <Icon name={icon} size="sm" className={className} />;
+  const Glyph = icon;
+  return <Glyph size="sm" className={className} />;
+}
 
 function Wordmark({ compact = false }: { compact?: boolean }) {
   return (
@@ -229,11 +252,14 @@ function Navigation({
               nativeProps={{ 'aria-selected': active }}
               webProps={{ 'aria-current': active ? 'page' : undefined }}
               onPress={() => onSelect(item.page)}
-              className={`w-full ${navigationItemHeight} justify-center rounded-lg px-2 ${active ? 'bg-accent-soft' : ''}`}>
+              className={`${navigationRow.root(active)} px-2`}>
               <PressableFeedback.Highlight />
+              {item.page.kind === 'guide' && (
+                <GuideIcon id={item.page.id} className={navigationRow.icon(active)} />
+              )}
               <Typography.Paragraph
                 type="body-sm"
-                className={active ? 'text-accent-soft-foreground' : 'text-foreground'}
+                className={navigationRow.label(active)}
                 weight={active ? 'medium' : 'normal'}>
                 {pageTitle(item.page)}
               </Typography.Paragraph>

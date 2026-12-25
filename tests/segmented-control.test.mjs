@@ -94,10 +94,16 @@ test('Appearance remains a sibling after the scrolling component links', async (
   assert.ok(control.pos >= list.end, 'theme settings follow the scrolling links');
 
   const appearance = await parse('appearance-control.tsx');
-  const controls = tags(appearance, appearance, 'SegmentedControl');
+  const controls = tags(appearance, appearance, 'IconSegments');
   assert.equal(controls.length, 1);
   assert.match(controls[0].getText(appearance), /value=\{colorScheme\}/);
-  assert.match(controls[0].getText(appearance), /onColorSchemeChange\(match\)/);
+  assert.match(controls[0].getText(appearance), /onValueChange=\{onColorSchemeChange\}/);
+
+  const segments = await parse('icon-segments.tsx');
+  const segmented = tags(segments, segments, 'SegmentedControl');
+  assert.equal(segmented.length, 1);
+  assert.match(segmented[0].getText(segments), /value=\{value\}/);
+  assert.match(segmented[0].getText(segments), /onValueChange\(match\.value\)/);
 });
 
 test('native layout coordinates include the list offset inside the root track', () => {

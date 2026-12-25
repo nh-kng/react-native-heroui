@@ -1,4 +1,10 @@
-import { Button, Icon, PressableFeedback, Spinner, Typography } from '@nh-kng/react-native-heroui';
+import {
+  Breadcrumbs,
+  Button,
+  Icon,
+  PressableFeedback,
+  Typography,
+} from '@nh-kng/react-native-heroui';
 import {
   lazy,
   Suspense,
@@ -25,6 +31,8 @@ import { TocProvider, useHeadingOffsets, useTocRegistry, type TocEntry } from '.
 import { expandedPages, isExpandedName } from './expanded/pages';
 import { GuidePage, guides } from './guides';
 import { SIDEBAR_BREAKPOINT } from './navigation';
+import { PreviewsSkeleton } from './preview-skeleton';
+import { pagePath } from './routes';
 import { useGalleryTheme } from './theme';
 import { FooterNavigation } from './footer-navigation';
 import { componentDescription, markdownPages, pageGroup, pageTitle, type PageId } from './sidebar';
@@ -64,7 +72,7 @@ export default function DocsPage({
   const { width } = useWindowDimensions();
   const isMd = width >= SIDEBAR_BREAKPOINT;
   const isXl = width >= XL;
-  const isReadingGuide = page.kind === 'guide' && page.id !== 'chat' && page.id !== 'all-components';
+  const isReadingGuide = page.kind === 'guide' && page.id !== 'all-components';
   const theme = useGalleryTheme();
   const pagePadding = { paddingHorizontal: isMd ? 40 : 16, paddingTop: isMd ? 40 : 24 };
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
@@ -98,12 +106,18 @@ export default function DocsPage({
       scrollRef.current?.scrollTo({ y: Math.max(0, offset - 24), animated: true });
   };
 
+  if (page.kind === 'guide' && (page.id === 'chats' || page.id === 'recording')) {
+    return <GuidePage id={page.id} {...theme} />;
+  }
+
   const header = (
     <View className="gap-3 pb-8">
       {group && (
-        <Typography.Paragraph type="body-sm" color="muted">
-          {`${group.section} / ${group.group}`}
-        </Typography.Paragraph>
+        <Breadcrumbs accessibilityLabel="Breadcrumbs">
+          <Breadcrumbs.Item href={pagePath(group.sectionPage)}>{group.section}</Breadcrumbs.Item>
+          <Breadcrumbs.Item href={pagePath(group.groupPage)}>{group.group}</Breadcrumbs.Item>
+          <Breadcrumbs.Item>{pageTitle(page)}</Breadcrumbs.Item>
+        </Breadcrumbs>
       )}
       <Typography.Heading type="h1">{pageTitle(page)}</Typography.Heading>
       {description && <Typography.Paragraph color="muted">{description}</Typography.Paragraph>}
@@ -111,8 +125,8 @@ export default function DocsPage({
         <PressableFeedback
           onPress={() => void Linking.openURL(link)}
           className="flex-row items-center gap-1 self-start rounded-full bg-background-secondary px-3 py-1.5"
-          webProps={{ 'aria-label': `Open the HeroUI React page for ${pageTitle(page)}` }}
-          nativeProps={{ accessibilityLabel: `Open the HeroUI React page for ${pageTitle(page)}` }}>
+          webProps={{ 'aria-label': `HeroUI React docs for ${pageTitle(page)}` }}
+          nativeProps={{ accessibilityLabel: `HeroUI React docs for ${pageTitle(page)}` }}>
           <PressableFeedback.Highlight />
           <Typography.Paragraph type="body-xs" weight="medium">
             HeroUI React docs
@@ -122,14 +136,6 @@ export default function DocsPage({
       )}
     </View>
   );
-  if (page.kind === 'guide' && page.id === 'chat') {
-    return (
-      <View style={[styles.fill, pagePadding]} className="min-h-0 pb-4">
-        {header}
-        <GuidePage id={page.id} {...theme} />
-      </View>
-    );
-  }
 
   const footer = <FooterNavigation page={page} onSelect={onSelect} />;
 
@@ -159,7 +165,7 @@ export default function DocsPage({
           <GuidePage id={page.id} {...theme} />
         )}
         {page.kind === 'markdown' && (
-          <Suspense fallback={<Spinner />}>
+          <Suspense fallback={<PreviewsSkeleton />}>
             <MarkdownTopicExamples id={page.id} />
           </Suspense>
         )}

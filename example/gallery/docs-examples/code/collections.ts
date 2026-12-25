@@ -492,7 +492,7 @@ export function Basic() {
         </Button>
       </Popover.Trigger>
       <Popover.Content
-        className="max-w-72 p-4"
+        className="max-w-72"
         webProps={{ placement: 'bottom' }}
         nativeProps={{ presentation: 'popover', placement: 'bottom' }}>
         <Typography.Heading type="h3">Popover content</Typography.Heading>
@@ -512,7 +512,7 @@ export function WithArrow() {
         </Button>
       </Popover.Trigger>
       <Popover.Content
-        className="max-w-72 p-4"
+        className="max-w-72"
         webProps={{ placement: 'bottom' }}
         nativeProps={{ presentation: 'popover', placement: 'bottom' }}>
         <Popover.Arrow />
@@ -548,7 +548,7 @@ export function Interactive() {
           </Button>
         </Popover.Trigger>
         <Popover.Content
-          className="max-w-72 p-4"
+          className="max-w-72"
           webProps={{ placement: 'bottom' }}
           nativeProps={{ presentation: 'popover', placement: 'bottom' }}>
           <Typography.Heading type="h3">Popover content</Typography.Heading>
@@ -587,7 +587,7 @@ export function Placement() {
             </Button>
           </Popover.Trigger>
           <Popover.Content
-            className="max-w-72 p-4"
+            className="max-w-72"
             webProps={{ placement }}
             nativeProps={{ presentation: 'popover', placement }}>
             <Popover.Arrow />
@@ -610,7 +610,7 @@ export function CustomStyles() {
         </Button>
       </Popover.Trigger>
       <Popover.Content
-        className="max-w-72 rounded-2xl border border-purple-500 p-5"
+        className="max-w-72 rounded-2xl border border-purple-500 p-5 web:p-1"
         webProps={{ placement: 'bottom' }}
         nativeProps={{ presentation: 'popover', placement: 'bottom' }}>
         <Typography.Heading type="h3">Popover content</Typography.Heading>

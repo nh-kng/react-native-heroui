@@ -31,7 +31,7 @@ interface Palette {
   tag: string;
 }
 
-/** Ported from the HeroUI React docs theme: neutral text, with color kept for keywords, strings, functions and tags. */
+/** Ported from the HeroUI React docs theme: neutral text, with color kept for keywords, strings, functions and tags. Comments and light keywords are adjusted to reach a 4.5:1 contrast on the code panel. */
 function createTheme(name: string, type: CodeScheme, c: Palette): ThemeRegistration {
   return {
     name,
@@ -109,7 +109,7 @@ function createTheme(name: string, type: CodeScheme, c: Palette): ThemeRegistrat
 const themes: Record<CodeScheme, ThemeRegistration> = {
   dark: createTheme('gallery-code-dark', 'dark', {
     base: '#A1A1AA',
-    comment: '#5C5C66',
+    comment: '#8A8A94',
     fn: '#C4B5FD',
     keyword: '#F38BA8',
     string: '#7CC4FF',
@@ -117,9 +117,9 @@ const themes: Record<CodeScheme, ThemeRegistration> = {
   }),
   light: createTheme('gallery-code-light', 'light', {
     base: '#52525B',
-    comment: '#A1A1AA',
+    comment: '#696972',
     fn: '#7C3AED',
-    keyword: '#D6336C',
+    keyword: '#C2255C',
     string: '#0369A1',
     tag: '#18181B',
   }),

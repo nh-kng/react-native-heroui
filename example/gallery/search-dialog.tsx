@@ -1,10 +1,11 @@
-import { Button, Icon, Modal, Spinner } from '@nh-kng/react-native-heroui';
+import { Button, Icon, Modal } from '@nh-kng/react-native-heroui';
 import { usePathname, useRouter } from 'expo-router';
 import { lazy, Suspense, useState } from 'react';
-import { Platform, View } from 'react-native';
+import { Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { pagePath } from './routes';
+import { SearchSkeleton } from './search-skeleton';
 import type { PageId } from './sidebar';
 
 const SearchPanel = lazy(() => import('./search-panel'));
@@ -52,12 +53,7 @@ export function SearchDialog() {
             },
           },
         }}>
-        <Suspense
-          fallback={
-            <View className="flex-1 items-center justify-center">
-              <Spinner />
-            </View>
-          }>
+        <Suspense fallback={<SearchSkeleton />}>
           <SearchPanel onSelect={openPage} />
         </Suspense>
       </Modal.Content>

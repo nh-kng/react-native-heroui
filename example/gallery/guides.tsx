@@ -2,9 +2,10 @@ import { Markdown, Typography } from '@nh-kng/react-native-heroui';
 import type { ComponentType } from 'react';
 import { View } from 'react-native';
 
-import { AppearanceControl } from './appearance-control';
+import { AppearanceControl, schemeLabels } from './appearance-control';
 import { DocsHeading } from './docs-page';
-import { ChatDemo } from './examples/chat';
+import { ChatsPrototype } from './prototypes/chats';
+import { RecordingPrototype } from './prototypes/recording';
 import {
   Blurs,
   FieldPalette,
@@ -17,6 +18,7 @@ import {
 } from './foundations';
 import { renderHighlightedCodeBlock } from './highlighted-code';
 import type { ThemeControlsProps } from './navigation';
+import { PlatformControl, PlatformProvider } from './platform-control';
 import { PreviewFrame } from './preview-section';
 import type { GuideId } from './sidebar';
 
@@ -24,6 +26,8 @@ interface Section {
   title: string;
   body?: string;
   level?: 2 | 3;
+  /** Control at the end of the heading row. */
+  Action?: ComponentType<{ section: string }>;
   Extra?: ComponentType<ThemeControlsProps>;
 }
 
@@ -41,9 +45,12 @@ const guideProse = {
 function Sections({ sections, ...theme }: { sections: Section[] } & ThemeControlsProps) {
   return (
     <>
-      {sections.map(({ title, body, level = 2, Extra }) => (
+      {sections.map(({ title, body, level = 2, Action, Extra }) => (
         <View key={title} className="gap-3">
-          <DocsHeading level={level} className="pt-0">{title}</DocsHeading>
+          <View className="flex-row flex-wrap items-center justify-between gap-3">
+            <DocsHeading level={level} className="pt-0">{title}</DocsHeading>
+            {Action ? <Action section={title} /> : null}
+          </View>
           {body ? <Markdown classNames={guideProse} renderCodeBlock={renderHighlightedCodeBlock}>{body.trim()}</Markdown> : null}
           {Extra ? <Extra {...theme} /> : null}
         </View>
@@ -55,10 +62,10 @@ function Sections({ sections, ...theme }: { sections: Section[] } & ThemeControl
 function AppearanceDemo(props: ThemeControlsProps) {
   return (
     <PreviewFrame>
-      <View className="w-full max-w-72 gap-3 self-center">
+      <View className="w-full max-w-80 gap-3 self-center">
         <AppearanceControl {...props} className="w-full" />
         <Typography.Paragraph type="body-sm" color="muted" align="center">
-          {`Current selection: ${props.colorScheme}`}
+          {`Current selection: ${schemeLabels[props.colorScheme]}`}
         </Typography.Paragraph>
       </View>
     </PreviewFrame>
@@ -353,18 +360,18 @@ Shared values for borders, modal backdrops, floating overlays, and segmented con
     ],
   },
   'text-styles': {
-    description: 'The Mulish text styles for iOS and Android.',
+    description: 'The Mulish text styles for web, iOS, and Android.',
     intro: `
-Mulish is the typeface for YourAI. Measurements show font size and line height: pt on iOS, sp on Android. Sizes marked Provisional are calculated from the defined styles and need review.
+Mulish is the typeface for YourAI. Measurements show font size and line height: px on web, pt on iOS, sp on Android. Choose a platform beside any section heading to switch the whole page. Sizes marked Provisional are calculated from the defined styles and need review.
 
 Use semantic text styles. Support Dynamic Type and Bold Text on iOS, and system font scaling up to 200% on Android. Allow text containers to wrap and grow.
 
 The Android specimens for Body sm and Body xs follow the package: Regular with a Medium variant, where the design uses Medium and SemiBold. Package headings also use slightly tight letter spacing, which the specimens leave out.
 `,
     sections: [
-      { title: 'Headings', Extra: () => <TextStyles group="headings" /> },
-      { title: 'Body', Extra: () => <TextStyles group="body" /> },
-      { title: 'Controls', Extra: () => <TextStyles group="controls" /> },
+      { title: 'Headings', Action: PlatformControl, Extra: () => <TextStyles group="headings" /> },
+      { title: 'Body', Action: PlatformControl, Extra: () => <TextStyles group="body" /> },
+      { title: 'Controls', Action: PlatformControl, Extra: () => <TextStyles group="controls" /> },
     ],
   },
   'effect-styles': {
@@ -451,8 +458,13 @@ Every component accepts \`className\`. Compound parts such as \`Card.Header\` or
       },
     ],
   },
-  chat: {
-    description: 'Send a message, try a sample attachment, or stop a simulated reply.',
+  chats: {
+    description:
+      'Browse conversations, dictate or queue a message, and pick a model in a full-screen chat prototype.',
+    sections: [],
+  },
+  recording: {
+    description: 'Record, pause, and save a simulated voice note, including its error states.',
     sections: [],
   },
   'dark-mode': {
@@ -487,12 +499,15 @@ Each token has a light and a dark value. When you override tokens, define both \
 };
 
 export function GuidePage({ id, ...theme }: { id: Exclude<GuideId, 'all-components'> } & ThemeControlsProps) {
-  if (id === 'chat') return <ChatDemo />;
+  if (id === 'chats') return <ChatsPrototype />;
+  if (id === 'recording') return <RecordingPrototype />;
   const guide = guides[id];
   return (
     <View className="gap-8">
       {guide.intro ? <Markdown classNames={guideProse} renderCodeBlock={renderHighlightedCodeBlock}>{guide.intro.trim()}</Markdown> : null}
-      <Sections sections={guide.sections} {...theme} />
+      <PlatformProvider>
+        <Sections sections={guide.sections} {...theme} />
+      </PlatformProvider>
     </View>
   );
 }
